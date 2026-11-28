@@ -1181,3 +1181,41 @@ body.fundo-1ano #area-jogo {
   background: #E53935 !important;
   animation: tremerCubo 0.35s ease;
 }
+
+/* Complemento visual unificado para Antecessor e Sucessor na barra superior */
+.grupo-slot-vizinho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.etiqueta-slot-vizinho {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #00695C;
+  letter-spacing: 0.3px;
+}
+
+.slot-cubo.fixo-meio {
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.85);
+  background: linear-gradient(180deg, #FF8A65 0%, #FF7043 100%);
+  color: #FFF;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
+}
+
+.slot-cubo.hover-alvo {
+  transform: scale(1.1);
+  border-color: #00897B;
+  background: #B2DFDB;
+}
+
+.cubo-numerado.arrastando {
+  z-index: 9999;
+  transform: scale(1.12) rotate(0deg) !important;
+  box-shadow: 0 14px 24px rgba(0, 0, 0, 0.3);
+  transition: none;
+}

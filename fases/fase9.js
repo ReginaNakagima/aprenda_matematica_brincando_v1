@@ -60,7 +60,8 @@ window.Fases[9] = {
     function mostrarExplicacao1() {
       areaJogo.classList.remove('bloqueado');
 
-      const fraseFala1 = 'O vizinho que fica antes do cinco é chamado antecessor, que é o quatro, e o vizinho que vem depois é o sucessor, que é o seis.';
+      // Na função mostrarExplicacao1():
+    const fraseFala1 = 'O vizinho que fica antes do cinco é chamado antecessor, que é o quatro, e o vizinho que vem depois é o sucessor, que é o seis. Se entendeu, aperte o joinha; se não, aperte a interrogação!';
 
       areaJogo.innerHTML = `
         <div class="palco-ordem">
@@ -106,7 +107,7 @@ window.Fases[9] = {
     }
 
     // ---------------------------------------------------------
-    // 2. JOGO TABELA 3 COLUNAS: ARRASTAR ANTECESSOR E SUCESSOR
+    // 2. JOGO ANTECESSOR E SUCESSOR (MESMO ESTILO DOS CUBOS ESPALHADOS)
     // ---------------------------------------------------------
     function montarJogoVizinhos() {
       bloqueado = false;
@@ -116,18 +117,20 @@ window.Fases[9] = {
       const antecessorEsperado = desafio.meio - 1;
       const sucessorEsperado = desafio.meio + 1;
       const opcoesEmbaralhadas = embaralhar(desafio.opcoes);
+      const layout = layoutsEspalhados[indiceVizinho % layoutsEspalhados.length];
 
       let antecessorPreenchido = false;
       let sucessorPreenchido = false;
 
-      const blocosHTML = opcoesEmbaralhadas
+      const cubosHTML = opcoesEmbaralhadas
         .map((num, idx) => {
+          const pos = layout[idx];
           const cor = coresCubos[idx % coresCubos.length];
           return `
             <div
-              class="bloco-arrastavel-vizinho"
+              class="cubo-numerado"
               data-valor="${num}"
-              style="background:${cor};"
+              style="left:${pos.left}; top:${pos.top}; background:${cor}; transform: rotate(${pos.rot}); touch-action: none;"
             >
               ${num}
             </div>
@@ -136,143 +139,161 @@ window.Fases[9] = {
         .join('');
 
       areaJogo.innerHTML = `
-        <div class="palco-ordem" style="justify-content: center; gap: 16px;">
-          <div class="tabela-vizinhos-box">
-            <div class="rotulo-direcao-ordem" style="margin-bottom: 2px;">
-              Arraste os vizinhos do número <strong>${desafio.meio}</strong>
+        <div class="palco-ordem">
+          <div class="barra-alvo-ordem">
+            <div class="rotulo-direcao-ordem">
+              🧩 Arraste o ANTECESSOR e o SUCESSOR do número ${desafio.meio}
             </div>
 
-            <div class="grade-3-colunas">
-              <div class="coluna-vizinho">
-                <span class="cabecalho-coluna tag-antecessor">Antecessor</span>
-                <div class="slot-alvo-vizinho" id="slot-antecessor">?</div>
+            <div class="slots-cubos-ordenados" style="gap: clamp(14px, 4vw, 28px);">
+              <div class="grupo-slot-vizinho">
+                <span class="etiqueta-slot-vizinho">Antecessor</span>
+                <div class="slot-cubo" id="slot-antecessor">?</div>
               </div>
 
-              <div class="coluna-vizinho">
-                <span class="cabecalho-coluna tag-centro">Número</span>
-                <div class="slot-alvo-vizinho numero-fixo-meio">${desafio.meio}</div>
+              <div class="grupo-slot-vizinho">
+                <span class="etiqueta-slot-vizinho">Número</span>
+                <div class="slot-cubo fixo-meio">${desafio.meio}</div>
               </div>
 
-              <div class="coluna-vizinho">
-                <span class="cabecalho-coluna tag-sucessor">Sucessor</span>
-                <div class="slot-alvo-vizinho" id="slot-sucessor">?</div>
+              <div class="grupo-slot-vizinho">
+                <span class="etiqueta-slot-vizinho">Sucessor</span>
+                <div class="slot-cubo" id="slot-sucessor">?</div>
               </div>
             </div>
           </div>
 
-          <div class="bandeja-blocos-arrastar" id="bandeja-vizinhos">
-            ${blocosHTML}
+          <div class="arena-cubos-espalhados" id="arena-vizinhos">
+            ${cubosHTML}
           </div>
         </div>
       `;
 
       Jogo.definirInstrucao(
-        `Arraste o antecessor e o sucessor do número ${desafio.meio} para os espaços da tabela!`,
+        `Arraste o antecessor e o sucessor do número ${desafio.meio} para os espaços lá em cima!`,
         true
       );
 
       const slotAnt = document.getElementById('slot-antecessor');
       const slotSuc = document.getElementById('slot-sucessor');
-      const blocos = areaJogo.querySelectorAll('.bloco-arrastavel-vizinho');
+      const cubos = areaJogo.querySelectorAll('.cubo-numerado');
 
-      blocos.forEach(bloco => {
+      cubos.forEach(cubo => {
+        const leftOriginal = cubo.style.left;
+        const topOriginal = cubo.style.top;
+        const rotOriginal = cubo.style.transform;
+
         let arrastandoAtivo = false;
         let offsetX = 0;
         let offsetY = 0;
 
-        bloco.onpointerdown = (e) => {
-          if (bloqueado || bloco.classList.contains('usado')) return;
+        cubo.onpointerdown = (e) => {
+          if (bloqueado || cubo.classList.contains('usado')) return;
           e.preventDefault();
-          bloco.setPointerCapture(e.pointerId);
+          cubo.setPointerCapture(e.pointerId);
 
-          const rect = bloco.getBoundingClientRect();
+          const rect = cubo.getBoundingClientRect();
           offsetX = e.clientX - rect.left;
           offsetY = e.clientY - rect.top;
 
-          bloco.style.width = `${rect.width}px`;
-          bloco.style.height = `${rect.height}px`;
-          bloco.style.position = 'fixed';
-          bloco.style.left = `${rect.left}px`;
-          bloco.style.top = `${rect.top}px`;
-          bloco.style.margin = '0';
-          bloco.classList.add('arrastando');
+          cubo.style.width = `${rect.width}px`;
+          cubo.style.height = `${rect.height}px`;
+          cubo.style.position = 'fixed';
+          cubo.style.left = `${rect.left}px`;
+          cubo.style.top = `${rect.top}px`;
+          cubo.classList.add('arrastando');
           arrastandoAtivo = true;
         };
 
-        bloco.onpointermove = (e) => {
+        cubo.onpointermove = (e) => {
           if (!arrastandoAtivo) return;
           e.preventDefault();
 
           const x = e.clientX - offsetX;
           const y = e.clientY - offsetY;
-          bloco.style.left = `${x}px`;
-          bloco.style.top = `${y}px`;
+          cubo.style.left = `${x}px`;
+          cubo.style.top = `${y}px`;
 
-          const centroX = x + bloco.offsetWidth / 2;
-          const centroY = y + bloco.offsetHeight / 2;
+          const centroX = x + cubo.offsetWidth / 2;
+          const centroY = y + cubo.offsetHeight / 2;
 
           slotAnt.classList.toggle('hover-alvo', !antecessorPreenchido && pontoDentroElemento(centroX, centroY, slotAnt, 18));
           slotSuc.classList.toggle('hover-alvo', !sucessorPreenchido && pontoDentroElemento(centroX, centroY, slotSuc, 18));
         };
 
+        const restaurarCuboNaArena = (comErro) => {
+          cubo.classList.remove('arrastando');
+          cubo.style.position = 'absolute';
+          cubo.style.left = leftOriginal;
+          cubo.style.top = topOriginal;
+          cubo.style.width = '';
+          cubo.style.height = '';
+          cubo.style.transform = rotOriginal;
+
+          if (comErro) {
+            cubo.classList.add('erro-cubo');
+            setTimeout(() => cubo.classList.remove('erro-cubo'), 380);
+          }
+        };
+
         const finalizarArrasto = (e) => {
           if (!arrastandoAtivo) return;
           arrastandoAtivo = false;
-          if (bloco.hasPointerCapture(e.pointerId)) {
-            bloco.releasePointerCapture(e.pointerId);
+          if (cubo.hasPointerCapture(e.pointerId)) {
+            cubo.releasePointerCapture(e.pointerId);
           }
 
           slotAnt.classList.remove('hover-alvo');
           slotSuc.classList.remove('hover-alvo');
 
-          const rectBloco = bloco.getBoundingClientRect();
-          const centroX = rectBloco.left + rectBloco.width / 2;
-          const centroY = rectBloco.top + rectBloco.height / 2;
-          const valorBloco = Number(bloco.dataset.valor);
-          const corBloco = bloco.style.backgroundColor;
+          const rectCubo = cubo.getBoundingClientRect();
+          const centroX = rectCubo.left + rectCubo.width / 2;
+          const centroY = rectCubo.top + rectCubo.height / 2;
+          const valorCubo = Number(cubo.dataset.valor);
+          const corCubo = cubo.style.backgroundColor;
 
-          // Verifica se soltou no slot do Antecessor
+          // Verifica se soltou no espaço do Antecessor
           if (!antecessorPreenchido && pontoDentroElemento(centroX, centroY, slotAnt, 22)) {
-            if (valorBloco === antecessorEsperado) {
+            if (valorCubo === antecessorEsperado) {
               antecessorPreenchido = true;
-              slotAnt.textContent = valorBloco;
-              slotAnt.style.backgroundColor = corBloco;
-              slotAnt.classList.add('preenchido-correto');
-              bloco.classList.remove('arrastando');
-              bloco.classList.add('usado');
+              slotAnt.textContent = valorCubo;
+              slotAnt.style.backgroundColor = corCubo;
+              slotAnt.classList.add('preenchido');
+              cubo.classList.remove('arrastando');
+              cubo.classList.add('usado');
               checarConclusaoVizinhos();
               return;
             } else {
-              resetarPosicaoBloco(bloco, true);
+              restaurarCuboNaArena(true);
               Jogo.falar(`Ops! O antecessor é o número que vem logo antes do ${desafio.meio}.`);
               return;
             }
           }
 
-          // Verifica se soltou no slot do Sucessor
+          // Verifica se soltou no espaço do Sucessor
           if (!sucessorPreenchido && pontoDentroElemento(centroX, centroY, slotSuc, 22)) {
-            if (valorBloco === sucessorEsperado) {
+            if (valorCubo === sucessorEsperado) {
               sucessorPreenchido = true;
-              slotSuc.textContent = valorBloco;
-              slotSuc.style.backgroundColor = corBloco;
-              slotSuc.classList.add('preenchido-correto');
-              bloco.classList.remove('arrastando');
-              bloco.classList.add('usado');
+              slotSuc.textContent = valorCubo;
+              slotSuc.style.backgroundColor = corCubo;
+              slotSuc.classList.add('preenchido');
+              cubo.classList.remove('arrastando');
+              cubo.classList.add('usado');
               checarConclusaoVizinhos();
               return;
             } else {
-              resetarPosicaoBloco(bloco, true);
+              restaurarCuboNaArena(true);
               Jogo.falar(`Ops! O sucessor é o número que vem logo depois do ${desafio.meio}.`);
               return;
             }
           }
 
-          // Soltou fora dos dois alvos: volta suavemente para a bandeja
-          resetarPosicaoBloco(bloco, false);
+          // Soltou fora dos dois espaços: volta para sua posição original na arena
+          restaurarCuboNaArena(false);
         };
 
-        bloco.onpointerup = finalizarArrasto;
-        bloco.onpointercancel = finalizarArrasto;
+        cubo.onpointerup = finalizarArrasto;
+        cubo.onpointercancel = finalizarArrasto;
       });
 
       function checarConclusaoVizinhos() {
@@ -294,38 +315,14 @@ window.Fases[9] = {
       }
     }
 
-    function pontoDentroElemento(x, y, elemento, margem = 15) {
-      const r = elemento.getBoundingClientRect();
-      return (
-        x >= r.left - margem &&
-        x <= r.right + margem &&
-        y >= r.top - margem &&
-        y <= r.bottom + margem
-      );
-    }
-
-    function resetarPosicaoBloco(bloco, comErro) {
-      bloco.classList.remove('arrastando');
-      bloco.style.position = '';
-      bloco.style.left = '';
-      bloco.style.top = '';
-      bloco.style.width = '';
-      bloco.style.height = '';
-      bloco.style.margin = '';
-
-      if (comErro) {
-        bloco.classList.add('erro-cubo');
-        setTimeout(() => bloco.classList.remove('erro-cubo'), 380);
-      }
-    }
-
     // ---------------------------------------------------------
     // 3. EXPLICAÇÃO DE ORDEM CRESCENTE E DECRESCENTE (PONTE 3D)
     // ---------------------------------------------------------
     function mostrarExplicacao2() {
       areaJogo.classList.remove('bloqueado');
 
-      const fraseFala2 = 'Na ordem crescente subimos a escadinha do menor para o maior: um, quatro, sete e nove lá no topo. Na ordem decrescente descemos do maior para o menor: nove, sete, quatro e um!';
+      // Na função mostrarExplicacao2():
+    const fraseFala2 = 'Na ordem crescente subimos a escadinha do menor para o maior: um, quatro, sete e nove lá no topo. Na ordem decrescente descemos do maior para o menor: nove, sete, quatro e um! Se entendeu, aperte o joinha; se não, aperte a interrogação!';
 
       areaJogo.innerHTML = `
         <div class="palco-ordem">
