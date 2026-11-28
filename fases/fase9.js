@@ -110,30 +110,28 @@ window.Fases[9] = {
           <div class="cartao-explicacao-ordem">
             <h2 class="titulo-explicacao">Ordem Crescente e Decrescente</h2>
             <p class="texto-explicacao">
-              Podemos organizar os números subindo ou descendo!
+              Veja como os números sobem e descem na escadinha!
             </p>
 
-            <div class="escadinhas-comparacao">
-              <div class="linha-escada">
-                <span class="badge-escada badge-crescente">Crescente 📈 (Menor → Maior)</span>
-                <div class="cubo-mini-demo" style="background:#26A69A;">1</div>
-                <span>➔</span>
-                <div class="cubo-mini-demo" style="background:#26A69A;">4</div>
-                <span>➔</span>
-                <div class="cubo-mini-demo" style="background:#26A69A;">7</div>
-                <span>➔</span>
-                <div class="cubo-mini-demo" style="background:#26A69A;">9</div>
+            <div class="grade-escadinhas">
+              <div class="bloco-escada-visual">
+                <span class="badge-escada badge-crescente">Crescente 📈 (Sobe)</span>
+                <div class="degraus-container">
+                  <div class="degrau-numero degrau-crescente" style="height: 30%;">1</div>
+                  <div class="degrau-numero degrau-crescente" style="height: 52%;">4</div>
+                  <div class="degrau-numero degrau-crescente" style="height: 75%;">7</div>
+                  <div class="degrau-numero degrau-crescente" style="height: 98%;">9</div>
+                </div>
               </div>
 
-              <div class="linha-escada">
-                <span class="badge-escada badge-decrescente">Decrescente 📉 (Maior → Menor)</span>
-                <div class="cubo-mini-demo" style="background:#7E57C2;">9</div>
-                <span>➔</span>
-                <div class="cubo-mini-demo" style="background:#7E57C2;">7</div>
-                <span>➔</span>
-                <div class="cubo-mini-demo" style="background:#7E57C2;">4</div>
-                <span>➔</span>
-                <div class="cubo-mini-demo" style="background:#7E57C2;">1</div>
+              <div class="bloco-escada-visual">
+                <span class="badge-escada badge-decrescente">Decrescente 📉 (Desce)</span>
+                <div class="degraus-container">
+                  <div class="degrau-numero degrau-decrescente" style="height: 98%;">9</div>
+                  <div class="degrau-numero degrau-decrescente" style="height: 75%;">7</div>
+                  <div class="degrau-numero degrau-decrescente" style="height: 52%;">4</div>
+                  <div class="degrau-numero degrau-decrescente" style="height: 30%;">1</div>
+                </div>
               </div>
             </div>
 

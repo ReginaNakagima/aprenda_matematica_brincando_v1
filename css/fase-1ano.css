@@ -989,3 +989,63 @@ body.fundo-1ano #area-jogo {
 .btn-joinha-ordem {
   background: #43A047;
 }
+
+/* Escadinhas visuais da explicação 2 (Fase 9) */
+.grade-escadinhas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+}
+
+.bloco-escada-visual {
+  background: #F5F7FA;
+  border-radius: 18px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 2px solid #E0E7EF;
+}
+
+.degraus-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  height: 92px;
+  width: 100%;
+  padding-top: 6px;
+}
+
+.degrau-numero {
+  width: clamp(30px, 8vw, 40px);
+  border-radius: 8px 8px 4px 4px;
+  color: #FFF;
+  font-weight: 900;
+  font-size: clamp(1rem, 3.5vw, 1.25rem);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 4px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+}
+
+.degrau-crescente {
+  background: linear-gradient(180deg, #26A69A 0%, #00897B 100%);
+}
+
+.degrau-decrescente {
+  background: linear-gradient(180deg, #7E57C2 0%, #5E35B1 100%);
+}
+
+@media (max-width: 440px) {
+  .grade-escadinhas {
+    grid-template-columns: 1fr;
+  }
+  .degraus-container {
+    height: 76px;
+  }
+}
