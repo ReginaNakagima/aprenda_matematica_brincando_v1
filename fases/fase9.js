@@ -1,6 +1,6 @@
 // =========================================================
 // FASE 9 (1º ANO): ORDEM E COMPARAÇÃO
-// 1. Explicação narrada: Antecessor/Sucessor e Crescente/Decrescente
+// 1. Explicação narrada com botões ❓ (repetir) e 👍 (avançar)
 // 2. Cubos numerados não sequenciais espalhados na tela
 // 3. Desafios em Ordem Crescente e Ordem Decrescente
 // =========================================================
@@ -35,7 +35,6 @@ window.Fases[9] = {
       { tipo: 'decrescente', numeros: [2, 5, 9, 13, 18] }
     ];
 
-    let etapa = 'explicacao1'; // 'explicacao1' -> 'explicacao2' -> 'jogo'
     let indiceRodada = 0;
     let bloqueado = false;
 
@@ -52,13 +51,16 @@ window.Fases[9] = {
     // TELA 1: EXPLICAÇÃO DE ANTECESSOR E SUCESSOR
     // ---------------------------------------------------------
     function mostrarExplicacao1() {
+      areaJogo.classList.remove('bloqueado');
+
+      const fraseFala1 = 'O vizinho que fica antes do cinco é chamado antecessor, que é o quatro, e o vizinho que vem depois é o sucessor, que é o seis.';
+
       areaJogo.innerHTML = `
         <div class="palco-ordem">
           <div class="cartao-explicacao-ordem">
-            <h2 class="titulo-explicacao">Quem vem antes e quem vem depois?</h2>
+            <h2 class="titulo-explicacao">Antecessor e Sucessor</h2>
             <p class="texto-explicacao">
-              O <strong>Antecessor</strong> é o vizinho que vem <strong>antes</strong>.<br>
-              O <strong>Sucessor</strong> é o vizinho que vem <strong>depois</strong>!
+              O vizinho que fica <strong>antes</strong> do <strong>5</strong> é chamado <strong>antecessor</strong>, que é o <strong>4</strong>, e o vizinho que vem <strong>depois</strong> é o <strong>sucessor</strong>, que é o <strong>6</strong>!
             </p>
 
             <div class="trio-vizinhos">
@@ -76,18 +78,21 @@ window.Fases[9] = {
               </div>
             </div>
 
-            <button class="btn-lousa btn-confirmar-lousa" id="btn-prox-explicacao">Entendi! 👉</button>
+            <div class="botoes-explicacao-ordem">
+              <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-duvida-1" aria-label="Ouvir novamente">❓</button>
+              <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-joinha-1" aria-label="Entendi">👍</button>
+            </div>
           </div>
         </div>
       `;
 
-      Jogo.definirInstrucao(
-        'Antes do 5 vem o 4, que é o antecessor. Depois do 5 vem o 6, que é o sucessor!',
-        true
-      );
+      Jogo.definirInstrucao(fraseFala1, true);
 
-      document.getElementById('btn-prox-explicacao').onclick = () => {
-        etapa = 'explicacao2';
+      document.getElementById('btn-duvida-1').onclick = () => {
+        Jogo.falar(fraseFala1);
+      };
+
+      document.getElementById('btn-joinha-1').onclick = () => {
         mostrarExplicacao2();
       };
     }
@@ -96,6 +101,10 @@ window.Fases[9] = {
     // TELA 2: EXPLICAÇÃO DE ORDEM CRESCENTE E DECRESCENTE
     // ---------------------------------------------------------
     function mostrarExplicacao2() {
+      areaJogo.classList.remove('bloqueado');
+
+      const fraseFala2 = 'Na ordem crescente organizamos do menor número para o maior, subindo a escadinha. Na ordem decrescente organizamos do maior número para o menor, descendo a escadinha!';
+
       areaJogo.innerHTML = `
         <div class="palco-ordem">
           <div class="cartao-explicacao-ordem">
@@ -128,18 +137,21 @@ window.Fases[9] = {
               </div>
             </div>
 
-            <button class="btn-lousa btn-confirmar-lousa" id="btn-iniciar-cubos">Vamos Jogar! 🎮</button>
+            <div class="botoes-explicacao-ordem">
+              <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-duvida-2" aria-label="Ouvir novamente">❓</button>
+              <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-joinha-2" aria-label="Vamos jogar">👍</button>
+            </div>
           </div>
         </div>
       `;
 
-      Jogo.definirInstrucao(
-        'Na ordem crescente vamos do menor para o maior. Na ordem decrescente vamos do maior para o menor!',
-        true
-      );
+      Jogo.definirInstrucao(fraseFala2, true);
 
-      document.getElementById('btn-iniciar-cubos').onclick = () => {
-        etapa = 'jogo';
+      document.getElementById('btn-duvida-2').onclick = () => {
+        Jogo.falar(fraseFala2);
+      };
+
+      document.getElementById('btn-joinha-2').onclick = () => {
         indiceRodada = 0;
         montarRodadaCubos();
       };
@@ -181,6 +193,7 @@ window.Fases[9] = {
           const cor = coresCubos[idx % coresCubos.length];
           return `
             <button
+              type="button"
               class="cubo-numerado"
               data-valor="${num}"
               style="left:${pos.left}; top:${pos.top}; background:${cor}; transform: rotate(${pos.rot});"
