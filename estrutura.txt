@@ -24,7 +24,8 @@ aprenda_matematica_brincando_v1/
 │   ├── fase6.js     (Dezenas, Centenas e Milhar)
 │   ├── fase7.js     (Subtração)
 │   ├── fase8.js     (Escrita dos números) 
-│   ├── fase9.js     (Ordem e comparação: Antecessor e sucessor, ordem crescente e decrescente)    
+│   ├── fase9.js     (Ordem e comparação: Antecessor e sucessor, ordem crescente e decrescente)
+│   ├── fase10.js    (Grandezas e Medidas: metro, centímetro)    
 │   │      :
 │   │      
 │   └── fase?.js     (Próxima fase que você criar!)
