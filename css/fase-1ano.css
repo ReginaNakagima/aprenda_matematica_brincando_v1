@@ -698,4 +698,252 @@ body.fundo-1ano #area-jogo {
   }
 }
 
+/* =========================================================
+   FASE 9 (1º ANO): ORDEM E COMPARAÇÃO (CUBOS E EXPLICAÇÃO)
+   ========================================================= */
+.palco-ordem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 6px 8px;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+/* Cartões de Explicação (Antecessor/Sucessor e Crescente/Decrescente) */
+.cartao-explicacao-ordem {
+  background: #FFFDF7;
+  border: 4px solid #FFB300;
+  border-radius: 24px;
+  padding: 16px 14px;
+  width: 100%;
+  max-width: 560px;
+  box-shadow: 0 8px 0 rgba(255, 179, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  margin: auto 0;
+}
+
+.titulo-explicacao {
+  font-size: clamp(1.2rem, 4vw, 1.55rem);
+  font-weight: 800;
+  color: #E65100;
+  margin: 0;
+}
+
+.texto-explicacao {
+  font-size: clamp(1rem, 3.2vw, 1.2rem);
+  font-weight: 600;
+  color: #37474F;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.trio-vizinhos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 4px 0;
+}
+
+.bloco-vizinho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.bloco-vizinho span {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.tag-antecessor { background: #E3F2FD; color: #1565C0; }
+.tag-centro { background: #FFF3E0; color: #EF6C00; }
+.tag-sucessor { background: #E8F5E9; color: #2E7D32; }
+
+.escadinhas-comparacao {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.linha-escada {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #F5F7FA;
+  padding: 8px 10px;
+  border-radius: 16px;
+  flex-wrap: wrap;
+}
+
+.badge-escada {
+  font-size: 0.9rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 12px;
+  color: #FFF;
+}
+
+.badge-crescente { background: #26A69A; }
+.badge-decrescente { background: #7E57C2; }
+
+/* Área do Jogo dos Cubos */
+.barra-alvo-ordem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 3px solid #26A69A;
+  border-radius: 20px;
+  padding: 8px 10px;
+  box-shadow: 0 5px 0 rgba(0, 121, 107, 0.2);
+}
+
+.rotulo-direcao-ordem {
+  font-size: clamp(1rem, 3.2vw, 1.25rem);
+  font-weight: 800;
+  color: #00695C;
+  margin-bottom: 8px;
+}
+
+.slots-cubos-ordenados {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 2vw, 14px);
+  width: 100%;
+}
+
+.slot-cubo {
+  width: clamp(46px, 13vw, 64px);
+  height: clamp(46px, 13vw, 64px);
+  border: 3px dashed #80CBC4;
+  border-radius: 14px;
+  background: #E0F2F1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.35rem, 4.5vw, 1.8rem);
+  font-weight: 900;
+  color: #00695C;
+  transition: transform 0.2s ease;
+}
+
+.slot-cubo.preenchido {
+  border-style: solid;
+  border-color: rgba(0, 0, 0, 0.15);
+  color: #FFF;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
+  animation: popCubo 0.28s ease;
+}
+
+.arena-cubos-espalhados {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 220px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 3px dashed #B2DFDB;
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.cubo-numerado {
+  position: absolute;
+  width: clamp(56px, 15vw, 74px);
+  height: clamp(56px, 15vw, 74px);
+  border-radius: 16px;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  color: #FFF;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-weight: 900;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+  box-shadow: 0 7px 0 rgba(0, 0, 0, 0.22), 0 10px 16px rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.18s ease, opacity 0.2s ease;
+}
+
+.cubo-numerado:active {
+  transform: scale(0.92);
+}
+
+.cubo-numerado.usado {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.5);
+}
+
+.cubo-numerado.erro-cubo {
+  background: #E53935 !important;
+  animation: tremerCubo 0.35s ease;
+}
+
+.cubo-mini-demo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: #FFF;
+  font-weight: 900;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+@keyframes popCubo {
+  0% { transform: scale(0.5); }
+  70% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@keyframes tremerCubo {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px) rotate(-4deg); }
+  75% { transform: translateX(7px) rotate(4deg); }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .palco-ordem {
+    padding: 2px 6px;
+    gap: 6px;
+  }
+  .barra-alvo-ordem {
+    padding: 4px 8px;
+  }
+  .rotulo-direcao-ordem {
+    margin-bottom: 4px;
+  }
+  .arena-cubos-espalhados {
+    min-height: 150px;
+  }
+  .cartao-explicacao-ordem {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+}
+
 .btn-opcao-num:hover { transform: scale(1.08); }

@@ -4,7 +4,7 @@ aprenda_matematica_brincando_v1/
 ├── css/
 │   ├── base.css          (fontes, reset, botões superiores, animações)
 │   ├── mapa.css          (cenário SVG, pedras da trilha, setas e coruja do mapa)
-│   ├── fase-1ano.css    (fases 1 a 7 + plano de fundo responsivo do 1º ano)
+│   ├── fase-1ano.css    (fases 1 a 9 + plano de fundo responsivo do 1º ano)
 │   ├── fase-2ano.css 
 │   ├── fase-3ano.css
 │   ├── fase-4ano.css
@@ -23,7 +23,8 @@ aprenda_matematica_brincando_v1/
 │   ├── fase5.js     (Soma divertida)
 │   ├── fase6.js     (Dezenas, Centenas e Milhar)
 │   ├── fase7.js     (Subtração)
-│   ├── fase8.js 
+│   ├── fase8.js     (Escrita dos números) 
+│   ├── fase9.js     (Ordem e comparação: Antecessor e sucessor, ordem crescente e decrescente)    
 │   │      :
 │   │      
 │   └── fase?.js     (Próxima fase que você criar!)
