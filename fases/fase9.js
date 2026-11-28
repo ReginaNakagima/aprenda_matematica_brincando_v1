@@ -98,44 +98,86 @@ window.Fases[9] = {
     }
 
     // ---------------------------------------------------------
-    // TELA 2: EXPLICAÇÃO DE ORDEM CRESCENTE E DECRESCENTE
+    // TELA 2: EXPLICAÇÃO DE ORDEM CRESCENTE E DECRESCENTE (PONTE/ESCADA 3D)
     // ---------------------------------------------------------
     function mostrarExplicacao2() {
       areaJogo.classList.remove('bloqueado');
 
-      const fraseFala2 = 'Na ordem crescente organizamos do menor número para o maior, subindo a escadinha. Na ordem decrescente organizamos do maior número para o menor, descendo a escadinha!';
+      const fraseFala2 = 'Na ordem crescente subimos a escadinha do menor para o maior: um, quatro, sete e nove lá no topo. Na ordem decrescente descemos do maior para o menor: nove, sete, quatro e um!';
 
       areaJogo.innerHTML = `
         <div class="palco-ordem">
-          <div class="cartao-explicacao-ordem">
+          <div class="cartao-explicacao-ordem" style="padding: 12px 10px; gap: 6px;">
             <h2 class="titulo-explicacao">Ordem Crescente e Decrescente</h2>
             <p class="texto-explicacao">
               Veja como os números sobem e descem na escadinha!
             </p>
 
-            <div class="grade-escadinhas">
-              <div class="bloco-escada-visual">
-                <span class="badge-escada badge-crescente">Crescente 📈 (Sobe)</span>
-                <div class="degraus-container">
-                  <div class="degrau-numero degrau-crescente" style="height: 30%;">1</div>
-                  <div class="degrau-numero degrau-crescente" style="height: 52%;">4</div>
-                  <div class="degrau-numero degrau-crescente" style="height: 75%;">7</div>
-                  <div class="degrau-numero degrau-crescente" style="height: 98%;">9</div>
-                </div>
-              </div>
+            <div style="width: 100%; max-width: 470px; margin: 0 auto;">
+              <svg viewBox="0 0 460 235" style="width: 100%; height: auto; display: block; overflow: visible;">
+                <!-- Pílula Crescente (Esquerda) -->
+                <rect x="8" y="18" width="152" height="28" rx="14" fill="#26A69A"/>
+                <text x="84" y="37" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800" font-family="sans-serif">
+                  Crescente 📈 (Sobe)
+                </text>
 
-              <div class="bloco-escada-visual">
-                <span class="badge-escada badge-decrescente">Decrescente 📉 (Desce)</span>
-                <div class="degraus-container">
-                  <div class="degrau-numero degrau-decrescente" style="height: 98%;">9</div>
-                  <div class="degrau-numero degrau-decrescente" style="height: 75%;">7</div>
-                  <div class="degrau-numero degrau-decrescente" style="height: 52%;">4</div>
-                  <div class="degrau-numero degrau-decrescente" style="height: 30%;">1</div>
-                </div>
-              </div>
+                <!-- Seta curva verde subindo -->
+                <path d="M 48 122 Q 44 74 88 60" fill="none" stroke="#2E7D6B" stroke-width="8" stroke-linecap="round"/>
+                <polygon points="84,49 104,57 89,71" fill="#2E7D6B"/>
+
+                <!-- Pílula Decrescente (Direita) -->
+                <rect x="296" y="18" width="156" height="28" rx="14" fill="#7E57C2"/>
+                <text x="374" y="37" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800" font-family="sans-serif">
+                  Decrescente 📉 (Desce)
+                </text>
+
+                <!-- Seta curva roxa descendo -->
+                <path d="M 366 58 Q 410 74 406 122" fill="none" stroke="#7E57C2" stroke-width="8" stroke-linecap="round"/>
+                <polygon points="395,118 405,137 417,119" fill="#7E57C2"/>
+
+                <!-- Suporte interno escuro da ponte -->
+                <polygon points="95,215 190,65 270,65 365,215 340,215 258,85 202,85 120,215" fill="#8D491C"/>
+
+                <!-- DEGRAU 1 (Esquerda Base: 1) -->
+                <polygon points="16,182 32,170 116,170 106,182" fill="#F29F3D" stroke="#8D491C" stroke-width="2"/>
+                <rect x="16" y="182" width="90" height="32" rx="2" fill="#FFF8E7" stroke="#8D491C" stroke-width="2"/>
+                <rect x="12" y="214" width="98" height="7" rx="2" fill="#D97B24" stroke="#8D491C" stroke-width="1.5"/>
+                <text x="61" y="206" text-anchor="middle" fill="#1A1A1A" font-size="23" font-weight="900" font-family="sans-serif">1</text>
+
+                <!-- DEGRAU 2 (Esquerda Meio-Baixo: 4) -->
+                <polygon points="62,140 78,128 156,128 146,140" fill="#F29F3D" stroke="#8D491C" stroke-width="2"/>
+                <rect x="62" y="140" width="84" height="30" rx="2" fill="#FFF8E7" stroke="#8D491C" stroke-width="2"/>
+                <text x="104" y="163" text-anchor="middle" fill="#1A1A1A" font-size="23" font-weight="900" font-family="sans-serif">4</text>
+
+                <!-- DEGRAU 3 (Esquerda Meio-Alto: 7) -->
+                <polygon points="108,98 124,86 194,86 184,98" fill="#F29F3D" stroke="#8D491C" stroke-width="2"/>
+                <rect x="108" y="98" width="76" height="30" rx="2" fill="#FFF8E7" stroke="#8D491C" stroke-width="2"/>
+                <text x="146" y="121" text-anchor="middle" fill="#1A1A1A" font-size="23" font-weight="900" font-family="sans-serif">7</text>
+
+                <!-- DEGRAU 4 (TOPO CENTRAL: 9) -->
+                <polygon points="184,38 194,28 266,28 276,38" fill="#F29F3D" stroke="#8D491C" stroke-width="2"/>
+                <rect x="184" y="38" width="92" height="36" rx="2" fill="#FFF8E7" stroke="#8D491C" stroke-width="2"/>
+                <text x="230" y="65" text-anchor="middle" fill="#1A1A1A" font-size="26" font-weight="900" font-family="sans-serif">9</text>
+
+                <!-- DEGRAU 5 (Direita Meio-Alto: 7) -->
+                <polygon points="266,86 336,86 352,98 276,98" fill="#F29F3D" stroke="#8D491C" stroke-width="2"/>
+                <rect x="276" y="98" width="76" height="30" rx="2" fill="#FFF8E7" stroke="#8D491C" stroke-width="2"/>
+                <text x="314" y="121" text-anchor="middle" fill="#1A1A1A" font-size="23" font-weight="900" font-family="sans-serif">7</text>
+
+                <!-- DEGRAU 6 (Direita Meio-Baixo: 4) -->
+                <polygon points="304,128 382,128 398,140 314,140" fill="#F29F3D" stroke="#8D491C" stroke-width="2"/>
+                <rect x="314" y="140" width="84" height="30" rx="2" fill="#FFF8E7" stroke="#8D491C" stroke-width="2"/>
+                <text x="356" y="163" text-anchor="middle" fill="#1A1A1A" font-size="23" font-weight="900" font-family="sans-serif">4</text>
+
+                <!-- DEGRAU 7 (Direita Base: 1) -->
+                <polygon points="344,170 428,170 444,182 354,182" fill="#F29F3D" stroke="#8D491C" stroke-width="2"/>
+                <rect x="354" y="182" width="90" height="32" rx="2" fill="#FFF8E7" stroke="#8D491C" stroke-width="2"/>
+                <rect x="350" y="214" width="98" height="7" rx="2" fill="#D97B24" stroke="#8D491C" stroke-width="1.5"/>
+                <text x="399" y="206" text-anchor="middle" fill="#1A1A1A" font-size="23" font-weight="900" font-family="sans-serif">1</text>
+              </svg>
             </div>
 
-            <div class="botoes-explicacao-ordem">
+            <div class="botoes-explicacao-ordem" style="margin-top: 2px;">
               <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-duvida-2" aria-label="Ouvir novamente">❓</button>
               <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-joinha-2" aria-label="Vamos jogar">👍</button>
             </div>
