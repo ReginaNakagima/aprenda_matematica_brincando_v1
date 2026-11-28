@@ -1049,3 +1049,135 @@ body.fundo-1ano #area-jogo {
     height: 76px;
   }
 }
+
+/* =========================================================
+   FASE 9 (1º ANO): TABELA DE ANTECESSOR E SUCESSOR (DRAG)
+   ========================================================= */
+.tabela-vizinhos-box {
+  width: 100%;
+  max-width: 480px;
+  background: #FFFDF7;
+  border: 4px solid #FFB300;
+  border-radius: 22px;
+  padding: 12px 10px;
+  box-shadow: 0 7px 0 rgba(255, 179, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.grade-3-colunas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+}
+
+.coluna-vizinho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.cabecalho-coluna {
+  font-size: clamp(0.75rem, 2.8vw, 0.92rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 10px;
+  width: 100%;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.slot-alvo-vizinho {
+  width: clamp(68px, 20vw, 88px);
+  height: clamp(68px, 20vw, 88px);
+  border-radius: 18px;
+  border: 3px dashed #90A4AE;
+  background: #ECEFF1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.7rem, 6vw, 2.3rem);
+  font-weight: 900;
+  color: #78909C;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.slot-alvo-vizinho.hover-alvo {
+  transform: scale(1.07);
+  border-color: #26A69A;
+  background: #E0F2F1;
+}
+
+.slot-alvo-vizinho.numero-fixo-meio {
+  border-style: solid;
+  border-color: #E65100;
+  background: linear-gradient(180deg, #FF8A65 0%, #FF7043 100%);
+  color: #FFF;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+  box-shadow: 0 5px 0 rgba(230, 81, 0, 0.28);
+}
+
+.slot-alvo-vizinho.preenchido-correto {
+  border-style: solid;
+  border-color: rgba(0, 0, 0, 0.15);
+  color: #FFF;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
+  animation: popCubo 0.28s ease;
+}
+
+.bandeja-blocos-arrastar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 3vw, 16px);
+  width: 100%;
+  min-height: 92px;
+  padding: 12px 10px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 3px dashed #B2DFDB;
+  border-radius: 22px;
+  box-sizing: border-box;
+}
+
+.bloco-arrastavel-vizinho {
+  width: clamp(60px, 17vw, 76px);
+  height: clamp(60px, 17vw, 76px);
+  border-radius: 16px;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  color: #FFF;
+  font-size: clamp(1.6rem, 5.5vw, 2.1rem);
+  font-weight: 900;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bloco-arrastavel-vizinho.arrastando {
+  cursor: grabbing;
+  z-index: 9999;
+  transform: scale(1.12);
+  box-shadow: 0 14px 24px rgba(0, 0, 0, 0.3);
+}
+
+.bloco-arrastavel-vizinho.usado {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.bloco-arrastavel-vizinho.erro-cubo {
+  background: #E53935 !important;
+  animation: tremerCubo 0.35s ease;
+}

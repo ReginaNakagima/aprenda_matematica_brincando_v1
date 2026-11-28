@@ -1,13 +1,19 @@
 // =========================================================
 // FASE 9 (1º ANO): ORDEM E COMPARAÇÃO
-// 1. Explicação narrada com botões ❓ (repetir) e 👍 (avançar)
-// 2. Cubos numerados não sequenciais espalhados na tela
-// 3. Desafios em Ordem Crescente e Ordem Decrescente
+// 1. Explicação Antecessor/Sucessor -> Jogo Tabela 3 Colunas (Arrastar)
+// 2. Explicação Ponte Crescente/Decrescente -> Jogo Cubos Espalhados
 // =========================================================
 
 window.Fases[9] = {
   iniciar(areaJogo) {
     const coresCubos = ['#FF7043', '#29B6F6', '#66BB6A', '#AB47BC', '#FFA726'];
+
+    // Desafios de Antecessor e Sucessor (Tabela de 3 colunas)
+    const desafiosVizinhos = [
+      { meio: 7, opcoes: [5, 6, 8, 9, 10] },
+      { meio: 12, opcoes: [10, 11, 13, 14, 15] },
+      { meio: 9, opcoes: [6, 8, 10, 11, 12] }
+    ];
 
     // Posições espalhadas em porcentagem (x, y) sem sobreposição
     const layoutsEspalhados = [
@@ -28,14 +34,15 @@ window.Fases[9] = {
     ];
 
     // Rodadas com números não sequenciais (2 crescentes + 2 decrescentes)
-    const rodadas = [
+    const rodadasOrdem = [
       { tipo: 'crescente', numeros: [2, 5, 8, 11, 14] },
       { tipo: 'crescente', numeros: [1, 4, 7, 10, 15] },
       { tipo: 'decrescente', numeros: [3, 6, 9, 12, 16] },
       { tipo: 'decrescente', numeros: [2, 5, 9, 13, 18] }
     ];
 
-    let indiceRodada = 0;
+    let indiceVizinho = 0;
+    let indiceRodadaOrdem = 0;
     let bloqueado = false;
 
     function embaralhar(lista) {
@@ -48,7 +55,7 @@ window.Fases[9] = {
     }
 
     // ---------------------------------------------------------
-    // TELA 1: EXPLICAÇÃO DE ANTECESSOR E SUCESSOR
+    // 1. EXPLICAÇÃO DE ANTECESSOR E SUCESSOR
     // ---------------------------------------------------------
     function mostrarExplicacao1() {
       areaJogo.classList.remove('bloqueado');
@@ -93,12 +100,227 @@ window.Fases[9] = {
       };
 
       document.getElementById('btn-joinha-1').onclick = () => {
-        mostrarExplicacao2();
+        indiceVizinho = 0;
+        montarJogoVizinhos();
       };
     }
 
     // ---------------------------------------------------------
-    // TELA 2: EXPLICAÇÃO DE ORDEM CRESCENTE E DECRESCENTE (PONTE/ESCADA 3D)
+    // 2. JOGO TABELA 3 COLUNAS: ARRASTAR ANTECESSOR E SUCESSOR
+    // ---------------------------------------------------------
+    function montarJogoVizinhos() {
+      bloqueado = false;
+      areaJogo.classList.remove('bloqueado');
+
+      const desafio = desafiosVizinhos[indiceVizinho];
+      const antecessorEsperado = desafio.meio - 1;
+      const sucessorEsperado = desafio.meio + 1;
+      const opcoesEmbaralhadas = embaralhar(desafio.opcoes);
+
+      let antecessorPreenchido = false;
+      let sucessorPreenchido = false;
+
+      const blocosHTML = opcoesEmbaralhadas
+        .map((num, idx) => {
+          const cor = coresCubos[idx % coresCubos.length];
+          return `
+            <div
+              class="bloco-arrastavel-vizinho"
+              data-valor="${num}"
+              style="background:${cor};"
+            >
+              ${num}
+            </div>
+          `;
+        })
+        .join('');
+
+      areaJogo.innerHTML = `
+        <div class="palco-ordem" style="justify-content: center; gap: 16px;">
+          <div class="tabela-vizinhos-box">
+            <div class="rotulo-direcao-ordem" style="margin-bottom: 2px;">
+              Arraste os vizinhos do número <strong>${desafio.meio}</strong>
+            </div>
+
+            <div class="grade-3-colunas">
+              <div class="coluna-vizinho">
+                <span class="cabecalho-coluna tag-antecessor">Antecessor</span>
+                <div class="slot-alvo-vizinho" id="slot-antecessor">?</div>
+              </div>
+
+              <div class="coluna-vizinho">
+                <span class="cabecalho-coluna tag-centro">Número</span>
+                <div class="slot-alvo-vizinho numero-fixo-meio">${desafio.meio}</div>
+              </div>
+
+              <div class="coluna-vizinho">
+                <span class="cabecalho-coluna tag-sucessor">Sucessor</span>
+                <div class="slot-alvo-vizinho" id="slot-sucessor">?</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bandeja-blocos-arrastar" id="bandeja-vizinhos">
+            ${blocosHTML}
+          </div>
+        </div>
+      `;
+
+      Jogo.definirInstrucao(
+        `Arraste o antecessor e o sucessor do número ${desafio.meio} para os espaços da tabela!`,
+        true
+      );
+
+      const slotAnt = document.getElementById('slot-antecessor');
+      const slotSuc = document.getElementById('slot-sucessor');
+      const blocos = areaJogo.querySelectorAll('.bloco-arrastavel-vizinho');
+
+      blocos.forEach(bloco => {
+        let arrastandoAtivo = false;
+        let offsetX = 0;
+        let offsetY = 0;
+
+        bloco.onpointerdown = (e) => {
+          if (bloqueado || bloco.classList.contains('usado')) return;
+          e.preventDefault();
+          bloco.setPointerCapture(e.pointerId);
+
+          const rect = bloco.getBoundingClientRect();
+          offsetX = e.clientX - rect.left;
+          offsetY = e.clientY - rect.top;
+
+          bloco.style.width = `${rect.width}px`;
+          bloco.style.height = `${rect.height}px`;
+          bloco.style.position = 'fixed';
+          bloco.style.left = `${rect.left}px`;
+          bloco.style.top = `${rect.top}px`;
+          bloco.style.margin = '0';
+          bloco.classList.add('arrastando');
+          arrastandoAtivo = true;
+        };
+
+        bloco.onpointermove = (e) => {
+          if (!arrastandoAtivo) return;
+          e.preventDefault();
+
+          const x = e.clientX - offsetX;
+          const y = e.clientY - offsetY;
+          bloco.style.left = `${x}px`;
+          bloco.style.top = `${y}px`;
+
+          const centroX = x + bloco.offsetWidth / 2;
+          const centroY = y + bloco.offsetHeight / 2;
+
+          slotAnt.classList.toggle('hover-alvo', !antecessorPreenchido && pontoDentroElemento(centroX, centroY, slotAnt, 18));
+          slotSuc.classList.toggle('hover-alvo', !sucessorPreenchido && pontoDentroElemento(centroX, centroY, slotSuc, 18));
+        };
+
+        const finalizarArrasto = (e) => {
+          if (!arrastandoAtivo) return;
+          arrastandoAtivo = false;
+          if (bloco.hasPointerCapture(e.pointerId)) {
+            bloco.releasePointerCapture(e.pointerId);
+          }
+
+          slotAnt.classList.remove('hover-alvo');
+          slotSuc.classList.remove('hover-alvo');
+
+          const rectBloco = bloco.getBoundingClientRect();
+          const centroX = rectBloco.left + rectBloco.width / 2;
+          const centroY = rectBloco.top + rectBloco.height / 2;
+          const valorBloco = Number(bloco.dataset.valor);
+          const corBloco = bloco.style.backgroundColor;
+
+          // Verifica se soltou no slot do Antecessor
+          if (!antecessorPreenchido && pontoDentroElemento(centroX, centroY, slotAnt, 22)) {
+            if (valorBloco === antecessorEsperado) {
+              antecessorPreenchido = true;
+              slotAnt.textContent = valorBloco;
+              slotAnt.style.backgroundColor = corBloco;
+              slotAnt.classList.add('preenchido-correto');
+              bloco.classList.remove('arrastando');
+              bloco.classList.add('usado');
+              checarConclusaoVizinhos();
+              return;
+            } else {
+              resetarPosicaoBloco(bloco, true);
+              Jogo.falar(`Ops! O antecessor é o número que vem logo antes do ${desafio.meio}.`);
+              return;
+            }
+          }
+
+          // Verifica se soltou no slot do Sucessor
+          if (!sucessorPreenchido && pontoDentroElemento(centroX, centroY, slotSuc, 22)) {
+            if (valorBloco === sucessorEsperado) {
+              sucessorPreenchido = true;
+              slotSuc.textContent = valorBloco;
+              slotSuc.style.backgroundColor = corBloco;
+              slotSuc.classList.add('preenchido-correto');
+              bloco.classList.remove('arrastando');
+              bloco.classList.add('usado');
+              checarConclusaoVizinhos();
+              return;
+            } else {
+              resetarPosicaoBloco(bloco, true);
+              Jogo.falar(`Ops! O sucessor é o número que vem logo depois do ${desafio.meio}.`);
+              return;
+            }
+          }
+
+          // Soltou fora dos dois alvos: volta suavemente para a bandeja
+          resetarPosicaoBloco(bloco, false);
+        };
+
+        bloco.onpointerup = finalizarArrasto;
+        bloco.onpointercancel = finalizarArrasto;
+      });
+
+      function checarConclusaoVizinhos() {
+        if (antecessorPreenchido && sucessorPreenchido) {
+          bloqueado = true;
+          areaJogo.classList.add('bloqueado');
+          Jogo.falar(
+            `Isso mesmo! Antes do ${desafio.meio} vem o ${antecessorEsperado}, e depois vem o ${sucessorEsperado}!`,
+            () => {
+              indiceVizinho++;
+              if (indiceVizinho < desafiosVizinhos.length) {
+                montarJogoVizinhos();
+              } else {
+                mostrarExplicacao2();
+              }
+            }
+          );
+        }
+      }
+    }
+
+    function pontoDentroElemento(x, y, elemento, margem = 15) {
+      const r = elemento.getBoundingClientRect();
+      return (
+        x >= r.left - margem &&
+        x <= r.right + margem &&
+        y >= r.top - margem &&
+        y <= r.bottom + margem
+      );
+    }
+
+    function resetarPosicaoBloco(bloco, comErro) {
+      bloco.classList.remove('arrastando');
+      bloco.style.position = '';
+      bloco.style.left = '';
+      bloco.style.top = '';
+      bloco.style.width = '';
+      bloco.style.height = '';
+      bloco.style.margin = '';
+
+      if (comErro) {
+        bloco.classList.add('erro-cubo');
+        setTimeout(() => bloco.classList.remove('erro-cubo'), 380);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 3. EXPLICAÇÃO DE ORDEM CRESCENTE E DECRESCENTE (PONTE 3D)
     // ---------------------------------------------------------
     function mostrarExplicacao2() {
       areaJogo.classList.remove('bloqueado');
@@ -192,19 +414,19 @@ window.Fases[9] = {
       };
 
       document.getElementById('btn-joinha-2').onclick = () => {
-        indiceRodada = 0;
+        indiceRodadaOrdem = 0;
         montarRodadaCubos();
       };
     }
 
     // ---------------------------------------------------------
-    // TELA 3: JOGO DOS CUBOS ESPALHADOS
+    // 4. JOGO DOS CUBOS ESPALHADOS (CRESCENTE E DECRESCENTE)
     // ---------------------------------------------------------
     function montarRodadaCubos() {
       bloqueado = false;
       areaJogo.classList.remove('bloqueado');
 
-      const rodada = rodadas[indiceRodada];
+      const rodada = rodadasOrdem[indiceRodadaOrdem];
       const ehCrescente = rodada.tipo === 'crescente';
 
       const sequenciaEsperada = [...rodada.numeros].sort((a, b) =>
@@ -212,7 +434,7 @@ window.Fases[9] = {
       );
 
       const numerosEspalhados = embaralhar(rodada.numeros);
-      const layout = layoutsEspalhados[indiceRodada % layoutsEspalhados.length];
+      const layout = layoutsEspalhados[indiceRodadaOrdem % layoutsEspalhados.length];
       let passoAtual = 0;
 
       const tituloDirecao = ehCrescente
@@ -220,8 +442,8 @@ window.Fases[9] = {
         : '📉 Ordem DECRESCENTE: toque do MAIOR para o MENOR';
 
       const instrucaoFala = ehCrescente
-        ? `Rodada ${indiceRodada + 1}: toque nos cubos na ordem crescente, do menor para o maior!`
-        : `Rodada ${indiceRodada + 1}: agora na ordem decrescente, toque do maior para o menor!`;
+        ? `Rodada ${indiceRodadaOrdem + 1}: toque nos cubos na ordem crescente, do menor para o maior!`
+        : `Rodada ${indiceRodadaOrdem + 1}: agora na ordem decrescente, toque do maior para o menor!`;
 
       const slotsHTML = sequenciaEsperada
         .map((_, idx) => `<div class="slot-cubo" id="slot-ordem-${idx}">${idx + 1}º</div>`)
@@ -288,8 +510,8 @@ window.Fases[9] = {
                 : 'Excelente! Você organizou todos os cubos em ordem decrescente!';
 
               Jogo.falar(msgParabens, () => {
-                indiceRodada++;
-                if (indiceRodada < rodadas.length) {
+                indiceRodadaOrdem++;
+                if (indiceRodadaOrdem < rodadasOrdem.length) {
                   montarRodadaCubos();
                 } else {
                   Jogo.concluirFase();
