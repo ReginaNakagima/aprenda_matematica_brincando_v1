@@ -1219,3 +1219,27 @@ body.fundo-1ano #area-jogo {
   box-shadow: 0 14px 24px rgba(0, 0, 0, 0.3);
   transition: none;
 }
+
+/* Travas de tamanho e arraste suave para os cubos da Fase 9 */
+.palco-ordem {
+  position: relative;
+  overflow: visible !important;
+}
+
+.arena-cubos-espalhados {
+  overflow: visible !important;
+}
+
+.cubo-numerado {
+  width: 68px !important;
+  height: 68px !important;
+  font-size: 1.85rem !important;
+  box-sizing: border-box;
+}
+
+.cubo-numerado.arrastando {
+  z-index: 9999 !important;
+  pointer-events: none !important;
+  box-shadow: 0 14px 24px rgba(0, 0, 0, 0.32);
+  transition: none !important;
+}

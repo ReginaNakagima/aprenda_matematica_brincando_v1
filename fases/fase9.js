@@ -107,7 +107,7 @@ window.Fases[9] = {
     }
 
     // ---------------------------------------------------------
-    // 2. JOGO ANTECESSOR E SUCESSOR (MESMO ESTILO DOS CUBOS ESPALHADOS)
+    // 2. JOGO ANTECESSOR E SUCESSOR (ARRASTE COM TRANSLATE EXATO)
     // ---------------------------------------------------------
     function montarJogoVizinhos() {
       bloqueado = false;
@@ -130,6 +130,7 @@ window.Fases[9] = {
             <div
               class="cubo-numerado"
               data-valor="${num}"
+              data-rot="${pos.rot}"
               style="left:${pos.left}; top:${pos.top}; background:${cor}; transform: rotate(${pos.rot}); touch-action: none;"
             >
               ${num}
@@ -179,56 +180,43 @@ window.Fases[9] = {
       const cubos = areaJogo.querySelectorAll('.cubo-numerado');
 
       cubos.forEach(cubo => {
-        const leftOriginal = cubo.style.left;
-        const topOriginal = cubo.style.top;
-        const rotOriginal = cubo.style.transform;
-
+        const rotOriginal = cubo.dataset.rot;
         let arrastandoAtivo = false;
-        let offsetX = 0;
-        let offsetY = 0;
+        let inicioX = 0;
+        let inicioY = 0;
 
         cubo.onpointerdown = (e) => {
           if (bloqueado || cubo.classList.contains('usado')) return;
           e.preventDefault();
           cubo.setPointerCapture(e.pointerId);
 
-          const rect = cubo.getBoundingClientRect();
-          offsetX = e.clientX - rect.left;
-          offsetY = e.clientY - rect.top;
-
-          cubo.style.width = `${rect.width}px`;
-          cubo.style.height = `${rect.height}px`;
-          cubo.style.position = 'fixed';
-          cubo.style.left = `${rect.left}px`;
-          cubo.style.top = `${rect.top}px`;
-          cubo.classList.add('arrastando');
+          inicioX = e.clientX;
+          inicioY = e.clientY;
           arrastandoAtivo = true;
+
+          cubo.classList.add('arrastando');
+          cubo.style.transform = 'translate(0px, 0px) scale(1.08)';
         };
 
         cubo.onpointermove = (e) => {
           if (!arrastandoAtivo) return;
           e.preventDefault();
 
-          const x = e.clientX - offsetX;
-          const y = e.clientY - offsetY;
-          cubo.style.left = `${x}px`;
-          cubo.style.top = `${y}px`;
+          const dx = e.clientX - inicioX;
+          const dy = e.clientY - inicioY;
+          cubo.style.transform = `translate(${dx}px, ${dy}px) scale(1.08)`;
 
-          const centroX = x + cubo.offsetWidth / 2;
-          const centroY = y + cubo.offsetHeight / 2;
+          const alvoSobPonteiro = document.elementFromPoint(e.clientX, e.clientY);
+          const sobreAnt = alvoSobPonteiro && (alvoSobPonteiro === slotAnt || slotAnt.contains(alvoSobPonteiro));
+          const sobreSuc = alvoSobPonteiro && (alvoSobPonteiro === slotSuc || slotSuc.contains(alvoSobPonteiro));
 
-          slotAnt.classList.toggle('hover-alvo', !antecessorPreenchido && pontoDentroElemento(centroX, centroY, slotAnt, 18));
-          slotSuc.classList.toggle('hover-alvo', !sucessorPreenchido && pontoDentroElemento(centroX, centroY, slotSuc, 18));
+          slotAnt.classList.toggle('hover-alvo', !antecessorPreenchido && Boolean(sobreAnt));
+          slotSuc.classList.toggle('hover-alvo', !sucessorPreenchido && Boolean(sobreSuc));
         };
 
-        const restaurarCuboNaArena = (comErro) => {
+        const restaurarCubo = (comErro) => {
           cubo.classList.remove('arrastando');
-          cubo.style.position = 'absolute';
-          cubo.style.left = leftOriginal;
-          cubo.style.top = topOriginal;
-          cubo.style.width = '';
-          cubo.style.height = '';
-          cubo.style.transform = rotOriginal;
+          cubo.style.transform = `rotate(${rotOriginal})`;
 
           if (comErro) {
             cubo.classList.add('erro-cubo');
@@ -246,14 +234,28 @@ window.Fases[9] = {
           slotAnt.classList.remove('hover-alvo');
           slotSuc.classList.remove('hover-alvo');
 
+          // Verifica tanto onde o dedo/mouse soltou quanto o centro visual do cubo
           const rectCubo = cubo.getBoundingClientRect();
-          const centroX = rectCubo.left + rectCubo.width / 2;
-          const centroY = rectCubo.top + rectCubo.height / 2;
+          const cx = rectCubo.left + rectCubo.width / 2;
+          const cy = rectCubo.top + rectCubo.height / 2;
+
+          const elPonteiro = document.elementFromPoint(e.clientX, e.clientY);
+          const elCentro = document.elementFromPoint(cx, cy);
+
+          const caiuNoAnt =
+            (elPonteiro && (elPonteiro === slotAnt || slotAnt.contains(elPonteiro))) ||
+            (elCentro && (elCentro === slotAnt || slotAnt.contains(elCentro))) ||
+            pontoDentroElemento(cx, cy, slotAnt, 24);
+
+          const caiuNoSuc =
+            (elPonteiro && (elPonteiro === slotSuc || slotSuc.contains(elPonteiro))) ||
+            (elCentro && (elCentro === slotSuc || slotSuc.contains(elCentro))) ||
+            pontoDentroElemento(cx, cy, slotSuc, 24);
+
           const valorCubo = Number(cubo.dataset.valor);
           const corCubo = cubo.style.backgroundColor;
 
-          // Verifica se soltou no espaço do Antecessor
-          if (!antecessorPreenchido && pontoDentroElemento(centroX, centroY, slotAnt, 22)) {
+          if (!antecessorPreenchido && caiuNoAnt) {
             if (valorCubo === antecessorEsperado) {
               antecessorPreenchido = true;
               slotAnt.textContent = valorCubo;
@@ -264,14 +266,13 @@ window.Fases[9] = {
               checarConclusaoVizinhos();
               return;
             } else {
-              restaurarCuboNaArena(true);
+              restaurarCubo(true);
               Jogo.falar(`Ops! O antecessor é o número que vem logo antes do ${desafio.meio}.`);
               return;
             }
           }
 
-          // Verifica se soltou no espaço do Sucessor
-          if (!sucessorPreenchido && pontoDentroElemento(centroX, centroY, slotSuc, 22)) {
+          if (!sucessorPreenchido && caiuNoSuc) {
             if (valorCubo === sucessorEsperado) {
               sucessorPreenchido = true;
               slotSuc.textContent = valorCubo;
@@ -282,14 +283,13 @@ window.Fases[9] = {
               checarConclusaoVizinhos();
               return;
             } else {
-              restaurarCuboNaArena(true);
+              restaurarCubo(true);
               Jogo.falar(`Ops! O sucessor é o número que vem logo depois do ${desafio.meio}.`);
               return;
             }
           }
 
-          // Soltou fora dos dois espaços: volta para sua posição original na arena
-          restaurarCuboNaArena(false);
+          restaurarCubo(false);
         };
 
         cubo.onpointerup = finalizarArrasto;
