@@ -1,10 +1,12 @@
 // =========================================================
 // FASE 10 (1º ANO): GRANDEZAS E MEDIDAS (METRO E CENTÍMETRO)
-// v8: Layout Mobile Landscape sem cortes + Lápis (20cm) na régua + Coruja ajustada
+// v9: Horizontal mantido + Vertical (Portrait) colado na placa com Girafa em cima e Crianças em baixo
 // =========================================================
 
 window.Fases[10] = {
   iniciar(areaJogo) {
+    let telaAtual = 'explicacao';
+
     const aplicarFundoFase10 = () => {
       const telaJogo = document.getElementById('tela-jogo');
       if (telaJogo) {
@@ -17,37 +19,52 @@ window.Fases[10] = {
     };
     aplicarFundoFase10();
 
-    // Detecta o modo real da tela e ajusta coruja/alinhamento para nunca cortar
+    // Detecta o modo real da tela (Vertical vs Horizontal) e sobe o quadro no Portrait
     function obterContextoTela() {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      const ehPortrait = h > w && w < 700;
-      const ehLandscape = w > h && h < 540;
+      const ehPortrait = h > w && w < 850;
+      const ehLandscape = w >= h && h < 540;
 
       const mascoteFase = document.getElementById('mascote-fase');
       if (mascoteFase) {
-        if (ehLandscape) {
+        if (ehPortrait) {
+          mascoteFase.style.position = 'fixed';
+          mascoteFase.style.left = '12px';
+          mascoteFase.style.top = '10px';
+          mascoteFase.style.transform = 'none';
+          mascoteFase.style.width = '46px';
+          mascoteFase.style.zIndex = '50';
+        } else if (ehLandscape) {
+          mascoteFase.style.position = 'fixed';
           mascoteFase.style.left = '8%';
           mascoteFase.style.top = '4px';
+          mascoteFase.style.transform = 'none';
           mascoteFase.style.width = '46px';
+          mascoteFase.style.zIndex = '50';
         } else {
+          mascoteFase.style.position = '';
           mascoteFase.style.left = '';
           mascoteFase.style.top = '';
+          mascoteFase.style.transform = '';
           mascoteFase.style.width = '';
+          mascoteFase.style.zIndex = '';
         }
       }
 
       if (ehPortrait) {
         areaJogo.style.justifyContent = 'flex-start';
-        areaJogo.style.paddingTop = '4px';
-        const escPort = Math.max(0.66, Math.min(0.84, (h - 150) / 560));
+        areaJogo.style.paddingTop = '0px';
+        areaJogo.style.marginTop = '-38px';
+        const escPort = Math.max(0.68, Math.min(0.86, (h - 115) / 530));
         return { modo: 'portrait', esc: escPort, hUtil: h };
       }
+
+      areaJogo.style.marginTop = '';
 
       if (ehLandscape) {
         areaJogo.style.justifyContent = 'flex-start';
         areaJogo.style.paddingTop = '2px';
-        // Altura útil abaixo do topo (~52px)
         const hUtil = Math.max(210, h - 56);
         const escAlt = Math.max(0.55, Math.min(0.82, hUtil / 370));
         return { modo: 'landscape', esc: escAlt, hUtil };
@@ -200,7 +217,6 @@ window.Fases[10] = {
       `;
     }
 
-    // Objetos EM PÉ proporcionais (Celular 15cm < Lápis 20cm < Boneca 28cm)
     function svgObjetoEmPe(id, alturaPx) {
       if (id === 'celular') {
         return `
@@ -214,14 +230,11 @@ window.Fases[10] = {
       if (id === 'lapis') {
         return `
           <svg viewBox="0 0 44 150" style="height:${alturaPx}px; width:auto; display:block;">
-            <!-- Borracha e virola -->
             <rect x="11" y="4" width="22" height="16" rx="5" fill="#F48FB1"/>
             <rect x="11" y="16" width="22" height="9" fill="#B0BEC5"/>
-            <!-- Corpo do lápis -->
             <rect x="11" y="25" width="22" height="94" fill="#FF9800"/>
             <line x1="18" y1="25" x2="18" y2="119" stroke="#F57C00" stroke-width="2"/>
             <line x1="26" y1="25" x2="26" y2="119" stroke="#FFB74D" stroke-width="2"/>
-            <!-- Ponta de madeira e grafite -->
             <polygon points="11,119 33,119 22,146" fill="#FFE0B2"/>
             <polygon points="18.5,137 25.5,137 22,146" fill="#263238"/>
           </svg>
@@ -243,7 +256,6 @@ window.Fases[10] = {
       `;
     }
 
-    // Objetos DEITADOS preenchendo exatamente 100% da largura da marcação (de 0 até obj.cm)
     function svgObjetoDeitadoExato(id, alturaCss) {
       if (id === 'celular') {
         return `
@@ -257,14 +269,11 @@ window.Fases[10] = {
       if (id === 'lapis') {
         return `
           <svg viewBox="0 0 160 40" preserveAspectRatio="none" style="width:100%; height:${Math.round(alturaCss * 0.72)}px; display:block;">
-            <!-- Borracha no 0 cm -->
             <rect x="1" y="9" width="16" height="22" rx="4" fill="#F48FB1"/>
             <rect x="14" y="9" width="9" height="22" fill="#B0BEC5"/>
-            <!-- Corpo laranja -->
             <rect x="23" y="9" width="108" height="22" fill="#FF9800"/>
             <line x1="23" y1="16" x2="131" y2="16" stroke="#F57C00" stroke-width="2"/>
             <line x1="23" y1="24" x2="131" y2="24" stroke="#FFB74D" stroke-width="2"/>
-            <!-- Ponta exata no 20 cm -->
             <polygon points="131,9 131,31 159,20" fill="#FFE0B2"/>
             <polygon points="150,16.5 150,23.5 159,20" fill="#263238"/>
           </svg>
@@ -299,6 +308,7 @@ window.Fases[10] = {
     // 1. EXPLICAÇÃO: RÉGUA (CENTÍMETRO) vs MEDIDOR E TRENA (METRO)
     // ---------------------------------------------------------
     function mostrarExplicacao() {
+      telaAtual = 'explicacao';
       aplicarFundoFase10();
       areaJogo.classList.remove('bloqueado');
       const { modo, esc } = obterContextoTela();
@@ -355,6 +365,7 @@ window.Fases[10] = {
     // 2. JOGO 1: MEDIDOR DE GIRAFA COM CRIANÇAS (EXATO NA ESCALA)
     // ---------------------------------------------------------
     function iniciarJogoGirafa() {
+      telaAtual = 'girafa';
       aplicarFundoFase10();
       areaJogo.classList.remove('bloqueado');
       areaJogo.style.overflow = 'visible';
@@ -364,10 +375,9 @@ window.Fases[10] = {
       const ehLandscape = modo === 'landscape';
       const compacto = modo !== 'desktop';
 
-      // No celular deitado, dimensiona a girafa pela altura real disponível para nada ficar cortado em baixo
       const girafaAltura = ehLandscape
         ? Math.max(145, Math.min(205, hUtil - 75))
-        : Math.round(256 * esc);
+        : (ehPortrait ? Math.round(230 * esc) : Math.round(256 * esc));
 
       const offsetBaseGirafaPx = Math.round((6 / 260) * girafaAltura);
       const zonaLargura = ehPortrait ? 115 : (ehLandscape ? 92 : Math.round(135 * esc));
@@ -408,7 +418,7 @@ window.Fases[10] = {
             class="card-personagem-medida"
             id="card-${c.id}"
             data-id="${c.id}"
-            style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${ehLandscape ? '4px 8px' : (compacto ? '5px 8px' : '12px 22px')}; border-radius:${compacto ? '14px' : '20px'}; background:#FFFFFF; border:${compacto ? '2.5px' : '3px'} solid #26A69A; box-shadow:0 4px 0 rgba(0,121,107,0.2); cursor:grab; user-select:none; touch-action:none; min-width:${ehPortrait ? '82px' : (ehLandscape ? '72px' : '130px')};"
+            style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${ehLandscape ? '4px 8px' : (compacto ? '5px 8px' : '12px 22px')}; border-radius:${compacto ? '14px' : '20px'}; background:#FFFFFF; border:${compacto ? '2.5px' : '3px'} solid #26A69A; box-shadow:0 4px 0 rgba(0,121,107,0.2); cursor:grab; user-select:none; touch-action:none; min-width:${ehPortrait ? '84px' : (ehLandscape ? '72px' : '130px')};"
           >
             ${svgCrianca(c.id, c.alturaPx)}
             <span style="font-size:${ehLandscape ? '0.76rem' : (compacto ? '0.82rem' : '1.08rem')}; font-weight:800; color:#37474F; margin-top:${ehLandscape ? '2px' : (compacto ? '3px' : '8px')};">${c.nome}</span>
@@ -424,7 +434,8 @@ window.Fases[10] = {
           </div>
 
           <div style="display:flex; flex-direction:${ehPortrait ? 'column' : 'row'}; align-items:center; justify-content:space-around; gap:${ehPortrait ? '8px' : (ehLandscape ? '12px' : '44px')}; width:100%; min-height:${compacto ? 'auto' : '415px'}; background:rgba(255,255,255,0.93); border:3px solid #26A69A; border-radius:${compacto ? '16px' : '26px'}; padding:${ehLandscape ? '5px 12px' : (ehPortrait ? '8px 8px' : '22px 28px')}; box-shadow:0 6px 0 rgba(0,121,107,0.18); box-sizing:border-box;">
-            <div style="display:flex; flex-direction:row; align-items:flex-end; justify-content:center; gap:${ehLandscape ? '8px' : (compacto ? '8px' : '18px')}; padding:${ehLandscape ? '4px 10px' : (ehPortrait ? '6px 14px' : '14px 24px')}; background:#FFFDF5; border:2px solid #FFE082; border-radius:14px; flex-shrink:0;">
+            <!-- Em cima no Portrait: Girafa + Campo para soltar -->
+            <div style="display:flex; flex-direction:row; align-items:flex-end; justify-content:center; gap:${ehLandscape ? '8px' : (compacto ? '10px' : '18px')}; padding:${ehLandscape ? '4px 10px' : (ehPortrait ? '6px 14px' : '14px 24px')}; background:#FFFDF5; border:2px solid #FFE082; border-radius:14px; flex-shrink:0;">
               ${svgMedidorGirafa(girafaAltura)}
               <div id="zona-girafa" style="width:${zonaLargura}px; height:${zonaAltura}px; border:2.5px dashed #FFB300; border-radius:12px; background:rgba(255,248,225,0.88); display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding-bottom:${offsetBaseGirafaPx}px; box-sizing:border-box; position:relative; transition:all 0.2s ease;">
                 <span style="font-size:${ehLandscape ? '0.7rem' : (compacto ? '0.75rem' : '0.98rem')}; font-weight:800; color:#EF6C00; text-align:center; margin:auto 0; line-height:1.15;">
@@ -433,6 +444,7 @@ window.Fases[10] = {
               </div>
             </div>
 
+            <!-- Em baixo no Portrait: Crianças lado a lado -->
             <div id="lista-criancas" style="display:flex; flex-direction:row; align-items:flex-end; justify-content:center; gap:${ehPortrait ? '10px' : (ehLandscape ? '12px' : '36px')}; width:${ehPortrait ? '100%' : 'auto'}; flex:${ehPortrait ? 'none' : '1'};">
               ${cardsHTML}
             </div>
@@ -610,6 +622,7 @@ window.Fases[10] = {
     // 3. JOGO 2: RÉGUA ESCOLAR COM OBJETOS (PROPORCIONAL: 15 < 20 < 28)
     // ---------------------------------------------------------
     function iniciarJogoReguaObjetos() {
+      telaAtual = 'regua';
       aplicarFundoFase10();
       areaJogo.classList.remove('bloqueado');
 
@@ -617,7 +630,6 @@ window.Fases[10] = {
       const ehLandscape = modo === 'landscape';
       const compacto = modo !== 'desktop';
 
-      // No celular deitado, calcula o fator px/cm pela altura disponível para a Boneca (28cm) caber inteira
       const pxPorCm = ehLandscape
         ? Math.max(2.6, Math.min(3.6, (hUtil - 155) / 28))
         : (5.2 * esc);
@@ -668,7 +680,7 @@ window.Fases[10] = {
         .map(o => `
           <div
             id="obj-${o.id}"
-            style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${ehLandscape ? '4px 10px' : (compacto ? '6px 10px' : '12px 24px')}; border-radius:${compacto ? '14px' : '20px'}; background:#FFFFFF; border:${compacto ? '2.5px' : '3px'} solid #42A5F5; box-shadow:0 4px 0 rgba(30,136,229,0.2); cursor:grab; user-select:none; touch-action:none; min-width:${ehLandscape ? '76px' : (compacto ? '76px' : '150px')};"
+            style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${ehLandscape ? '4px 10px' : (compacto ? '6px 10px' : '12px 24px')}; border-radius:${compacto ? '14px' : '20px'}; background:#FFFFFF; border:${compacto ? '2.5px' : '3px'} solid #42A5F5; box-shadow:0 4px 0 rgba(30,136,229,0.2); cursor:grab; user-select:none; touch-action:none; min-width:${ehLandscape ? '76px' : (compacto ? '80px' : '150px')};"
           >
             ${svgObjetoEmPe(o.id, o.alturaEmPePx)}
             <span style="font-size:${ehLandscape ? '0.76rem' : (compacto ? '0.82rem' : '1.08rem')}; font-weight:800; color:#37474F; margin-top:${ehLandscape ? '2px' : (compacto ? '3px' : '8px')};">${o.nome}</span>
@@ -711,7 +723,6 @@ window.Fases[10] = {
         `;
       }
 
-      // Posiciona o objeto alinhado exatamente do 0 cm (3.043%) até a marca exata de obj.cm na régua
       function mostrarObjetoDeitadoNaRegua(obj) {
         zonaRegua.style.borderStyle = 'solid';
         const inicioZeroPerc = (14 / 460) * 100;
@@ -846,6 +857,18 @@ window.Fases[10] = {
         Jogo.definirInstrucao(p.fala, true);
       }
     }
+
+    // Reajusta automaticamente se o celular for girado entre vertical e horizontal
+    let timerResize = null;
+    window.addEventListener('resize', () => {
+      if (Jogo.faseAtual !== 10) return;
+      clearTimeout(timerResize);
+      timerResize = setTimeout(() => {
+        if (telaAtual === 'explicacao') mostrarExplicacao();
+        else if (telaAtual === 'girafa') iniciarJogoGirafa();
+        else if (telaAtual === 'regua') iniciarJogoReguaObjetos();
+      }, 180);
+    });
 
     mostrarExplicacao();
   }
