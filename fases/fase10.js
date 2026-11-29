@@ -1,11 +1,26 @@
 // =========================================================
 // FASE 10 (1º ANO): GRANDEZAS E MEDIDAS (METRO E CENTÍMETRO)
-// v9: Horizontal mantido + Vertical (Portrait) colado na placa com Girafa em cima e Crianças em baixo
+// v10: Mantém formato exato e preserva progresso ao girar o celular
 // =========================================================
 
 window.Fases[10] = {
   iniciar(areaJogo) {
     let telaAtual = 'explicacao';
+
+    // Estado persistente durante a fase (não zera ao girar o celular)
+    const estadoGirafa = {
+      medidasFeitas: new Set(),
+      fasePerguntas: false,
+      indicePergunta: 0,
+      ultimaMedidaId: null
+    };
+
+    const estadoRegua = {
+      medidosObj: new Set(),
+      fasePerguntasObj: false,
+      idxPerguntaObj: 0,
+      ultimoObjId: null
+    };
 
     const aplicarFundoFase10 = () => {
       const telaJogo = document.getElementById('tela-jogo');
@@ -307,7 +322,7 @@ window.Fases[10] = {
     // ---------------------------------------------------------
     // 1. EXPLICAÇÃO: RÉGUA (CENTÍMETRO) vs MEDIDOR E TRENA (METRO)
     // ---------------------------------------------------------
-    function mostrarExplicacao() {
+    function mostrarExplicacao(silencioso = false) {
       telaAtual = 'explicacao';
       aplicarFundoFase10();
       areaJogo.classList.remove('bloqueado');
@@ -355,16 +370,16 @@ window.Fases[10] = {
         </div>
       `;
 
-      Jogo.definirInstrucao(fraseFala, true);
+      Jogo.definirInstrucao(fraseFala, !silencioso);
 
       document.getElementById('btn-duvida-med').onclick = () => Jogo.falar(fraseFala);
-      document.getElementById('btn-joinha-med').onclick = () => iniciarJogoGirafa();
+      document.getElementById('btn-joinha-med').onclick = () => iniciarJogoGirafa(false);
     }
 
     // ---------------------------------------------------------
-    // 2. JOGO 1: MEDIDOR DE GIRAFA COM CRIANÇAS (EXATO NA ESCALA)
+    // 2. JOGO 1: MEDIDOR DE GIRAFA COM CRIANÇAS (PRESERVA ESTADO)
     // ---------------------------------------------------------
-    function iniciarJogoGirafa() {
+    function iniciarJogoGirafa(silencioso = false) {
       telaAtual = 'girafa';
       aplicarFundoFase10();
       areaJogo.classList.remove('bloqueado');
@@ -407,24 +422,24 @@ window.Fases[10] = {
         }
       ];
 
-      const medidasFeitas = new Set();
-      let fasePerguntas = false;
-      let indicePergunta = 0;
       let bloqueado = false;
 
       const cardsHTML = criancas
-        .map(c => `
-          <div
-            class="card-personagem-medida"
-            id="card-${c.id}"
-            data-id="${c.id}"
-            style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${ehLandscape ? '4px 8px' : (compacto ? '5px 8px' : '12px 22px')}; border-radius:${compacto ? '14px' : '20px'}; background:#FFFFFF; border:${compacto ? '2.5px' : '3px'} solid #26A69A; box-shadow:0 4px 0 rgba(0,121,107,0.2); cursor:grab; user-select:none; touch-action:none; min-width:${ehPortrait ? '84px' : (ehLandscape ? '72px' : '130px')};"
-          >
-            ${svgCrianca(c.id, c.alturaPx)}
-            <span style="font-size:${ehLandscape ? '0.76rem' : (compacto ? '0.82rem' : '1.08rem')}; font-weight:800; color:#37474F; margin-top:${ehLandscape ? '2px' : (compacto ? '3px' : '8px')};">${c.nome}</span>
-            <span id="selo-${c.id}" style="visibility:hidden; font-size:${ehLandscape ? '0.64rem' : (compacto ? '0.68rem' : '0.9rem')}; font-weight:900; color:#FFF; background:#43A047; padding:${compacto ? '1px 6px' : '3px 14px'}; border-radius:10px; margin-top:2px;">${c.alturaCm} cm</span>
-          </div>
-        `)
+        .map(c => {
+          const jaMedido = estadoGirafa.medidasFeitas.has(c.id);
+          return `
+            <div
+              class="card-personagem-medida"
+              id="card-${c.id}"
+              data-id="${c.id}"
+              style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${ehLandscape ? '4px 8px' : (compacto ? '5px 8px' : '12px 22px')}; border-radius:${compacto ? '14px' : '20px'}; background:#FFFFFF; border:${compacto ? '2.5px' : '3px'} solid #26A69A; box-shadow:0 4px 0 rgba(0,121,107,0.2); cursor:${estadoGirafa.fasePerguntas ? 'pointer' : 'grab'}; user-select:none; touch-action:none; min-width:${ehPortrait ? '84px' : (ehLandscape ? '72px' : '130px')};"
+            >
+              ${svgCrianca(c.id, c.alturaPx)}
+              <span style="font-size:${ehLandscape ? '0.76rem' : (compacto ? '0.82rem' : '1.08rem')}; font-weight:800; color:#37474F; margin-top:${ehLandscape ? '2px' : (compacto ? '3px' : '8px')};">${c.nome}</span>
+              <span id="selo-${c.id}" style="visibility:${jaMedido ? 'visible' : 'hidden'}; font-size:${ehLandscape ? '0.64rem' : (compacto ? '0.68rem' : '0.9rem')}; font-weight:900; color:#FFF; background:#43A047; padding:${compacto ? '1px 6px' : '3px 14px'}; border-radius:10px; margin-top:2px;">${c.alturaCm} cm</span>
+            </div>
+          `;
+        })
         .join('');
 
       areaJogo.innerHTML = `
@@ -434,7 +449,6 @@ window.Fases[10] = {
           </div>
 
           <div style="display:flex; flex-direction:${ehPortrait ? 'column' : 'row'}; align-items:center; justify-content:space-around; gap:${ehPortrait ? '8px' : (ehLandscape ? '12px' : '44px')}; width:100%; min-height:${compacto ? 'auto' : '415px'}; background:rgba(255,255,255,0.93); border:3px solid #26A69A; border-radius:${compacto ? '16px' : '26px'}; padding:${ehLandscape ? '5px 12px' : (ehPortrait ? '8px 8px' : '22px 28px')}; box-shadow:0 6px 0 rgba(0,121,107,0.18); box-sizing:border-box;">
-            <!-- Em cima no Portrait: Girafa + Campo para soltar -->
             <div style="display:flex; flex-direction:row; align-items:flex-end; justify-content:center; gap:${ehLandscape ? '8px' : (compacto ? '10px' : '18px')}; padding:${ehLandscape ? '4px 10px' : (ehPortrait ? '6px 14px' : '14px 24px')}; background:#FFFDF5; border:2px solid #FFE082; border-radius:14px; flex-shrink:0;">
               ${svgMedidorGirafa(girafaAltura)}
               <div id="zona-girafa" style="width:${zonaLargura}px; height:${zonaAltura}px; border:2.5px dashed #FFB300; border-radius:12px; background:rgba(255,248,225,0.88); display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding-bottom:${offsetBaseGirafaPx}px; box-sizing:border-box; position:relative; transition:all 0.2s ease;">
@@ -444,15 +458,12 @@ window.Fases[10] = {
               </div>
             </div>
 
-            <!-- Em baixo no Portrait: Crianças lado a lado -->
             <div id="lista-criancas" style="display:flex; flex-direction:row; align-items:flex-end; justify-content:center; gap:${ehPortrait ? '10px' : (ehLandscape ? '12px' : '36px')}; width:${ehPortrait ? '100%' : 'auto'}; flex:${ehPortrait ? 'none' : '1'};">
               ${cardsHTML}
             </div>
           </div>
         </div>
       `;
-
-      Jogo.definirInstrucao('Arraste cada criança até o medidor da girafa para ver quantos centímetros ela mede!', true);
 
       const zonaGirafa = document.getElementById('zona-girafa');
       const tituloBarra = document.getElementById('titulo-jogo-girafa');
@@ -482,6 +493,23 @@ window.Fases[10] = {
         `;
       }
 
+      // Restaura o estado visual exato caso o celular tenha sido girado
+      if (estadoGirafa.fasePerguntas) {
+        limparZonaGirafa('Todos<br>medidos! ✅');
+        const p = perguntas[estadoGirafa.indicePergunta];
+        tituloBarra.textContent = p.texto;
+        Jogo.definirInstrucao(p.fala, !silencioso);
+      } else if (estadoGirafa.medidasFeitas.size > 0) {
+        const restantes = criancas.filter(item => !estadoGirafa.medidasFeitas.has(item.id));
+        if (restantes.length > 0) {
+          limparZonaGirafa(`Arraste<br>${restantes[0].nome}`);
+          tituloBarra.textContent = `🦒 Muito bem! Agora arraste ${restantes[0].nome} para o medidor!`;
+          Jogo.definirInstrucao(`Agora arraste ${restantes[0].nome} para medir!`, !silencioso);
+        }
+      } else {
+        Jogo.definirInstrucao('Arraste cada criança até o medidor da girafa para ver quantos centímetros ela mede!', !silencioso);
+      }
+
       criancas.forEach(c => {
         const card = document.getElementById(`card-${c.id}`);
         const selo = document.getElementById(`selo-${c.id}`);
@@ -489,7 +517,7 @@ window.Fases[10] = {
         card.onpointerdown = (e) => {
           if (bloqueado) return;
 
-          if (fasePerguntas) {
+          if (estadoGirafa.fasePerguntas) {
             verificarRespostaPergunta(c, card);
             return;
           }
@@ -544,9 +572,10 @@ window.Fases[10] = {
               bloqueado = true;
               mostrarCriancaNoMedidor(c);
               selo.style.visibility = 'visible';
-              medidasFeitas.add(c.id);
+              estadoGirafa.medidasFeitas.add(c.id);
+              estadoGirafa.ultimaMedidaId = c.id;
 
-              const restantes = criancas.filter(item => !medidasFeitas.has(item.id));
+              const restantes = criancas.filter(item => !estadoGirafa.medidasFeitas.has(item.id));
               const textoAltura = c.alturaCm >= 100
                 ? `${c.nome} mede ${c.alturaCm} centímetros, que é um metro e ${c.alturaCm - 100} centímetros!`
                 : `${c.nome} mede ${c.alturaCm} centímetros!`;
@@ -569,8 +598,8 @@ window.Fases[10] = {
                     document.getElementById(`card-${item.id}`).style.cursor = 'pointer';
                   });
                   bloqueado = false;
-                  fasePerguntas = true;
-                  indicePergunta = 0;
+                  estadoGirafa.fasePerguntas = true;
+                  estadoGirafa.indicePergunta = 0;
                   prepararPerguntaGirafa();
                 }
               });
@@ -587,13 +616,13 @@ window.Fases[10] = {
       });
 
       function prepararPerguntaGirafa() {
-        const p = perguntas[indicePergunta];
+        const p = perguntas[estadoGirafa.indicePergunta];
         tituloBarra.textContent = p.texto;
         Jogo.definirInstrucao(p.fala, true);
       }
 
       function verificarRespostaPergunta(criancaClicada, cardEl) {
-        const p = perguntas[indicePergunta];
+        const p = perguntas[estadoGirafa.indicePergunta];
 
         if (criancaClicada.id === p.correta) {
           bloqueado = true;
@@ -603,11 +632,11 @@ window.Fases[10] = {
             cardEl.style.background = '#FFFFFF';
             cardEl.style.borderColor = '#26A69A';
             bloqueado = false;
-            indicePergunta++;
-            if (indicePergunta < perguntas.length) {
+            estadoGirafa.indicePergunta++;
+            if (estadoGirafa.indicePergunta < perguntas.length) {
               prepararPerguntaGirafa();
             } else {
-              iniciarJogoReguaObjetos();
+              iniciarJogoReguaObjetos(false);
             }
           });
         } else {
@@ -619,9 +648,9 @@ window.Fases[10] = {
     }
 
     // ---------------------------------------------------------
-    // 3. JOGO 2: RÉGUA ESCOLAR COM OBJETOS (PROPORCIONAL: 15 < 20 < 28)
+    // 3. JOGO 2: RÉGUA ESCOLAR COM OBJETOS (PRESERVA ESTADO)
     // ---------------------------------------------------------
-    function iniciarJogoReguaObjetos() {
+    function iniciarJogoReguaObjetos(silencioso = false) {
       telaAtual = 'regua';
       aplicarFundoFase10();
       areaJogo.classList.remove('bloqueado');
@@ -671,22 +700,22 @@ window.Fases[10] = {
         }
       ];
 
-      const medidosObj = new Set();
-      let fasePerguntasObj = false;
-      let idxPerguntaObj = 0;
       let bloqueado = false;
 
       const objHTML = objetos
-        .map(o => `
-          <div
-            id="obj-${o.id}"
-            style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${ehLandscape ? '4px 10px' : (compacto ? '6px 10px' : '12px 24px')}; border-radius:${compacto ? '14px' : '20px'}; background:#FFFFFF; border:${compacto ? '2.5px' : '3px'} solid #42A5F5; box-shadow:0 4px 0 rgba(30,136,229,0.2); cursor:grab; user-select:none; touch-action:none; min-width:${ehLandscape ? '76px' : (compacto ? '80px' : '150px')};"
-          >
-            ${svgObjetoEmPe(o.id, o.alturaEmPePx)}
-            <span style="font-size:${ehLandscape ? '0.76rem' : (compacto ? '0.82rem' : '1.08rem')}; font-weight:800; color:#37474F; margin-top:${ehLandscape ? '2px' : (compacto ? '3px' : '8px')};">${o.nome}</span>
-            <span id="selo-obj-${o.id}" style="visibility:hidden; font-size:${ehLandscape ? '0.64rem' : (compacto ? '0.68rem' : '0.9rem')}; font-weight:900; color:#FFF; background:#43A047; padding:${compacto ? '1px 6px' : '3px 14px'}; border-radius:10px; margin-top:2px;">${o.cm} cm</span>
-          </div>
-        `)
+        .map(o => {
+          const jaMedido = estadoRegua.medidosObj.has(o.id);
+          return `
+            <div
+              id="obj-${o.id}"
+              style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${ehLandscape ? '4px 10px' : (compacto ? '6px 10px' : '12px 24px')}; border-radius:${compacto ? '14px' : '20px'}; background:#FFFFFF; border:${compacto ? '2.5px' : '3px'} solid #42A5F5; box-shadow:0 4px 0 rgba(30,136,229,0.2); cursor:${estadoRegua.fasePerguntasObj ? 'pointer' : 'grab'}; user-select:none; touch-action:none; min-width:${ehLandscape ? '76px' : (compacto ? '80px' : '150px')};"
+            >
+              ${svgObjetoEmPe(o.id, o.alturaEmPePx)}
+              <span style="font-size:${ehLandscape ? '0.76rem' : (compacto ? '0.82rem' : '1.08rem')}; font-weight:800; color:#37474F; margin-top:${ehLandscape ? '2px' : (compacto ? '3px' : '8px')};">${o.nome}</span>
+              <span id="selo-obj-${o.id}" style="visibility:${jaMedido ? 'visible' : 'hidden'}; font-size:${ehLandscape ? '0.64rem' : (compacto ? '0.68rem' : '0.9rem')}; font-weight:900; color:#FFF; background:#43A047; padding:${compacto ? '1px 6px' : '3px 14px'}; border-radius:10px; margin-top:2px;">${o.cm} cm</span>
+            </div>
+          `;
+        })
         .join('');
 
       areaJogo.innerHTML = `
@@ -709,8 +738,6 @@ window.Fases[10] = {
           </div>
         </div>
       `;
-
-      Jogo.definirInstrucao('Arraste cada objeto para cima da régua para medir quantos centímetros ele tem!', true);
 
       const zonaRegua = document.getElementById('zona-regua');
       const slotObjeto = document.getElementById('slot-objeto-regua');
@@ -738,6 +765,23 @@ window.Fases[10] = {
         `;
       }
 
+      // Restaura o estado visual exato da régua caso o celular tenha sido girado
+      if (estadoRegua.fasePerguntasObj) {
+        limparSlotRegua('Todos os objetos foram medidos! ✅');
+        const p = perguntasObj[estadoRegua.idxPerguntaObj];
+        tituloRegua.textContent = p.texto;
+        Jogo.definirInstrucao(p.fala, !silencioso);
+      } else if (estadoRegua.medidosObj.size > 0) {
+        const restantes = objetos.filter(item => !estadoRegua.medidosObj.has(item.id));
+        if (restantes.length > 0) {
+          limparSlotRegua(`Agora solte: ${restantes[0].nome}`);
+          tituloRegua.textContent = `📏 Muito bem! Agora arraste ${restantes[0].nome} até a régua!`;
+          Jogo.definirInstrucao(`Agora arraste ${restantes[0].nome} para medir!`, !silencioso);
+        }
+      } else {
+        Jogo.definirInstrucao('Arraste cada objeto para cima da régua para medir quantos centímetros ele tem!', !silencioso);
+      }
+
       objetos.forEach(obj => {
         const card = document.getElementById(`obj-${obj.id}`);
         const selo = document.getElementById(`selo-obj-${obj.id}`);
@@ -745,8 +789,8 @@ window.Fases[10] = {
         card.onpointerdown = (e) => {
           if (bloqueado) return;
 
-          if (fasePerguntasObj) {
-            const p = perguntasObj[idxPerguntaObj];
+          if (estadoRegua.fasePerguntasObj) {
+            const p = perguntasObj[estadoRegua.idxPerguntaObj];
             if (obj.id === p.correta) {
               bloqueado = true;
               card.style.background = '#E8F5E9';
@@ -755,8 +799,8 @@ window.Fases[10] = {
                 card.style.background = '#FFFFFF';
                 card.style.borderColor = '#42A5F5';
                 bloqueado = false;
-                idxPerguntaObj++;
-                if (idxPerguntaObj < perguntasObj.length) {
+                estadoRegua.idxPerguntaObj++;
+                if (estadoRegua.idxPerguntaObj < perguntasObj.length) {
                   prepararPerguntaObj();
                 } else {
                   Jogo.concluirFase();
@@ -812,9 +856,10 @@ window.Fases[10] = {
               bloqueado = true;
               mostrarObjetoDeitadoNaRegua(obj);
               selo.style.visibility = 'visible';
-              medidosObj.add(obj.id);
+              estadoRegua.medidosObj.add(obj.id);
+              estadoRegua.ultimoObjId = obj.id;
 
-              const restantes = objetos.filter(item => !medidosObj.has(item.id));
+              const restantes = objetos.filter(item => !estadoRegua.medidosObj.has(item.id));
               const falaMedida = `${obj.nome} mede ${obj.cm} centímetros na régua!`;
               const falaProximo = restantes.length > 0
                 ? ` Agora arraste ${restantes[0].nome} para medir!`
@@ -834,8 +879,8 @@ window.Fases[10] = {
                     document.getElementById(`obj-${item.id}`).style.cursor = 'pointer';
                   });
                   bloqueado = false;
-                  fasePerguntasObj = true;
-                  idxPerguntaObj = 0;
+                  estadoRegua.fasePerguntasObj = true;
+                  estadoRegua.idxPerguntaObj = 0;
                   prepararPerguntaObj();
                 }
               });
@@ -852,24 +897,24 @@ window.Fases[10] = {
       });
 
       function prepararPerguntaObj() {
-        const p = perguntasObj[idxPerguntaObj];
+        const p = perguntasObj[estadoRegua.idxPerguntaObj];
         tituloRegua.textContent = p.texto;
         Jogo.definirInstrucao(p.fala, true);
       }
     }
 
-    // Reajusta automaticamente se o celular for girado entre vertical e horizontal
+    // Reajusta o layout ao girar o celular sem perder o progresso e sem repetir a fala
     let timerResize = null;
     window.addEventListener('resize', () => {
       if (Jogo.faseAtual !== 10) return;
       clearTimeout(timerResize);
       timerResize = setTimeout(() => {
-        if (telaAtual === 'explicacao') mostrarExplicacao();
-        else if (telaAtual === 'girafa') iniciarJogoGirafa();
-        else if (telaAtual === 'regua') iniciarJogoReguaObjetos();
+        if (telaAtual === 'explicacao') mostrarExplicacao(true);
+        else if (telaAtual === 'girafa') iniciarJogoGirafa(true);
+        else if (telaAtual === 'regua') iniciarJogoReguaObjetos(true);
       }, 180);
     });
 
-    mostrarExplicacao();
+    mostrarExplicacao(false);
   }
 };
