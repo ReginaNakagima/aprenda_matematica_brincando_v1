@@ -1,11 +1,10 @@
 // =========================================================
 // FASE 10 (1º ANO): GRANDEZAS E MEDIDAS (METRO E CENTÍMETRO)
-// v6: Alinhamento exato nas escalas (Girafa e Régua) + Layout Mobile Vertical
+// v7: Proporção real 15cm < 20cm < 28cm + Campo mais largo no Desktop
 // =========================================================
 
 window.Fases[10] = {
   iniciar(areaJogo) {
-    // Aplica o background img/fundo_1ano.png sem cobrir a interface
     const aplicarFundoFase10 = () => {
       const telaJogo = document.getElementById('tela-jogo');
       if (telaJogo) {
@@ -18,7 +17,6 @@ window.Fases[10] = {
     };
     aplicarFundoFase10();
 
-    // Detecta dispositivo e ajusta o posicionamento vertical no celular em pé
     function obterContextoTela() {
       const w = window.innerWidth;
       const h = window.innerHeight;
@@ -32,7 +30,6 @@ window.Fases[10] = {
         return { modo: 'portrait', esc: escPort };
       }
 
-      // Restaura alinhamento padrão para desktop/landscape
       areaJogo.style.justifyContent = '';
       areaJogo.style.paddingTop = '';
 
@@ -49,11 +46,9 @@ window.Fases[10] = {
     // ---------------------------------------------------------
     // UTILITÁRIOS SVG COM ESCALAS MATEMATICAMENTE EXATAS
     // ---------------------------------------------------------
-    // Coordenadas exactas do SVG da Girafa (viewBox 0 0 120 260):
-    // Base do medidor (0 cm): y = 254 | 10 cm: y = 248 | 150 cm: y = 93
     function calcularAlturaCriancaPx(cm, girafaAlturaCss) {
       const yCm = 248 - ((cm - 10) / 140) * 155;
-      const alturaNoSvg = 254 - yCm; // Distância exata da base até a marca cm
+      const alturaNoSvg = 254 - yCm;
       return Math.round((alturaNoSvg / 260) * girafaAlturaCss);
     }
 
@@ -115,7 +110,6 @@ window.Fases[10] = {
       `;
     }
 
-    // Cada criança ocupa do y=10 (topo da cabeça) até y=134 (sola do pé) no viewBox 0 10 80 124
     function svgCrianca(tipo, alturaPx) {
       if (tipo === 'ana') {
         return `
@@ -168,8 +162,6 @@ window.Fases[10] = {
       `;
     }
 
-    // Régua escolar horizontal (viewBox 0 0 460 36):
-    // O 0 cm fica exatamente em x = 14 (3.043%) e o 30 cm em x = 446 (96.956%)
     function svgReguaHorizontal(maxCm = 30) {
       let ticks = '';
       for (let cm = 0; cm <= maxCm; cm++) {
@@ -225,7 +217,7 @@ window.Fases[10] = {
       `;
     }
 
-    // Objetos DEITADOS preenchendo exatamente 100% da largura do container (de 0 até cm)
+    // Objetos DEITADOS preenchendo exatamente 100% da largura da marcação (de 0 até obj.cm)
     function svgObjetoDeitadoExato(id, alturaCss) {
       if (id === 'celular') {
         return `
@@ -237,8 +229,9 @@ window.Fases[10] = {
         `;
       }
       if (id === 'bola') {
+        // Círculo perfeito com diâmetro igual à distância exata de 0 a 20 cm na régua
         return `
-          <svg viewBox="0 0 100 100" style="width:100%; max-height:${Math.round(alturaCss * 1.45)}px; height:auto; display:block;">
+          <svg viewBox="0 0 100 100" style="width:100%; height:auto; display:block;">
             <circle cx="50" cy="50" r="48" fill="#FF7043" stroke="#D84315" stroke-width="2.5"/>
             <path d="M 16 25 Q 50 50 16 75" fill="none" stroke="#FFF" stroke-width="4"/>
             <path d="M 84 25 Q 50 50 84 75" fill="none" stroke="#FFF" stroke-width="4"/>
@@ -288,20 +281,20 @@ window.Fases[10] = {
 
       areaJogo.innerHTML = `
         <div class="palco-ordem" style="${modo === 'portrait' ? 'justify-content:flex-start; padding-top:4px;' : ''}">
-          <div class="cartao-explicacao-ordem" style="padding: ${ehLandscape ? '6px 10px' : (ehCompacto ? '10px 12px' : '16px')}; gap: ${ehLandscape ? '4px' : (ehCompacto ? '8px' : '12px')}; max-width: 760px;">
+          <div class="cartao-explicacao-ordem" style="padding: ${ehLandscape ? '6px 10px' : (ehCompacto ? '10px 12px' : '16px')}; gap: ${ehLandscape ? '4px' : (ehCompacto ? '8px' : '12px')}; max-width: 820px;">
             <h2 class="titulo-explicacao" style="font-size:${ehLandscape ? '0.98rem' : 'clamp(1.05rem, 3.5vw, 1.45rem)'}; margin:0;">Metro e Centímetro 📏</h2>
             <p class="texto-explicacao" style="font-size:${ehLandscape ? '0.78rem' : 'clamp(0.84rem, 2.6vw, 1.05rem)'}; margin:0; line-height:1.25;">
               Usamos a <strong>régua</strong> para coisas pequenas (<strong>cm</strong>) e o <strong>medidor</strong> ou a <strong>trena</strong> para alturas e coisas maiores! <strong>100 cm = 1 metro</strong>.
             </p>
 
             <div style="display:flex; flex-direction:row; align-items:stretch; justify-content:center; gap:${ehLandscape ? '8px' : '12px'}; width:100%; flex-wrap:${ehLandscape ? 'nowrap' : 'wrap'};">
-              <div style="background:#E3F2FD; border:2px solid #90CAF9; border-radius:14px; padding:${ehLandscape ? '5px 8px' : '10px 12px'}; flex:1; min-width:${ehLandscape ? '0' : '165px'}; max-width:250px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div style="background:#E3F2FD; border:2px solid #90CAF9; border-radius:14px; padding:${ehLandscape ? '5px 8px' : '10px 12px'}; flex:1; min-width:${ehLandscape ? '0' : '165px'}; max-width:270px; display:flex; flex-direction:column; justify-content:space-between;">
                 <div style="font-weight:800; color:#1565C0; font-size:${ehLandscape ? '0.76rem' : '0.88rem'}; margin-bottom:2px;">Régua Escolar (cm)</div>
                 ${svgReguaHorizontal(15)}
                 <div style="font-size:${ehLandscape ? '0.7rem' : '0.78rem'}; color:#37474F; margin-top:2px; font-weight:700;">Coisas pequenas</div>
               </div>
 
-              <div style="background:#FFF8E1; border:2px solid #FFE082; border-radius:14px; padding:${ehLandscape ? '5px 8px' : '10px 14px'}; flex:1; min-width:${ehLandscape ? '0' : '185px'}; max-width:290px; display:flex; flex-direction:column; align-items:center; justify-content:space-between;">
+              <div style="background:#FFF8E1; border:2px solid #FFE082; border-radius:14px; padding:${ehLandscape ? '5px 8px' : '10px 14px'}; flex:1; min-width:${ehLandscape ? '0' : '185px'}; max-width:310px; display:flex; flex-direction:column; align-items:center; justify-content:space-between;">
                 <div style="font-weight:800; color:#E65100; font-size:${ehLandscape ? '0.76rem' : '0.88rem'}; margin-bottom:2px;">Medidor &amp; Trena (cm / m)</div>
                 <div style="display:flex; align-items:flex-end; gap:8px;">
                   ${svgMedidorGirafa(girafaH)}
@@ -341,9 +334,8 @@ window.Fases[10] = {
       const compacto = modo !== 'desktop';
 
       const girafaAltura = Math.round(256 * esc);
-      // Base do medidor da girafa fica a (6 / 260) * girafaAltura da borda inferior do SVG
       const offsetBaseGirafaPx = Math.round((6 / 260) * girafaAltura);
-      const zonaLargura = ehPortrait ? 115 : Math.round(115 * esc);
+      const zonaLargura = ehPortrait ? 115 : Math.round(135 * esc);
       const zonaAltura = Math.round(238 * esc);
 
       const criancas = [
@@ -381,34 +373,32 @@ window.Fases[10] = {
             class="card-personagem-medida"
             id="card-${c.id}"
             data-id="${c.id}"
-            style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${compacto ? '5px 8px' : '12px 18px'}; border-radius:${compacto ? '14px' : '20px'}; background:#FFFFFF; border:${compacto ? '2.5px' : '3px'} solid #26A69A; box-shadow:0 4px 0 rgba(0,121,107,0.2); cursor:grab; user-select:none; touch-action:none; min-width:${ehPortrait ? '82px' : (ehLandscape ? '64px' : '108px')};"
+            style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${compacto ? '5px 8px' : '12px 22px'}; border-radius:${compacto ? '14px' : '20px'}; background:#FFFFFF; border:${compacto ? '2.5px' : '3px'} solid #26A69A; box-shadow:0 4px 0 rgba(0,121,107,0.2); cursor:grab; user-select:none; touch-action:none; min-width:${ehPortrait ? '82px' : (ehLandscape ? '64px' : '130px')};"
           >
             ${svgCrianca(c.id, c.alturaPx)}
-            <span style="font-size:${compacto ? '0.82rem' : '1.05rem'}; font-weight:800; color:#37474F; margin-top:${compacto ? '3px' : '8px'};">${c.nome}</span>
-            <span id="selo-${c.id}" style="visibility:hidden; font-size:${compacto ? '0.68rem' : '0.88rem'}; font-weight:900; color:#FFF; background:#43A047; padding:${compacto ? '1px 6px' : '3px 12px'}; border-radius:10px; margin-top:${compacto ? '2px' : '5px'};">${c.alturaCm} cm</span>
+            <span style="font-size:${compacto ? '0.82rem' : '1.08rem'}; font-weight:800; color:#37474F; margin-top:${compacto ? '3px' : '8px'};">${c.nome}</span>
+            <span id="selo-${c.id}" style="visibility:hidden; font-size:${compacto ? '0.68rem' : '0.9rem'}; font-weight:900; color:#FFF; background:#43A047; padding:${compacto ? '1px 6px' : '3px 14px'}; border-radius:10px; margin-top:${compacto ? '2px' : '5px'};">${c.alturaCm} cm</span>
           </div>
         `)
         .join('');
 
       areaJogo.innerHTML = `
-        <div style="display:flex; flex-direction:column; align-items:center; justify-content:flex-start; width:100%; max-width:1080px; margin:0 auto; padding:${compacto ? '2px 6px' : '8px 14px'}; gap:${ehLandscape ? '4px' : (ehPortrait ? '6px' : '14px')}; box-sizing:border-box;">
+        <div style="display:flex; flex-direction:column; align-items:center; justify-content:flex-start; width:100%; max-width:1280px; margin:0 auto; padding:${compacto ? '2px 6px' : '8px 18px'}; gap:${ehLandscape ? '4px' : (ehPortrait ? '6px' : '14px')}; box-sizing:border-box;">
           <div id="titulo-jogo-girafa" style="width:100%; background:rgba(255,255,255,0.95); border:3px solid #FFB300; border-radius:16px; padding:${compacto ? '5px 10px' : '11px 16px'}; text-align:center; font-size:clamp(0.84rem, 2.8vw, 1.3rem); font-weight:800; color:#E65100; box-shadow:0 3px 0 rgba(255,179,0,0.25); box-sizing:border-box;">
             🦒 Arraste cada criança até o medidor para descobrir sua altura!
           </div>
 
-          <div style="display:flex; flex-direction:${ehPortrait ? 'column' : 'row'}; align-items:center; justify-content:space-around; gap:${ehPortrait ? '8px' : (ehLandscape ? '10px' : '36px')}; width:100%; min-height:${compacto ? 'auto' : '415px'}; background:rgba(255,255,255,0.93); border:3px solid #26A69A; border-radius:${compacto ? '18px' : '26px'}; padding:${ehLandscape ? '6px 10px' : (ehPortrait ? '8px 8px' : '22px 18px')}; box-shadow:0 6px 0 rgba(0,121,107,0.18); box-sizing:border-box;">
-            <!-- Topo no celular em pé: Girafa + Caixa para soltar -->
-            <div style="display:flex; flex-direction:row; align-items:flex-end; justify-content:center; gap:${compacto ? '8px' : '14px'}; padding:${ehLandscape ? '4px 8px' : (ehPortrait ? '6px 14px' : '14px 18px')}; background:#FFFDF5; border:2px solid #FFE082; border-radius:16px; flex-shrink:0;">
+          <div style="display:flex; flex-direction:${ehPortrait ? 'column' : 'row'}; align-items:center; justify-content:space-around; gap:${ehPortrait ? '8px' : (ehLandscape ? '10px' : '44px')}; width:100%; min-height:${compacto ? 'auto' : '415px'}; background:rgba(255,255,255,0.93); border:3px solid #26A69A; border-radius:${compacto ? '18px' : '26px'}; padding:${ehLandscape ? '6px 10px' : (ehPortrait ? '8px 8px' : '22px 28px')}; box-shadow:0 6px 0 rgba(0,121,107,0.18); box-sizing:border-box;">
+            <div style="display:flex; flex-direction:row; align-items:flex-end; justify-content:center; gap:${compacto ? '8px' : '18px'}; padding:${ehLandscape ? '4px 8px' : (ehPortrait ? '6px 14px' : '14px 24px')}; background:#FFFDF5; border:2px solid #FFE082; border-radius:16px; flex-shrink:0;">
               ${svgMedidorGirafa(girafaAltura)}
               <div id="zona-girafa" style="width:${zonaLargura}px; height:${zonaAltura}px; border:2.5px dashed #FFB300; border-radius:14px; background:rgba(255,248,225,0.88); display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding-bottom:${offsetBaseGirafaPx}px; box-sizing:border-box; position:relative; transition:all 0.2s ease;">
-                <span style="font-size:${compacto ? '0.75rem' : '0.95rem'}; font-weight:800; color:#EF6C00; text-align:center; margin:auto 0; line-height:1.15;">
+                <span style="font-size:${compacto ? '0.75rem' : '0.98rem'}; font-weight:800; color:#EF6C00; text-align:center; margin:auto 0; line-height:1.15;">
                   Solte aqui<br>para medir
                 </span>
               </div>
             </div>
 
-            <!-- Embaixo no celular em pé: As 3 crianças lado a lado -->
-            <div id="lista-criancas" style="display:flex; flex-direction:row; align-items:flex-end; justify-content:center; gap:${ehPortrait ? '10px' : (ehLandscape ? '8px' : '26px')}; width:${ehPortrait ? '100%' : 'auto'}; flex:${ehPortrait ? 'none' : '1'};">
+            <div id="lista-criancas" style="display:flex; flex-direction:row; align-items:flex-end; justify-content:center; gap:${ehPortrait ? '10px' : (ehLandscape ? '8px' : '36px')}; width:${ehPortrait ? '100%' : 'auto'}; flex:${ehPortrait ? 'none' : '1'};">
               ${cardsHTML}
             </div>
           </div>
@@ -424,7 +414,7 @@ window.Fases[10] = {
         zonaGirafa.style.borderStyle = 'dashed';
         zonaGirafa.style.background = 'rgba(255,248,225,0.88)';
         zonaGirafa.innerHTML = `
-          <span style="font-size:${compacto ? '0.75rem' : '0.95rem'}; font-weight:800; color:#EF6C00; text-align:center; margin:auto 0; line-height:1.15;">
+          <span style="font-size:${compacto ? '0.75rem' : '0.98rem'}; font-weight:800; color:#EF6C00; text-align:center; margin:auto 0; line-height:1.15;">
             ${textoPlaceholder}
           </span>
         `;
@@ -582,7 +572,7 @@ window.Fases[10] = {
     }
 
     // ---------------------------------------------------------
-    // 3. JOGO 2: RÉGUA ESCOLAR COM OBJETOS (MEDIDA EXATA DO 0 AO CM)
+    // 3. JOGO 2: RÉGUA ESCOLAR COM OBJETOS (PROPORCIONAL: 15 < 20 < 28)
     // ---------------------------------------------------------
     function iniciarJogoReguaObjetos() {
       aplicarFundoFase10();
@@ -592,10 +582,31 @@ window.Fases[10] = {
       const ehLandscape = modo === 'landscape';
       const compacto = modo !== 'desktop';
 
+      // Escala proporcional real: 1 cm = 5.4px * esc -> Celular (81px) < Bola (108px) < Boneca (151px)
+      const pxPorCm = 5.4 * esc;
+
       const objetos = [
-        { id: 'bola', nome: 'Bola', cm: 20, alturaEmPePx: Math.round(86 * esc), alturaDeitadoPx: Math.round(52 * esc) },
-        { id: 'celular', nome: 'Celular', cm: 15, alturaEmPePx: Math.round(112 * esc), alturaDeitadoPx: Math.round(48 * esc) },
-        { id: 'boneca', nome: 'Boneca', cm: 28, alturaEmPePx: Math.round(148 * esc), alturaDeitadoPx: Math.round(56 * esc) }
+        {
+          id: 'bola',
+          nome: 'Bola',
+          cm: 20,
+          alturaEmPePx: Math.round(20 * pxPorCm),
+          alturaDeitadoPx: Math.round(52 * esc)
+        },
+        {
+          id: 'celular',
+          nome: 'Celular',
+          cm: 15,
+          alturaEmPePx: Math.round(15 * pxPorCm),
+          alturaDeitadoPx: Math.round(48 * esc)
+        },
+        {
+          id: 'boneca',
+          nome: 'Boneca',
+          cm: 28,
+          alturaEmPePx: Math.round(28 * pxPorCm),
+          alturaDeitadoPx: Math.round(56 * esc)
+        }
       ];
 
       const perguntasObj = [
@@ -620,30 +631,30 @@ window.Fases[10] = {
         .map(o => `
           <div
             id="obj-${o.id}"
-            style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${compacto ? '6px 10px' : '12px 18px'}; border-radius:${compacto ? '14px' : '20px'}; background:#FFFFFF; border:${compacto ? '2.5px' : '3px'} solid #42A5F5; box-shadow:0 4px 0 rgba(30,136,229,0.2); cursor:grab; user-select:none; touch-action:none; min-width:${compacto ? '76px' : '115px'};"
+            style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${compacto ? '6px 10px' : '12px 24px'}; border-radius:${compacto ? '14px' : '20px'}; background:#FFFFFF; border:${compacto ? '2.5px' : '3px'} solid #42A5F5; box-shadow:0 4px 0 rgba(30,136,229,0.2); cursor:grab; user-select:none; touch-action:none; min-width:${compacto ? '76px' : '150px'};"
           >
             ${svgObjetoEmPe(o.id, o.alturaEmPePx)}
-            <span style="font-size:${compacto ? '0.82rem' : '1.05rem'}; font-weight:800; color:#37474F; margin-top:${compacto ? '3px' : '8px'};">${o.nome}</span>
-            <span id="selo-obj-${o.id}" style="visibility:hidden; font-size:${compacto ? '0.68rem' : '0.88rem'}; font-weight:900; color:#FFF; background:#43A047; padding:${compacto ? '1px 6px' : '3px 12px'}; border-radius:10px; margin-top:${compacto ? '2px' : '5px'};">${o.cm} cm</span>
+            <span style="font-size:${compacto ? '0.82rem' : '1.08rem'}; font-weight:800; color:#37474F; margin-top:${compacto ? '3px' : '8px'};">${o.nome}</span>
+            <span id="selo-obj-${o.id}" style="visibility:hidden; font-size:${compacto ? '0.68rem' : '0.9rem'}; font-weight:900; color:#FFF; background:#43A047; padding:${compacto ? '1px 6px' : '3px 14px'}; border-radius:10px; margin-top:${compacto ? '2px' : '5px'};">${o.cm} cm</span>
           </div>
         `)
         .join('');
 
       areaJogo.innerHTML = `
-        <div style="display:flex; flex-direction:column; align-items:center; justify-content:flex-start; width:100%; max-width:1080px; margin:0 auto; padding:${compacto ? '2px 6px' : '8px 14px'}; gap:${ehLandscape ? '4px' : (compacto ? '6px' : '14px')}; box-sizing:border-box;">
+        <div style="display:flex; flex-direction:column; align-items:center; justify-content:flex-start; width:100%; max-width:1280px; margin:0 auto; padding:${compacto ? '2px 6px' : '8px 18px'}; gap:${ehLandscape ? '4px' : (compacto ? '6px' : '14px')}; box-sizing:border-box;">
           <div id="titulo-jogo-regua" style="width:100%; background:rgba(255,255,255,0.95); border:3px solid #FFB300; border-radius:16px; padding:${compacto ? '5px 10px' : '11px 16px'}; text-align:center; font-size:clamp(0.84rem, 2.8vw, 1.3rem); font-weight:800; color:#E65100; box-shadow:0 3px 0 rgba(255,179,0,0.25); box-sizing:border-box;">
             📏 Arraste a Bola, o Celular e a Boneca até a régua para medir!
           </div>
 
-          <div style="display:flex; flex-direction:column; align-items:center; justify-content:space-around; width:100%; min-height:${compacto ? 'auto' : '415px'}; background:rgba(255,255,255,0.93); border:3px solid #42A5F5; border-radius:${compacto ? '18px' : '26px'}; padding:${ehLandscape ? '6px 8px' : (compacto ? '10px 8px' : '22px 18px')}; gap:${ehLandscape ? '6px' : (compacto ? '12px' : '20px')}; box-shadow:0 6px 0 rgba(30,136,229,0.18); box-sizing:border-box;">
-            <div id="zona-regua" style="width:100%; max-width:750px; min-height:${ehLandscape ? '76px' : (compacto ? '105px' : '175px')}; border:2.5px dashed #42A5F5; border-radius:16px; background:#E3F2FD; display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-end; padding:${ehLandscape ? '6px 8px' : (compacto ? '8px 10px' : '14px 16px')}; box-sizing:border-box;">
-              <div id="slot-objeto-regua" style="position:relative; min-height:${ehLandscape ? '44px' : (compacto ? '62px' : '108px')}; width:100%; display:flex; align-items:flex-end; justify-content:flex-start;">
-                <span style="font-size:${compacto ? '0.8rem' : '1rem'}; font-weight:800; color:#1565C0; padding-left:8px;">Solte o objeto aqui para deitar sobre a régua</span>
+          <div style="display:flex; flex-direction:column; align-items:center; justify-content:space-around; width:100%; min-height:${compacto ? 'auto' : '430px'}; background:rgba(255,255,255,0.93); border:3px solid #42A5F5; border-radius:${compacto ? '18px' : '26px'}; padding:${ehLandscape ? '6px 8px' : (compacto ? '10px 8px' : '22px 28px')}; gap:${ehLandscape ? '6px' : (compacto ? '12px' : '22px')}; box-shadow:0 6px 0 rgba(30,136,229,0.18); box-sizing:border-box;">
+            <div id="zona-regua" style="width:100%; max-width:1080px; min-height:${ehLandscape ? '84px' : (compacto ? '125px' : '235px')}; border:2.5px dashed #42A5F5; border-radius:16px; background:#E3F2FD; display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-end; padding:${ehLandscape ? '6px 8px' : (compacto ? '8px 10px' : '14px 22px')}; box-sizing:border-box;">
+              <div id="slot-objeto-regua" style="position:relative; min-height:${ehLandscape ? '50px' : (compacto ? '80px' : '165px')}; width:100%; display:flex; align-items:flex-end; justify-content:flex-start;">
+                <span style="font-size:${compacto ? '0.8rem' : '1.05rem'}; font-weight:800; color:#1565C0; padding-left:8px;">Solte o objeto aqui para deitar sobre a régua</span>
               </div>
               ${svgReguaHorizontal(30)}
             </div>
 
-            <div style="display:flex; flex-direction:row; align-items:flex-end; justify-content:center; gap:${compacto ? '12px' : '34px'}; width:100%;">
+            <div style="display:flex; flex-direction:row; align-items:flex-end; justify-content:center; gap:${compacto ? '12px' : '48px'}; width:100%;">
               ${objHTML}
             </div>
           </div>
@@ -659,20 +670,20 @@ window.Fases[10] = {
       function limparSlotRegua(msg = 'Solte o objeto aqui para deitar sobre a régua') {
         zonaRegua.style.borderStyle = 'dashed';
         slotObjeto.innerHTML = `
-          <span style="font-size:${compacto ? '0.8rem' : '1rem'}; font-weight:800; color:#1565C0; padding-left:8px;">${msg}</span>
+          <span style="font-size:${compacto ? '0.8rem' : '1.05rem'}; font-weight:800; color:#1565C0; padding-left:8px;">${msg}</span>
         `;
       }
 
       // Posiciona o objeto alinhado exatamente do 0 cm (3.043%) até a marca exata de obj.cm na régua
       function mostrarObjetoDeitadoNaRegua(obj) {
         zonaRegua.style.borderStyle = 'solid';
-        const inicioZeroPerc = (14 / 460) * 100;             // 3.043% (traço exato do 0)
-        const larguraExataPerc = ((obj.cm / 30) * 432 / 460) * 100; // largura exata até obj.cm
+        const inicioZeroPerc = (14 / 460) * 100;
+        const larguraExataPerc = ((obj.cm / 30) * 432 / 460) * 100;
 
         slotObjeto.innerHTML = `
-          <div style="position:relative; margin-left:${inicioZeroPerc}%; width:${larguraExataPerc}%; border-left:2px dashed #1565C0; border-right:3px dashed #E53935; display:flex; align-items:flex-end; justify-content:center; box-sizing:border-box; padding-bottom:2px;">
+          <div style="position:relative; margin-left:${inicioZeroPerc}%; width:${larguraExataPerc}%; border-left:2.5px dashed #1565C0; border-right:3px dashed #E53935; display:flex; align-items:flex-end; justify-content:center; box-sizing:border-box; padding-bottom:2px;">
             ${svgObjetoDeitadoExato(obj.id, obj.alturaDeitadoPx)}
-            <span style="position:absolute; right:-18px; top:-22px; background:#E53935; color:#FFF; font-weight:900; font-size:${compacto ? '0.72rem' : '0.92rem'}; padding:2px 8px; border-radius:10px; white-space:nowrap; z-index:10; box-shadow:0 2px 4px rgba(0,0,0,0.2);">
+            <span style="position:absolute; right:-18px; top:-24px; background:#E53935; color:#FFF; font-weight:900; font-size:${compacto ? '0.72rem' : '0.94rem'}; padding:2px 9px; border-radius:10px; white-space:nowrap; z-index:10; box-shadow:0 2px 4px rgba(0,0,0,0.2);">
               ${obj.cm} cm
             </span>
           </div>
