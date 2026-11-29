@@ -315,3 +315,96 @@ window.addEventListener('DOMContentLoaded', () => {
     Jogo.definirInstrucao(`Que bom te ver de novo! Toque na pedra número ${Jogo.faseMaximaDesbloqueada} para continuar!`);
   }
 });
+
+// =========================================================
+// BOTÃO DE TELA CHEIA (IGUAL AOS VÍDEOS) + PRIMEIRO TOQUE
+// =========================================================
+(function configurarTelaCheia() {
+  const btnFullscreen = document.createElement('button');
+  btnFullscreen.type = 'button';
+  btnFullscreen.id = 'btn-tela-cheia';
+  btnFullscreen.setAttribute('aria-label', 'Tela cheia');
+  btnFullscreen.innerHTML = '⛶';
+  btnFullscreen.style.cssText = `
+    position: fixed;
+    bottom: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 3px solid #FFF;
+    background: rgba(38, 166, 154, 0.92);
+    color: #FFF;
+    font-size: 1.35rem;
+    font-weight: 900;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    z-index: 9998;
+  `;
+
+  function entrarTelaCheia() {
+    const el = document.documentElement;
+    if (el.requestFullscreen) {
+      el.requestFullscreen().catch(() => {});
+    } else if (el.webkitRequestFullscreen) {
+      el.webkitRequestFullscreen();
+    }
+  }
+
+  function sairTelaCheia() {
+    if (document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    } else if (document.webkitExitFullscreen) {
+      document.webkitExitFullscreen();
+    }
+  }
+
+  function alternarTelaCheia() {
+    const emTelaCheia = document.fullscreenElement || document.webkitFullscreenElement;
+    if (emTelaCheia) {
+      sairTelaCheia();
+    } else {
+      entrarTelaCheia();
+    }
+  }
+
+  btnFullscreen.addEventListener('click', (e) => {
+    e.stopPropagation();
+    alternarTelaCheia();
+  });
+
+  // Atualiza o visual do botão ao entrar/sair da tela cheia
+  const atualizarIcone = () => {
+    const emTelaCheia = document.fullscreenElement || document.webkitFullscreenElement;
+    btnFullscreen.innerHTML = emTelaCheia ? '✕' : '⛶';
+    btnFullscreen.style.background = emTelaCheia
+      ? 'rgba(239, 108, 0, 0.9)'
+      : 'rgba(38, 166, 154, 0.92)';
+  };
+
+  document.addEventListener('fullscreenchange', atualizarIcone);
+  document.addEventListener('webkitfullscreenchange', atualizarIcone);
+
+  // Também ativa automaticamente no primeiro toque em celulares
+  const ehMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 900;
+  if (ehMobile) {
+    const aoPrimeiroToque = () => {
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        entrarTelaCheia();
+      }
+      document.removeEventListener('pointerdown', aoPrimeiroToque);
+    };
+    document.addEventListener('pointerdown', aoPrimeiroToque, { passive: true });
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    document.body.appendChild(btnFullscreen);
+  });
+  if (document.body) {
+    document.body.appendChild(btnFullscreen);
+  }
+})();
