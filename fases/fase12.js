@@ -25,13 +25,22 @@ window.Fases[12] = {
 
     let desafioAtual = 'ontem';
 
-    function falar(texto, aoTerminar = null) {
-      if (window.Jogo && typeof window.Jogo.definirInstrucao === 'function') {
-        window.Jogo.definirInstrucao(texto, true, aoTerminar);
-        return;
-      }
-      if (typeof aoTerminar === 'function') {
-        setTimeout(aoTerminar, 1200);
+    function falar(texto, aoTerminar = null, atrasoMs = 0) {
+      const executar = () => {
+        if (window.Jogo && typeof window.Jogo.definirInstrucao === 'function') {
+          window.Jogo.definirInstrucao(texto, true, aoTerminar);
+          return;
+        }
+        if (typeof aoTerminar === 'function') {
+          setTimeout(aoTerminar, 1200);
+        }
+      };
+
+      if (atrasoMs > 0) {
+        if (window.Jogo) window.Jogo.instrucaoAtual = texto;
+        setTimeout(executar, atrasoMs);
+      } else {
+        executar();
       }
     }
 
@@ -336,7 +345,7 @@ window.Fases[12] = {
         renderizarEtapa2();
       };
 
-      falar(textoFala);
+      falar(textoFala, null, 220);
     }
 
     // ETAPA 2: EXPLICAÇÃO DE ONTEM, HOJE E AMANHÃ
