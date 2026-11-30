@@ -1,6 +1,6 @@
 // =========================================================
 // FASE 11: GRANDEZAS E MEDIDAS (PESO: kg/g E CAPACIDADE: L/ml)
-// v1: Balança Digital + Cilindro Medidor com Mistura de Líquidos
+// v2: Melancia realista em fatia + Camadas de líquidos sem misturar cores
 // =========================================================
 
 window.Fases[11] = {
@@ -17,7 +17,7 @@ window.Fases[11] = {
 
     const estadoCilindro = {
       desafioIdx: 0,
-      despejadosNoAtual: new Set(),
+      despejadosNoAtual: [], // Array ordenado para empilhar cada camada na ordem despejada
       aguardandoResposta: false
     };
 
@@ -123,13 +123,23 @@ window.Fases[11] = {
 
     function svgObjetoPeso(id, alturaPx) {
       if (id === 'melancia') {
+        // Fatia suculenta de melancia (casca verde, camada branca, polpa vermelha e sementes)
         return `
-          <svg viewBox="0 0 110 95" style="height:${alturaPx}px; width:auto; display:block;">
-            <ellipse cx="55" cy="50" rx="48" ry="40" fill="#2E7D32" stroke="#1B5E20" stroke-width="3"/>
-            <path d="M 22 24 Q 55 50 22 76" fill="none" stroke="#81C784" stroke-width="6" stroke-linecap="round"/>
-            <path d="M 55 12 L 55 88" fill="none" stroke="#81C784" stroke-width="6" stroke-linecap="round"/>
-            <path d="M 88 24 Q 55 50 88 76" fill="none" stroke="#81C784" stroke-width="6" stroke-linecap="round"/>
-            <path d="M 55 10 Q 64 2 72 8" fill="none" stroke="#558B2F" stroke-width="4" stroke-linecap="round"/>
+          <svg viewBox="0 0 120 82" style="height:${alturaPx}px; width:auto; display:block;">
+            <!-- Casca verde externa -->
+            <path d="M 8 24 C 14 66, 106 66, 112 24 Z" fill="#2E7D32" stroke="#1B5E20" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- Camada interna clara -->
+            <path d="M 14 24 C 20 58, 100 58, 106 24 Z" fill="#DCEDC8"/>
+            <!-- Polpa vermelha -->
+            <path d="M 18 24 C 24 52, 96 52, 102 24 Z" fill="#E53935"/>
+            <!-- Brilho suave na polpa -->
+            <path d="M 28 28 Q 60 32 92 28" fill="none" stroke="#FF8A80" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+            <!-- Sementes -->
+            <ellipse cx="40" cy="34" rx="2.2" ry="3.5" transform="rotate(-15 40 34)" fill="#212121"/>
+            <ellipse cx="53" cy="39" rx="2.2" ry="3.5" fill="#212121"/>
+            <ellipse cx="67" cy="39" rx="2.2" ry="3.5" fill="#212121"/>
+            <ellipse cx="80" cy="34" rx="2.2" ry="3.5" transform="rotate(15 80 34)" fill="#212121"/>
+            <ellipse cx="60" cy="31" rx="2" ry="3.2" fill="#212121"/>
           </svg>
         `;
       }
@@ -157,13 +167,37 @@ window.Fases[11] = {
     }
 
     // ---------------------------------------------------------
-    // UTILITÁRIOS SVG: CILINDRO MEDIDOR (0 a 1000 ml) E FRASCOS
+    // UTILITÁRIOS SVG: CILINDRO MEDIDOR COM CAMADAS DE CORES SEPARADAS
     // ---------------------------------------------------------
-    function svgCilindroMedidor(mlAtual, corLiquido, alturaCss = 225) {
-      // Área interna do líquido vai de y=34 (1000 ml) até y=254 (0 ml) => altura total = 220px
-      const mlClamped = Math.max(0, Math.min(1000, mlAtual));
-      const hLiquido = (mlClamped / 1000) * 220;
-      const yLiquido = 254 - hLiquido;
+    // camadas: array de objetos { ml: number, cor: string } empilhados de baixo para cima
+    function svgCilindroMedidor(camadas = [], alturaCss = 225) {
+      // Área interna do cilindro: de y=34 (1000 ml) até y=254 (0 ml) => altura total = 220px
+      let yCursor = 254;
+      let blocosLiquido = '';
+
+      camadas.forEach((camada, idx) => {
+        const mlClamped = Math.max(0, Math.min(1000, camada.ml));
+        if (mlClamped <= 0) return;
+
+        const hFaixa = (mlClamped / 1000) * 220;
+        const yTopo = yCursor - hFaixa;
+        const ehBase = idx === 0;
+
+        blocosLiquido += `
+          <rect
+            x="32"
+            y="${yTopo}"
+            width="76"
+            height="${hFaixa}"
+            rx="${ehBase ? 6 : 0}"
+            fill="${camada.cor}"
+            opacity="0.92"
+          />
+          <line x1="32" y1="${yTopo}" x2="108" y2="${yTopo}" stroke="#FFFFFF" stroke-width="2" opacity="0.85"/>
+        `;
+
+        yCursor = yTopo;
+      });
 
       let marcas = '';
       for (let ml = 100; ml <= 1000; ml += 100) {
@@ -175,13 +209,17 @@ window.Fases[11] = {
 
       return `
         <svg viewBox="0 0 140 272" style="height:${alturaCss}px; width:auto; display:block; overflow:visible; flex-shrink:0;">
+          <defs>
+            <clipPath id="clip-interior-cilindro">
+              <rect x="31.5" y="26" width="77" height="228" rx="8"/>
+            </clipPath>
+          </defs>
           <!-- Fundo do cilindro de vidro -->
           <rect x="30" y="24" width="80" height="232" rx="10" fill="rgba(227,242,253,0.55)" stroke="#1E88E5" stroke-width="3"/>
-          <!-- Líquido colorido -->
-          ${mlClamped > 0 ? `
-            <rect x="32" y="${yLiquido}" width="76" height="${hLiquido}" rx="6" fill="${corLiquido}" opacity="0.88"/>
-            <line x1="32" y1="${yLiquido}" x2="108" y2="${yLiquido}" stroke="#FFFFFF" stroke-width="2.5" opacity="0.8"/>
-          ` : ''}
+          <!-- Faixas de líquidos coloridos separadas -->
+          <g clip-path="url(#clip-interior-cilindro)">
+            ${blocosLiquido}
+          </g>
           <!-- Borda superior e base -->
           <ellipse cx="70" cy="24" rx="42" ry="6" fill="#BBDEFB" stroke="#1E88E5" stroke-width="2.5"/>
           <rect x="18" y="254" width="104" height="12" rx="6" fill="#90CAF9" stroke="#1565C0" stroke-width="2.5"/>
@@ -193,19 +231,15 @@ window.Fases[11] = {
     }
 
     function svgFrascoLiquido(corHex, corBorda, nivelCheioPerc, alturaCss = 105) {
-      // Interior do frasco: y=34 até y=106 (altura 72)
       const hLiq = Math.round((nivelCheioPerc / 100) * 72);
       const yLiq = 106 - hLiq;
       return `
         <svg viewBox="0 0 76 116" style="height:${alturaCss}px; width:auto; display:block;">
-          <!-- Gargalo -->
           <rect x="26" y="6" width="24" height="16" rx="3" fill="#E3F2FD" stroke="#546E7A" stroke-width="2.5"/>
           <rect x="23" y="4" width="30" height="6" rx="3" fill="${corBorda}"/>
-          <!-- Corpo do frasco -->
           <path d="M 26 22 L 12 40 L 12 102 C 12 107 16 110 21 110 L 55 110 C 60 110 64 107 64 102 L 64 40 L 50 22 Z" fill="rgba(255,255,255,0.85)" stroke="#546E7A" stroke-width="2.5"/>
-          <!-- Líquido -->
           ${hLiq > 0 ? `
-            <rect x="14.5" y="${yLiq}" width="47" height="${hLiq}" rx="5" fill="${corHex}" opacity="0.9"/>
+            <rect x="14.5" y="${yLiq}" width="47" height="${hLiq}" rx="5" fill="${corHex}" opacity="0.92"/>
           ` : ''}
         </svg>
       `;
@@ -282,7 +316,7 @@ window.Fases[11] = {
           nome: 'Melancia',
           visor: '2 kg',
           falaPeso: 'A melancia pesa dois quilogramas!',
-          alturaPx: ehLandscape ? 58 : (ehPortrait ? 66 : Math.round(92 * esc))
+          alturaPx: ehLandscape ? 54 : (ehPortrait ? 62 : Math.round(86 * esc))
         },
         {
           id: 'livro',
@@ -343,7 +377,6 @@ window.Fases[11] = {
           </div>
 
           <div style="display:flex; flex-direction:${ehPortrait ? 'column' : 'row'}; align-items:center; justify-content:space-around; gap:${ehPortrait ? '8px' : (ehLandscape ? '14px' : '44px')}; width:100%; min-height:${compacto ? 'auto' : '415px'}; background:rgba(255,255,255,0.93); border:3px solid #26A69A; border-radius:${compacto ? '16px' : '26px'}; padding:${ehLandscape ? '5px 12px' : (ehPortrait ? '8px 8px' : '22px 28px')}; box-shadow:0 6px 0 rgba(0,121,107,0.18); box-sizing:border-box;">
-            <!-- Zona da Balança -->
             <div id="zona-balanca" style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${ehLandscape ? '6px 14px' : (ehPortrait ? '8px 18px' : '16px 28px')}; background:#E0F2F1; border:2.5px dashed #26A69A; border-radius:18px; min-width:${ehLandscape ? '175px' : (ehPortrait ? '220px' : '290px')}; min-height:${ehLandscape ? '138px' : (ehPortrait ? '175px' : '270px')}; box-sizing:border-box; transition:all 0.2s ease;">
               <div id="prato-balanca-item" style="min-height:${ehLandscape ? '48px' : (ehPortrait ? '64px' : '96px')}; display:flex; align-items:flex-end; justify-content:center; margin-bottom:-4px;">
                 <span style="font-size:${ehLandscape ? '0.72rem' : (compacto ? '0.8rem' : '0.96rem')}; font-weight:800; color:#00695C; text-align:center; padding-bottom:10px;">Solte aqui para pesar</span>
@@ -353,7 +386,6 @@ window.Fases[11] = {
               </div>
             </div>
 
-            <!-- Lista de Objetos -->
             <div style="display:flex; flex-direction:row; align-items:flex-end; justify-content:center; gap:${ehPortrait ? '10px' : (ehLandscape ? '12px' : '34px')}; width:${ehPortrait ? '100%' : 'auto'}; flex:${ehPortrait ? 'none' : '1'};">
               ${cardsHTML}
             </div>
@@ -378,7 +410,6 @@ window.Fases[11] = {
         balancaBox.innerHTML = svgBalancaDigital(item.visor, balancaW, true);
       }
 
-      // Restaura estado visual ao girar o celular
       if (estadoBalanca.fasePerguntas) {
         limparBalanca('Todos pesados! ✅');
         const p = perguntasPeso[estadoBalanca.indicePergunta];
@@ -545,7 +576,7 @@ window.Fases[11] = {
 
             <div style="display:flex; flex-direction:row; align-items:center; justify-content:center; gap:${ehLandscape ? '12px' : '18px'}; width:100%;">
               <div style="background:#E3F2FD; border:2px solid #64B5F6; border-radius:14px; padding:${ehLandscape ? '4px 12px' : '10px 18px'}; display:flex; align-items:center; gap:12px;">
-                ${svgCilindroMedidor(1000, '#29B6F6', ehLandscape ? 78 : Math.round(125 * esc))}
+                ${svgCilindroMedidor([{ ml: 1000, cor: '#29B6F6' }], ehLandscape ? 78 : Math.round(125 * esc))}
                 <div style="text-align:left; font-size:${ehLandscape ? '0.74rem' : '0.9rem'}; color:#0D47A1; font-weight:800; line-height:1.3;">
                   <div>• 500 ml = meio litro</div>
                   <div>• 1.000 ml = 1 litro</div>
@@ -568,7 +599,7 @@ window.Fases[11] = {
     }
 
     // ---------------------------------------------------------
-    // 4. JOGO 2: CILINDRO MEDIDOR E MISTURA DE LÍQUIDOS COLORIDOS
+    // 4. JOGO 2: CILINDRO MEDIDOR COM CAMADAS DE CORES SEPARADAS
     // ---------------------------------------------------------
     function iniciarJogoCilindro(silencioso = false) {
       telaAtual = 'cilindro';
@@ -601,7 +632,6 @@ window.Fases[11] = {
           fala: 'Despeje o líquido azul de quinhentos mililitros e o líquido rosa de trezentos mililitros no cilindro medidor!',
           requeridos: ['azul', 'rosa'],
           totalMl: 800,
-          corMistura: '#9C27B0', // Roxo
           pergunta: '❓ Juntando o Azul (500 ml) e o Rosa (300 ml), quanto deu?',
           falaPergunta: 'Olhe a marca no cilindro! Juntando quinhentos com trezentos mililitros, quanto deu?',
           opcoes: ['600 ml', '800 ml', '1.000 ml'],
@@ -612,7 +642,6 @@ window.Fases[11] = {
           fala: 'Muito bem! Agora despeje o líquido rosa de trezentos mililitros e o amarelo de duzentos mililitros!',
           requeridos: ['rosa', 'amarelo'],
           totalMl: 500,
-          corMistura: '#FF7043', // Laranja
           pergunta: '❓ Juntando o Rosa (300 ml) e o Amarelo (200 ml), quanto deu?',
           falaPergunta: 'Olhe no cilindro! Juntando trezentos com duzentos mililitros, quanto deu?',
           opcoes: ['400 ml', '500 ml', '700 ml'],
@@ -623,7 +652,6 @@ window.Fases[11] = {
           fala: 'Desafio final! Despeje os três líquidos no cilindro: o azul, o rosa e o amarelo!',
           requeridos: ['azul', 'rosa', 'amarelo'],
           totalMl: 1000,
-          corMistura: '#26A69A', // Verde-água
           pergunta: '❓ Juntando os três líquidos, qual é o total no medidor?',
           falaPergunta: 'O cilindro encheu até o topo! Juntando os três líquidos, qual é o total?',
           opcoes: ['800 ml', '900 ml', '1.000 ml (1 L)'],
@@ -634,28 +662,25 @@ window.Fases[11] = {
       let bloqueado = false;
       const desafio = desafios[estadoCilindro.desafioIdx];
 
-      function calcularEstadoAtualCilindro() {
+      // Calcula cada camada separada sem alterar a cor original
+      function calcularCamadasCilindro() {
         let mlSoma = 0;
-        const ids = Array.from(estadoCilindro.despejadosNoAtual);
-        ids.forEach(id => {
+        const camadas = [];
+        estadoCilindro.despejadosNoAtual.forEach(id => {
           const f = frascos.find(item => item.id === id);
-          if (f) mlSoma += f.ml;
+          if (f) {
+            mlSoma += f.ml;
+            camadas.push({ ml: f.ml, cor: f.cor });
+          }
         });
-
-        let corAtual = '#29B6F6';
-        if (ids.length === 1) {
-          corAtual = frascos.find(f => f.id === ids[0]).cor;
-        } else if (ids.length >= 2) {
-          corAtual = desafio.corMistura;
-        }
-        return { mlSoma, corAtual };
+        return { mlSoma, camadas };
       }
 
-      const { mlSoma: mlInicial, corAtual: corInicial } = calcularEstadoAtualCilindro();
+      const { mlSoma: mlInicial, camadas: camadasIniciais } = calcularCamadasCilindro();
 
       const frascosHTML = frascos
         .map(f => {
-          const jaDespejado = estadoCilindro.despejadosNoAtual.has(f.id);
+          const jaDespejado = estadoCilindro.despejadosNoAtual.includes(f.id);
           return `
             <div
               id="frasco-card-${f.id}"
@@ -678,10 +703,9 @@ window.Fases[11] = {
           </div>
 
           <div style="display:flex; flex-direction:${ehPortrait ? 'column' : 'row'}; align-items:center; justify-content:space-around; gap:${ehPortrait ? '8px' : (ehLandscape ? '12px' : '40px')}; width:100%; min-height:${compacto ? 'auto' : '415px'}; background:rgba(255,255,255,0.93); border:3px solid #1E88E5; border-radius:${compacto ? '16px' : '26px'}; padding:${ehLandscape ? '5px 12px' : (ehPortrait ? '8px 8px' : '22px 28px')}; box-shadow:0 6px 0 rgba(21,101,192,0.18); box-sizing:border-box;">
-            <!-- Zona do Cilindro Medidor -->
             <div id="zona-cilindro" style="display:flex; flex-direction:row; align-items:center; justify-content:center; gap:${compacto ? '10px' : '16px'}; padding:${ehLandscape ? '4px 12px' : (ehPortrait ? '6px 14px' : '14px 24px')}; background:#E3F2FD; border:2.5px dashed #1E88E5; border-radius:18px; flex-shrink:0; transition:all 0.2s ease;">
               <div id="cilindro-svg-box">
-                ${svgCilindroMedidor(mlInicial, corInicial, cilindroAltura)}
+                ${svgCilindroMedidor(camadasIniciais, cilindroAltura)}
               </div>
               <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:${ehLandscape ? '78px' : '96px'}; text-align:center;">
                 <span style="font-size:${ehLandscape ? '0.72rem' : '0.86rem'}; font-weight:800; color:#1565C0; line-height:1.15;">Arraste os<br>frascos aqui</span>
@@ -689,7 +713,6 @@ window.Fases[11] = {
               </div>
             </div>
 
-            <!-- Área direita / inferior: Frascos ou Opções de Resposta -->
             <div id="painel-direito-cilindro" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:${ehLandscape ? '6px' : '12px'}; width:${ehPortrait ? '100%' : 'auto'}; flex:${ehPortrait ? 'none' : '1'};">
               <div id="lista-frascos" style="display:flex; flex-direction:row; align-items:flex-end; justify-content:center; gap:${ehPortrait ? '10px' : (ehLandscape ? '10px' : '28px')}; width:100%;">
                 ${frascosHTML}
@@ -732,7 +755,7 @@ window.Fases[11] = {
               Jogo.falar(`Isso mesmo! Deu ${desafio.correta}!`, () => {
                 bloqueado = false;
                 estadoCilindro.desafioIdx++;
-                estadoCilindro.despejadosNoAtual.clear();
+                estadoCilindro.despejadosNoAtual = [];
                 estadoCilindro.aguardandoResposta = false;
 
                 if (estadoCilindro.desafioIdx < desafios.length) {
@@ -767,7 +790,7 @@ window.Fases[11] = {
 
         card.onpointerdown = (e) => {
           if (bloqueado || estadoCilindro.aguardandoResposta) return;
-          if (estadoCilindro.despejadosNoAtual.has(f.id)) return;
+          if (estadoCilindro.despejadosNoAtual.includes(f.id)) return;
 
           e.preventDefault();
           const rect = card.getBoundingClientRect();
@@ -815,7 +838,6 @@ window.Fases[11] = {
             clone.remove();
 
             if (pontoDentro(cx, cy, zonaCilindro, 36)) {
-              // Verifica se esse frasco faz parte do desafio atual
               if (!desafio.requeridos.includes(f.id)) {
                 card.style.visibility = 'visible';
                 card.classList.add('erro-cubo');
@@ -825,7 +847,7 @@ window.Fases[11] = {
               }
 
               bloqueado = true;
-              estadoCilindro.despejadosNoAtual.add(f.id);
+              estadoCilindro.despejadosNoAtual.push(f.id);
 
               // Esvazia visualmente o frasco usado
               svgBox.innerHTML = svgFrascoLiquido(f.cor, f.borda, 0, frascoAltura);
@@ -833,11 +855,11 @@ window.Fases[11] = {
               card.style.opacity = '0.45';
               card.style.cursor = 'default';
 
-              const { mlSoma, corAtual } = calcularEstadoAtualCilindro();
-              cilindroBox.innerHTML = svgCilindroMedidor(mlSoma, corAtual, cilindroAltura);
+              const { mlSoma, camadas } = calcularCamadasCilindro();
+              cilindroBox.innerHTML = svgCilindroMedidor(camadas, cilindroAltura);
               badgeMl.textContent = `${mlSoma} ml`;
 
-              const faltam = desafio.requeridos.filter(reqId => !estadoCilindro.despejadosNoAtual.has(reqId));
+              const faltam = desafio.requeridos.filter(reqId => !estadoCilindro.despejadosNoAtual.includes(reqId));
 
               if (faltam.length > 0) {
                 const proximoFrasco = frascos.find(item => item.id === faltam[0]);
@@ -845,7 +867,6 @@ window.Fases[11] = {
                   bloqueado = false;
                 });
               } else {
-                // Todos os líquidos do desafio foram misturados!
                 estadoCilindro.aguardandoResposta = true;
                 tituloCilindro.textContent = desafio.pergunta;
                 renderizarOpcoesResposta();
