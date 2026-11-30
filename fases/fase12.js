@@ -25,22 +25,48 @@ window.Fases[12] = {
 
     let desafioAtual = 'ontem';
 
-    function falar(texto, aoTerminar = null, atrasoMs = 0) {
-      const executar = () => {
-        if (window.Jogo && typeof window.Jogo.definirInstrucao === 'function') {
-          window.Jogo.definirInstrucao(texto, true, aoTerminar);
-          return;
-        }
-        if (typeof aoTerminar === 'function') {
-          setTimeout(aoTerminar, 1200);
-        }
-      };
+    function falar(texto, aoTerminar = null) {
+      if (window.Jogo) {
+        window.Jogo.instrucaoAtual = texto;
+      }
 
-      if (atrasoMs > 0) {
-        if (window.Jogo) window.Jogo.instrucaoAtual = texto;
-        setTimeout(executar, atrasoMs);
-      } else {
-        executar();
+      if (!('speechSynthesis' in window)) {
+        if (typeof aoTerminar === 'function') setTimeout(aoTerminar, 1200);
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.resume();
+
+        const fala = new SpeechSynthesisUtterance(texto);
+        fala.lang = 'pt-BR';
+        fala.rate = 0.95;
+        fala.pitch = 1.15;
+
+        const mascoteFase = document.getElementById('mascote-fase');
+        let concluido = false;
+
+        const finalizar = () => {
+          if (concluido) return;
+          concluido = true;
+          clearTimeout(timerFallback);
+          if (mascoteFase) mascoteFase.classList.remove('falando');
+          if (typeof aoTerminar === 'function') aoTerminar();
+        };
+
+        const timerFallback = setTimeout(finalizar, Math.max(3000, texto.length * 95 + 1500));
+
+        fala.onstart = () => {
+          if (mascoteFase) mascoteFase.classList.add('falando');
+        };
+        fala.onend = finalizar;
+        fala.onerror = finalizar;
+
+        window._falaFase12 = fala;
+        window.speechSynthesis.speak(fala);
+      } catch (e) {
+        if (typeof aoTerminar === 'function') setTimeout(aoTerminar, 1200);
       }
     }
 
