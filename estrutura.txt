@@ -27,6 +27,7 @@ aprenda_matematica_brincando_v1/
 │   ├── fase9.js     (Ordem e comparação: Antecessor e sucessor, ordem crescente e decrescente)
 │   ├── fase10.js    (Grandezas e Medidas: metro, centímetro)
 │   ├── fase11.js    (Massa / Peso (Quilograma e Grama) e Capacidade (Litro e Mililitro))   
+│   ├── fase12.js    (Calendário)
 │   │      :
 │   │      
 │   └── fase?.js     (Próxima fase que você criar!)

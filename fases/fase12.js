@@ -1,0 +1,612 @@
+// =========================================================================
+// FASE 12 (1º ANO): CALENDÁRIO, DIAS DA SEMANA, ONTEM/HOJE/AMANHÃ E ANIVERSÁRIO
+// =========================================================================
+
+window.Fases = window.Fases || {};
+
+window.Fases[12] = (function () {
+  const MESES = [
+    'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+    'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+  ];
+
+  const DIAS_SEMANA_CURTO = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+  const DIAS_SEMANA_COMPLETO = [
+    'domingo', 'segunda-feira', 'terça-feira', 'quarta-feira',
+    'quinta-feira', 'sexta-feira', 'sábado'
+  ];
+
+  let desafioAtual = 'ontem'; // 'ontem' -> 'amanha' -> 'concluido'
+
+  function falar(texto, aoTerminar = null) {
+    if (window.Jogo && typeof window.Jogo.definirInstrucao === 'function') {
+      window.Jogo.definirInstrucao(texto, true, aoTerminar);
+    } else if (window.Jogo && typeof window.Jogo.falar === 'function') {
+      window.Jogo.falar(texto, aoTerminar);
+    }
+  }
+
+  function tocarSom(tipo) {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.type = tipo === 'acerto' ? 'triangle' : 'sawtooth';
+      osc.frequency.setValueAtTime(tipo === 'acerto' ? 523.25 : 190, ctx.currentTime);
+      if (tipo === 'acerto') {
+        osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+      }
+      gain.gain.setValueAtTime(0.18, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.25);
+    } catch (e) {}
+  }
+
+  function injetarEstilos() {
+    if (document.getElementById('estilos-fase12')) return;
+    const style = document.createElement('style');
+    style.id = 'estilos-fase12';
+    style.textContent = `
+      .palco-calendario {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 8px;
+        gap: 10px;
+        box-sizing: border-box;
+      }
+      .grade-meses-mini {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        width: 100%;
+      }
+      .pill-mes {
+        background: #E3F2FD;
+        border: 2px solid #64B5F6;
+        color: #1565C0;
+        border-radius: 10px;
+        padding: 5px 4px;
+        font-size: clamp(0.75rem, 2.5vw, 0.92rem);
+        font-weight: 800;
+        text-align: center;
+      }
+      .grade-semana-mini {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 4px;
+        width: 100%;
+      }
+      .pill-dia-sem {
+        background: #FFF3E0;
+        border: 2px solid #FFB74D;
+        color: #E65100;
+        border-radius: 10px;
+        padding: 6px 2px;
+        font-size: clamp(0.72rem, 2.3vw, 0.88rem);
+        font-weight: 800;
+        text-align: center;
+      }
+      .pill-dia-sem.fim-semana {
+        background: #FFEBEE;
+        border-color: #EF9A9A;
+        color: #C62828;
+      }
+      .folha-calendario {
+        width: 100%;
+        max-width: 470px;
+        background: #FFFDF7;
+        border: 4px solid #26A69A;
+        border-radius: 22px;
+        padding: 10px 12px;
+        box-shadow: 0 7px 0 rgba(0, 137, 123, 0.25);
+        box-sizing: border-box;
+      }
+      .cabecalho-calendario {
+        background: linear-gradient(180deg, #26A69A 0%, #00897B 100%);
+        color: #FFF;
+        font-size: clamp(1.1rem, 3.8vw, 1.45rem);
+        font-weight: 900;
+        text-transform: uppercase;
+        padding: 7px 12px;
+        border-radius: 14px;
+        text-align: center;
+        margin-bottom: 8px;
+        letter-spacing: 0.5px;
+      }
+      .grade-dias-calendario {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 5px;
+      }
+      .cab-dia-cal {
+        text-align: center;
+        font-size: 0.78rem;
+        font-weight: 800;
+        color: #00695C;
+        padding-bottom: 2px;
+      }
+      .cab-dia-cal.dom { color: #D32F2F; }
+      .celula-dia-cal {
+        aspect-ratio: 1 / 1;
+        min-height: 36px;
+        max-height: 48px;
+        border-radius: 12px;
+        border: 2px solid #CFD8DC;
+        background: #FFFFFF;
+        color: #263238;
+        font-size: clamp(0.95rem, 3.3vw, 1.2rem);
+        font-weight: 800;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        user-select: none;
+        transition: transform 0.15s ease, background-color 0.15s ease;
+        position: relative;
+      }
+      .celula-dia-cal.vazia {
+        border: none;
+        background: transparent;
+        cursor: default;
+      }
+      .celula-dia-cal.clicavel:hover {
+        transform: scale(1.07);
+        border-color: #26A69A;
+      }
+      .celula-dia-cal.hoje {
+        background: #FFF9C4;
+        border: 3px solid #FBC02D;
+        color: #E65100;
+        box-shadow: 0 3px 0 rgba(251, 192, 45, 0.45);
+      }
+      .celula-dia-cal.ontem-ok {
+        background: #BBDEFB;
+        border: 3px solid #1E88E5;
+        color: #0D47A1;
+        animation: popCubo 0.28s ease;
+      }
+      .celula-dia-cal.amanha-ok {
+        background: #C8E6C9;
+        border: 3px solid #43A047;
+        color: #1B5E20;
+        animation: popCubo 0.28s ease;
+      }
+      .celula-dia-cal.aniversario-ok {
+        background: #FCE4EC;
+        border: 3px solid #EC407A;
+        color: #880E4F;
+        animation: popCubo 0.35s ease;
+      }
+      .celula-dia-cal.erro-dia {
+        background: #FFCDD2 !important;
+        border-color: #E53935 !important;
+        animation: tremerCubo 0.35s ease;
+      }
+      .mini-tag-cal {
+        font-size: 0.56rem;
+        font-weight: 900;
+        line-height: 1;
+        text-transform: uppercase;
+      }
+      .trio-tempo-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        width: 100%;
+      }
+      .card-tempo {
+        border-radius: 14px;
+        padding: 8px 6px;
+        text-align: center;
+        font-weight: 800;
+        font-size: 0.85rem;
+      }
+      .card-tempo.ontem { background: #E3F2FD; color: #1565C0; border: 2px solid #90CAF9; }
+      .card-tempo.hoje { background: #FFF9C4; color: #E65100; border: 2px solid #FFD54F; }
+      .card-tempo.amanha { background: #E8F5E9; color: #2E7D32; border: 2px solid #A5D6A7; }
+
+      .form-aniversario-box {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        background: #FFFDF7;
+        border: 4px solid #EC407A;
+        border-radius: 20px;
+        padding: 12px;
+        box-sizing: border-box;
+      }
+      .campo-niver {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+      }
+      .campo-niver label {
+        font-size: 0.82rem;
+        font-weight: 800;
+        color: #AD1457;
+        text-transform: uppercase;
+      }
+      .campo-niver select,
+      .campo-niver input {
+        font-family: inherit;
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: #263238;
+        background: #FFF;
+        border: 3px solid #F48FB1;
+        border-radius: 12px;
+        padding: 6px 10px;
+        text-align: center;
+        outline: none;
+      }
+      .btn-ver-calendario {
+        background: linear-gradient(180deg, #EC407A 0%, #D81B60 100%);
+        color: #FFF;
+        border: none;
+        border-radius: 16px;
+        padding: 10px 18px;
+        font-size: 1.05rem;
+        font-weight: 900;
+        cursor: pointer;
+        box-shadow: 0 5px 0 #880E4F;
+        transition: transform 0.12s ease;
+      }
+      .btn-ver-calendario:active {
+        transform: translateY(3px);
+        box-shadow: 0 2px 0 #880E4F;
+      }
+      .resultado-aniversario-banner {
+        background: #FCE4EC;
+        border: 3px solid #EC407A;
+        color: #880E4F;
+        border-radius: 16px;
+        padding: 8px 14px;
+        font-size: clamp(0.95rem, 3.2vw, 1.15rem);
+        font-weight: 800;
+        text-align: center;
+      }
+
+      @media (max-height: 520px) {
+        .palco-calendario { gap: 6px; padding: 4px; }
+        .folha-calendario { padding: 6px 10px; }
+        .celula-dia-cal { min-height: 28px; max-height: 34px; font-size: 0.92rem; }
+        .cabecalho-calendario { padding: 4px 8px; margin-bottom: 4px; }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  // -----------------------------------------------------------------------
+  // ETAPA 1: EXPLICAÇÃO DO CALENDÁRIO E DIAS DA SEMANA
+  // -----------------------------------------------------------------------
+  function renderizarEtapa1(area) {
+    const fala =
+      'O calendário organiza o ano em 12 meses, de janeiro a dezembro. ' +
+      'Cada semana tem 7 dias: domingo, segunda, terça, quarta, quinta, sexta e sábado. ' +
+      'Toque no joinha para continuar!';
+
+    area.innerHTML = `
+      <div class="palco-calendario">
+        <div class="cartao-explicacao-ordem">
+          <h2 class="titulo-explicacao">📅 O Calendário e os Dias da Semana</h2>
+          <p class="texto-explicacao">
+            Um ano tem <strong>12 meses</strong> e cada semana tem <strong>7 dias</strong>!
+          </p>
+
+          <div class="grade-meses-mini">
+            ${MESES.map((m, idx) => `<div class="pill-mes">${idx + 1}. ${m}</div>`).join('')}
+          </div>
+
+          <div class="grade-semana-mini">
+            ${DIAS_SEMANA_CURTO.map((d, i) => `
+              <div class="pill-dia-sem ${i === 0 || i === 6 ? 'fim-semana' : ''}">${d}</div>
+            `).join('')}
+          </div>
+
+          <div class="botoes-explicacao-ordem">
+            <button class="btn-acao-explicacao btn-duvida-ordem" id="btn-f12-ouvir1" aria-label="Ouvir novamente">❓</button>
+            <button class="btn-acao-explicacao btn-joinha-ordem" id="btn-f12-avancar1" aria-label="Continuar">👍</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('btn-f12-ouvir1').onclick = () => falar(fala);
+    document.getElementById('btn-f12-avancar1').onclick = () => {
+      tocarSom('acerto');
+      renderizarEtapa2(area);
+    };
+
+    falar(fala);
+  }
+
+  // -----------------------------------------------------------------------
+  // ETAPA 2: EXPLICAÇÃO DE ONTEM, HOJE E AMANHÃ
+  // -----------------------------------------------------------------------
+  function renderizarEtapa2(area) {
+    const fala =
+      'Hoje é o dia em que estamos agora. Ontem foi o dia que já passou, logo antes de hoje. ' +
+      'Amanhã será o próximo dia, logo depois de hoje. Vamos praticar no calendário!';
+
+    area.innerHTML = `
+      <div class="palco-calendario">
+        <div class="cartao-explicacao-ordem">
+          <h2 class="titulo-explicacao">⏳ Ontem, Hoje e Amanhã</h2>
+          <p class="texto-explicacao">
+            Observe como os dias andam no calendário:
+          </p>
+
+          <div class="trio-tempo-cards">
+            <div class="card-tempo ontem">⬅️ ONTEM<br><small>Dia que já passou</small></div>
+            <div class="card-tempo hoje">⭐ HOJE<br><small>Dia atual</small></div>
+            <div class="card-tempo amanha">AMANHÃ ➡️<br><small>Próximo dia</small></div>
+          </div>
+
+          <div class="botoes-explicacao-ordem">
+            <button class="btn-acao-explicacao btn-duvida-ordem" id="btn-f12-ouvir2" aria-label="Ouvir novamente">❓</button>
+            <button class="btn-acao-explicacao btn-joinha-ordem" id="btn-f12-avancar2" aria-label="Jogar">👍</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('btn-f12-ouvir2').onclick = () => falar(fala);
+    document.getElementById('btn-f12-avancar2').onclick = () => {
+      tocarSom('acerto');
+      desafioAtual = 'ontem';
+      renderizarEtapa3(area);
+    };
+
+    falar(fala);
+  }
+
+  // -----------------------------------------------------------------------
+  // ETAPA 3: JOGO INTERATIVO DO MÊS ATUAL (ONTEM E AMANHÃ)
+  // -----------------------------------------------------------------------
+  function renderizarEtapa3(area) {
+    if (window.Jogo) Jogo.estado = 'jogando';
+
+    const agora = new Date();
+    const ano = agora.getFullYear();
+    const mes = agora.getMonth();
+    const diaHoje = agora.getDate();
+
+    // Garante que Ontem, Hoje e Amanhã estejam visíveis na mesma folha do mês
+    let diaRefHoje = diaHoje;
+    const totalDiasMes = new Date(ano, mes + 1, 0).getDate();
+    if (diaHoje === 1) diaRefHoje = 2;
+    if (diaHoje === totalDiasMes) diaRefHoje = totalDiasMes - 1;
+
+    const diaAlvoOntem = diaRefHoje - 1;
+    const diaAlvoAmanha = diaRefHoje + 1;
+
+    const primeiroDiaSemana = new Date(ano, mes, 1).getDay();
+
+    let celulasHTML = '';
+    for (let i = 0; i < primeiroDiaSemana; i++) {
+      celulasHTML += `<div class="celula-dia-cal vazia"></div>`;
+    }
+    for (let d = 1; d <= totalDiasMes; d++) {
+      const ehHoje = d === diaRefHoje;
+      celulasHTML += `
+        <div class="celula-dia-cal clicavel ${ehHoje ? 'hoje' : ''}" data-dia="${d}">
+          <span>${d}</span>
+          ${ehHoje ? '<span class="mini-tag-cal">HOJE</span>' : ''}
+        </div>
+      `;
+    }
+
+    const textoInicial =
+      `Estamos em ${MESES[mes]} de ${ano}. Hoje é dia ${diaRefHoje}, destacado em amarelo. ` +
+      `Toque no calendário: que dia foi ONTEM?`;
+
+    area.innerHTML = `
+      <div class="palco-calendario">
+        <div class="barra-pergunta-medidas" id="pergunta-f12-cal">
+          🟡 Hoje é dia <strong>${diaRefHoje}</strong>. Toque no dia que foi <strong>ONTEM</strong>!
+        </div>
+
+        <div class="folha-calendario">
+          <div class="cabecalho-calendario">${MESES[mes]} • ${ano}</div>
+          <div class="grade-dias-calendario">
+            ${DIAS_SEMANA_CURTO.map((ds, idx) => `
+              <div class="cab-dia-cal ${idx === 0 ? 'dom' : ''}">${ds}</div>
+            `).join('')}
+            ${celulasHTML}
+          </div>
+        </div>
+      </div>
+    `;
+
+    const perguntaEl = document.getElementById('pergunta-f12-cal');
+    const celulas = area.querySelectorAll('.celula-dia-cal.clicavel');
+
+    celulas.forEach((cel) => {
+      cel.addEventListener('click', () => {
+        const diaClicado = Number(cel.dataset.dia);
+
+        if (desafioAtual === 'ontem') {
+          if (diaClicado === diaAlvoOntem) {
+            tocarSom('acerto');
+            cel.classList.add('ontem-ok');
+            cel.innerHTML = `<span>${diaClicado}</span><span class="mini-tag-cal">ONTEM</span>`;
+            desafioAtual = 'amanha';
+            const msgAmanha = `Muito bem! Ontem foi dia ${diaAlvoOntem}. Agora toque no calendário: que dia será AMANHÃ?`;
+            perguntaEl.innerHTML = `🔵 Ontem foi <strong>${diaAlvoOntem}</strong>! Agora toque no dia que será <strong>AMANHÃ</strong>!`;
+            falar(msgAmanha);
+          } else {
+            tocarSom('erro');
+            cel.classList.remove('erro-dia');
+            void cel.offsetWidth;
+            cel.classList.add('erro-dia');
+            falar(`Ops! Hoje é dia ${diaRefHoje}. Ontem é o dia que vem logo antes do ${diaRefHoje}. Tente novamente!`);
+          }
+        } else if (desafioAtual === 'amanha') {
+          if (diaClicado === diaAlvoAmanha) {
+            tocarSom('acerto');
+            cel.classList.add('amanha-ok');
+            cel.innerHTML = `<span>${diaClicado}</span><span class="mini-tag-cal">AMANHÃ</span>`;
+            desafioAtual = 'concluido';
+            perguntaEl.innerHTML = `🟢 Perfeito! Ontem foi <strong>${diaAlvoOntem}</strong>, hoje é <strong>${diaRefHoje}</strong> e amanhã será <strong>${diaAlvoAmanha}</strong>!`;
+            falar(`Excelente! Amanhã será dia ${diaAlvoAmanha}. Agora vamos descobrir o dia do seu aniversário!`, () => {
+              setTimeout(() => renderizarEtapa4(area), 700);
+            });
+          } else {
+            tocarSom('erro');
+            cel.classList.remove('erro-dia');
+            void cel.offsetWidth;
+            cel.classList.add('erro-dia');
+            falar(`Quase! Hoje é dia ${diaRefHoje}. Amanhã é o dia que vem logo depois do ${diaRefHoje}.`);
+          }
+        }
+      });
+    });
+
+    falar(textoInicial);
+  }
+
+  // -----------------------------------------------------------------------
+  // ETAPA 4: DESCOBRINDO O ANIVERSÁRIO NO CALENDÁRIO
+  // -----------------------------------------------------------------------
+  function renderizarEtapa4(area) {
+    const anoAtual = new Date().getFullYear();
+
+    let opcoesDias = '';
+    for (let d = 1; d <= 31; d++) {
+      opcoesDias += `<option value="${d}">${d}</option>`;
+    }
+
+    const opcoesMeses = MESES.map((m, idx) => `<option value="${idx}">${m}</option>`).join('');
+
+    let opcoesAnos = '';
+    for (let a = anoAtual; a <= anoAtual + 10; a++) {
+      opcoesAnos += `<option value="${a}">${a}</option>`;
+    }
+
+    const falaInicial =
+      'Agora é a sua vez! Escolha o dia e o mês do seu aniversário, e o ano que você quer ver no calendário!';
+
+    area.innerHTML = `
+      <div class="palco-calendario">
+        <div class="barra-pergunta-medidas">
+          🎂 Descubra em qual dia da semana cairá o seu aniversário!
+        </div>
+
+        <div class="form-aniversario-box">
+          <div class="campo-niver">
+            <label for="niver-dia">Dia</label>
+            <select id="niver-dia">${opcoesDias}</select>
+          </div>
+          <div class="campo-niver">
+            <label for="niver-mes">Mês</label>
+            <select id="niver-mes">${opcoesMeses}</select>
+          </div>
+          <div class="campo-niver">
+            <label for="niver-ano">Ano</label>
+            <select id="niver-ano">${opcoesAnos}</select>
+          </div>
+          <button class="btn-ver-calendario" id="btn-ver-niver">📅 Ver no Calendário</button>
+        </div>
+
+        <div id="area-resultado-niver" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:8px;"></div>
+      </div>
+    `;
+
+    document.getElementById('btn-ver-niver').addEventListener('click', () => {
+      const diaEscolhido = Number(document.getElementById('niver-dia').value);
+      const mesEscolhido = Number(document.getElementById('niver-mes').value);
+      const anoEscolhido = Number(document.getElementById('niver-ano').value);
+
+      const totalDiasMes = new Date(anoEscolhido, mesEscolhido + 1, 0).getDate();
+      if (diaEscolhido > totalDiasMes) {
+        tocarSom('erro');
+        falar(`${MESES[mesEscolhido]} de ${anoEscolhido} tem apenas ${totalDiasMes} dias. Escolha outro dia!`);
+        return;
+      }
+
+      tocarSom('acerto');
+
+      const dataNiver = new Date(anoEscolhido, mesEscolhido, diaEscolhido);
+      const diaSemanaIdx = dataNiver.getDay();
+      const nomeDiaSemana = DIAS_SEMANA_COMPLETO[diaSemanaIdx];
+      const primeiroDiaSemana = new Date(anoEscolhido, mesEscolhido, 1).getDay();
+
+      let celulasHTML = '';
+      for (let i = 0; i < primeiroDiaSemana; i++) {
+        celulasHTML += `<div class="celula-dia-cal vazia"></div>`;
+      }
+      for (let d = 1; d <= totalDiasMes; d++) {
+        const ehNiver = d === diaEscolhido;
+        celulasHTML += `
+          <div class="celula-dia-cal ${ehNiver ? 'aniversario-ok' : ''}">
+            <span>${ehNiver ? '🎂 ' + d : d}</span>
+            ${ehNiver ? '<span class="mini-tag-cal">PARABÉNS</span>' : ''}
+          </div>
+        `;
+      }
+
+      const artigo = (diaSemanaIdx === 0 || diaSemanaIdx === 6) ? 'um' : 'uma';
+      const fraseResultado = `Seu aniversário de ${diaEscolhido} de ${MESES[mesEscolhido]} em ${anoEscolhido} vai cair em ${artigo} ${nomeDiaSemana}!`;
+
+      const containerRes = document.getElementById('area-resultado-niver');
+      containerRes.innerHTML = `
+        <div class="resultado-aniversario-banner">
+          🎉 ${fraseResultado}
+        </div>
+        <div class="folha-calendario">
+          <div class="cabecalho-calendario">${MESES[mesEscolhido]} • ${anoEscolhido}</div>
+          <div class="grade-dias-calendario">
+            ${DIAS_SEMANA_CURTO.map((ds, idx) => `
+              <div class="cab-dia-cal ${idx === 0 ? 'dom' : ''}">${ds}</div>
+            `).join('')}
+            ${celulasHTML}
+          </div>
+        </div>
+        <button class="btn-ver-calendario" id="btn-concluir-f12" style="background: linear-gradient(180deg, #43A047 0%, #2E7D32 100%); box-shadow: 0 5px 0 #1B5E20;">
+          🏆 Concluir Fase 12
+        </button>
+      `;
+
+      falar(fraseResultado);
+
+      document.getElementById('btn-concluir-f12').addEventListener('click', () => {
+        tocarSom('acerto');
+        if (window.Jogo && typeof window.Jogo.concluirFase === 'function') {
+          window.Jogo.concluirFase();
+        }
+      });
+    });
+
+    falar(falaInicial);
+  }
+
+  // -----------------------------------------------------------------------
+  // INICIALIZAÇÃO
+  // -----------------------------------------------------------------------
+  function iniciar(areaJogo) {
+    injetarEstilos();
+    const area = areaJogo || document.getElementById('area-jogo');
+    if (!area) return;
+
+    // Remove a trava 'bloqueado' adicionada por abrirFase() no main.js
+    area.classList.remove('bloqueado');
+    renderizarEtapa1(area);
+  }
+
+  return {
+    iniciar
+  };
+})();
