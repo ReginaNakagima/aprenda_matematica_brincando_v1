@@ -105,10 +105,10 @@ window.Fases[12] = {
           align-items: center;
           justify-content: center;
           width: 100%;
-          max-width: 680px;
+          max-width: 720px;
           margin: 0 auto;
-          padding: 8px;
-          gap: 10px;
+          padding: 6px;
+          gap: 8px;
           box-sizing: border-box;
         }
         .barra-titulo-f12 {
@@ -116,9 +116,9 @@ window.Fases[12] = {
           background: rgba(255, 255, 255, 0.96);
           border: 3px solid #FFB300;
           border-radius: 16px;
-          padding: 8px 14px;
+          padding: 7px 12px;
           text-align: center;
-          font-size: clamp(0.9rem, 3vw, 1.2rem);
+          font-size: clamp(0.85rem, 2.8vw, 1.15rem);
           font-weight: 800;
           color: #E65100;
           box-shadow: 0 4px 0 rgba(255, 179, 0, 0.28);
@@ -126,7 +126,7 @@ window.Fases[12] = {
         }
         .grade-meses-mini {
           display: grid;
-          grid-template-columns: repeat(4, 1fr);
+          grid-template-columns: repeat(4, minmax(0, 1fr));
           gap: 6px;
           width: 100%;
         }
@@ -135,14 +135,14 @@ window.Fases[12] = {
           border: 2px solid #64B5F6;
           color: #1565C0;
           border-radius: 10px;
-          padding: 5px 4px;
-          font-size: clamp(0.75rem, 2.5vw, 0.92rem);
+          padding: 5px 3px;
+          font-size: clamp(0.72rem, 2.4vw, 0.9rem);
           font-weight: 800;
           text-align: center;
         }
         .grade-semana-mini {
           display: grid;
-          grid-template-columns: repeat(7, 1fr);
+          grid-template-columns: repeat(7, minmax(0, 1fr));
           gap: 4px;
           width: 100%;
         }
@@ -151,8 +151,8 @@ window.Fases[12] = {
           border: 2px solid #FFB74D;
           color: #E65100;
           border-radius: 10px;
-          padding: 6px 2px;
-          font-size: clamp(0.72rem, 2.3vw, 0.88rem);
+          padding: 5px 1px;
+          font-size: clamp(0.68rem, 2.2vw, 0.85rem);
           font-weight: 800;
           text-align: center;
         }
@@ -163,34 +163,36 @@ window.Fases[12] = {
         }
         .folha-calendario {
           width: 100%;
-          max-width: 470px;
+          max-width: 460px;
           background: #FFFDF7;
           border: 4px solid #26A69A;
-          border-radius: 22px;
-          padding: 10px 12px;
-          box-shadow: 0 7px 0 rgba(0, 137, 123, 0.25);
+          border-radius: 20px;
+          padding: 8px 10px;
+          box-shadow: 0 6px 0 rgba(0, 137, 123, 0.25);
           box-sizing: border-box;
+          overflow: hidden;
         }
         .cabecalho-calendario {
           background: linear-gradient(180deg, #26A69A 0%, #00897B 100%);
           color: #FFF;
-          font-size: clamp(1.1rem, 3.8vw, 1.45rem);
+          font-size: clamp(1rem, 3.5vw, 1.35rem);
           font-weight: 900;
           text-transform: uppercase;
-          padding: 7px 12px;
-          border-radius: 14px;
+          padding: 6px 10px;
+          border-radius: 12px;
           text-align: center;
-          margin-bottom: 8px;
+          margin-bottom: 6px;
           letter-spacing: 0.5px;
         }
         .grade-dias-calendario {
           display: grid;
-          grid-template-columns: repeat(7, 1fr);
-          gap: 5px;
+          grid-template-columns: repeat(7, minmax(0, 1fr));
+          gap: 4px;
+          width: 100%;
         }
         .cab-dia-cal {
           text-align: center;
-          font-size: 0.78rem;
+          font-size: clamp(0.68rem, 2.3vw, 0.8rem);
           font-weight: 800;
           color: #00695C;
           padding-bottom: 2px;
@@ -198,13 +200,14 @@ window.Fases[12] = {
         .cab-dia-cal.dom { color: #D32F2F; }
         .celula-dia-cal {
           aspect-ratio: 1 / 1;
-          min-height: 36px;
-          max-height: 48px;
-          border-radius: 12px;
+          min-width: 0;
+          min-height: 0;
+          max-height: 46px;
+          border-radius: 10px;
           border: 2px solid #CFD8DC;
           background: #FFFFFF;
           color: #263238;
-          font-size: clamp(0.95rem, 3.3vw, 1.2rem);
+          font-size: clamp(0.85rem, 3.1vw, 1.15rem);
           font-weight: 800;
           display: flex;
           flex-direction: column;
@@ -213,6 +216,7 @@ window.Fases[12] = {
           cursor: pointer;
           user-select: none;
           transition: transform 0.15s ease, background-color 0.15s ease;
+          overflow: hidden;
         }
         .celula-dia-cal.vazia {
           border: none;
@@ -225,14 +229,14 @@ window.Fases[12] = {
           color: #546E7A;
         }
         .celula-dia-cal.clicavel:hover {
-          transform: scale(1.07);
+          transform: scale(1.06);
           border-color: #26A69A;
         }
         .celula-dia-cal.hoje {
           background: #FFF9C4;
           border: 3px solid #FBC02D;
           color: #E65100;
-          box-shadow: 0 3px 0 rgba(251, 192, 45, 0.45);
+          box-shadow: 0 2px 0 rgba(251, 192, 45, 0.45);
         }
         .celula-dia-cal.ontem-ok {
           background: #BBDEFB;
@@ -254,61 +258,71 @@ window.Fases[12] = {
           border-color: #E53935 !important;
         }
         .mini-tag-cal {
-          font-size: 0.54rem;
+          font-size: clamp(0.42rem, 1.4vw, 0.54rem);
           font-weight: 900;
           line-height: 1;
           text-transform: uppercase;
+          white-space: nowrap;
         }
         .trio-tempo-cards {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 8px;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 6px;
           width: 100%;
         }
         .card-tempo {
           border-radius: 14px;
-          padding: 8px 6px;
+          padding: 8px 4px;
           text-align: center;
           font-weight: 800;
-          font-size: 0.85rem;
+          font-size: 0.82rem;
         }
         .card-tempo.ontem { background: #E3F2FD; color: #1565C0; border: 2px solid #90CAF9; }
         .card-tempo.hoje { background: #FFF9C4; color: #E65100; border: 2px solid #FFD54F; }
         .card-tempo.amanha { background: #E8F5E9; color: #2E7D32; border: 2px solid #A5D6A7; }
+
+        /* Layout da Etapa 4 (Aniversário) */
+        .layout-aniversario-grid {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 8px;
+          width: 100%;
+        }
         .form-aniversario-box {
           display: flex;
           flex-wrap: wrap;
           align-items: center;
           justify-content: center;
-          gap: 10px;
+          gap: 8px;
           width: 100%;
           background: #FFFDF7;
-          border: 4px solid #EC407A;
-          border-radius: 20px;
-          padding: 12px;
+          border: 3px solid #EC407A;
+          border-radius: 18px;
+          padding: 8px 10px;
           box-sizing: border-box;
         }
         .campo-niver {
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: 4px;
+          gap: 3px;
         }
         .campo-niver label {
-          font-size: 0.82rem;
+          font-size: 0.75rem;
           font-weight: 800;
           color: #AD1457;
           text-transform: uppercase;
         }
         .campo-niver select {
           font-family: inherit;
-          font-size: 1.05rem;
+          font-size: 0.98rem;
           font-weight: 800;
           color: #263238;
           background: #FFF;
-          border: 3px solid #F48FB1;
-          border-radius: 12px;
-          padding: 6px 10px;
+          border: 2px solid #F48FB1;
+          border-radius: 10px;
+          padding: 5px 8px;
           text-align: center;
           outline: none;
         }
@@ -316,28 +330,99 @@ window.Fases[12] = {
           background: linear-gradient(180deg, #EC407A 0%, #D81B60 100%);
           color: #FFF;
           border: none;
-          border-radius: 16px;
-          padding: 10px 18px;
-          font-size: 1.05rem;
+          border-radius: 14px;
+          padding: 9px 15px;
+          font-size: 0.98rem;
           font-weight: 900;
           cursor: pointer;
-          box-shadow: 0 5px 0 #880E4F;
+          box-shadow: 0 4px 0 #880E4F;
         }
         .resultado-aniversario-banner {
           background: #FCE4EC;
-          border: 3px solid #EC407A;
+          border: 2px solid #EC407A;
           color: #880E4F;
-          border-radius: 16px;
-          padding: 8px 14px;
-          font-size: clamp(0.95rem, 3.2vw, 1.15rem);
+          border-radius: 14px;
+          padding: 6px 10px;
+          font-size: clamp(0.84rem, 2.8vw, 1.05rem);
           font-weight: 800;
           text-align: center;
+          width: 100%;
+          box-sizing: border-box;
         }
-        @media (max-height: 520px) {
-          .palco-calendario { gap: 6px; padding: 4px; }
-          .folha-calendario { padding: 6px 10px; }
-          .celula-dia-cal { min-height: 28px; max-height: 34px; font-size: 0.92rem; }
-          .cabecalho-calendario { padding: 4px 8px; margin-bottom: 4px; }
+
+        /* Ajustes específicos para TELEMÓVEL EM PÉ (Portrait estreito) */
+        @media (max-width: 480px) {
+          .palco-calendario { padding: 4px; gap: 6px; }
+          .folha-calendario { padding: 6px; border-width: 3px; border-radius: 16px; }
+          .grade-dias-calendario { gap: 2px; }
+          .celula-dia-cal {
+            border-radius: 8px;
+            border-width: 1.5px;
+            font-size: 0.84rem;
+          }
+          .celula-dia-cal.aniversario-ok { font-size: 0.78rem; }
+          .mini-tag-cal { font-size: 0.38rem; }
+        }
+
+        /* Ajustes específicos para TELEMÓVEL DEITADO (Landscape) */
+        @media (orientation: landscape) and (max-height: 540px) {
+          .palco-calendario {
+            max-width: 96vw;
+            gap: 5px;
+            padding: 2px 6px;
+          }
+          .barra-titulo-f12 {
+            padding: 4px 10px;
+            font-size: 0.86rem;
+          }
+          .layout-aniversario-grid {
+            display: grid;
+            grid-template-columns: 235px 1fr;
+            align-items: start;
+            gap: 8px;
+          }
+          .form-aniversario-box {
+            padding: 6px 8px;
+            gap: 6px;
+          }
+          .campo-niver select {
+            font-size: 0.88rem;
+            padding: 4px 6px;
+          }
+          .btn-ver-calendario {
+            padding: 7px 12px;
+            font-size: 0.88rem;
+            width: 100%;
+          }
+          #area-resultado-niver {
+            gap: 4px !important;
+          }
+          .resultado-aniversario-banner {
+            padding: 4px 8px;
+            font-size: 0.8rem;
+          }
+          .folha-calendario {
+            max-width: 100%;
+            padding: 5px 8px;
+            border-width: 3px;
+          }
+          .cabecalho-calendario {
+            padding: 3px 8px;
+            margin-bottom: 3px;
+            font-size: 0.92rem;
+          }
+          .grade-dias-calendario {
+            gap: 2px;
+          }
+          .celula-dia-cal {
+            aspect-ratio: auto;
+            height: 24px;
+            font-size: 0.8rem;
+            border-radius: 6px;
+          }
+          .mini-tag-cal {
+            display: none;
+          }
         }
       `;
       document.head.appendChild(style);
@@ -584,22 +669,24 @@ window.Fases[12] = {
           <div class="barra-titulo-f12">
             🎂 Descubra em qual dia da semana cairá o seu aniversário!
           </div>
-          <div class="form-aniversario-box">
-            <div class="campo-niver">
-              <label for="niver-dia">Dia</label>
-              <select id="niver-dia">${opcoesDias}</select>
+          <div class="layout-aniversario-grid">
+            <div class="form-aniversario-box">
+              <div class="campo-niver">
+                <label for="niver-dia">Dia</label>
+                <select id="niver-dia">${opcoesDias}</select>
+              </div>
+              <div class="campo-niver">
+                <label for="niver-mes">Mês</label>
+                <select id="niver-mes">${opcoesMeses}</select>
+              </div>
+              <div class="campo-niver">
+                <label for="niver-ano">Ano</label>
+                <select id="niver-ano">${opcoesAnos}</select>
+              </div>
+              <button type="button" class="btn-ver-calendario" id="btn-ver-niver">📅 Ver no Calendário</button>
             </div>
-            <div class="campo-niver">
-              <label for="niver-mes">Mês</label>
-              <select id="niver-mes">${opcoesMeses}</select>
-            </div>
-            <div class="campo-niver">
-              <label for="niver-ano">Ano</label>
-              <select id="niver-ano">${opcoesAnos}</select>
-            </div>
-            <button type="button" class="btn-ver-calendario" id="btn-ver-niver">📅 Ver no Calendário</button>
+            <div id="area-resultado-niver" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:6px;"></div>
           </div>
-          <div id="area-resultado-niver" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:8px;"></div>
         </div>
       `;
 
