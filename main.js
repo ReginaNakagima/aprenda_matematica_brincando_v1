@@ -19,7 +19,7 @@ const Jogo = {
   faseAtual: null,
   paginaMapa: 0, // 0 = fases 1..5 | 1 = fases 6..10 | 2 = fases 11..15
   fasesPorPagina: 5,
-  totalFasesPrevistas: 10, // Aumente para 15, 20 conforme expandir o mapa
+  totalFasesPrevistas: 15, // Aumente para 15, 20 conforme expandir o mapa
   estado: 'mapa',
   instrucaoAtual: 'Olá! Bem-vindo ao Aprenda Matemática Brincando! Toque na pedra número 1 para começar!',
 
