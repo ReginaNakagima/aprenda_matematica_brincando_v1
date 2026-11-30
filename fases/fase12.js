@@ -61,7 +61,7 @@ window.Fases[12] = {
           if (typeof aoTerminar === 'function') aoTerminar();
         };
 
-        const timerFallback = setTimeout(finalizar, Math.max(3200, texto.length * 105 + 1800));
+        const timerFallback = setTimeout(finalizar, Math.max(950, texto.length * 95 + 650));
 
         fala.onstart = () => {
           if (mascoteFase) mascoteFase.classList.add('falando');
@@ -441,8 +441,16 @@ window.Fases[12] = {
             gap: 4px;
           }
           .pill-mes, .pill-dia-sem {
-            padding: 3px 2px;
-            font-size: 0.72rem;
+            transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+          }
+            .pill-destaque-fala {
+            transform: scale(1.16);
+            background: #FFF176 !important;
+            border-color: #F57F17 !important;
+            color: #BF360C !important;
+            box-shadow: 0 4px 10px rgba(245, 127, 23, 0.45);
+            z-index: 2;
+            position: relative;
           }
           .botoes-explicacao-ordem {
             margin-top: 2px !important;
@@ -477,9 +485,24 @@ window.Fases[12] = {
             margin-bottom: 2px;
           }
           .btn-concluir-niver {
-          background: linear-gradient(180deg, #43A047 0%, #2E7D32 100%);
-          box-shadow: 0 5px 0 #1B5E20;
-          }   
+            background: linear-gradient(180deg, #43A047 0%, #2E7D32 100%);
+            box-shadow: 0 5px 0 #1B5E20;
+          }
+          @media (orientation: landscape) and (max-height: 540px) {
+            .cartao-explicacao-ordem { padding: 8px 12px !important; gap: 5px !important; }
+            .cartao-explicacao-ordem .titulo-explicacao { font-size: 1rem !important; margin: 0 !important; }
+            .cartao-explicacao-ordem .texto-explicacao { font-size: 0.85rem !important; margin: 0 !important; }
+            .grade-meses-mini { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+            .pill-mes, .pill-dia-sem { padding: 3px 2px; font-size: 0.72rem; }
+            .botoes-explicacao-ordem { margin-top: 2px !important; }
+            .btn-acao-explicacao { padding: 6px 16px !important; font-size: 1.1rem !important; }
+            .duplo-calendario-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+            .duplo-calendario-box .celula-dia-cal { height: 21px; font-size: 0.74rem; }
+            .layout-aniversario-grid .celula-dia-cal { height: 19px; font-size: 0.72rem; border-radius: 5px; }
+            .layout-aniversario-grid .cab-dia-cal { font-size: 0.65rem; padding-bottom: 1px; }
+            .layout-aniversario-grid .cabecalho-calendario { font-size: 0.84rem; padding: 2px 6px; margin-bottom: 2px; }
+            .btn-concluir-niver { padding: 5px 14px !important; font-size: 0.84rem !important; width: auto !important; }
+          }  
         }
       `;
       document.head.appendChild(style);
@@ -487,8 +510,10 @@ window.Fases[12] = {
 
     // ETAPA 1: EXPLICAÇÃO DO CALENDÁRIO E DIAS DA SEMANA
     function renderizarEtapa1() {
-      const textoFala =
-        'O calendário organiza o ano em 12 meses, de janeiro a dezembro, e cada semana tem 7 dias. Aperte o joinha para continuar!';
+      const DIAS_SEMANA_EXTENSO = [
+        'Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'
+      ];
+      let sequenciaId = 0;
 
       area.innerHTML = `
         <div class="palco-calendario">
@@ -498,11 +523,11 @@ window.Fases[12] = {
               Um ano tem <strong>12 meses</strong> e cada semana tem <strong>7 dias</strong>!
             </p>
             <div class="grade-meses-mini">
-              ${MESES.map((m, idx) => `<div class="pill-mes">${idx + 1}. ${m}</div>`).join('')}
+              ${MESES.map((m, idx) => `<div class="pill-mes" id="pill-mes-${idx}">${idx + 1}. ${m}</div>`).join('')}
             </div>
             <div class="grade-semana-mini">
               ${DIAS_SEMANA_CURTO.map((d, i) => `
-                <div class="pill-dia-sem ${i === 0 || i === 6 ? 'fim-semana' : ''}">${d}</div>
+                <div class="pill-dia-sem ${i === 0 || i === 6 ? 'fim-semana' : ''}" id="pill-dia-${i}">${d}</div>
               `).join('')}
             </div>
             <div class="botoes-explicacao-ordem">
@@ -513,13 +538,65 @@ window.Fases[12] = {
         </div>
       `;
 
-      document.getElementById('btn-f12-ouvir1').onclick = () => falar(textoFala);
+      function limparDestaques() {
+        area.querySelectorAll('.pill-destaque-fala').forEach(el => el.classList.remove('pill-destaque-fala'));
+        DIAS_SEMANA_CURTO.forEach((curto, i) => {
+          const el = document.getElementById(`pill-dia-${i}`);
+          if (el) el.textContent = curto;
+        });
+      }
+
+      function iniciarNarraçãoSincronizada() {
+        sequenciaId++;
+        const idAtual = sequenciaId;
+        limparDestaques();
+
+        const falarMes = (idx) => {
+          if (idAtual !== sequenciaId) return;
+          limparDestaques();
+          if (idx >= MESES.length) {
+            falar('E cada semana tem 7 dias:', () => falarDia(0));
+            return;
+          }
+          const elMes = document.getElementById(`pill-mes-${idx}`);
+          if (elMes) elMes.classList.add('pill-destaque-fala');
+          falar(MESES[idx], () => falarMes(idx + 1));
+        };
+
+        const falarDia = (idx) => {
+          if (idAtual !== sequenciaId) return;
+          limparDestaques();
+          if (idx >= DIAS_SEMANA_EXTENSO.length) {
+            const domEl = document.getElementById('pill-dia-0');
+            const sabEl = document.getElementById('pill-dia-6');
+            if (domEl) { domEl.textContent = 'Domingo'; domEl.classList.add('pill-destaque-fala'); }
+            if (sabEl) { sabEl.textContent = 'Sábado'; sabEl.classList.add('pill-destaque-fala'); }
+
+            falar(
+              'Sábado e domingo são o fim de semana, os dias de descanso da escola! Aperte o joinha para continuar!',
+              () => { if (idAtual === sequenciaId) limparDestaques(); }
+            );
+            return;
+          }
+          const elDia = document.getElementById(`pill-dia-${idx}`);
+          if (elDia) {
+            elDia.textContent = DIAS_SEMANA_EXTENSO[idx];
+            elDia.classList.add('pill-destaque-fala');
+          }
+          falar(DIAS_SEMANA_EXTENSO[idx], () => falarDia(idx + 1));
+        };
+
+        falar('O calendário organiza o ano em 12 meses:', () => falarMes(0));
+      }
+
+      document.getElementById('btn-f12-ouvir1').onclick = iniciarNarraçãoSincronizada;
       document.getElementById('btn-f12-avancar1').onclick = () => {
+        sequenciaId++;
         tocarSom('acerto');
         renderizarEtapa2();
       };
 
-      falar(textoFala);
+      iniciarNarraçãoSincronizada();
     }
 
     // ETAPA 2: EXPLICAÇÃO DE ONTEM, HOJE E AMANHÃ
