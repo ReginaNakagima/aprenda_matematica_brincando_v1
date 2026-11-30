@@ -25,10 +25,16 @@ window.Fases[12] = {
 
     let desafioAtual = 'ontem';
 
-    function falar(texto, aoTerminar = null) {
-      if (window.Jogo) {
+    function atualizarInstrucaoGlobal(texto) {
+      if (typeof Jogo !== 'undefined') {
+        Jogo.instrucaoAtual = texto;
+      } else if (window.Jogo) {
         window.Jogo.instrucaoAtual = texto;
       }
+    }
+
+    function falar(texto, aoTerminar = null) {
+      atualizarInstrucaoGlobal(texto);
 
       if (!('speechSynthesis' in window)) {
         if (typeof aoTerminar === 'function') setTimeout(aoTerminar, 1200);
@@ -55,7 +61,7 @@ window.Fases[12] = {
           if (typeof aoTerminar === 'function') aoTerminar();
         };
 
-        const timerFallback = setTimeout(finalizar, Math.max(3000, texto.length * 95 + 1500));
+        const timerFallback = setTimeout(finalizar, Math.max(3200, texto.length * 105 + 1800));
 
         fala.onstart = () => {
           if (mascoteFase) mascoteFase.classList.add('falando');
@@ -371,7 +377,7 @@ window.Fases[12] = {
         renderizarEtapa2();
       };
 
-      falar(textoFala, null, 220);
+      falar(textoFala);
     }
 
     // ETAPA 2: EXPLICAÇÃO DE ONTEM, HOJE E AMANHÃ
@@ -409,7 +415,7 @@ window.Fases[12] = {
 
     // ETAPA 3: CALENDÁRIO DO MÊS ATUAL (ONTEM E AMANHÃ)
     function renderizarEtapa3() {
-      if (window.Jogo) Jogo.estado = 'jogando';
+      if (typeof Jogo !== 'undefined') Jogo.estado = 'jogando';
 
       const hojeReal = new Date();
       const ano = hojeReal.getFullYear();
@@ -533,11 +539,11 @@ window.Fases[12] = {
               const irParaAniversario = () => {
                 if (jaAvancou) return;
                 jaAvancou = true;
-                renderizarEtapa4();
+                setTimeout(() => renderizarEtapa4(), 350);
               };
 
-              falar(`Excelente! Amanhã será dia ${descAmanha}. Agora vamos ver seu aniversário!`, irParaAniversario);
-              setTimeout(irParaAniversario, 4800);
+              // Fala somente o elogio do acerto; a instrução do aniversário será falada completa dentro da Etapa 4
+              falar(`Excelente! Amanhã será dia ${descAmanha}!`, irParaAniversario);
             } else {
               tocarSom('erro');
               cel.classList.add('erro-dia');
@@ -571,7 +577,7 @@ window.Fases[12] = {
       }
 
       const falaInicial =
-        'Escolha o dia, o mês do seu aniversário e o ano para ver no calendário!';
+        'Vamos descobrir em qual dia da semana cairá o seu aniversário. Insira o dia, o mês e o ano!';
 
       area.innerHTML = `
         <div class="palco-calendario">
@@ -654,7 +660,9 @@ window.Fases[12] = {
 
         document.getElementById('btn-concluir-f12').addEventListener('click', () => {
           tocarSom('acerto');
-          if (window.Jogo && typeof window.Jogo.concluirFase === 'function') {
+          if (typeof Jogo !== 'undefined' && typeof Jogo.concluirFase === 'function') {
+            Jogo.concluirFase();
+          } else if (window.Jogo && typeof window.Jogo.concluirFase === 'function') {
             window.Jogo.concluirFase();
           }
         });
