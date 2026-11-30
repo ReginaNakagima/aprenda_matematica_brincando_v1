@@ -19,14 +19,9 @@ window.Fases[12] = (function () {
   let desafioAtual = 'ontem'; // 'ontem' -> 'amanha' -> 'concluido'
 
   function falar(texto, aoTerminar = null) {
-    if (window.Jogo) {
-      if (typeof window.Jogo.definirInstrucao === 'function') {
-        window.Jogo.definirInstrucao(texto, false);
-      }
-      if (typeof window.Jogo.falar === 'function') {
-        window.Jogo.falar(texto, aoTerminar);
-        return;
-      }
+    if (window.Jogo && typeof window.Jogo.definirInstrucao === 'function') {
+      window.Jogo.definirInstrucao(texto, true, aoTerminar);
+      return;
     }
     if (typeof aoTerminar === 'function') {
       setTimeout(aoTerminar, 1200);
@@ -336,13 +331,13 @@ window.Fases[12] = (function () {
       </div>
     `;
 
-    document.getElementById('btn-f12-ouvir1').onclick = () => falar(fala);
+    document.getElementById('btn-f12-ouvir1').onclick = () => falarReacao(fala);
     document.getElementById('btn-f12-avancar1').onclick = () => {
       tocarSom('acerto');
       renderizarEtapa2(area);
     };
 
-    falar(fala);
+    falarInstrucaoTela(fala);
   }
 
   // -----------------------------------------------------------------------
@@ -375,14 +370,14 @@ window.Fases[12] = (function () {
       </div>
     `;
 
-    document.getElementById('btn-f12-ouvir2').onclick = () => falar(fala);
+    document.getElementById('btn-f12-ouvir2').onclick = () => falarReacao(fala);
     document.getElementById('btn-f12-avancar2').onclick = () => {
       tocarSom('acerto');
       desafioAtual = 'ontem';
       renderizarEtapa3(area);
     };
 
-    falar(fala);
+    falarInstrucaoTela(fala);
   }
 
   // -----------------------------------------------------------------------
@@ -406,7 +401,6 @@ window.Fases[12] = (function () {
 
     let celulasHTML = '';
 
-    // Preenche início da primeira semana (mostrando o dia anterior se hoje for dia 1)
     for (let i = primeiroDiaSemana - 1; i >= 0; i--) {
       const diaAnt = totalDiasMesAnterior - i;
       const ehOntemOutroMes = ontemReal.getMonth() !== mes && diaAnt === ontemReal.getDate();
@@ -422,7 +416,6 @@ window.Fases[12] = (function () {
       }
     }
 
-    // Dias do mês atual
     for (let d = 1; d <= totalDiasMes; d++) {
       const ehHoje = d === diaHoje;
       celulasHTML += `
@@ -433,8 +426,7 @@ window.Fases[12] = (function () {
       `;
     }
 
-    // Preenche fim da última semana (mostrando dia 1 do próximo mês se hoje for o último dia do mês)
-    const faltamFimSemana = (6 - ultimoDiaSemana);
+    const faltamFimSemana = 6 - ultimoDiaSemana;
     for (let prox = 1; prox <= faltamFimSemana; prox++) {
       const ehAmanhaOutroMes = amanhaReal.getMonth() !== mes && prox === amanhaReal.getDate();
       if (ehAmanhaOutroMes) {
@@ -493,13 +485,13 @@ window.Fases[12] = (function () {
               : `Muito bem! Ontem foi dia ${ontemReal.getDate()}. Agora toque no calendário: que dia será AMANHÃ?`;
 
             perguntaEl.innerHTML = `🔵 Ontem foi <strong>${ontemReal.getDate()}</strong>! Agora toque no dia que será <strong>AMANHÃ</strong>!`;
-            falar(textoAmanha);
+            falarReacao(textoAmanha);
           } else {
             tocarSom('erro');
             cel.classList.remove('erro-dia');
             void cel.offsetWidth;
             cel.classList.add('erro-dia');
-            falar(`Ops! Hoje é dia ${diaHoje}. Ontem é o dia que vem logo antes do ${diaHoje}. Tente novamente!`);
+            falarReacao(`Ops! Hoje é dia ${diaHoje}. Ontem é o dia que vem logo antes do ${diaHoje}. Tente novamente!`);
           }
         } else if (desafioAtual === 'amanha') {
           if (diaClicado === amanhaReal.getDate() && mesClicado === amanhaReal.getMonth()) {
@@ -522,9 +514,8 @@ window.Fases[12] = (function () {
               renderizarEtapa4(area);
             };
 
-            falar(`Excelente! Amanhã será dia ${descAmanha}. Agora vamos descobrir o dia do seu aniversário!`, irParaAniversario);
-            // Garante transição mesmo se a síntese de voz do navegador não disparar onend
-            setTimeout(irParaAniversario, 5500);
+            falarReacao(`Excelente! Amanhã será dia ${descAmanha}. Agora vamos descobrir o dia do seu aniversário!`, irParaAniversario);
+            setTimeout(irParaAniversario, 5000);
           } else {
             tocarSom('erro');
             cel.classList.remove('erro-dia');
@@ -533,13 +524,13 @@ window.Fases[12] = (function () {
             const dicaAmanha = amanhaReal.getMonth() !== mes
               ? `Hoje é dia ${diaHoje}, o último dia de ${MESES[mes]}. Amanhã começa o próximo mês no dia 1!`
               : `Quase! Hoje é dia ${diaHoje}. Amanhã é o dia que vem logo depois do ${diaHoje}.`;
-            falar(dicaAmanha);
+            falarReacao(dicaAmanha);
           }
         }
       });
     });
 
-    falar(textoInicial);
+    falarInstrucaoTela(textoInicial);
   }
 
   // -----------------------------------------------------------------------
@@ -597,7 +588,7 @@ window.Fases[12] = (function () {
       const totalDiasMes = new Date(anoEscolhido, mesEscolhido + 1, 0).getDate();
       if (diaEscolhido > totalDiasMes) {
         tocarSom('erro');
-        falar(`${MESES[mesEscolhido]} de ${anoEscolhido} tem apenas ${totalDiasMes} dias. Escolha outro dia!`);
+        falarReacao(`${MESES[mesEscolhido]} de ${anoEscolhido} tem apenas ${totalDiasMes} dias. Escolha outro dia!`);
         return;
       }
 
@@ -644,7 +635,7 @@ window.Fases[12] = (function () {
         </button>
       `;
 
-      falar(fraseResultado);
+      falarReacao(fraseResultado);
 
       document.getElementById('btn-concluir-f12').addEventListener('click', () => {
         tocarSom('acerto');
@@ -654,7 +645,7 @@ window.Fases[12] = (function () {
       });
     });
 
-    falar(falaInicial);
+    falarInstrucaoTela(falaInicial);
   }
 
   // -----------------------------------------------------------------------

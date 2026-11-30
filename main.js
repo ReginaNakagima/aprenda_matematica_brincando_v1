@@ -263,9 +263,6 @@ function voltarParaMapa() {
 }
 
 function abrirFase(numeroFase) {
-  // Pré-aquece o sintetizador de voz no toque do usuário antes de abrir qualquer fase
-  Jogo.aquecerVoz();
-
   if (numeroFase > Jogo.faseMaximaDesbloqueada) {
     Jogo.falar(`A pedra número ${numeroFase} ainda está trancada! Complete a fase anterior primeiro.`);
     return;
