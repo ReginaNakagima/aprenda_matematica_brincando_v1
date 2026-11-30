@@ -1,6 +1,6 @@
 // =========================================================
 // FASE 11: GRANDEZAS E MEDIDAS (PESO: kg/g E CAPACIDADE: L/ml)
-// v2: Melancia realista em fatia + Camadas de líquidos sem misturar cores
+// v3: Objetos encostados no prato da balança + Cilindro sem resposta pronta + Fala "litro"
 // =========================================================
 
 window.Fases[11] = {
@@ -103,7 +103,7 @@ window.Fases[11] = {
     }
 
     // ---------------------------------------------------------
-    // UTILITÁRIOS SVG: BALANÇA E OBJETOS DE PESO
+    // UTILITÁRIOS SVG: BALANÇA E OBJETOS DE PESO (BASE RENTE AO PRATO)
     // ---------------------------------------------------------
     function svgBalancaDigital(visorTexto = '0 g', larguraCss = 185, pratoAfundado = false) {
       const dy = pratoAfundado ? 6 : 0;
@@ -123,18 +123,13 @@ window.Fases[11] = {
 
     function svgObjetoPeso(id, alturaPx) {
       if (id === 'melancia') {
-        // Fatia suculenta de melancia (casca verde, camada branca, polpa vermelha e sementes)
+        // ViewBox ajustado até a base da casca (y=58) para apoiar direto no prato
         return `
-          <svg viewBox="0 0 120 82" style="height:${alturaPx}px; width:auto; display:block;">
-            <!-- Casca verde externa -->
+          <svg viewBox="6 22 108 36" style="height:${alturaPx}px; width:auto; display:block;">
             <path d="M 8 24 C 14 66, 106 66, 112 24 Z" fill="#2E7D32" stroke="#1B5E20" stroke-width="2.5" stroke-linejoin="round"/>
-            <!-- Camada interna clara -->
             <path d="M 14 24 C 20 58, 100 58, 106 24 Z" fill="#DCEDC8"/>
-            <!-- Polpa vermelha -->
             <path d="M 18 24 C 24 52, 96 52, 102 24 Z" fill="#E53935"/>
-            <!-- Brilho suave na polpa -->
             <path d="M 28 28 Q 60 32 92 28" fill="none" stroke="#FF8A80" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
-            <!-- Sementes -->
             <ellipse cx="40" cy="34" rx="2.2" ry="3.5" transform="rotate(-15 40 34)" fill="#212121"/>
             <ellipse cx="53" cy="39" rx="2.2" ry="3.5" fill="#212121"/>
             <ellipse cx="67" cy="39" rx="2.2" ry="3.5" fill="#212121"/>
@@ -144,8 +139,9 @@ window.Fases[11] = {
         `;
       }
       if (id === 'livro') {
+        // ViewBox ajustado até a base do livro (y=91)
         return `
-          <svg viewBox="0 0 90 100" style="height:${alturaPx}px; width:auto; display:block;">
+          <svg viewBox="12 8 68 83" style="height:${alturaPx}px; width:auto; display:block;">
             <rect x="14" y="10" width="64" height="80" rx="6" fill="#1E88E5" stroke="#0D47A1" stroke-width="3"/>
             <rect x="14" y="10" width="12" height="80" rx="3" fill="#1565C0"/>
             <rect x="32" y="24" width="36" height="18" rx="4" fill="#FFF9C4"/>
@@ -155,9 +151,9 @@ window.Fases[11] = {
           </svg>
         `;
       }
-      // Maçã (200 g)
+      // Maçã (200 g) — ViewBox ajustado até a base da maçã (y=76)
       return `
-        <svg viewBox="0 0 80 85" style="height:${alturaPx}px; width:auto; display:block;">
+        <svg viewBox="10 4 60 72" style="height:${alturaPx}px; width:auto; display:block;">
           <path d="M 40 22 C 20 14, 10 34, 14 54 C 18 72, 32 78, 40 74 C 48 78, 62 72, 66 54 C 70 34, 60 14, 40 22 Z" fill="#E53935" stroke="#B71C1C" stroke-width="2.5"/>
           <path d="M 40 22 Q 42 10 48 6" fill="none" stroke="#5D4037" stroke-width="3.5" stroke-linecap="round"/>
           <ellipse cx="51" cy="12" rx="9" ry="5" transform="rotate(-20 51 12)" fill="#43A047"/>
@@ -169,9 +165,7 @@ window.Fases[11] = {
     // ---------------------------------------------------------
     // UTILITÁRIOS SVG: CILINDRO MEDIDOR COM CAMADAS DE CORES SEPARADAS
     // ---------------------------------------------------------
-    // camadas: array de objetos { ml: number, cor: string } empilhados de baixo para cima
     function svgCilindroMedidor(camadas = [], alturaCss = 225) {
-      // Área interna do cilindro: de y=34 (1000 ml) até y=254 (0 ml) => altura total = 220px
       let yCursor = 254;
       let blocosLiquido = '';
 
@@ -269,13 +263,13 @@ window.Fases[11] = {
             <div style="display:flex; flex-direction:row; align-items:stretch; justify-content:center; gap:${ehLandscape ? '8px' : '14px'}; width:100%; flex-wrap:${ehLandscape ? 'nowrap' : 'wrap'};">
               <div style="background:#E8F5E9; border:2px solid #81C784; border-radius:14px; padding:${ehLandscape ? '4px 8px' : '10px 14px'}; flex:1; min-width:${ehLandscape ? '0' : '165px'}; max-width:270px; display:flex; flex-direction:column; align-items:center; justify-content:space-between;">
                 <div style="font-weight:800; color:#2E7D32; font-size:${ehLandscape ? '0.74rem' : '0.9rem'};">Mais Pesado (kg)</div>
-                ${svgObjetoPeso('melancia', ehLandscape ? 46 : Math.round(68 * esc))}
+                ${svgObjetoPeso('melancia', ehLandscape ? 38 : Math.round(54 * esc))}
                 <div style="font-size:${ehLandscape ? '0.7rem' : '0.82rem'}; color:#1B5E20; font-weight:800;">Melancia: 2 kg</div>
               </div>
 
               <div style="background:#FFF3E0; border:2px solid #FFB74D; border-radius:14px; padding:${ehLandscape ? '4px 8px' : '10px 14px'}; flex:1; min-width:${ehLandscape ? '0' : '165px'}; max-width:270px; display:flex; flex-direction:column; align-items:center; justify-content:space-between;">
                 <div style="font-weight:800; color:#E65100; font-size:${ehLandscape ? '0.74rem' : '0.9rem'};">Mais Leve (g)</div>
-                ${svgObjetoPeso('maca', ehLandscape ? 46 : Math.round(68 * esc))}
+                ${svgObjetoPeso('maca', ehLandscape ? 44 : Math.round(64 * esc))}
                 <div style="font-size:${ehLandscape ? '0.7rem' : '0.82rem'}; color:#BF360C; font-weight:800;">Maçã: 200 g</div>
               </div>
             </div>
@@ -295,7 +289,7 @@ window.Fases[11] = {
     }
 
     // ---------------------------------------------------------
-    // 2. JOGO 1: BALANÇA DIGITAL (PESAR E COMPARAR)
+    // 2. JOGO 1: BALANÇA DIGITAL (OBJETOS APOIADOS NO PRATO)
     // ---------------------------------------------------------
     function iniciarJogoBalanca(silencioso = false) {
       telaAtual = 'balanca';
@@ -309,6 +303,8 @@ window.Fases[11] = {
       const compacto = modo !== 'desktop';
 
       const balancaW = ehLandscape ? 145 : (ehPortrait ? 165 : Math.round(215 * esc));
+      // Deslocamento exato para encostar a base do objeto no prato afundado da balança (y=18 de 130)
+      const encaixePratoPx = Math.round((18 / 200) * balancaW);
 
       const itensPeso = [
         {
@@ -316,21 +312,21 @@ window.Fases[11] = {
           nome: 'Melancia',
           visor: '2 kg',
           falaPeso: 'A melancia pesa dois quilogramas!',
-          alturaPx: ehLandscape ? 54 : (ehPortrait ? 62 : Math.round(86 * esc))
+          alturaPx: ehLandscape ? 42 : (ehPortrait ? 48 : Math.round(66 * esc))
         },
         {
           id: 'livro',
           nome: 'Livro',
           visor: '500 g',
           falaPeso: 'O livro pesa quinhentos gramas!',
-          alturaPx: ehLandscape ? 54 : (ehPortrait ? 62 : Math.round(86 * esc))
+          alturaPx: ehLandscape ? 52 : (ehPortrait ? 60 : Math.round(82 * esc))
         },
         {
           id: 'maca',
           nome: 'Maçã',
           visor: '200 g',
           falaPeso: 'A maçã pesa duzentos gramas!',
-          alturaPx: ehLandscape ? 46 : (ehPortrait ? 52 : Math.round(74 * esc))
+          alturaPx: ehLandscape ? 44 : (ehPortrait ? 50 : Math.round(70 * esc))
         }
       ];
 
@@ -378,10 +374,10 @@ window.Fases[11] = {
 
           <div style="display:flex; flex-direction:${ehPortrait ? 'column' : 'row'}; align-items:center; justify-content:space-around; gap:${ehPortrait ? '8px' : (ehLandscape ? '14px' : '44px')}; width:100%; min-height:${compacto ? 'auto' : '415px'}; background:rgba(255,255,255,0.93); border:3px solid #26A69A; border-radius:${compacto ? '16px' : '26px'}; padding:${ehLandscape ? '5px 12px' : (ehPortrait ? '8px 8px' : '22px 28px')}; box-shadow:0 6px 0 rgba(0,121,107,0.18); box-sizing:border-box;">
             <div id="zona-balanca" style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${ehLandscape ? '6px 14px' : (ehPortrait ? '8px 18px' : '16px 28px')}; background:#E0F2F1; border:2.5px dashed #26A69A; border-radius:18px; min-width:${ehLandscape ? '175px' : (ehPortrait ? '220px' : '290px')}; min-height:${ehLandscape ? '138px' : (ehPortrait ? '175px' : '270px')}; box-sizing:border-box; transition:all 0.2s ease;">
-              <div id="prato-balanca-item" style="min-height:${ehLandscape ? '48px' : (ehPortrait ? '64px' : '96px')}; display:flex; align-items:flex-end; justify-content:center; margin-bottom:-4px;">
+              <div id="prato-balanca-item" style="min-height:${ehLandscape ? '48px' : (ehPortrait ? '64px' : '96px')}; display:flex; align-items:flex-end; justify-content:center; position:relative; z-index:5;">
                 <span style="font-size:${ehLandscape ? '0.72rem' : (compacto ? '0.8rem' : '0.96rem')}; font-weight:800; color:#00695C; text-align:center; padding-bottom:10px;">Solte aqui para pesar</span>
               </div>
-              <div id="svg-balanca-box">
+              <div id="svg-balanca-box" style="position:relative; z-index:2;">
                 ${svgBalancaDigital('0 g', balancaW, false)}
               </div>
             </div>
@@ -400,13 +396,16 @@ window.Fases[11] = {
 
       function limparBalanca(msg = 'Solte aqui para pesar') {
         zonaBalanca.style.borderStyle = 'dashed';
+        pratoItem.style.marginBottom = '0px';
         pratoItem.innerHTML = `<span style="font-size:${ehLandscape ? '0.72rem' : (compacto ? '0.8rem' : '0.96rem')}; font-weight:800; color:#00695C; text-align:center; padding-bottom:10px;">${msg}</span>`;
         balancaBox.innerHTML = svgBalancaDigital('0 g', balancaW, false);
       }
 
       function mostrarItemNaBalanca(item) {
         zonaBalanca.style.borderStyle = 'solid';
-        pratoItem.innerHTML = svgObjetoPeso(item.id, Math.round(item.alturaPx * 0.92));
+        // Encosta a base do objeto diretamente no topo do prato metálico afundado
+        pratoItem.style.marginBottom = `-${encaixePratoPx}px`;
+        pratoItem.innerHTML = svgObjetoPeso(item.id, Math.round(item.alturaPx * 0.95));
         balancaBox.innerHTML = svgBalancaDigital(item.visor, balancaW, true);
       }
 
@@ -599,7 +598,7 @@ window.Fases[11] = {
     }
 
     // ---------------------------------------------------------
-    // 4. JOGO 2: CILINDRO MEDIDOR COM CAMADAS DE CORES SEPARADAS
+    // 4. JOGO 2: CILINDRO MEDIDOR (CRIANÇA LÊ A MEDIDA NO CILINDRO)
     // ---------------------------------------------------------
     function iniciarJogoCilindro(silencioso = false) {
       telaAtual = 'cilindro';
@@ -631,52 +630,49 @@ window.Fases[11] = {
           titulo: '🧪 Despeje o líquido AZUL (500 ml) e o ROSA (300 ml) no medidor!',
           fala: 'Despeje o líquido azul de quinhentos mililitros e o líquido rosa de trezentos mililitros no cilindro medidor!',
           requeridos: ['azul', 'rosa'],
-          totalMl: 800,
           pergunta: '❓ Juntando o Azul (500 ml) e o Rosa (300 ml), quanto deu?',
-          falaPergunta: 'Olhe a marca no cilindro! Juntando quinhentos com trezentos mililitros, quanto deu?',
+          falaPergunta: 'Olhe a marca onde o líquido parou no cilindro! Juntando quinhentos com trezentos mililitros, quanto deu?',
           opcoes: ['600 ml', '800 ml', '1.000 ml'],
-          correta: '800 ml'
+          correta: '800 ml',
+          falaAcerto: 'Isso mesmo! Deu oitocentos mililitros!'
         },
         {
           titulo: '🧪 Agora despeje o ROSA (300 ml) e o AMARELO (200 ml) no medidor!',
           fala: 'Muito bem! Agora despeje o líquido rosa de trezentos mililitros e o amarelo de duzentos mililitros!',
           requeridos: ['rosa', 'amarelo'],
-          totalMl: 500,
           pergunta: '❓ Juntando o Rosa (300 ml) e o Amarelo (200 ml), quanto deu?',
-          falaPergunta: 'Olhe no cilindro! Juntando trezentos com duzentos mililitros, quanto deu?',
+          falaPergunta: 'Olhe o número no cilindro! Juntando trezentos com duzentos mililitros, quanto deu?',
           opcoes: ['400 ml', '500 ml', '700 ml'],
-          correta: '500 ml'
+          correta: '500 ml',
+          falaAcerto: 'Isso mesmo! Deu quinhentos mililitros!'
         },
         {
           titulo: '🧪 Desafio Final: Junte os TRÊS líquidos (Azul, Rosa e Amarelo)!',
           fala: 'Desafio final! Despeje os três líquidos no cilindro: o azul, o rosa e o amarelo!',
           requeridos: ['azul', 'rosa', 'amarelo'],
-          totalMl: 1000,
           pergunta: '❓ Juntando os três líquidos, qual é o total no medidor?',
-          falaPergunta: 'O cilindro encheu até o topo! Juntando os três líquidos, qual é o total?',
-          opcoes: ['800 ml', '900 ml', '1.000 ml (1 L)'],
-          correta: '1.000 ml (1 L)'
+          falaPergunta: 'O cilindro encheu até o topo! Olhe o número lá em cima e responda: qual é o total?',
+          opcoes: ['800 ml', '900 ml', '1.000 ml (1 litro)'],
+          correta: '1.000 ml (1 litro)',
+          falaAcerto: 'Isso mesmo! Deu mil mililitros, que é igual a um litro!'
         }
       ];
 
       let bloqueado = false;
       const desafio = desafios[estadoCilindro.desafioIdx];
 
-      // Calcula cada camada separada sem alterar a cor original
       function calcularCamadasCilindro() {
-        let mlSoma = 0;
         const camadas = [];
         estadoCilindro.despejadosNoAtual.forEach(id => {
           const f = frascos.find(item => item.id === id);
           if (f) {
-            mlSoma += f.ml;
             camadas.push({ ml: f.ml, cor: f.cor });
           }
         });
-        return { mlSoma, camadas };
+        return camadas;
       }
 
-      const { mlSoma: mlInicial, camadas: camadasIniciais } = calcularCamadasCilindro();
+      const camadasIniciais = calcularCamadasCilindro();
 
       const frascosHTML = frascos
         .map(f => {
@@ -703,13 +699,13 @@ window.Fases[11] = {
           </div>
 
           <div style="display:flex; flex-direction:${ehPortrait ? 'column' : 'row'}; align-items:center; justify-content:space-around; gap:${ehPortrait ? '8px' : (ehLandscape ? '12px' : '40px')}; width:100%; min-height:${compacto ? 'auto' : '415px'}; background:rgba(255,255,255,0.93); border:3px solid #1E88E5; border-radius:${compacto ? '16px' : '26px'}; padding:${ehLandscape ? '5px 12px' : (ehPortrait ? '8px 8px' : '22px 28px')}; box-shadow:0 6px 0 rgba(21,101,192,0.18); box-sizing:border-box;">
+            <!-- Zona do Cilindro Medidor (sem resultado pronto para a criança olhar na régua) -->
             <div id="zona-cilindro" style="display:flex; flex-direction:row; align-items:center; justify-content:center; gap:${compacto ? '10px' : '16px'}; padding:${ehLandscape ? '4px 12px' : (ehPortrait ? '6px 14px' : '14px 24px')}; background:#E3F2FD; border:2.5px dashed #1E88E5; border-radius:18px; flex-shrink:0; transition:all 0.2s ease;">
               <div id="cilindro-svg-box">
                 ${svgCilindroMedidor(camadasIniciais, cilindroAltura)}
               </div>
-              <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:${ehLandscape ? '78px' : '96px'}; text-align:center;">
-                <span style="font-size:${ehLandscape ? '0.72rem' : '0.86rem'}; font-weight:800; color:#1565C0; line-height:1.15;">Arraste os<br>frascos aqui</span>
-                <span id="badge-ml-atual" style="margin-top:6px; background:#1565C0; color:#FFF; font-weight:900; font-size:${ehLandscape ? '0.78rem' : '0.96rem'}; padding:3px 10px; border-radius:12px;">${mlInicial} ml</span>
+              <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:${ehLandscape ? '76px' : '94px'}; text-align:center;">
+                <span style="font-size:${ehLandscape ? '0.74rem' : '0.88rem'}; font-weight:800; color:#1565C0; line-height:1.2;">Arraste os<br>frascos aqui</span>
               </div>
             </div>
 
@@ -725,7 +721,6 @@ window.Fases[11] = {
 
       const zonaCilindro = document.getElementById('zona-cilindro');
       const cilindroBox = document.getElementById('cilindro-svg-box');
-      const badgeMl = document.getElementById('badge-ml-atual');
       const tituloCilindro = document.getElementById('titulo-jogo-cilindro');
       const opcoesBox = document.getElementById('opcoes-cilindro');
 
@@ -752,7 +747,7 @@ window.Fases[11] = {
               bloqueado = true;
               btn.style.background = '#43A047';
               btn.style.boxShadow = '0 4px 0 #1B5E20';
-              Jogo.falar(`Isso mesmo! Deu ${desafio.correta}!`, () => {
+              Jogo.falar(desafio.falaAcerto, () => {
                 bloqueado = false;
                 estadoCilindro.desafioIdx++;
                 estadoCilindro.despejadosNoAtual = [];
@@ -855,9 +850,8 @@ window.Fases[11] = {
               card.style.opacity = '0.45';
               card.style.cursor = 'default';
 
-              const { mlSoma, camadas } = calcularCamadasCilindro();
+              const camadas = calcularCamadasCilindro();
               cilindroBox.innerHTML = svgCilindroMedidor(camadas, cilindroAltura);
-              badgeMl.textContent = `${mlSoma} ml`;
 
               const faltam = desafio.requeridos.filter(reqId => !estadoCilindro.despejadosNoAtual.includes(reqId));
 
