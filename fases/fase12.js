@@ -461,6 +461,25 @@ window.Fases[12] = {
             height: 21px;
             font-size: 0.74rem;
           }
+
+          .layout-aniversario-grid .celula-dia-cal {
+            height: 19px;
+            font-size: 0.72rem;
+            border-radius: 5px;
+          }
+          .layout-aniversario-grid .cab-dia-cal {
+            font-size: 0.65rem;
+            padding-bottom: 1px;
+          }
+          .layout-aniversario-grid .cabecalho-calendario {
+            font-size: 0.84rem;
+            padding: 2px 6px;
+            margin-bottom: 2px;
+          }
+          .btn-concluir-niver {
+          background: linear-gradient(180deg, #43A047 0%, #2E7D32 100%);
+          box-shadow: 0 5px 0 #1B5E20;
+          }   
         }
       `;
       document.head.appendChild(style);
@@ -714,7 +733,7 @@ window.Fases[12] = {
       }
 
       const falaInicial =
-        'Vamos descobrir em qual dia da semana cairá o seu aniversário. Insira o dia, o mês e o ano!';
+        'Vamos descobrir em qual dia da semana cairá o seu aniversário. Insira o dia, mês e de qual ano quer verificar?';
 
       area.innerHTML = `
         <div class="palco-calendario">
@@ -790,7 +809,7 @@ window.Fases[12] = {
               ${celulasHTML}
             </div>
           </div>
-          <button type="button" class="btn-ver-calendario" id="btn-concluir-f12" style="background: linear-gradient(180deg, #43A047 0%, #2E7D32 100%); box-shadow: 0 5px 0 #1B5E20;">
+          <button type="button" class="btn-ver-calendario btn-concluir-niver" id="btn-concluir-f12">
             🏆 Concluir Fase 12
           </button>
         `;
