@@ -26,12 +26,9 @@ window.Fases[12] = {
     let desafioAtual = 'ontem';
 
     function falar(texto, aoTerminar = null) {
-      if (window.Jogo) {
-        window.Jogo.instrucaoAtual = texto;
-        if (typeof window.Jogo.falar === 'function') {
-          window.Jogo.falar(texto, aoTerminar);
-          return;
-        }
+      if (window.Jogo && typeof window.Jogo.definirInstrucao === 'function') {
+        window.Jogo.definirInstrucao(texto, true, aoTerminar);
+        return;
       }
       if (typeof aoTerminar === 'function') {
         setTimeout(aoTerminar, 1200);
@@ -308,9 +305,7 @@ window.Fases[12] = {
     // ETAPA 1: EXPLICAÇÃO DO CALENDÁRIO E DIAS DA SEMANA
     function renderizarEtapa1() {
       const textoFala =
-        'O calendário organiza o ano em 12 meses, de janeiro a dezembro. ' +
-        'Cada semana tem 7 dias: domingo, segunda, terça, quarta, quinta, sexta e sábado. ' +
-        'Se entendeu, aperte o joinha; se quiser ouvir de novo, aperte a interrogação!';
+        'O calendário organiza o ano em 12 meses, de janeiro a dezembro, e cada semana tem 7 dias. Aperte o joinha para continuar!';
 
       area.innerHTML = `
         <div class="palco-calendario">
@@ -347,8 +342,7 @@ window.Fases[12] = {
     // ETAPA 2: EXPLICAÇÃO DE ONTEM, HOJE E AMANHÃ
     function renderizarEtapa2() {
       const textoFala =
-        'Hoje é o dia em que estamos agora. Ontem foi o dia que já passou, logo antes de hoje. ' +
-        'Amanhã será o próximo dia, logo depois de hoje. Aperte o joinha para praticar no calendário!';
+        'Hoje é o dia atual. Ontem foi o dia que passou, e amanhã será o próximo dia. Aperte o joinha para jogar!';
 
       area.innerHTML = `
         <div class="palco-calendario">
@@ -438,8 +432,7 @@ window.Fases[12] = {
       }
 
       const textoInicial =
-        `Estamos em ${MESES[mes]} de ${ano}. Hoje é dia ${diaHoje}, destacado em amarelo. ` +
-        `Toque no calendário: que dia foi ONTEM?`;
+        `Hoje é dia ${diaHoje} de ${MESES[mes]}. Toque no calendário: que dia foi ONTEM?`;
 
       area.innerHTML = `
         <div class="palco-calendario">
@@ -476,8 +469,8 @@ window.Fases[12] = {
               desafioAtual = 'amanha';
 
               const textoAmanha = amanhaReal.getMonth() !== mes
-                ? `Muito bem! Ontem foi dia ${ontemReal.getDate()}. Hoje é o último dia de ${MESES[mes]}! Qual dia começa o próximo mês, AMANHÃ?`
-                : `Muito bem! Ontem foi dia ${ontemReal.getDate()}. Agora toque no calendário: que dia será AMANHÃ?`;
+                ? `Muito bem! Ontem foi ${ontemReal.getDate()}. Hoje é o último dia de ${MESES[mes]}! Qual dia será AMANHÃ?`
+                : `Muito bem! Ontem foi dia ${ontemReal.getDate()}. Agora toque no dia que será AMANHÃ!`;
 
               perguntaEl.innerHTML = `🔵 Ontem foi <strong>${ontemReal.getDate()}</strong>! Agora toque no dia que será <strong>AMANHÃ</strong>!`;
               falar(textoAmanha);
@@ -485,7 +478,7 @@ window.Fases[12] = {
               tocarSom('erro');
               cel.classList.add('erro-dia');
               setTimeout(() => cel.classList.remove('erro-dia'), 380);
-              falar(`Ops! Hoje é dia ${diaHoje}. Ontem é o dia que vem logo antes do ${diaHoje}. Tente novamente!`);
+              falar(`Hoje é dia ${diaHoje}. Ontem é o dia que vem logo antes do ${diaHoje}!`);
             }
           } else if (desafioAtual === 'amanha') {
             if (diaClicado === amanhaReal.getDate() && mesClicado === amanhaReal.getMonth()) {
@@ -508,15 +501,15 @@ window.Fases[12] = {
                 renderizarEtapa4();
               };
 
-              falar(`Excelente! Amanhã será dia ${descAmanha}. Agora vamos descobrir o dia do seu aniversário!`, irParaAniversario);
-              setTimeout(irParaAniversario, 5000);
+              falar(`Excelente! Amanhã será dia ${descAmanha}. Agora vamos ver seu aniversário!`, irParaAniversario);
+              setTimeout(irParaAniversario, 4800);
             } else {
               tocarSom('erro');
               cel.classList.add('erro-dia');
               setTimeout(() => cel.classList.remove('erro-dia'), 380);
               const dicaAmanha = amanhaReal.getMonth() !== mes
-                ? `Hoje é dia ${diaHoje}, o último dia de ${MESES[mes]}. Amanhã começa o próximo mês no dia 1!`
-                : `Quase! Hoje é dia ${diaHoje}. Amanhã é o dia que vem logo depois do ${diaHoje}.`;
+                ? `Hoje é o último dia de ${MESES[mes]}. Amanhã começa o próximo mês no dia 1!`
+                : `Hoje é dia ${diaHoje}. Amanhã é o dia que vem logo depois do ${diaHoje}!`;
               falar(dicaAmanha);
             }
           }
@@ -543,7 +536,7 @@ window.Fases[12] = {
       }
 
       const falaInicial =
-        'Agora é a sua vez! Escolha o dia e o mês do seu aniversário, e o ano que você quer ver no calendário!';
+        'Escolha o dia, o mês do seu aniversário e o ano para ver no calendário!';
 
       area.innerHTML = `
         <div class="palco-calendario">
@@ -577,7 +570,7 @@ window.Fases[12] = {
         const totalDiasMes = new Date(anoEscolhido, mesEscolhido + 1, 0).getDate();
         if (diaEscolhido > totalDiasMes) {
           tocarSom('erro');
-          falar(`${MESES[mesEscolhido]} de ${anoEscolhido} tem apenas ${totalDiasMes} dias. Escolha outro dia!`);
+          falar(`${MESES[mesEscolhido]} tem apenas ${totalDiasMes} dias. Escolha outro dia!`);
           return;
         }
 
