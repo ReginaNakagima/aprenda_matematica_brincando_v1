@@ -423,6 +423,44 @@ window.Fases[12] = {
           .mini-tag-cal {
             display: none;
           }
+
+          .cartao-explicacao-ordem {
+            padding: 8px 12px !important;
+            gap: 5px !important;
+          }
+          .cartao-explicacao-ordem .titulo-explicacao {
+            font-size: 1rem !important;
+            margin: 0 !important;
+          }
+          .cartao-explicacao-ordem .texto-explicacao {
+            font-size: 0.85rem !important;
+            margin: 0 !important;
+          }
+          .grade-meses-mini {
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 4px;
+          }
+          .pill-mes, .pill-dia-sem {
+            padding: 3px 2px;
+            font-size: 0.72rem;
+          }
+          .botoes-explicacao-ordem {
+            margin-top: 2px !important;
+          }
+          .btn-acao-explicacao {
+            padding: 6px 16px !important;
+            font-size: 1.1rem !important;
+          }
+          .duplo-calendario-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            width: 100%;
+          }
+          .duplo-calendario-box .celula-dia-cal {
+            height: 21px;
+            font-size: 0.74rem;
+          }
         }
       `;
       document.head.appendChild(style);
@@ -498,7 +536,43 @@ window.Fases[12] = {
       falar(textoFala);
     }
 
-    // ETAPA 3: CALENDÁRIO DO MÊS ATUAL (ONTEM E AMANHÃ)
+// ETAPA 3: CALENDÁRIO DO MÊS ATUAL (E PRÓXIMO/ANTERIOR QUANDO VIRAR O MÊS)
+    function montarFolhaMes(anoAlvo, mesAlvo, hojeReal) {
+      const totalDias = new Date(anoAlvo, mesAlvo + 1, 0).getDate();
+      const primeiroDiaSem = new Date(anoAlvo, mesAlvo, 1).getDay();
+      let celulas = '';
+
+      for (let i = 0; i < primeiroDiaSem; i++) {
+        celulas += `<div class="celula-dia-cal vazia"></div>`;
+      }
+
+      for (let d = 1; d <= totalDias; d++) {
+        const ehHoje =
+          anoAlvo === hojeReal.getFullYear() &&
+          mesAlvo === hojeReal.getMonth() &&
+          d === hojeReal.getDate();
+
+        celulas += `
+          <div class="celula-dia-cal clicavel ${ehHoje ? 'hoje' : ''}" data-dia="${d}" data-mes="${mesAlvo}" data-ano="${anoAlvo}">
+            <span>${d}</span>
+            ${ehHoje ? '<span class="mini-tag-cal">HOJE</span>' : ''}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="folha-calendario">
+          <div class="cabecalho-calendario">${MESES[mesAlvo]} • ${anoAlvo}</div>
+          <div class="grade-dias-calendario">
+            ${DIAS_SEMANA_CURTO.map((ds, idx) => `
+              <div class="cab-dia-cal ${idx === 0 ? 'dom' : ''}">${ds}</div>
+            `).join('')}
+            ${celulas}
+          </div>
+        </div>
+      `;
+    }
+
     function renderizarEtapa3() {
       if (typeof Jogo !== 'undefined') Jogo.estado = 'jogando';
 
@@ -510,70 +584,38 @@ window.Fases[12] = {
       const ontemReal = new Date(ano, mes, diaHoje - 1);
       const amanhaReal = new Date(ano, mes, diaHoje + 1);
 
-      const totalDiasMes = new Date(ano, mes + 1, 0).getDate();
-      const primeiroDiaSemana = new Date(ano, mes, 1).getDay();
-      const ultimoDiaSemana = new Date(ano, mes, totalDiasMes).getDay();
-      const totalDiasMesAnterior = new Date(ano, mes, 0).getDate();
+      const mudaMesOntem = ontemReal.getMonth() !== mes;
+      const mudaMesAmanha = amanhaReal.getMonth() !== mes;
+      const temDoisMeses = mudaMesOntem || mudaMesAmanha;
 
-      let celulasHTML = '';
-
-      for (let i = primeiroDiaSemana - 1; i >= 0; i--) {
-        const diaAnt = totalDiasMesAnterior - i;
-        const ehOntemOutroMes = ontemReal.getMonth() !== mes && diaAnt === ontemReal.getDate();
-        if (ehOntemOutroMes) {
-          celulasHTML += `
-            <div class="celula-dia-cal outro-mes clicavel" data-dia="${diaAnt}" data-mes="${ontemReal.getMonth()}">
-              <span>${diaAnt}</span>
-              <span class="mini-tag-cal">${MESES[ontemReal.getMonth()].slice(0, 3)}</span>
-            </div>
-          `;
-        } else {
-          celulasHTML += `<div class="celula-dia-cal vazia"></div>`;
-        }
-      }
-
-      for (let d = 1; d <= totalDiasMes; d++) {
-        const ehHoje = d === diaHoje;
-        celulasHTML += `
-          <div class="celula-dia-cal clicavel ${ehHoje ? 'hoje' : ''}" data-dia="${d}" data-mes="${mes}">
-            <span>${d}</span>
-            ${ehHoje ? '<span class="mini-tag-cal">HOJE</span>' : ''}
+      let calendariosHTML = '';
+      if (mudaMesOntem) {
+        calendariosHTML = `
+          <div class="duplo-calendario-box">
+            ${montarFolhaMes(ontemReal.getFullYear(), ontemReal.getMonth(), hojeReal)}
+            ${montarFolhaMes(ano, mes, hojeReal)}
           </div>
         `;
-      }
-
-      const faltamFimSemana = 6 - ultimoDiaSemana;
-      for (let prox = 1; prox <= faltamFimSemana; prox++) {
-        const ehAmanhaOutroMes = amanhaReal.getMonth() !== mes && prox === amanhaReal.getDate();
-        if (ehAmanhaOutroMes) {
-          celulasHTML += `
-            <div class="celula-dia-cal outro-mes clicavel" data-dia="${prox}" data-mes="${amanhaReal.getMonth()}">
-              <span>${prox}</span>
-              <span class="mini-tag-cal">${MESES[amanhaReal.getMonth()].slice(0, 3)}</span>
-            </div>
-          `;
-        } else {
-          celulasHTML += `<div class="celula-dia-cal vazia"></div>`;
-        }
+      } else if (mudaMesAmanha) {
+        calendariosHTML = `
+          <div class="duplo-calendario-box">
+            ${montarFolhaMes(ano, mes, hojeReal)}
+            ${montarFolhaMes(amanhaReal.getFullYear(), amanhaReal.getMonth(), hojeReal)}
+          </div>
+        `;
+      } else {
+        calendariosHTML = montarFolhaMes(ano, mes, hojeReal);
       }
 
       const textoInicial =
         `Hoje é dia ${diaHoje} de ${MESES[mes]}. Toque no calendário: que dia foi ONTEM?`;
 
       area.innerHTML = `
-        <div class="palco-calendario">
+        <div class="palco-calendario" style="${temDoisMeses ? 'max-width: 96vw;' : ''}">
           <div class="barra-titulo-f12" id="pergunta-f12-cal">
             🟡 Hoje é dia <strong>${diaHoje} de ${MESES[mes]}</strong>. Toque no dia que foi <strong>ONTEM</strong>!
           </div>
-          <div class="folha-calendario">
-            <div class="cabecalho-calendario">${MESES[mes]} • ${ano}</div>
-            <div class="grade-dias-calendario">
-              ${DIAS_SEMANA_CURTO.map((ds, idx) => `
-                <div class="cab-dia-cal ${idx === 0 ? 'dom' : ''}">${ds}</div>
-              `).join('')}
-              ${celulasHTML}
-            </div>
-          </div>
+          ${calendariosHTML}
         </div>
       `;
 
@@ -586,35 +628,46 @@ window.Fases[12] = {
           if (avancoAgendado) return;
           const diaClicado = Number(cel.dataset.dia);
           const mesClicado = Number(cel.dataset.mes);
+          const anoClicado = Number(cel.dataset.ano);
 
           if (desafioAtual === 'ontem') {
-            if (diaClicado === ontemReal.getDate() && mesClicado === ontemReal.getMonth()) {
+            if (
+              diaClicado === ontemReal.getDate() &&
+              mesClicado === ontemReal.getMonth() &&
+              anoClicado === ontemReal.getFullYear()
+            ) {
               tocarSom('acerto');
               cel.classList.add('ontem-ok');
               cel.innerHTML = `<span>${diaClicado}</span><span class="mini-tag-cal">ONTEM</span>`;
               desafioAtual = 'amanha';
 
-              const textoAmanha = amanhaReal.getMonth() !== mes
-                ? `Muito bem! Ontem foi ${ontemReal.getDate()}. Hoje é o último dia de ${MESES[mes]}! Qual dia será AMANHÃ?`
+              const textoAmanha = mudaMesAmanha
+                ? `Muito bem! Ontem foi ${ontemReal.getDate()}. Hoje é o último dia de ${MESES[mes]}! Toque no calendário de ${MESES[amanhaReal.getMonth()]}: qual dia será AMANHÃ?`
                 : `Muito bem! Ontem foi dia ${ontemReal.getDate()}. Agora toque no dia que será AMANHÃ!`;
 
-              perguntaEl.innerHTML = `🔵 Ontem foi <strong>${ontemReal.getDate()}</strong>! Agora toque no dia que será <strong>AMANHÃ</strong>!`;
+              perguntaEl.innerHTML = mudaMesAmanha
+                ? `🔵 Ontem foi <strong>${ontemReal.getDate()}</strong>! Agora toque no calendário de <strong>${MESES[amanhaReal.getMonth()]}</strong> no dia que será <strong>AMANHÃ</strong>!`
+                : `🔵 Ontem foi <strong>${ontemReal.getDate()}</strong>! Agora toque no dia que será <strong>AMANHÃ</strong>!`;
               falar(textoAmanha);
             } else {
               tocarSom('erro');
               cel.classList.add('erro-dia');
               setTimeout(() => cel.classList.remove('erro-dia'), 380);
-              falar(`Hoje é dia ${diaHoje}. Ontem é o dia que vem logo antes do ${diaHoje}!`);
+              falar(`Hoje é dia ${diaHoje} de ${MESES[mes]}. Ontem é o dia que vem logo antes do ${diaHoje}!`);
             }
           } else if (desafioAtual === 'amanha') {
-            if (diaClicado === amanhaReal.getDate() && mesClicado === amanhaReal.getMonth()) {
+            if (
+              diaClicado === amanhaReal.getDate() &&
+              mesClicado === amanhaReal.getMonth() &&
+              anoClicado === amanhaReal.getFullYear()
+            ) {
               tocarSom('acerto');
               avancoAgendado = true;
               cel.classList.add('amanha-ok');
               cel.innerHTML = `<span>${diaClicado}</span><span class="mini-tag-cal">AMANHÃ</span>`;
               desafioAtual = 'concluido';
 
-              const descAmanha = amanhaReal.getMonth() !== mes
+              const descAmanha = mudaMesAmanha
                 ? `${amanhaReal.getDate()} de ${MESES[amanhaReal.getMonth()]}`
                 : `${amanhaReal.getDate()}`;
 
@@ -627,14 +680,13 @@ window.Fases[12] = {
                 setTimeout(() => renderizarEtapa4(), 350);
               };
 
-              // Fala somente o elogio do acerto; a instrução do aniversário será falada completa dentro da Etapa 4
               falar(`Excelente! Amanhã será dia ${descAmanha}!`, irParaAniversario);
             } else {
               tocarSom('erro');
               cel.classList.add('erro-dia');
               setTimeout(() => cel.classList.remove('erro-dia'), 380);
-              const dicaAmanha = amanhaReal.getMonth() !== mes
-                ? `Hoje é o último dia de ${MESES[mes]}. Amanhã começa o próximo mês no dia 1!`
+              const dicaAmanha = mudaMesAmanha
+                ? `Hoje é o último dia de ${MESES[mes]}. Olhe para o calendário de ${MESES[amanhaReal.getMonth()]}: amanhã começa no dia 1!`
                 : `Hoje é dia ${diaHoje}. Amanhã é o dia que vem logo depois do ${diaHoje}!`;
               falar(dicaAmanha);
             }
