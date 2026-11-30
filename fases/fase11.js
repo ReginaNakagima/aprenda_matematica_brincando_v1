@@ -1,6 +1,6 @@
 // =========================================================
 // FASE 11: GRANDEZAS E MEDIDAS (PESO: kg/g E CAPACIDADE: L/ml)
-// v3: Objetos encostados no prato da balança + Cilindro sem resposta pronta + Fala "litro"
+// v4: Melancia ajustada dentro do cartão no modo vertical (portrait)
 // =========================================================
 
 window.Fases[11] = {
@@ -17,7 +17,7 @@ window.Fases[11] = {
 
     const estadoCilindro = {
       desafioIdx: 0,
-      despejadosNoAtual: [], // Array ordenado para empilhar cada camada na ordem despejada
+      despejadosNoAtual: [],
       aguardandoResposta: false
     };
 
@@ -103,18 +103,15 @@ window.Fases[11] = {
     }
 
     // ---------------------------------------------------------
-    // UTILITÁRIOS SVG: BALANÇA E OBJETOS DE PESO (BASE RENTE AO PRATO)
+    // UTILITÁRIOS SVG: BALANÇA E OBJETOS DE PESO
     // ---------------------------------------------------------
     function svgBalancaDigital(visorTexto = '0 g', larguraCss = 185, pratoAfundado = false) {
       const dy = pratoAfundado ? 6 : 0;
       return `
         <svg viewBox="0 0 200 130" style="width:${larguraCss}px; height:auto; display:block; overflow:visible;">
-          <!-- Prato superior -->
           <rect x="24" y="${12 + dy}" width="152" height="12" rx="6" fill="#B0BEC5" stroke="#546E7A" stroke-width="2.5"/>
           <rect x="86" y="${24 + dy}" width="28" height="${22 - dy}" fill="#78909C"/>
-          <!-- Corpo da balança -->
           <path d="M 32 46 L 168 46 L 184 118 C 185 123 181 126 176 126 L 24 126 C 19 126 15 123 16 118 Z" fill="#26A69A" stroke="#00695C" stroke-width="3"/>
-          <!-- Visor digital -->
           <rect x="48" y="62" width="104" height="42" rx="8" fill="#1B262C" stroke="#80CBC4" stroke-width="2.5"/>
           <text x="100" y="90" text-anchor="middle" fill="#69F0AE" font-size="21" font-weight="900" font-family="monospace, sans-serif">${visorTexto}</text>
         </svg>
@@ -123,9 +120,8 @@ window.Fases[11] = {
 
     function svgObjetoPeso(id, alturaPx) {
       if (id === 'melancia') {
-        // ViewBox ajustado até a base da casca (y=58) para apoiar direto no prato
         return `
-          <svg viewBox="6 22 108 36" style="height:${alturaPx}px; width:auto; display:block;">
+          <svg viewBox="6 22 108 36" style="height:${alturaPx}px; max-width:100%; width:auto; display:block;">
             <path d="M 8 24 C 14 66, 106 66, 112 24 Z" fill="#2E7D32" stroke="#1B5E20" stroke-width="2.5" stroke-linejoin="round"/>
             <path d="M 14 24 C 20 58, 100 58, 106 24 Z" fill="#DCEDC8"/>
             <path d="M 18 24 C 24 52, 96 52, 102 24 Z" fill="#E53935"/>
@@ -139,9 +135,8 @@ window.Fases[11] = {
         `;
       }
       if (id === 'livro') {
-        // ViewBox ajustado até a base do livro (y=91)
         return `
-          <svg viewBox="12 8 68 83" style="height:${alturaPx}px; width:auto; display:block;">
+          <svg viewBox="12 8 68 83" style="height:${alturaPx}px; max-width:100%; width:auto; display:block;">
             <rect x="14" y="10" width="64" height="80" rx="6" fill="#1E88E5" stroke="#0D47A1" stroke-width="3"/>
             <rect x="14" y="10" width="12" height="80" rx="3" fill="#1565C0"/>
             <rect x="32" y="24" width="36" height="18" rx="4" fill="#FFF9C4"/>
@@ -151,9 +146,8 @@ window.Fases[11] = {
           </svg>
         `;
       }
-      // Maçã (200 g) — ViewBox ajustado até a base da maçã (y=76)
       return `
-        <svg viewBox="10 4 60 72" style="height:${alturaPx}px; width:auto; display:block;">
+        <svg viewBox="10 4 60 72" style="height:${alturaPx}px; max-width:100%; width:auto; display:block;">
           <path d="M 40 22 C 20 14, 10 34, 14 54 C 18 72, 32 78, 40 74 C 48 78, 62 72, 66 54 C 70 34, 60 14, 40 22 Z" fill="#E53935" stroke="#B71C1C" stroke-width="2.5"/>
           <path d="M 40 22 Q 42 10 48 6" fill="none" stroke="#5D4037" stroke-width="3.5" stroke-linecap="round"/>
           <ellipse cx="51" cy="12" rx="9" ry="5" transform="rotate(-20 51 12)" fill="#43A047"/>
@@ -208,16 +202,12 @@ window.Fases[11] = {
               <rect x="31.5" y="26" width="77" height="228" rx="8"/>
             </clipPath>
           </defs>
-          <!-- Fundo do cilindro de vidro -->
           <rect x="30" y="24" width="80" height="232" rx="10" fill="rgba(227,242,253,0.55)" stroke="#1E88E5" stroke-width="3"/>
-          <!-- Faixas de líquidos coloridos separadas -->
           <g clip-path="url(#clip-interior-cilindro)">
             ${blocosLiquido}
           </g>
-          <!-- Borda superior e base -->
           <ellipse cx="70" cy="24" rx="42" ry="6" fill="#BBDEFB" stroke="#1E88E5" stroke-width="2.5"/>
           <rect x="18" y="254" width="104" height="12" rx="6" fill="#90CAF9" stroke="#1565C0" stroke-width="2.5"/>
-          <!-- Escala em ml -->
           <text x="70" y="14" text-anchor="middle" fill="#0D47A1" font-size="10" font-weight="900" font-family="sans-serif">ml</text>
           ${marcas}
         </svg>
@@ -263,7 +253,7 @@ window.Fases[11] = {
             <div style="display:flex; flex-direction:row; align-items:stretch; justify-content:center; gap:${ehLandscape ? '8px' : '14px'}; width:100%; flex-wrap:${ehLandscape ? 'nowrap' : 'wrap'};">
               <div style="background:#E8F5E9; border:2px solid #81C784; border-radius:14px; padding:${ehLandscape ? '4px 8px' : '10px 14px'}; flex:1; min-width:${ehLandscape ? '0' : '165px'}; max-width:270px; display:flex; flex-direction:column; align-items:center; justify-content:space-between;">
                 <div style="font-weight:800; color:#2E7D32; font-size:${ehLandscape ? '0.74rem' : '0.9rem'};">Mais Pesado (kg)</div>
-                ${svgObjetoPeso('melancia', ehLandscape ? 38 : Math.round(54 * esc))}
+                ${svgObjetoPeso('melancia', ehLandscape ? 36 : Math.round(50 * esc))}
                 <div style="font-size:${ehLandscape ? '0.7rem' : '0.82rem'}; color:#1B5E20; font-weight:800;">Melancia: 2 kg</div>
               </div>
 
@@ -289,7 +279,7 @@ window.Fases[11] = {
     }
 
     // ---------------------------------------------------------
-    // 2. JOGO 1: BALANÇA DIGITAL (OBJETOS APOIADOS NO PRATO)
+    // 2. JOGO 1: BALANÇA DIGITAL (OBJETOS DENTRO DOS CARTÕES E NO PRATO)
     // ---------------------------------------------------------
     function iniciarJogoBalanca(silencioso = false) {
       telaAtual = 'balanca';
@@ -303,7 +293,6 @@ window.Fases[11] = {
       const compacto = modo !== 'desktop';
 
       const balancaW = ehLandscape ? 145 : (ehPortrait ? 165 : Math.round(215 * esc));
-      // Deslocamento exato para encostar a base do objeto no prato afundado da balança (y=18 de 130)
       const encaixePratoPx = Math.round((18 / 200) * balancaW);
 
       const itensPeso = [
@@ -312,21 +301,22 @@ window.Fases[11] = {
           nome: 'Melancia',
           visor: '2 kg',
           falaPeso: 'A melancia pesa dois quilogramas!',
-          alturaPx: ehLandscape ? 42 : (ehPortrait ? 48 : Math.round(66 * esc))
+          // Altura proporcional para a largura da fatia (3:1) caber dentro do cartão no vertical
+          alturaPx: ehLandscape ? 38 : (ehPortrait ? 28 : Math.round(58 * esc))
         },
         {
           id: 'livro',
           nome: 'Livro',
           visor: '500 g',
           falaPeso: 'O livro pesa quinhentos gramas!',
-          alturaPx: ehLandscape ? 52 : (ehPortrait ? 60 : Math.round(82 * esc))
+          alturaPx: ehLandscape ? 52 : (ehPortrait ? 56 : Math.round(82 * esc))
         },
         {
           id: 'maca',
           nome: 'Maçã',
           visor: '200 g',
           falaPeso: 'A maçã pesa duzentos gramas!',
-          alturaPx: ehLandscape ? 44 : (ehPortrait ? 50 : Math.round(70 * esc))
+          alturaPx: ehLandscape ? 44 : (ehPortrait ? 48 : Math.round(70 * esc))
         }
       ];
 
@@ -356,9 +346,11 @@ window.Fases[11] = {
           return `
             <div
               id="peso-card-${item.id}"
-              style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${ehLandscape ? '4px 10px' : (compacto ? '6px 10px' : '12px 22px')}; border-radius:${compacto ? '14px' : '20px'}; background:#FFFFFF; border:${compacto ? '2.5px' : '3px'} solid #26A69A; box-shadow:0 4px 0 rgba(0,121,107,0.2); cursor:${estadoBalanca.fasePerguntas ? 'pointer' : 'grab'}; user-select:none; touch-action:none; min-width:${ehPortrait ? '86px' : (ehLandscape ? '80px' : '145px')};"
+              style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${ehLandscape ? '4px 10px' : (compacto ? '6px 6px' : '12px 22px')}; border-radius:${compacto ? '14px' : '20px'}; background:#FFFFFF; border:${compacto ? '2.5px' : '3px'} solid #26A69A; box-shadow:0 4px 0 rgba(0,121,107,0.2); cursor:${estadoBalanca.fasePerguntas ? 'pointer' : 'grab'}; user-select:none; touch-action:none; flex:${ehPortrait ? '1' : '0 0 auto'}; min-width:${ehPortrait ? '0' : (ehLandscape ? '80px' : '145px')}; max-width:${ehPortrait ? '115px' : 'none'}; box-sizing:border-box; overflow:hidden;"
             >
-              ${svgObjetoPeso(item.id, item.alturaPx)}
+              <div style="display:flex; align-items:center; justify-content:center; width:100%; min-height:${ehPortrait ? '56px' : 'auto'};">
+                ${svgObjetoPeso(item.id, item.alturaPx)}
+              </div>
               <span style="font-size:${ehLandscape ? '0.76rem' : (compacto ? '0.84rem' : '1.08rem')}; font-weight:800; color:#37474F; margin-top:${ehLandscape ? '2px' : '6px'};">${item.nome}</span>
               <span id="selo-peso-${item.id}" style="visibility:${jaPesado ? 'visible' : 'hidden'}; font-size:${ehLandscape ? '0.66rem' : (compacto ? '0.72rem' : '0.92rem')}; font-weight:900; color:#FFF; background:#43A047; padding:${compacto ? '1px 7px' : '3px 14px'}; border-radius:10px; margin-top:2px;">${item.visor}</span>
             </div>
@@ -382,7 +374,7 @@ window.Fases[11] = {
               </div>
             </div>
 
-            <div style="display:flex; flex-direction:row; align-items:flex-end; justify-content:center; gap:${ehPortrait ? '10px' : (ehLandscape ? '12px' : '34px')}; width:${ehPortrait ? '100%' : 'auto'}; flex:${ehPortrait ? 'none' : '1'};">
+            <div style="display:flex; flex-direction:row; align-items:stretch; justify-content:center; gap:${ehPortrait ? '8px' : (ehLandscape ? '12px' : '34px')}; width:${ehPortrait ? '100%' : 'auto'}; flex:${ehPortrait ? 'none' : '1'};">
               ${cardsHTML}
             </div>
           </div>
@@ -403,9 +395,9 @@ window.Fases[11] = {
 
       function mostrarItemNaBalanca(item) {
         zonaBalanca.style.borderStyle = 'solid';
-        // Encosta a base do objeto diretamente no topo do prato metálico afundado
         pratoItem.style.marginBottom = `-${encaixePratoPx}px`;
-        pratoItem.innerHTML = svgObjetoPeso(item.id, Math.round(item.alturaPx * 0.95));
+        const alturaNoPrato = item.id === 'melancia' && ehPortrait ? 36 : Math.round(item.alturaPx * 0.95);
+        pratoItem.innerHTML = svgObjetoPeso(item.id, alturaNoPrato);
         balancaBox.innerHTML = svgBalancaDigital(item.visor, balancaW, true);
       }
 
@@ -699,7 +691,6 @@ window.Fases[11] = {
           </div>
 
           <div style="display:flex; flex-direction:${ehPortrait ? 'column' : 'row'}; align-items:center; justify-content:space-around; gap:${ehPortrait ? '8px' : (ehLandscape ? '12px' : '40px')}; width:100%; min-height:${compacto ? 'auto' : '415px'}; background:rgba(255,255,255,0.93); border:3px solid #1E88E5; border-radius:${compacto ? '16px' : '26px'}; padding:${ehLandscape ? '5px 12px' : (ehPortrait ? '8px 8px' : '22px 28px')}; box-shadow:0 6px 0 rgba(21,101,192,0.18); box-sizing:border-box;">
-            <!-- Zona do Cilindro Medidor (sem resultado pronto para a criança olhar na régua) -->
             <div id="zona-cilindro" style="display:flex; flex-direction:row; align-items:center; justify-content:center; gap:${compacto ? '10px' : '16px'}; padding:${ehLandscape ? '4px 12px' : (ehPortrait ? '6px 14px' : '14px 24px')}; background:#E3F2FD; border:2.5px dashed #1E88E5; border-radius:18px; flex-shrink:0; transition:all 0.2s ease;">
               <div id="cilindro-svg-box">
                 ${svgCilindroMedidor(camadasIniciais, cilindroAltura)}
@@ -844,7 +835,6 @@ window.Fases[11] = {
               bloqueado = true;
               estadoCilindro.despejadosNoAtual.push(f.id);
 
-              // Esvazia visualmente o frasco usado
               svgBox.innerHTML = svgFrascoLiquido(f.cor, f.borda, 0, frascoAltura);
               card.style.visibility = 'visible';
               card.style.opacity = '0.45';
