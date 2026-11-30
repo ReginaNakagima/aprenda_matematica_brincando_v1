@@ -19,10 +19,17 @@ window.Fases[12] = (function () {
   let desafioAtual = 'ontem'; // 'ontem' -> 'amanha' -> 'concluido'
 
   function falar(texto, aoTerminar = null) {
-    if (window.Jogo && typeof window.Jogo.definirInstrucao === 'function') {
-      window.Jogo.definirInstrucao(texto, true, aoTerminar);
-    } else if (window.Jogo && typeof window.Jogo.falar === 'function') {
-      window.Jogo.falar(texto, aoTerminar);
+    if (window.Jogo) {
+      if (typeof window.Jogo.definirInstrucao === 'function') {
+        window.Jogo.definirInstrucao(texto, false);
+      }
+      if (typeof window.Jogo.falar === 'function') {
+        window.Jogo.falar(texto, aoTerminar);
+        return;
+      }
+    }
+    if (typeof aoTerminar === 'function') {
+      setTimeout(aoTerminar, 1200);
     }
   }
 
@@ -158,6 +165,11 @@ window.Fases[12] = (function () {
         background: transparent;
         cursor: default;
       }
+      .celula-dia-cal.outro-mes {
+        background: #F5F7F8;
+        border: 2px dashed #B0BEC5;
+        color: #546E7A;
+      }
       .celula-dia-cal.clicavel:hover {
         transform: scale(1.07);
         border-color: #26A69A;
@@ -192,7 +204,7 @@ window.Fases[12] = (function () {
         animation: tremerCubo 0.35s ease;
       }
       .mini-tag-cal {
-        font-size: 0.56rem;
+        font-size: 0.54rem;
         font-weight: 900;
         line-height: 1;
         text-transform: uppercase;
@@ -296,7 +308,7 @@ window.Fases[12] = (function () {
     const fala =
       'O calendário organiza o ano em 12 meses, de janeiro a dezembro. ' +
       'Cada semana tem 7 dias: domingo, segunda, terça, quarta, quinta, sexta e sábado. ' +
-      'Toque no joinha para continuar!';
+      'Se entendeu, aperte o joinha; se quiser ouvir de novo, aperte a interrogação!';
 
     area.innerHTML = `
       <div class="palco-calendario">
@@ -317,8 +329,8 @@ window.Fases[12] = (function () {
           </div>
 
           <div class="botoes-explicacao-ordem">
-            <button class="btn-acao-explicacao btn-duvida-ordem" id="btn-f12-ouvir1" aria-label="Ouvir novamente">❓</button>
-            <button class="btn-acao-explicacao btn-joinha-ordem" id="btn-f12-avancar1" aria-label="Continuar">👍</button>
+            <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f12-ouvir1" aria-label="Ouvir novamente">❓</button>
+            <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f12-avancar1" aria-label="Continuar">👍</button>
           </div>
         </div>
       </div>
@@ -339,7 +351,7 @@ window.Fases[12] = (function () {
   function renderizarEtapa2(area) {
     const fala =
       'Hoje é o dia em que estamos agora. Ontem foi o dia que já passou, logo antes de hoje. ' +
-      'Amanhã será o próximo dia, logo depois de hoje. Vamos praticar no calendário!';
+      'Amanhã será o próximo dia, logo depois de hoje. Aperte o joinha para praticar no calendário!';
 
     area.innerHTML = `
       <div class="palco-calendario">
@@ -356,8 +368,8 @@ window.Fases[12] = (function () {
           </div>
 
           <div class="botoes-explicacao-ordem">
-            <button class="btn-acao-explicacao btn-duvida-ordem" id="btn-f12-ouvir2" aria-label="Ouvir novamente">❓</button>
-            <button class="btn-acao-explicacao btn-joinha-ordem" id="btn-f12-avancar2" aria-label="Jogar">👍</button>
+            <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f12-ouvir2" aria-label="Ouvir novamente">❓</button>
+            <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f12-avancar2" aria-label="Jogar">👍</button>
           </div>
         </div>
       </div>
@@ -374,49 +386,77 @@ window.Fases[12] = (function () {
   }
 
   // -----------------------------------------------------------------------
-  // ETAPA 3: JOGO INTERATIVO DO MÊS ATUAL (ONTEM E AMANHÃ)
+  // ETAPA 3: JOGO INTERATIVO DO MÊS ATUAL (ONTEM E AMANHÃ COM DATA REAL)
   // -----------------------------------------------------------------------
   function renderizarEtapa3(area) {
     if (window.Jogo) Jogo.estado = 'jogando';
 
-    const agora = new Date();
-    const ano = agora.getFullYear();
-    const mes = agora.getMonth();
-    const diaHoje = agora.getDate();
+    const hojeReal = new Date();
+    const ano = hojeReal.getFullYear();
+    const mes = hojeReal.getMonth();
+    const diaHoje = hojeReal.getDate();
 
-    // Garante que Ontem, Hoje e Amanhã estejam visíveis na mesma folha do mês
-    let diaRefHoje = diaHoje;
+    const ontemReal = new Date(ano, mes, diaHoje - 1);
+    const amanhaReal = new Date(ano, mes, diaHoje + 1);
+
     const totalDiasMes = new Date(ano, mes + 1, 0).getDate();
-    if (diaHoje === 1) diaRefHoje = 2;
-    if (diaHoje === totalDiasMes) diaRefHoje = totalDiasMes - 1;
-
-    const diaAlvoOntem = diaRefHoje - 1;
-    const diaAlvoAmanha = diaRefHoje + 1;
-
     const primeiroDiaSemana = new Date(ano, mes, 1).getDay();
+    const ultimoDiaSemana = new Date(ano, mes, totalDiasMes).getDay();
+    const totalDiasMesAnterior = new Date(ano, mes, 0).getDate();
 
     let celulasHTML = '';
-    for (let i = 0; i < primeiroDiaSemana; i++) {
-      celulasHTML += `<div class="celula-dia-cal vazia"></div>`;
+
+    // Preenche início da primeira semana (mostrando o dia anterior se hoje for dia 1)
+    for (let i = primeiroDiaSemana - 1; i >= 0; i--) {
+      const diaAnt = totalDiasMesAnterior - i;
+      const ehOntemOutroMes = ontemReal.getMonth() !== mes && diaAnt === ontemReal.getDate();
+      if (ehOntemOutroMes) {
+        celulasHTML += `
+          <div class="celula-dia-cal outro-mes clicavel" data-dia="${diaAnt}" data-mes="${ontemReal.getMonth()}">
+            <span>${diaAnt}</span>
+            <span class="mini-tag-cal">${MESES[ontemReal.getMonth()].slice(0, 3)}</span>
+          </div>
+        `;
+      } else {
+        celulasHTML += `<div class="celula-dia-cal vazia"></div>`;
+      }
     }
+
+    // Dias do mês atual
     for (let d = 1; d <= totalDiasMes; d++) {
-      const ehHoje = d === diaRefHoje;
+      const ehHoje = d === diaHoje;
       celulasHTML += `
-        <div class="celula-dia-cal clicavel ${ehHoje ? 'hoje' : ''}" data-dia="${d}">
+        <div class="celula-dia-cal clicavel ${ehHoje ? 'hoje' : ''}" data-dia="${d}" data-mes="${mes}">
           <span>${d}</span>
           ${ehHoje ? '<span class="mini-tag-cal">HOJE</span>' : ''}
         </div>
       `;
     }
 
+    // Preenche fim da última semana (mostrando dia 1 do próximo mês se hoje for o último dia do mês)
+    const faltamFimSemana = (6 - ultimoDiaSemana);
+    for (let prox = 1; prox <= faltamFimSemana; prox++) {
+      const ehAmanhaOutroMes = amanhaReal.getMonth() !== mes && prox === amanhaReal.getDate();
+      if (ehAmanhaOutroMes) {
+        celulasHTML += `
+          <div class="celula-dia-cal outro-mes clicavel" data-dia="${prox}" data-mes="${amanhaReal.getMonth()}">
+            <span>${prox}</span>
+            <span class="mini-tag-cal">${MESES[amanhaReal.getMonth()].slice(0, 3)}</span>
+          </div>
+        `;
+      } else {
+        celulasHTML += `<div class="celula-dia-cal vazia"></div>`;
+      }
+    }
+
     const textoInicial =
-      `Estamos em ${MESES[mes]} de ${ano}. Hoje é dia ${diaRefHoje}, destacado em amarelo. ` +
+      `Estamos em ${MESES[mes]} de ${ano}. Hoje é dia ${diaHoje}, destacado em amarelo. ` +
       `Toque no calendário: que dia foi ONTEM?`;
 
     area.innerHTML = `
       <div class="palco-calendario">
         <div class="barra-pergunta-medidas" id="pergunta-f12-cal">
-          🟡 Hoje é dia <strong>${diaRefHoje}</strong>. Toque no dia que foi <strong>ONTEM</strong>!
+          🟡 Hoje é dia <strong>${diaHoje} de ${MESES[mes]}</strong>. Toque no dia que foi <strong>ONTEM</strong>!
         </div>
 
         <div class="folha-calendario">
@@ -433,43 +473,67 @@ window.Fases[12] = (function () {
 
     const perguntaEl = document.getElementById('pergunta-f12-cal');
     const celulas = area.querySelectorAll('.celula-dia-cal.clicavel');
+    let avancoAgendado = false;
 
     celulas.forEach((cel) => {
       cel.addEventListener('click', () => {
+        if (avancoAgendado) return;
         const diaClicado = Number(cel.dataset.dia);
+        const mesClicado = Number(cel.dataset.mes);
 
         if (desafioAtual === 'ontem') {
-          if (diaClicado === diaAlvoOntem) {
+          if (diaClicado === ontemReal.getDate() && mesClicado === ontemReal.getMonth()) {
             tocarSom('acerto');
             cel.classList.add('ontem-ok');
             cel.innerHTML = `<span>${diaClicado}</span><span class="mini-tag-cal">ONTEM</span>`;
             desafioAtual = 'amanha';
-            const msgAmanha = `Muito bem! Ontem foi dia ${diaAlvoOntem}. Agora toque no calendário: que dia será AMANHÃ?`;
-            perguntaEl.innerHTML = `🔵 Ontem foi <strong>${diaAlvoOntem}</strong>! Agora toque no dia que será <strong>AMANHÃ</strong>!`;
-            falar(msgAmanha);
+
+            const textoAmanha = amanhaReal.getMonth() !== mes
+              ? `Muito bem! Ontem foi dia ${ontemReal.getDate()}. Hoje é o último dia de ${MESES[mes]}! Qual dia começa o próximo mês, AMANHÃ?`
+              : `Muito bem! Ontem foi dia ${ontemReal.getDate()}. Agora toque no calendário: que dia será AMANHÃ?`;
+
+            perguntaEl.innerHTML = `🔵 Ontem foi <strong>${ontemReal.getDate()}</strong>! Agora toque no dia que será <strong>AMANHÃ</strong>!`;
+            falar(textoAmanha);
           } else {
             tocarSom('erro');
             cel.classList.remove('erro-dia');
             void cel.offsetWidth;
             cel.classList.add('erro-dia');
-            falar(`Ops! Hoje é dia ${diaRefHoje}. Ontem é o dia que vem logo antes do ${diaRefHoje}. Tente novamente!`);
+            falar(`Ops! Hoje é dia ${diaHoje}. Ontem é o dia que vem logo antes do ${diaHoje}. Tente novamente!`);
           }
         } else if (desafioAtual === 'amanha') {
-          if (diaClicado === diaAlvoAmanha) {
+          if (diaClicado === amanhaReal.getDate() && mesClicado === amanhaReal.getMonth()) {
             tocarSom('acerto');
+            avancoAgendado = true;
             cel.classList.add('amanha-ok');
             cel.innerHTML = `<span>${diaClicado}</span><span class="mini-tag-cal">AMANHÃ</span>`;
             desafioAtual = 'concluido';
-            perguntaEl.innerHTML = `🟢 Perfeito! Ontem foi <strong>${diaAlvoOntem}</strong>, hoje é <strong>${diaRefHoje}</strong> e amanhã será <strong>${diaAlvoAmanha}</strong>!`;
-            falar(`Excelente! Amanhã será dia ${diaAlvoAmanha}. Agora vamos descobrir o dia do seu aniversário!`, () => {
-              setTimeout(() => renderizarEtapa4(area), 700);
-            });
+
+            const descAmanha = amanhaReal.getMonth() !== mes
+              ? `${amanhaReal.getDate()} de ${MESES[amanhaReal.getMonth()]}`
+              : `${amanhaReal.getDate()}`;
+
+            perguntaEl.innerHTML = `🟢 Perfeito! Ontem foi <strong>${ontemReal.getDate()}</strong>, hoje é <strong>${diaHoje}</strong> e amanhã será <strong>${descAmanha}</strong>!`;
+
+            let jaAvancou = false;
+            const irParaAniversario = () => {
+              if (jaAvancou) return;
+              jaAvancou = true;
+              renderizarEtapa4(area);
+            };
+
+            falar(`Excelente! Amanhã será dia ${descAmanha}. Agora vamos descobrir o dia do seu aniversário!`, irParaAniversario);
+            // Garante transição mesmo se a síntese de voz do navegador não disparar onend
+            setTimeout(irParaAniversario, 5500);
           } else {
             tocarSom('erro');
             cel.classList.remove('erro-dia');
             void cel.offsetWidth;
             cel.classList.add('erro-dia');
-            falar(`Quase! Hoje é dia ${diaRefHoje}. Amanhã é o dia que vem logo depois do ${diaRefHoje}.`);
+            const dicaAmanha = amanhaReal.getMonth() !== mes
+              ? `Hoje é dia ${diaHoje}, o último dia de ${MESES[mes]}. Amanhã começa o próximo mês no dia 1!`
+              : `Quase! Hoje é dia ${diaHoje}. Amanhã é o dia que vem logo depois do ${diaHoje}.`;
+            falar(dicaAmanha);
           }
         }
       });
@@ -518,7 +582,7 @@ window.Fases[12] = (function () {
             <label for="niver-ano">Ano</label>
             <select id="niver-ano">${opcoesAnos}</select>
           </div>
-          <button class="btn-ver-calendario" id="btn-ver-niver">📅 Ver no Calendário</button>
+          <button type="button" class="btn-ver-calendario" id="btn-ver-niver">📅 Ver no Calendário</button>
         </div>
 
         <div id="area-resultado-niver" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:8px;"></div>
@@ -575,7 +639,7 @@ window.Fases[12] = (function () {
             ${celulasHTML}
           </div>
         </div>
-        <button class="btn-ver-calendario" id="btn-concluir-f12" style="background: linear-gradient(180deg, #43A047 0%, #2E7D32 100%); box-shadow: 0 5px 0 #1B5E20;">
+        <button type="button" class="btn-ver-calendario" id="btn-concluir-f12" style="background: linear-gradient(180deg, #43A047 0%, #2E7D32 100%); box-shadow: 0 5px 0 #1B5E20;">
           🏆 Concluir Fase 12
         </button>
       `;
@@ -601,7 +665,6 @@ window.Fases[12] = (function () {
     const area = areaJogo || document.getElementById('area-jogo');
     if (!area) return;
 
-    // Remove a trava 'bloqueado' adicionada por abrirFase() no main.js
     area.classList.remove('bloqueado');
     renderizarEtapa1(area);
   }
