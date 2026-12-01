@@ -95,9 +95,11 @@ window.Fases[12] = {
       } catch (e) {}
     }
 
-    if (!document.getElementById('estilos-fase12')) {
+    const estiloAntigo = document.getElementById('estilo-fase-12');
+      if (estiloAntigo) estiloAntigo.remove();
+
       const style = document.createElement('style');
-      style.id = 'estilos-fase12';
+      style.id = 'estilo-fase-12';
       style.textContent = `
         .palco-calendario {
           display: flex;
@@ -105,7 +107,7 @@ window.Fases[12] = {
           align-items: center;
           justify-content: center;
           width: 100%;
-          max-width: 720px;
+          max-width: 780px;
           margin: 0 auto;
           padding: 6px;
           gap: 8px;
@@ -235,7 +237,19 @@ window.Fases[12] = {
         }
         .tag-31 { background: #FFE0B2; color: #E65100; border: 1.5px solid #FB8C00; }
         .tag-30 { background: #E1F5FE; color: #0277BD; border: 1.5px solid #29B6F6; }
-        .tag-fev { background: #FCE4EC; color: #AD1457; border: 1.5px solid #EC407A; }       
+        .tag-fev { background: #FCE4EC; color: #AD1457; border: 1.5px solid #EC407A; }
+
+        /* Calendário duplo lado a lado por padrão (Notebook e Celular deitado) */
+        .duplo-calendario-box {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 14px;
+          width: 100%;
+          align-items: start;
+        }
+        .duplo-calendario-box .folha-calendario {
+          max-width: 100%;
+        }
 
         .folha-calendario {
           width: 100%;
@@ -278,7 +292,7 @@ window.Fases[12] = {
           aspect-ratio: 1 / 1;
           min-width: 0;
           min-height: 0;
-          max-height: 46px;
+          max-height: 44px;
           border-radius: 10px;
           border: 2px solid #CFD8DC;
           background: #FFFFFF;
@@ -340,22 +354,6 @@ window.Fases[12] = {
           text-transform: uppercase;
           white-space: nowrap;
         }
-        .trio-tempo-cards {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 6px;
-          width: 100%;
-        }
-        .card-tempo {
-          border-radius: 14px;
-          padding: 8px 4px;
-          text-align: center;
-          font-weight: 800;
-          font-size: 0.82rem;
-        }
-        .card-tempo.ontem { background: #E3F2FD; color: #1565C0; border: 2px solid #90CAF9; }
-        .card-tempo.hoje { background: #FFF9C4; color: #E65100; border: 2px solid #FFD54F; }
-        .card-tempo.amanha { background: #E8F5E9; color: #2E7D32; border: 2px solid #A5D6A7; }
 
         /* Layout da Etapa 4 (Aniversário) */
         .layout-aniversario-grid {
@@ -430,9 +428,9 @@ window.Fases[12] = {
           box-sizing: border-box;
         }
 
-        /* Destaque animado das pílulas (abraça o texto sem vazar da borda) */
+        /* Destaque animado das pílulas */
         .pill-destaque-fala {
-          transform: scale(1.45);
+          transform: scale(1.42);
           z-index: 20;
           border-width: 3px !important;
           box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
@@ -472,10 +470,11 @@ window.Fases[12] = {
           transform-origin: right center;
         }
 
-        /* Ajustes específicos para TELEMÓVEL EM PÉ (Portrait estreito) */
-        @media (max-width: 480px) {
+        /* Ajustes específicos para TELEMÓVEL EM PÉ (Portrait) */
+        @media (orientation: portrait) {
           .palco-calendario { padding: 4px; gap: 6px; }
           .folha-calendario { padding: 6px; border-width: 3px; border-radius: 16px; }
+          .duplo-calendario-box { grid-template-columns: 1fr; gap: 8px; }
           .grade-dias-calendario { gap: 2px; }
           .celula-dia-cal {
             border-radius: 8px;
@@ -500,9 +499,10 @@ window.Fases[12] = {
           .svg-mao-ilustrada {
             max-width: 270px;
           }
+        }
 
-        /* Ajustes específicos para TELEMÓVEL / TABLET DEITADO (Landscape) */
-        @media (orientation: landscape) and (max-height: 750px), (orientation: landscape) and (pointer: coarse) {
+        /* Ajustes específicos para TELEMÓVEL DEITADO (Landscape em ecrã tátil ou janela baixa) */
+        @media (orientation: landscape) and (max-height: 680px), (orientation: landscape) and (pointer: coarse) {
           .palco-calendario {
             max-width: 96vw !important;
             gap: 4px !important;
@@ -589,16 +589,9 @@ window.Fases[12] = {
             padding: 5px 15px !important;
             font-size: 1.05rem !important;
           }
-          /* Etapa 3: Calendário lado a lado compacto no telemóvel deitado */
           .duplo-calendario-box {
-            display: grid !important;
-            grid-template-columns: 1fr 1fr !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
             gap: 8px !important;
-            width: 100% !important;
-          }
-          .duplo-calendario-box .celula-dia-cal {
-            height: 20px !important;
-            font-size: 0.74rem !important;
           }
           .folha-calendario {
             max-width: 380px !important;
@@ -624,15 +617,14 @@ window.Fases[12] = {
           }
           .celula-dia-cal {
             aspect-ratio: auto !important;
-            height: 21px !important;
-            font-size: 0.78rem !important;
+            height: 20px !important;
+            font-size: 0.76rem !important;
             border-radius: 5px !important;
             border-width: 1.5px !important;
           }
           .mini-tag-cal {
             display: none !important;
           }
-          /* Etapa 4: Formulário à esquerda + Calendário à direita no telemóvel deitado */
           .layout-aniversario-grid {
             display: grid !important;
             grid-template-columns: 230px 1fr !important;
@@ -689,7 +681,6 @@ window.Fases[12] = {
         }
       `;
       document.head.appendChild(style);
-    }
 
     // ETAPA 1: EXPLICAÇÃO DO CALENDÁRIO E DIAS DA SEMANA
     function renderizarEtapa1() {
