@@ -98,7 +98,7 @@ window.Fases[12] = {
     if (!document.getElementById('estilos-fase12')) {
       const style = document.createElement('style');
       style.id = 'estilos-fase12';
-      style.textContent = `
+style.textContent = `
         .palco-calendario {
           display: flex;
           flex-direction: column;
@@ -135,10 +135,21 @@ window.Fases[12] = {
           border: 2px solid #64B5F6;
           color: #1565C0;
           border-radius: 10px;
-          padding: 5px 3px;
+          padding: 5px 4px;
           font-size: clamp(0.72rem, 2.4vw, 0.9rem);
           font-weight: 800;
           text-align: center;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          line-height: 1.15;
+          transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+          position: relative;
+        }
+        .pill-mes .num-mes {
+          font-size: 0.85em;
+          opacity: 0.9;
         }
         .grade-semana-mini {
           display: grid;
@@ -151,10 +162,15 @@ window.Fases[12] = {
           border: 2px solid #FFB74D;
           color: #E65100;
           border-radius: 10px;
-          padding: 5px 1px;
+          padding: 5px 2px;
           font-size: clamp(0.68rem, 2.2vw, 0.85rem);
           font-weight: 800;
           text-align: center;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+          position: relative;
         }
         .pill-dia-sem.fim-semana {
           background: #FFEBEE;
@@ -337,6 +353,10 @@ window.Fases[12] = {
           cursor: pointer;
           box-shadow: 0 4px 0 #880E4F;
         }
+        .btn-concluir-niver {
+          background: linear-gradient(180deg, #43A047 0%, #2E7D32 100%);
+          box-shadow: 0 5px 0 #1B5E20;
+        }
         .resultado-aniversario-banner {
           background: #FCE4EC;
           border: 2px solid #EC407A;
@@ -348,6 +368,48 @@ window.Fases[12] = {
           text-align: center;
           width: 100%;
           box-sizing: border-box;
+        }
+
+        /* Destaque animado das pílulas (abraça o texto sem vazar da borda) */
+        .pill-destaque-fala {
+          transform: scale(1.45);
+          z-index: 20;
+          border-width: 3px !important;
+          box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+          width: max-content !important;
+          min-width: 100%;
+          justify-self: center;
+          white-space: nowrap;
+          padding: 6px 12px !important;
+          box-sizing: border-box;
+        }
+        .pill-mes.pill-destaque-fala {
+          background: #E3F2FD !important;
+          border-color: #1E88E5 !important;
+          color: #0D47A1 !important;
+        }
+        .pill-dia-sem.pill-destaque-fala {
+          background: #FFF3E0 !important;
+          border-color: #FB8C00 !important;
+          color: #E65100 !important;
+          font-size: 0.78rem !important;
+        }
+        .pill-dia-sem.fim-semana.pill-destaque-fala {
+          background: #FFEBEE !important;
+          border-color: #E53935 !important;
+          color: #B71C1C !important;
+        }
+
+        /* Ancoragem das pontas para dentro do cartão (4 colunas em pé / 7 dias) */
+        .grade-meses-mini .pill-mes:nth-child(4n+1).pill-destaque-fala,
+        .grade-semana-mini .pill-dia-sem:first-child.pill-destaque-fala {
+          justify-self: start;
+          transform-origin: left center;
+        }
+        .grade-meses-mini .pill-mes:nth-child(4n).pill-destaque-fala,
+        .grade-semana-mini .pill-dia-sem:last-child.pill-destaque-fala {
+          justify-self: end;
+          transform-origin: right center;
         }
 
         /* Ajustes específicos para TELEMÓVEL EM PÉ (Portrait estreito) */
@@ -362,48 +424,15 @@ window.Fases[12] = {
           }
           .celula-dia-cal.aniversario-ok { font-size: 0.78rem; }
           .mini-tag-cal { font-size: 0.38rem; }
-        }
-
-        /* Destaque animado das pílulas (funciona em pé, deitado e no computador) */
-        .pill-mes, .pill-dia-sem {
-          transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
-          position: relative;
-        }
-        .pill-destaque-fala {
-          transform: scale(1.65);
-          z-index: 20;
-          border-width: 3px !important;
-          box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
-          white-space: nowrap;
-          padding-left: 10px !important;
-          padding-right: 10px !important;
-        }
-        .pill-mes.pill-destaque-fala {
-          background: #E3F2FD !important;
-          border-color: #1E88E5 !important;
-          color: #0D47A1 !important;
-        }
-        .pill-dia-sem.pill-destaque-fala {
-          background: #FFF3E0 !important;
-          border-color: #FB8C00 !important;
-          color: #E65100 !important;
-        }
-        .pill-dia-sem.fim-semana.pill-destaque-fala {
-          background: #FFEBEE !important;
-          border-color: #E53935 !important;
-          color: #B71C1C !important;
-        }
-        .grade-meses-mini .pill-mes:nth-child(4n+1).pill-destaque-fala,
-        .grade-semana-mini .pill-dia-sem:first-child.pill-destaque-fala {
-          transform-origin: left center;
-        }
-        .grade-meses-mini .pill-mes:nth-child(4n).pill-destaque-fala,
-        .grade-semana-mini .pill-dia-sem:last-child.pill-destaque-fala {
-          transform-origin: right center;
-        }
-        .btn-concluir-niver {
-          background: linear-gradient(180deg, #43A047 0%, #2E7D32 100%);
-          box-shadow: 0 5px 0 #1B5E20;
+          .pill-dia-sem.pill-destaque-fala {
+            transform: scale(1.22);
+            padding: 5px 7px !important;
+            font-size: 0.72rem !important;
+          }
+          .pill-mes.pill-destaque-fala {
+            transform: scale(1.32);
+            padding: 5px 10px !important;
+          }
         }
 
         /* Ajustes específicos para TELEMÓVEL DEITADO (Landscape) */
@@ -433,21 +462,34 @@ window.Fases[12] = {
             grid-template-columns: repeat(6, minmax(0, 1fr));
             gap: 4px;
           }
-          .pill-mes, .pill-dia-sem {
+          .pill-mes {
+            flex-direction: row;
+            gap: 3px;
+            padding: 3px 2px;
+            font-size: 0.72rem;
+          }
+          .pill-mes .num-mes {
+            font-size: 1em;
+          }
+          .pill-dia-sem {
             padding: 3px 2px;
             font-size: 0.72rem;
           }
           .pill-destaque-fala {
-            transform: scale(1.45);
+            transform: scale(1.3);
+            padding: 4px 10px !important;
           }
           .grade-meses-mini .pill-mes:nth-child(4n+1).pill-destaque-fala,
           .grade-meses-mini .pill-mes:nth-child(4n).pill-destaque-fala {
+            justify-self: center;
             transform-origin: center center;
           }
           .grade-meses-mini .pill-mes:nth-child(6n+1).pill-destaque-fala {
+            justify-self: start;
             transform-origin: left center;
           }
           .grade-meses-mini .pill-mes:nth-child(6n).pill-destaque-fala {
+            justify-self: end;
             transform-origin: right center;
           }
           .botoes-explicacao-ordem {
@@ -554,7 +596,12 @@ window.Fases[12] = {
               Um ano tem <strong>12 meses</strong> e cada semana tem <strong>7 dias</strong>!
             </p>
             <div class="grade-meses-mini">
-              ${MESES.map((m, idx) => `<div class="pill-mes" id="pill-mes-${idx}">${idx + 1}. ${m}</div>`).join('')}
+              ${MESES.map((m, idx) => `
+                <div class="pill-mes" id="pill-mes-${idx}">
+                  <span class="num-mes">${idx + 1}.</span>
+                  <span class="nome-mes">${m}</span>
+                </div>
+              `).join('')}
             </div>
             <div class="grade-semana-mini">
               ${DIAS_SEMANA_CURTO.map((d, i) => `
