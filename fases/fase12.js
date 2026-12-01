@@ -213,10 +213,10 @@ window.Fases[12] = {
         .grupo-mes-mao {
           transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
           transform-box: fill-box;
-          transform-origin: center bottom;
+          transform-origin: center center;
         }
         .grupo-mes-mao.ativo-mao {
-          transform: scale(1.22) translateY(-4px);
+          transform: scale(1.14);
         }
         .grupo-mes-mao.ativo-mao .bolha-destaque-svg {
           opacity: 1 !important;
@@ -502,26 +502,28 @@ window.Fases[12] = {
           }
 
         /* Ajustes específicos para TELEMÓVEL DEITADO (Landscape) */
-        @media (orientation: landscape) and (max-height: 540px) {
+        @media (orientation: landscape) and (max-height: 620px) {
           .palco-calendario {
             max-width: 96vw;
-            gap: 5px;
+            gap: 4px;
             padding: 2px 6px;
           }
           .barra-titulo-f12 {
-            padding: 4px 10px;
-            font-size: 0.86rem;
+            padding: 3px 10px;
+            font-size: 0.84rem;
+            border-width: 2px;
+            border-radius: 12px;
           }
           .cartao-explicacao-ordem {
-            padding: 8px 12px !important;
-            gap: 5px !important;
+            padding: 6px 12px !important;
+            gap: 4px !important;
           }
           .cartao-explicacao-ordem .titulo-explicacao {
-            font-size: 1rem !important;
+            font-size: 0.96rem !important;
             margin: 0 !important;
           }
           .cartao-explicacao-ordem .texto-explicacao {
-            font-size: 0.85rem !important;
+            font-size: 0.82rem !important;
             margin: 0 !important;
           }
           .grade-meses-mini {
@@ -542,7 +544,7 @@ window.Fases[12] = {
             font-size: 0.72rem;
           }
           .pill-destaque-fala {
-            transform: scale(1.3);
+            transform: scale(1.26);
             padding: 4px 10px !important;
           }
           .grade-meses-mini .pill-mes:nth-child(4n+1).pill-destaque-fala,
@@ -560,29 +562,34 @@ window.Fases[12] = {
           }
           .maos-calombo-wrapper {
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 6px;
-            padding: 2px 0;
+            gap: 8px;
+            padding: 0;
           }
           .mao-svg-card {
-            padding: 2px 4px;
+            padding: 2px 4px 0;
           }
           .mao-svg-titulo {
-            font-size: 0.65rem;
-            margin-bottom: 1px;
+            font-size: 0.64rem;
+            margin-bottom: 0;
           }
           .svg-mao-ilustrada {
-            max-width: 235px;
+            max-width: 215px;
           }
           .legenda-bissexto {
-            font-size: 0.68rem;
+            font-size: 0.66rem;
+            gap: 4px;
+          }
+          .tag-duracao {
+            padding: 2px 6px;
           }
           .botoes-explicacao-ordem {
             margin-top: 2px !important;
           }
           .btn-acao-explicacao {
-            padding: 6px 16px !important;
-            font-size: 1.1rem !important;
+            padding: 5px 15px !important;
+            font-size: 1.05rem !important;
           }
+          /* Etapa 3: Calendário lado a lado compacto no celular deitado */
           .duplo-calendario-box {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -590,74 +597,93 @@ window.Fases[12] = {
             width: 100%;
           }
           .duplo-calendario-box .celula-dia-cal {
-            height: 21px;
+            height: 20px;
             font-size: 0.74rem;
           }
-          .layout-aniversario-grid {
-            display: grid;
-            grid-template-columns: 235px 1fr;
-            align-items: start;
-            gap: 8px;
-          }
-          .form-aniversario-box {
-            padding: 6px 8px;
-            gap: 6px;
-          }
-          .campo-niver select {
-            font-size: 0.88rem;
-            padding: 4px 6px;
-          }
-          .btn-ver-calendario {
-            padding: 7px 12px;
-            font-size: 0.88rem;
-            width: 100%;
-          }
-          #area-resultado-niver {
-            gap: 4px !important;
-          }
-          .resultado-aniversario-banner {
-            padding: 4px 8px;
-            font-size: 0.8rem;
-          }
           .folha-calendario {
-            max-width: 100%;
-            padding: 5px 8px;
+            max-width: 380px;
+            padding: 4px 8px;
             border-width: 3px;
+            border-radius: 14px;
+          }
+          .duplo-calendario-box .folha-calendario {
+            max-width: 100%;
           }
           .cabecalho-calendario {
-            padding: 3px 8px;
-            margin-bottom: 3px;
-            font-size: 0.92rem;
+            padding: 2px 8px;
+            margin-bottom: 2px;
+            font-size: 0.86rem;
+            border-radius: 8px;
+          }
+          .cab-dia-cal {
+            font-size: 0.65rem;
+            padding-bottom: 1px;
           }
           .grade-dias-calendario {
             gap: 2px;
           }
           .celula-dia-cal {
             aspect-ratio: auto;
-            height: 24px;
-            font-size: 0.8rem;
-            border-radius: 6px;
+            height: 21px;
+            font-size: 0.78rem;
+            border-radius: 5px;
+            border-width: 1.5px;
           }
           .mini-tag-cal {
             display: none;
           }
+          /* Etapa 4: Formulário à esquerda + Calendário à direita no celular deitado */
+          .layout-aniversario-grid {
+            display: grid;
+            grid-template-columns: 230px 1fr;
+            align-items: start;
+            gap: 8px;
+          }
+          .form-aniversario-box {
+            padding: 5px 8px;
+            gap: 5px;
+            border-radius: 14px;
+          }
+          .campo-niver label {
+            font-size: 0.65rem;
+          }
+          .campo-niver select {
+            font-size: 0.84rem;
+            padding: 3px 5px;
+          }
+          .btn-ver-calendario {
+            padding: 6px 10px;
+            font-size: 0.84rem;
+            width: 100%;
+          }
+          #area-resultado-niver {
+            gap: 3px !important;
+          }
+          .resultado-aniversario-banner {
+            padding: 3px 8px;
+            font-size: 0.76rem;
+            border-radius: 10px;
+          }
+          .layout-aniversario-grid .folha-calendario {
+            max-width: 100%;
+          }
           .layout-aniversario-grid .celula-dia-cal {
-            height: 19px;
-            font-size: 0.72rem;
-            border-radius: 5px;
+            height: 18px;
+            font-size: 0.7rem;
+            border-radius: 4px;
           }
           .layout-aniversario-grid .cab-dia-cal {
-            font-size: 0.65rem;
-            padding-bottom: 1px;
+            font-size: 0.62rem;
+            padding-bottom: 0;
           }
           .layout-aniversario-grid .cabecalho-calendario {
-            font-size: 0.84rem;
+            font-size: 0.8rem;
             padding: 2px 6px;
             margin-bottom: 2px;
           }
           .btn-concluir-niver {
-            padding: 5px 14px !important;
-            font-size: 0.84rem !important;
+            padding: 4px 12px !important;
+            font-size: 0.8rem !important;
             width: auto !important;
           }
         }
@@ -703,70 +729,126 @@ window.Fases[12] = {
     // ETAPA 1B: QUANTOS DIAS TEM CADA MÊS (DESENHO DAS DUAS MÃOS E ANO BISSEXTO)
     function renderizarEtapaCalomboMao() {
       const PONTOS_MAO_ESQ = [
-        { idx: 0, abrev: 'Jan', dias: '31', x: 52, yLabel: 24, yNum: 66, tipo: 'calombo', fala: 'Janeiro, ossinho alto: 31 dias.' },
-        { idx: 1, abrev: 'Fev', dias: '28/29', x: 92, yLabel: 32, yNum: 72, tipo: 'vale', fala: 'Fevereiro, no vão: 28 ou 29 dias.' },
-        { idx: 2, abrev: 'Mar', dias: '31', x: 132, yLabel: 20, yNum: 62, tipo: 'calombo', fala: 'Março, ossinho: 31 dias.' },
-        { idx: 3, abrev: 'Abr', dias: '30', x: 172, yLabel: 30, yNum: 70, tipo: 'vale', fala: 'Abril, vão: 30 dias.' },
-        { idx: 4, abrev: 'Mai', dias: '31', x: 212, yLabel: 18, yNum: 60, tipo: 'calombo', fala: 'Maio, ossinho: 31 dias.' },
-        { idx: 5, abrev: 'Jun', dias: '30', x: 252, yLabel: 30, yNum: 70, tipo: 'vale', fala: 'Junho, vão: 30 dias.' },
-        { idx: 6, abrev: 'Jul', dias: '31', x: 292, yLabel: 22, yNum: 64, tipo: 'calombo', fala: 'Julho, ossinho: 31 dias.' }
+        { idx: 0, abrev: 'Jan', dias: '31', x: 52, yLabel: 20, yNum: 65, tipo: 'calombo', fala: 'Janeiro, ossinho alto: 31 dias.' },
+        { idx: 1, abrev: 'Fev', dias: '28/29', x: 92, yLabel: 30, yNum: 73, tipo: 'vale', fala: 'Fevereiro, no vão: 28 ou 29 dias.' },
+        { idx: 2, abrev: 'Mar', dias: '31', x: 132, yLabel: 16, yNum: 61, tipo: 'calombo', fala: 'Março, ossinho: 31 dias.' },
+        { idx: 3, abrev: 'Abr', dias: '30', x: 172, yLabel: 28, yNum: 71, tipo: 'vale', fala: 'Abril, vão: 30 dias.' },
+        { idx: 4, abrev: 'Mai', dias: '31', x: 212, yLabel: 14, yNum: 59, tipo: 'calombo', fala: 'Maio, ossinho: 31 dias.' },
+        { idx: 5, abrev: 'Jun', dias: '30', x: 252, yLabel: 28, yNum: 71, tipo: 'vale', fala: 'Junho, vão: 30 dias.' },
+        { idx: 6, abrev: 'Jul', dias: '31', x: 292, yLabel: 18, yNum: 63, tipo: 'calombo', fala: 'Julho, ossinho: 31 dias.' }
       ];
 
       const PONTOS_MAO_DIR = [
-        { idx: 7, abrev: 'Ago', dias: '31', x: 52, yLabel: 22, yNum: 64, tipo: 'calombo', fala: 'Agosto, primeiro ossinho da outra mão: 31 dias.' },
-        { idx: 8, abrev: 'Set', dias: '30', x: 92, yLabel: 30, yNum: 70, tipo: 'vale', fala: 'Setembro, vão: 30 dias.' },
-        { idx: 9, abrev: 'Out', dias: '31', x: 132, yLabel: 18, yNum: 60, tipo: 'calombo', fala: 'Outubro, ossinho: 31 dias.' },
-        { idx: 10, abrev: 'Nov', dias: '30', x: 172, yLabel: 30, yNum: 70, tipo: 'vale', fala: 'Novembro, vão: 30 dias.' },
-        { idx: 11, abrev: 'Dez', dias: '31', x: 212, yLabel: 20, yNum: 62, tipo: 'calombo', fala: 'Dezembro, ossinho: 31 dias.' }
+        { idx: 7, abrev: 'Ago', dias: '31', x: 52, yLabel: 18, yNum: 63, tipo: 'calombo', fala: 'Agosto, primeiro ossinho da outra mão: 31 dias.' },
+        { idx: 8, abrev: 'Set', dias: '30', x: 92, yLabel: 28, yNum: 71, tipo: 'vale', fala: 'Setembro, vão: 30 dias.' },
+        { idx: 9, abrev: 'Out', dias: '31', x: 132, yLabel: 14, yNum: 59, tipo: 'calombo', fala: 'Outubro, ossinho: 31 dias.' },
+        { idx: 10, abrev: 'Nov', dias: '30', x: 172, yLabel: 28, yNum: 71, tipo: 'vale', fala: 'Novembro, vão: 30 dias.' },
+        { idx: 11, abrev: 'Dez', dias: '31', x: 212, yLabel: 16, yNum: 61, tipo: 'calombo', fala: 'Dezembro, ossinho: 31 dias.' }
       ];
 
       function desenharPunhoSVG(pontos, ehMaoEsquerda) {
-        // Mão esquerda tem o polegar dobrado à direita; mão direita é espelhada (polegar à esquerda)
+        const uid = ehMaoEsquerda ? 'esq' : 'dir';
+        const defsGradientes = `
+          <defs>
+            <linearGradient id="pele-base-${uid}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FAD0AE" />
+              <stop offset="55%" stop-color="#F6B98B" />
+              <stop offset="100%" stop-color="#E59866" />
+            </linearGradient>
+            <radialGradient id="brilho-calombo-${uid}" cx="50%" cy="35%" r="55%">
+              <stop offset="0%" stop-color="#FFE6CE" stop-opacity="0.95" />
+              <stop offset="70%" stop-color="#F6B98B" stop-opacity="0.2" />
+              <stop offset="100%" stop-color="#D98856" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="polegar-grad-${uid}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F8C298" />
+              <stop offset="100%" stop-color="#E08E5B" />
+            </linearGradient>
+          </defs>
+        `;
+
         const corpoMao = ehMaoEsquerda
           ? `
-            <!-- Punho cerrado com 4 calombos (nós dos dedos) e 3 vales -->
-            <path d="M 24 115
-                     C 20 82, 32 46, 52 46
-                     C 68 46, 76 54, 92 54
-                     C 108 54, 114 40, 132 40
-                     C 150 40, 156 52, 172 52
-                     C 188 52, 194 38, 212 38
-                     C 230 38, 236 52, 252 52
-                     C 268 52, 274 42, 292 42
-                     C 314 42, 326 74, 322 112
-                     C 320 134, 298 148, 260 148
-                     L 68 148
-                     C 36 148, 26 134, 24 115 Z"
-                  fill="#F9C59B" stroke="#5D2E17" stroke-width="3.5" stroke-linejoin="round" />
-            <!-- Divisórias dos dedos dobrados -->
-            <path d="M 92 78 L 92 126 M 172 76 L 172 128 M 252 76 L 252 126"
-                  stroke="#A8643B" stroke-width="2.5" stroke-linecap="round" opacity="0.65" />
-            <!-- Polegar dobrado na frente (direita) -->
-            <path d="M 225 130 C 225 114, 248 110, 286 112 C 308 113, 316 124, 314 136 C 312 148, 292 152, 254 150 C 232 149, 225 142, 225 130 Z"
-                  fill="#F5B687" stroke="#5D2E17" stroke-width="3" />
-            <rect x="233" y="121" width="22" height="17" rx="7" fill="#FAD7BD" stroke="#A8643B" stroke-width="1.8" />
+            <!-- Sombra suave sob o punho -->
+            <ellipse cx="174" cy="151" rx="142" ry="7" fill="rgba(93, 46, 23, 0.14)" />
+            <!-- Contorno externo do punho esquerdo (4 calombos + 3 vales + base arredondada dos 4 dedos) -->
+            <path d="M 22 108
+                     C 19 76, 31 44, 52 44
+                     C 68 44, 76 54, 92 54
+                     C 108 54, 114 38, 132 38
+                     C 150 38, 156 52, 172 52
+                     C 188 52, 194 36, 212 36
+                     C 230 36, 236 52, 252 52
+                     C 268 52, 274 40, 292 40
+                     C 314 40, 327 72, 323 110
+                     C 321 133, 302 146, 268 147
+                     C 256 151, 236 151, 224 146
+                     C 206 151, 184 151, 172 145
+                     C 158 151, 132 151, 116 144
+                     C 98 150, 72 149, 56 141
+                     C 34 139, 24 126, 22 108 Z"
+                  fill="url(#pele-base-${uid})" stroke="#5D2E17" stroke-width="3.5" stroke-linejoin="round" />
+            <!-- Volume iluminado nos 4 calombos -->
+            <ellipse cx="52" cy="64" rx="22" ry="16" fill="url(#brilho-calombo-${uid})" />
+            <ellipse cx="132" cy="60" rx="23" ry="17" fill="url(#brilho-calombo-${uid})" />
+            <ellipse cx="212" cy="58" rx="23" ry="17" fill="url(#brilho-calombo-${uid})" />
+            <ellipse cx="292" cy="62" rx="22" ry="16" fill="url(#brilho-calombo-${uid})" />
+            <!-- Vincos e sombras entre os dedos dobrados -->
+            <path d="M 92 75 C 91 98, 92 122, 95 143" stroke="#9C5630" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.7" />
+            <path d="M 172 74 C 171 98, 172 122, 172 144" stroke="#9C5630" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.7" />
+            <path d="M 252 74 C 252 94, 252 110, 252 120" stroke="#9C5630" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.7" />
+            <!-- Dobra lateral esquerda (mindinho) -->
+            <path d="M 44 92 C 42 110, 46 128, 56 140" stroke="#8C4A27" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.65" />
+            <!-- Polegar dobrado na frente (à direita) -->
+            <path d="M 218 128
+                     C 218 111, 244 107, 286 110
+                     C 309 112, 318 123, 315 136
+                     C 312 148, 290 152, 250 150
+                     C 226 149, 218 141, 218 128 Z"
+                  fill="url(#polegar-grad-${uid})" stroke="#5D2E17" stroke-width="3.2" />
+            <!-- Unha do polegar -->
+            <rect x="227" y="119" width="23" height="18" rx="8" fill="#FCE0CA" stroke="#9C5630" stroke-width="2" />
           `
           : `
-            <!-- Punho cerrado espelhado (polegar à esquerda) -->
-            <path d="M 22 112
-                     C 18 74, 30 42, 52 42
-                     C 70 42, 76 52, 92 52
-                     C 108 52, 114 38, 132 38
-                     C 150 38, 156 52, 172 52
-                     C 188 52, 194 40, 212 40
-                     C 230 40, 236 54, 252 54
-                     C 268 54, 276 46, 292 46
-                     C 312 46, 324 82, 320 115
-                     C 318 134, 308 148, 276 148
-                     L 84 148
-                     C 46 148, 24 134, 22 112 Z"
-                  fill="#F9C59B" stroke="#5D2E17" stroke-width="3.5" stroke-linejoin="round" />
-            <path d="M 92 76 L 92 126 M 172 76 L 172 128 M 252 78 L 252 126"
-                  stroke="#A8643B" stroke-width="2.5" stroke-linecap="round" opacity="0.65" />
-            <!-- Polegar dobrado na frente (esquerda) -->
-            <path d="M 119 130 C 119 114, 96 110, 58 112 C 36 113, 28 124, 30 136 C 32 148, 52 152, 90 150 C 112 149, 119 142, 119 130 Z"
-                  fill="#F5B687" stroke="#5D2E17" stroke-width="3" />
-            <rect x="89" y="121" width="22" height="17" rx="7" fill="#FAD7BD" stroke="#A8643B" stroke-width="1.8" />
+            <!-- Sombra suave sob o punho -->
+            <ellipse cx="170" cy="151" rx="142" ry="7" fill="rgba(93, 46, 23, 0.14)" />
+            <!-- Contorno externo do punho direito espelhado -->
+            <path d="M 21 110
+                     C 17 72, 30 40, 52 40
+                     C 70 40, 76 52, 92 52
+                     C 108 52, 114 36, 132 36
+                     C 150 36, 156 52, 172 52
+                     C 188 52, 194 38, 212 38
+                     C 230 38, 236 54, 252 54
+                     C 268 54, 276 44, 292 44
+                     C 313 44, 325 76, 322 108
+                     C 320 126, 310 139, 288 141
+                     C 272 149, 246 150, 228 144
+                     C 212 151, 186 151, 172 145
+                     C 160 151, 138 151, 120 146
+                     C 108 151, 88 151, 76 147
+                     C 42 146, 23 133, 21 110 Z"
+                  fill="url(#pele-base-${uid})" stroke="#5D2E17" stroke-width="3.5" stroke-linejoin="round" />
+            <!-- Volume iluminado nos 4 calombos -->
+            <ellipse cx="52" cy="62" rx="22" ry="16" fill="url(#brilho-calombo-${uid})" />
+            <ellipse cx="132" cy="58" rx="23" ry="17" fill="url(#brilho-calombo-${uid})" />
+            <ellipse cx="212" cy="60" rx="23" ry="17" fill="url(#brilho-calombo-${uid})" />
+            <ellipse cx="292" cy="64" rx="22" ry="16" fill="url(#brilho-calombo-${uid})" />
+            <!-- Vincos e sombras entre os dedos dobrados -->
+            <path d="M 92 74 C 92 94, 92 110, 92 120" stroke="#9C5630" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.7" />
+            <path d="M 172 74 C 173 98, 172 122, 172 144" stroke="#9C5630" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.7" />
+            <path d="M 252 75 C 253 98, 252 122, 249 143" stroke="#9C5630" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.7" />
+            <!-- Dobra lateral direita (mindinho) -->
+            <path d="M 300 92 C 302 110, 298 128, 288 140" stroke="#8C4A27" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.65" />
+            <!-- Polegar dobrado na frente (à esquerda) -->
+            <path d="M 126 128
+                     C 126 111, 100 107, 58 110
+                     C 35 112, 26 123, 29 136
+                     C 32 148, 54 152, 94 150
+                     C 118 149, 126 141, 126 128 Z"
+                  fill="url(#polegar-grad-${uid})" stroke="#5D2E17" stroke-width="3.2" />
+            <!-- Unha do polegar -->
+            <rect x="94" y="119" width="23" height="18" rx="8" fill="#FCE0CA" stroke="#9C5630" stroke-width="2" />
           `;
 
         const marcacoesMeses = pontos.map(p => `
@@ -776,20 +858,21 @@ window.Fases[12] = {
                     fill="#FFF176" stroke="#F57F17" stroke-width="2.5" opacity="0" />
             <!-- Nome do mês em vermelho -->
             <text x="${p.x}" y="${p.yLabel}" text-anchor="middle"
-                  fill="#C62828" font-size="15" font-weight="900" font-family="inherit">${p.abrev}</text>
+                  fill="#C62828" font-size="14.5" font-weight="900" font-family="inherit">${p.abrev}</text>
             <!-- Setinha vermelha apontando para o ossinho ou vale -->
-            <line x1="${p.x}" y1="${p.yLabel + 4}" x2="${p.x}" y2="${p.yLabel + 16}"
+            <line x1="${p.x}" y1="${p.yLabel + 4}" x2="${p.x}" y2="${p.yLabel + 15}"
                   stroke="#C62828" stroke-width="2.3" stroke-linecap="round" />
-            <polyline points="${p.x - 4},${p.yLabel + 12} ${p.x},${p.yLabel + 17} ${p.x + 4},${p.yLabel + 12}"
+            <polyline points="${p.x - 4},${p.yLabel + 11} ${p.x},${p.yLabel + 16} ${p.x + 4},${p.yLabel + 11}"
                       fill="none" stroke="#C62828" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
             <!-- Quantidade de dias em azul escuro dentro do ossinho/vale -->
             <text x="${p.x}" y="${p.yNum}" text-anchor="middle"
-                  fill="#0D47A1" font-size="${p.dias.length > 2 ? '11.5' : '14.5'}" font-weight="900" font-family="inherit">${p.dias}</text>
+                  fill="#0D47A1" font-size="${p.dias.length > 2 ? '11' : '14.5'}" font-weight="900" font-family="inherit">${p.dias}</text>
           </g>
         `).join('');
 
         return `
-          <svg class="svg-mao-ilustrada" viewBox="0 0 344 158" aria-hidden="true">
+          <svg class="svg-mao-ilustrada" viewBox="0 -14 344 174" aria-hidden="true">
+            ${defsGradientes}
             ${corpoMao}
             ${marcacoesMeses}
           </svg>
