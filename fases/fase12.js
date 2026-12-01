@@ -354,6 +354,43 @@ window.Fases[12] = {
           text-transform: uppercase;
           white-space: nowrap;
         }
+        /* Caixinhas lado a lado de Ontem, Hoje e Amanhã (Etapa 2) */
+        .trio-tempo-cards {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 8px;
+          width: 100%;
+          margin: 4px 0;
+        }
+        .card-tempo {
+          border-radius: 14px;
+          padding: 10px 6px;
+          text-align: center;
+          font-weight: 800;
+          font-size: clamp(0.78rem, 2.5vw, 0.92rem);
+          line-height: 1.25;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 3px;
+          box-sizing: border-box;
+        }
+        .card-tempo.ontem {
+          background: #E3F2FD;
+          color: #1565C0;
+          border: 2.5px solid #64B5F6;
+        }
+        .card-tempo.hoje {
+          background: #FFF9C4;
+          color: #E65100;
+          border: 2.5px solid #FFD54F;
+        }
+        .card-tempo.amanha {
+          background: #E8F5E9;
+          color: #2E7D32;
+          border: 2.5px solid #81C784;
+        }
 
         /* Layout da Etapa 4 (Aniversário) */
         .layout-aniversario-grid {
@@ -472,9 +509,29 @@ window.Fases[12] = {
 
         /* Ajustes específicos para TELEMÓVEL EM PÉ (Portrait) */
         @media (orientation: portrait) {
-          .palco-calendario { padding: 4px; gap: 6px; }
-          .folha-calendario { padding: 6px; border-width: 3px; border-radius: 16px; }
-          .duplo-calendario-box { grid-template-columns: 1fr; gap: 8px; }
+          .palco-calendario { padding: 4px; gap: 5px; }
+          .barra-titulo-f12 { padding: 5px 8px; font-size: 0.88rem; }
+          .folha-calendario { padding: 5px 6px; border-width: 3px; border-radius: 14px; }
+          .duplo-calendario-box { grid-template-columns: 1fr; gap: 6px; }
+          .duplo-calendario-box .cabecalho-calendario {
+            padding: 3px 8px;
+            margin-bottom: 3px;
+            font-size: 0.92rem;
+            border-radius: 8px;
+          }
+          .duplo-calendario-box .cab-dia-cal {
+            font-size: 0.68rem;
+            padding-bottom: 1px;
+          }
+          .duplo-calendario-box .celula-dia-cal {
+            aspect-ratio: auto;
+            height: 25px;
+            font-size: 0.8rem;
+            border-radius: 6px;
+          }
+          .duplo-calendario-box .mini-tag-cal {
+            font-size: 0.36rem;
+          }
           .grade-dias-calendario { gap: 2px; }
           .celula-dia-cal {
             border-radius: 8px;
@@ -483,6 +540,8 @@ window.Fases[12] = {
           }
           .celula-dia-cal.aniversario-ok { font-size: 0.78rem; }
           .mini-tag-cal { font-size: 0.38rem; }
+          .trio-tempo-cards { gap: 5px; }
+          .card-tempo { padding: 8px 3px; font-size: 0.74rem; border-radius: 11px; }
           .pill-dia-sem.pill-destaque-fala {
             transform: scale(1.22);
             padding: 5px 7px !important;
