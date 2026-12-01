@@ -502,7 +502,7 @@ window.Fases[12] = {
           }
 
         /* Ajustes específicos para TELEMÓVEL / TABLET DEITADO (Landscape) */
-        @media (orientation: landscape) and (max-width: 1024px) {
+        @media (orientation: landscape) and (max-height: 750px), (orientation: landscape) and (pointer: coarse) {
           .palco-calendario {
             max-width: 96vw !important;
             gap: 4px !important;
