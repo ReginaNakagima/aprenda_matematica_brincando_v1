@@ -501,18 +501,18 @@ window.Fases[12] = {
             max-width: 270px;
           }
 
-        /* Ajustes específicos para TELEMÓVEL DEITADO (Landscape) */
-        @media (orientation: landscape) and (max-height: 620px) {
+        /* Ajustes específicos para TELEMÓVEL / TABLET DEITADO (Landscape) */
+        @media (orientation: landscape) and (max-width: 1024px) {
           .palco-calendario {
-            max-width: 96vw;
-            gap: 4px;
-            padding: 2px 6px;
+            max-width: 96vw !important;
+            gap: 4px !important;
+            padding: 2px 6px !important;
           }
           .barra-titulo-f12 {
-            padding: 3px 10px;
-            font-size: 0.84rem;
-            border-width: 2px;
-            border-radius: 12px;
+            padding: 3px 10px !important;
+            font-size: 0.84rem !important;
+            border-width: 2px !important;
+            border-radius: 12px !important;
           }
           .cartao-explicacao-ordem {
             padding: 6px 12px !important;
@@ -527,60 +527,60 @@ window.Fases[12] = {
             margin: 0 !important;
           }
           .grade-meses-mini {
-            grid-template-columns: repeat(6, minmax(0, 1fr));
-            gap: 4px;
+            grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+            gap: 4px !important;
           }
           .pill-mes {
-            flex-direction: row;
-            gap: 3px;
-            padding: 3px 2px;
-            font-size: 0.72rem;
+            flex-direction: row !important;
+            gap: 3px !important;
+            padding: 3px 2px !important;
+            font-size: 0.72rem !important;
           }
           .pill-mes .num-mes {
-            font-size: 1em;
+            font-size: 1em !important;
           }
           .pill-dia-sem {
-            padding: 3px 2px;
-            font-size: 0.72rem;
+            padding: 3px 2px !important;
+            font-size: 0.72rem !important;
           }
           .pill-destaque-fala {
-            transform: scale(1.26);
+            transform: scale(1.24) !important;
             padding: 4px 10px !important;
           }
           .grade-meses-mini .pill-mes:nth-child(4n+1).pill-destaque-fala,
           .grade-meses-mini .pill-mes:nth-child(4n).pill-destaque-fala {
-            justify-self: center;
-            transform-origin: center center;
+            justify-self: center !important;
+            transform-origin: center center !important;
           }
           .grade-meses-mini .pill-mes:nth-child(6n+1).pill-destaque-fala {
-            justify-self: start;
-            transform-origin: left center;
+            justify-self: start !important;
+            transform-origin: left center !important;
           }
           .grade-meses-mini .pill-mes:nth-child(6n).pill-destaque-fala {
-            justify-self: end;
-            transform-origin: right center;
+            justify-self: end !important;
+            transform-origin: right center !important;
           }
           .maos-calombo-wrapper {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 8px;
-            padding: 0;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 8px !important;
+            padding: 0 !important;
           }
           .mao-svg-card {
-            padding: 2px 4px 0;
+            padding: 2px 4px 0 !important;
           }
           .mao-svg-titulo {
-            font-size: 0.64rem;
-            margin-bottom: 0;
+            font-size: 0.64rem !important;
+            margin-bottom: 0 !important;
           }
           .svg-mao-ilustrada {
-            max-width: 215px;
+            max-width: 215px !important;
           }
           .legenda-bissexto {
-            font-size: 0.66rem;
-            gap: 4px;
+            font-size: 0.66rem !important;
+            gap: 4px !important;
           }
           .tag-duracao {
-            padding: 2px 6px;
+            padding: 2px 6px !important;
           }
           .botoes-explicacao-ordem {
             margin-top: 2px !important;
@@ -589,97 +589,97 @@ window.Fases[12] = {
             padding: 5px 15px !important;
             font-size: 1.05rem !important;
           }
-          /* Etapa 3: Calendário lado a lado compacto no celular deitado */
+          /* Etapa 3: Calendário lado a lado compacto no telemóvel deitado */
           .duplo-calendario-box {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            width: 100%;
+            display: grid !important;
+            grid-template-columns: 1fr 1fr !important;
+            gap: 8px !important;
+            width: 100% !important;
           }
           .duplo-calendario-box .celula-dia-cal {
-            height: 20px;
-            font-size: 0.74rem;
+            height: 20px !important;
+            font-size: 0.74rem !important;
           }
           .folha-calendario {
-            max-width: 380px;
-            padding: 4px 8px;
-            border-width: 3px;
-            border-radius: 14px;
+            max-width: 380px !important;
+            padding: 4px 8px !important;
+            border-width: 3px !important;
+            border-radius: 14px !important;
           }
           .duplo-calendario-box .folha-calendario {
-            max-width: 100%;
+            max-width: 100% !important;
           }
           .cabecalho-calendario {
-            padding: 2px 8px;
-            margin-bottom: 2px;
-            font-size: 0.86rem;
-            border-radius: 8px;
+            padding: 2px 8px !important;
+            margin-bottom: 2px !important;
+            font-size: 0.86rem !important;
+            border-radius: 8px !important;
           }
           .cab-dia-cal {
-            font-size: 0.65rem;
-            padding-bottom: 1px;
+            font-size: 0.65rem !important;
+            padding-bottom: 1px !important;
           }
           .grade-dias-calendario {
-            gap: 2px;
+            gap: 2px !important;
           }
           .celula-dia-cal {
-            aspect-ratio: auto;
-            height: 21px;
-            font-size: 0.78rem;
-            border-radius: 5px;
-            border-width: 1.5px;
+            aspect-ratio: auto !important;
+            height: 21px !important;
+            font-size: 0.78rem !important;
+            border-radius: 5px !important;
+            border-width: 1.5px !important;
           }
           .mini-tag-cal {
-            display: none;
+            display: none !important;
           }
-          /* Etapa 4: Formulário à esquerda + Calendário à direita no celular deitado */
+          /* Etapa 4: Formulário à esquerda + Calendário à direita no telemóvel deitado */
           .layout-aniversario-grid {
-            display: grid;
-            grid-template-columns: 230px 1fr;
-            align-items: start;
-            gap: 8px;
+            display: grid !important;
+            grid-template-columns: 230px 1fr !important;
+            align-items: start !important;
+            gap: 8px !important;
           }
           .form-aniversario-box {
-            padding: 5px 8px;
-            gap: 5px;
-            border-radius: 14px;
+            padding: 5px 8px !important;
+            gap: 5px !important;
+            border-radius: 14px !important;
           }
           .campo-niver label {
-            font-size: 0.65rem;
+            font-size: 0.65rem !important;
           }
           .campo-niver select {
-            font-size: 0.84rem;
-            padding: 3px 5px;
+            font-size: 0.84rem !important;
+            padding: 3px 5px !important;
           }
           .btn-ver-calendario {
-            padding: 6px 10px;
-            font-size: 0.84rem;
-            width: 100%;
+            padding: 6px 10px !important;
+            font-size: 0.84rem !important;
+            width: 100% !important;
           }
           #area-resultado-niver {
             gap: 3px !important;
           }
           .resultado-aniversario-banner {
-            padding: 3px 8px;
-            font-size: 0.76rem;
-            border-radius: 10px;
+            padding: 3px 8px !important;
+            font-size: 0.76rem !important;
+            border-radius: 10px !important;
           }
           .layout-aniversario-grid .folha-calendario {
-            max-width: 100%;
+            max-width: 100% !important;
           }
           .layout-aniversario-grid .celula-dia-cal {
-            height: 18px;
-            font-size: 0.7rem;
-            border-radius: 4px;
+            height: 18px !important;
+            font-size: 0.7rem !important;
+            border-radius: 4px !important;
           }
           .layout-aniversario-grid .cab-dia-cal {
-            font-size: 0.62rem;
-            padding-bottom: 0;
+            font-size: 0.62rem !important;
+            padding-bottom: 0 !important;
           }
           .layout-aniversario-grid .cabecalho-calendario {
-            font-size: 0.8rem;
-            padding: 2px 6px;
-            margin-bottom: 2px;
+            font-size: 0.8rem !important;
+            padding: 2px 6px !important;
+            margin-bottom: 2px !important;
           }
           .btn-concluir-niver {
             padding: 4px 12px !important;
