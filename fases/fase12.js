@@ -778,167 +778,133 @@ window.Fases[12] = {
       
     // ETAPA 1B: QUANTOS DIAS TEM CADA MÊS (DESENHO DAS DUAS MÃOS E ANO BISSEXTO)
     function renderizarEtapaCalomboMao() {
-      const PONTOS_MAO_ESQ = [
-        { idx: 0, abrev: 'Jan', dias: '31', x: 52, yLabel: 20, yNum: 65, tipo: 'calombo', fala: 'Janeiro, ossinho alto: 31 dias.' },
-        { idx: 1, abrev: 'Fev', dias: '28/29', x: 92, yLabel: 30, yNum: 73, tipo: 'vale', fala: 'Fevereiro, no vão: 28 ou 29 dias.' },
-        { idx: 2, abrev: 'Mar', dias: '31', x: 132, yLabel: 16, yNum: 61, tipo: 'calombo', fala: 'Março, ossinho: 31 dias.' },
-        { idx: 3, abrev: 'Abr', dias: '30', x: 172, yLabel: 28, yNum: 71, tipo: 'vale', fala: 'Abril, vão: 30 dias.' },
-        { idx: 4, abrev: 'Mai', dias: '31', x: 212, yLabel: 14, yNum: 59, tipo: 'calombo', fala: 'Maio, ossinho: 31 dias.' },
-        { idx: 5, abrev: 'Jun', dias: '30', x: 252, yLabel: 28, yNum: 71, tipo: 'vale', fala: 'Junho, vão: 30 dias.' },
-        { idx: 6, abrev: 'Jul', dias: '31', x: 292, yLabel: 18, yNum: 63, tipo: 'calombo', fala: 'Julho, ossinho: 31 dias.' }
+      const mao1 = [
+        { idx: 0, abrev: 'Jan', dias: '31',    x: 220, yLabel: 135, yNum: 325 },
+        { idx: 1, abrev: 'Fev', dias: '28/29', x: 375, yLabel: 175, yNum: 380 },
+        { idx: 2, abrev: 'Mar', dias: '31',    x: 520, yLabel: 120, yNum: 320 },
+        { idx: 3, abrev: 'Abr', dias: '30',    x: 675, yLabel: 175, yNum: 380 },
+        { idx: 4, abrev: 'Mai', dias: '31',    x: 820, yLabel: 115, yNum: 315 },
+        { idx: 5, abrev: 'Jun', dias: '30',    x: 975, yLabel: 175, yNum: 380 },
+        { idx: 6, abrev: 'Jul', dias: '31',    x: 1120, yLabel: 135, yNum: 325 }
       ];
 
-      const PONTOS_MAO_DIR = [
-        { idx: 7, abrev: 'Ago', dias: '31', x: 52, yLabel: 18, yNum: 63, tipo: 'calombo', fala: 'Agosto, primeiro ossinho da outra mão: 31 dias.' },
-        { idx: 8, abrev: 'Set', dias: '30', x: 92, yLabel: 28, yNum: 71, tipo: 'vale', fala: 'Setembro, vão: 30 dias.' },
-        { idx: 9, abrev: 'Out', dias: '31', x: 132, yLabel: 14, yNum: 59, tipo: 'calombo', fala: 'Outubro, ossinho: 31 dias.' },
-        { idx: 10, abrev: 'Nov', dias: '30', x: 172, yLabel: 28, yNum: 71, tipo: 'vale', fala: 'Novembro, vão: 30 dias.' },
-        { idx: 11, abrev: 'Dez', dias: '31', x: 212, yLabel: 16, yNum: 61, tipo: 'calombo', fala: 'Dezembro, ossinho: 31 dias.' }
+      const mao2 = [
+        { idx: 7,  abrev: 'Ago', dias: '31', x: 230, yLabel: 135, yNum: 325 },
+        { idx: 8,  abrev: 'Set', dias: '30', x: 375, yLabel: 175, yNum: 380 },
+        { idx: 9,  abrev: 'Out', dias: '31', x: 530, yLabel: 115, yNum: 315 },
+        { idx: 10, abrev: 'Nov', dias: '30', x: 675, yLabel: 175, yNum: 380 },
+        { idx: 11, abrev: 'Dez', dias: '31', x: 830, yLabel: 120, yNum: 320 }
       ];
 
       function desenharPunhoSVG(pontos, ehMaoEsquerda) {
         const uid = ehMaoEsquerda ? 'esq' : 'dir';
-        
-        // Gradientes mais sofisticados para volume e realismo
-        const defsGradientes = `
+
+        const defs = `
           <defs>
-            <linearGradient id="pele-base-${uid}" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#FAD0AE" />
-              <stop offset="55%" stop-color="#F6B98B" />
-              <stop offset="100%" stop-color="#E59866" />
+            <linearGradient id="skin-${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f3d0b2"/>
+              <stop offset="100%" stop-color="#dca277"/>
             </linearGradient>
-            <radialGradient id="brilho-calombo-${uid}" cx="50%" cy="35%" r="55%">
-              <stop offset="0%" stop-color="#FFE6CE" stop-opacity="0.95" />
-              <stop offset="70%" stop-color="#F6B98B" stop-opacity="0.2" />
-              <stop offset="100%" stop-color="#D98856" stop-opacity="0" />
+            <radialGradient id="highlight-${uid}">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
             </radialGradient>
-            <linearGradient id="polegar-grad-${uid}" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#F8C298" />
-              <stop offset="100%" stop-color="#E08E5B" />
-            </linearGradient>
+            <filter id="shadow-${uid}" x="-5%" y="-5%" width="110%" height="115%">
+              <feDropShadow dx="0" dy="8" stdDeviation="8"
+                            flood-color="#8a4e25"
+                            flood-opacity="0.35"/>
+            </filter>
           </defs>
         `;
 
-        const corpoMao = ehMaoEsquerda
-          ? `
-            <!-- Sombra suave sob o punho -->
-            <ellipse cx="174" cy="151" rx="142" ry="7" fill="rgba(93, 46, 23, 0.14)" />
-            
-            <!-- Contorno e preenchimento da mão com gradiente -->
-            <path d="M 22 108
-                     C 19 76, 31 44, 52 44
-                     C 68 44, 76 54, 92 54
-                     C 108 54, 114 38, 132 38
-                     C 150 38, 156 52, 172 52
-                     C 188 52, 194 36, 212 36
-                     C 230 36, 236 52, 252 52
-                     C 268 52, 274 40, 292 40
-                     C 314 40, 327 72, 323 110
-                     C 321 133, 302 146, 268 147
-                     C 256 151, 236 151, 224 146
-                     C 206 151, 184 151, 172 145
-                     C 158 151, 132 151, 116 144
-                     C 98 150, 72 149, 56 141
-                     C 34 139, 24 126, 22 108 Z"
-                  fill="url(#pele-base-${uid})" stroke="#5D2E17" stroke-width="3.5" stroke-linejoin="round" />
-            
-            <!-- Brilho volumétrico nos 4 calombos -->
-            <ellipse cx="52" cy="64" rx="22" ry="16" fill="url(#brilho-calombo-${uid})" />
-            <ellipse cx="132" cy="60" rx="23" ry="17" fill="url(#brilho-calombo-${uid})" />
-            <ellipse cx="212" cy="58" rx="23" ry="17" fill="url(#brilho-calombo-${uid})" />
-            <ellipse cx="292" cy="62" rx="22" ry="16" fill="url(#brilho-calombo-${uid})" />
-            
-            <!-- Vincos dos dedos dobrados -->
-            <path d="M 92 75 C 91 98, 92 122, 95 143" stroke="#9C5630" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.7" />
-            <path d="M 172 74 C 171 98, 172 122, 172 144" stroke="#9C5630" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.7" />
-            <path d="M 252 74 C 252 94, 252 110, 252 120" stroke="#9C5630" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.7" />
-            
-            <!-- Vinco inferior (mindinho) -->
-            <path d="M 44 92 C 42 110, 46 128, 56 140" stroke="#8C4A27" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.65" />
-            
-            <!-- Polegar dobrado (mais detalhado) -->
-            <path d="M 218 128
-                     C 218 111, 244 107, 286 110
-                     C 309 112, 318 123, 315 136
-                     C 312 148, 290 152, 250 150
-                     C 226 149, 218 141, 218 128 Z"
-                  fill="url(#polegar-grad-${uid})" stroke="#5D2E17" stroke-width="3.2" />
-            <rect x="227" y="119" width="23" height="18" rx="8" fill="#FCE0CA" stroke="#9C5630" stroke-width="2" />
-          `
-          : `
-            <!-- Sombra suave sob o punho -->
-            <ellipse cx="170" cy="151" rx="142" ry="7" fill="rgba(93, 46, 23, 0.14)" />
-            
-            <!-- Contorno e preenchimento da mão direita (espelhada) -->
-            <path d="M 21 110
-                     C 17 72, 30 40, 52 40
-                     C 70 40, 76 52, 92 52
-                     C 108 52, 114 36, 132 36
-                     C 150 36, 156 52, 172 52
-                     C 188 52, 194 38, 212 38
-                     C 230 38, 236 54, 252 54
-                     C 268 54, 276 44, 292 44
-                     C 313 44, 325 76, 322 108
-                     C 320 126, 310 139, 288 141
-                     C 272 149, 246 150, 228 144
-                     C 212 151, 186 151, 172 145
-                     C 160 151, 138 151, 120 146
-                     C 108 151, 88 151, 76 147
-                     C 42 146, 23 133, 21 110 Z"
-                  fill="url(#pele-base-${uid})" stroke="#5D2E17" stroke-width="3.5" stroke-linejoin="round" />
-            
-            <!-- Brilho volumétrico nos 4 calombos -->
-            <ellipse cx="52" cy="62" rx="22" ry="16" fill="url(#brilho-calombo-${uid})" />
-            <ellipse cx="132" cy="58" rx="23" ry="17" fill="url(#brilho-calombo-${uid})" />
-            <ellipse cx="212" cy="60" rx="23" ry="17" fill="url(#brilho-calombo-${uid})" />
-            <ellipse cx="292" cy="64" rx="22" ry="16" fill="url(#brilho-calombo-${uid})" />
-            
-            <!-- Vincos dos dedos dobrados -->
-            <path d="M 92 74 C 92 94, 92 110, 92 120" stroke="#9C5630" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.7" />
-            <path d="M 172 74 C 173 98, 172 122, 172 144" stroke="#9C5630" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.7" />
-            <path d="M 252 75 C 253 98, 252 122, 249 143" stroke="#9C5630" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.7" />
-            
-            <!-- Vinco inferior (mindinho) -->
-            <path d="M 300 92 C 302 110, 298 128, 288 140" stroke="#8C4A27" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.65" />
-            
-            <!-- Polegar dobrado (espelhado) -->
-            <path d="M 126 128
-                     C 126 111, 100 107, 58 110
-                     C 35 112, 26 123, 29 136
-                     C 32 148, 54 152, 94 150
-                     C 118 149, 126 141, 126 128 Z"
-                  fill="url(#polegar-grad-${uid})" stroke="#5D2E17" stroke-width="3.2" />
-            <rect x="94" y="119" width="23" height="18" rx="8" fill="#FCE0CA" stroke="#9C5630" stroke-width="2" />
-          `;
+        // Espelha apenas o desenho da mão direita para o polegar ficar voltado para dentro
+        const transformMao = ehMaoEsquerda ? '' : 'transform="translate(1350, 0) scale(-1, 1)"';
+
+        const desenhoMao = `
+          <g ${transformMao}>
+            <g filter="url(#shadow-${uid})">
+              <!-- Base da mão -->
+              <path
+                d="
+                M120 420
+                C120 260,180 220,240 250
+                C290 275,340 275,390 240
+                C450 200,520 200,580 245
+                C630 280,690 280,740 240
+                C800 200,870 200,930 245
+                C980 280,1040 280,1090 240
+                C1140 210,1220 240,1230 340
+                L1230 470
+                C1230 560,1160 610,1060 610
+                L260 610
+                C170 610,120 560,120 470
+                Z"
+                fill="url(#skin-${uid})"
+                stroke="#8f5132"
+                stroke-width="6"/>
+
+              <!-- Polegar -->
+              <ellipse cx="980"
+                       cy="500"
+                       rx="180"
+                       ry="95"
+                       fill="url(#skin-${uid})"
+                       stroke="#8f5132"
+                       stroke-width="6"/>
+
+              <!-- Unha -->
+              <rect x="930"
+                    y="460"
+                    width="70"
+                    height="52"
+                    rx="18"
+                    fill="#f7dfcf"
+                    stroke="#c18f6e"
+                    stroke-width="3"/>
+
+              <!-- Relevos dos nós -->
+              <ellipse cx="220" cy="260" rx="82" ry="58" fill="url(#highlight-${uid})"/>
+              <ellipse cx="520" cy="245" rx="92" ry="65" fill="url(#highlight-${uid})"/>
+              <ellipse cx="820" cy="245" rx="92" ry="65" fill="url(#highlight-${uid})"/>
+              <ellipse cx="1120" cy="260" rx="82" ry="58" fill="url(#highlight-${uid})"/>
+            </g>
+
+            <!-- Linhas entre dedos -->
+            <line x1="380" y1="260" x2="380" y2="510"
+                  stroke="#c68a68" stroke-width="4" opacity="0.5"/>
+            <line x1="680" y1="240" x2="680" y2="520"
+                  stroke="#c68a68" stroke-width="4" opacity="0.5"/>
+            <line x1="980" y1="240" x2="980" y2="500"
+                  stroke="#c68a68" stroke-width="4" opacity="0.5"/>
+          </g>
+        `;
 
         const marcacoesMeses = pontos.map(p => `
           <g class="grupo-mes-mao" id="ponto-mao-${p.idx}">
-            <!-- Círculo amarelo de destaque (já existente) -->
-            <circle class="bolha-destaque-svg" cx="${p.x}" cy="${p.yNum - 4}" r="18"
-                    fill="#FFF176" stroke="#F57F17" stroke-width="2.5" opacity="0" />
-            
-            <!-- Nome do mês em vermelho (ajustado fonte e posição) -->
+            <!-- Círculo amarelo que acende na vez de cada mês -->
+            <circle class="bolha-destaque-svg" cx="${p.x}" cy="${p.yNum - 16}" r="54"
+                    fill="#ffe45c" opacity="0" stroke="#ffbe00" stroke-width="6"/>
+
+            <!-- Nome do mês -->
             <text x="${p.x}" y="${p.yLabel}" text-anchor="middle"
-                  fill="#C62828" font-size="14.5" font-weight="900" font-family="inherit">${p.abrev}</text>
-            
-            <!-- Setinha vermelha (já existente) -->
-            <line x1="${p.x}" y1="${p.yLabel + 4}" x2="${p.x}" y2="${p.yLabel + 15}"
-                  stroke="#C62828" stroke-width="2.3" stroke-linecap="round" />
-            <polyline points="${p.x - 4},${p.yLabel + 11} ${p.x},${p.yLabel + 16} ${p.x + 4},${p.yLabel + 11}"
-                      fill="none" stroke="#C62828" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
-            
-            <!-- Quantidade de dias (ajustado fonte e posição) -->
+                  font-family="inherit" font-size="40" font-weight="900" fill="#d80000">${p.abrev}</text>
+
+            <!-- Seta vermelha -->
+            <line x1="${p.x}" y1="${p.yLabel + 12}" x2="${p.x}" y2="${p.yLabel + 48}"
+                  stroke="#d80000" stroke-width="6" stroke-linecap="round"/>
+            <polyline points="${p.x - 12},${p.yLabel + 36} ${p.x},${p.yLabel + 52} ${p.x + 12},${p.yLabel + 36}"
+                      fill="none" stroke="#d80000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Número de dias -->
             <text x="${p.x}" y="${p.yNum}" text-anchor="middle"
-                  fill="#0D47A1" font-size="${p.dias.length > 2 ? '11' : '14.5'}" font-weight="900" font-family="inherit">${p.dias}</text>
+                  font-family="inherit" font-size="${p.dias.length > 2 ? '36' : '48'}" font-weight="900" fill="#1150c5">${p.dias}</text>
           </g>
         `).join('');
 
-        // Aumentei o viewBox para garantir que o zoom de "Maio" e "Outubro"
-        // não corte a label superior.
         return `
-          <svg class="svg-mao-ilustrada" viewBox="0 -14 344 174" aria-hidden="true">
-            ${defsGradientes}
-            ${corpoMao}
+          <svg class="svg-mao-ilustrada" viewBox="60 40 1230 600" aria-hidden="true">
+            ${defs}
+            ${desenhoMao}
             ${marcacoesMeses}
           </svg>
         `;
