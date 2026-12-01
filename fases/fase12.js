@@ -98,7 +98,7 @@ window.Fases[12] = {
     if (!document.getElementById('estilos-fase12')) {
       const style = document.createElement('style');
       style.id = 'estilos-fase12';
-style.textContent = `
+      style.textContent = `
         .palco-calendario {
           display: flex;
           flex-direction: column;
@@ -177,6 +177,100 @@ style.textContent = `
           border-color: #EF9A9A;
           color: #C62828;
         }
+
+        /* Estilos do Truque dos Ossinhos (Calombos) da Mão */
+        .maos-calombo-wrapper {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          align-items: flex-end;
+          gap: 14px;
+          width: 100%;
+          padding: 6px 0;
+        }
+        .mao-bloco {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          background: #FFF8E1;
+          border: 2px solid #FFCA28;
+          border-radius: 16px;
+          padding: 8px 10px 6px;
+        }
+        .mao-titulo {
+          font-size: 0.72rem;
+          font-weight: 800;
+          color: #E65100;
+          margin-bottom: 6px;
+          text-transform: uppercase;
+        }
+        .linha-ossos-mao {
+          display: flex;
+          align-items: flex-end;
+          gap: 4px;
+          height: 68px;
+        }
+        .ponto-mao {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: flex-end;
+          width: 34px;
+          border-radius: 10px 10px 6px 6px;
+          font-weight: 900;
+          transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+          padding: 4px 2px;
+          box-sizing: border-box;
+        }
+        .ponto-mao.calombo {
+          height: 64px;
+          background: #FFE0B2;
+          border: 2px solid #FB8C00;
+          color: #E65100;
+        }
+        .ponto-mao.vale {
+          height: 44px;
+          background: #E1F5FE;
+          border: 2px solid #29B6F6;
+          color: #0277BD;
+        }
+        .ponto-mao.fevereiro {
+          background: #FCE4EC;
+          border-color: #EC407A;
+          color: #AD1457;
+        }
+        .ponto-mao .mes-abrev {
+          font-size: 0.72rem;
+          line-height: 1.1;
+        }
+        .ponto-mao .dias-num {
+          font-size: 0.65rem;
+          opacity: 0.9;
+        }
+        .ponto-mao.ativo-mao {
+          transform: scale(1.25) translateY(-4px);
+          z-index: 10;
+          box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+          background: #FFF176 !important;
+          border-color: #F57F17 !important;
+          color: #BF360C !important;
+        }
+        .legenda-bissexto {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 6px;
+          font-size: 0.78rem;
+          font-weight: 800;
+        }
+        .tag-duracao {
+          padding: 3px 8px;
+          border-radius: 8px;
+        }
+        .tag-31 { background: #FFE0B2; color: #E65100; border: 1.5px solid #FB8C00; }
+        .tag-30 { background: #E1F5FE; color: #0277BD; border: 1.5px solid #29B6F6; }
+        .tag-fev { background: #FCE4EC; color: #AD1457; border: 1.5px solid #EC407A; }
+
         .folha-calendario {
           width: 100%;
           max-width: 460px;
@@ -433,6 +527,9 @@ style.textContent = `
             transform: scale(1.32);
             padding: 5px 10px !important;
           }
+          .maos-calombo-wrapper { gap: 8px; }
+          .mao-bloco { padding: 6px 6px 4px; }
+          .ponto-mao { width: 31px; }
         }
 
         /* Ajustes específicos para TELEMÓVEL DEITADO (Landscape) */
@@ -491,6 +588,34 @@ style.textContent = `
           .grade-meses-mini .pill-mes:nth-child(6n).pill-destaque-fala {
             justify-self: end;
             transform-origin: right center;
+          }
+          .maos-calombo-wrapper {
+            gap: 8px;
+            padding: 2px 0;
+          }
+          .mao-bloco {
+            padding: 4px 6px;
+          }
+          .mao-titulo {
+            margin-bottom: 3px;
+            font-size: 0.68rem;
+          }
+          .linha-ossos-mao {
+            height: 48px;
+            gap: 3px;
+          }
+          .ponto-mao {
+            width: 29px;
+            padding: 2px 1px;
+          }
+          .ponto-mao.calombo {
+            height: 46px;
+          }
+          .ponto-mao.vale {
+            height: 33px;
+          }
+          .legenda-bissexto {
+            font-size: 0.7rem;
           }
           .botoes-explicacao-ordem {
             margin-top: 2px !important;
@@ -615,6 +740,113 @@ style.textContent = `
           </div>
         </div>
       `;
+      
+      // ETAPA 1B: QUANTOS DIAS TEM CADA MÊS (CALOMBO DA MÃO E ANO BISSEXTO)
+    function renderizarEtapaCalomboMao() {
+      const PONTOS_MAO_ESQ = [
+        { idx: 0, abrev: 'Jan', dias: '31', tipo: 'calombo', fala: 'Janeiro, ossinho alto: 31 dias.' },
+        { idx: 1, abrev: 'Fev', dias: '28/29', tipo: 'vale fevereiro', fala: 'Fevereiro, no vão: 28 ou 29 dias.' },
+        { idx: 2, abrev: 'Mar', dias: '31', tipo: 'calombo', fala: 'Março, ossinho: 31 dias.' },
+        { idx: 3, abrev: 'Abr', dias: '30', tipo: 'vale', fala: 'Abril, vão: 30 dias.' },
+        { idx: 4, abrev: 'Mai', dias: '31', tipo: 'calombo', fala: 'Maio, ossinho: 31 dias.' },
+        { idx: 5, abrev: 'Jun', dias: '30', tipo: 'vale', fala: 'Junho, vão: 30 dias.' },
+        { idx: 6, abrev: 'Jul', dias: '31', tipo: 'calombo', fala: 'Julho, ossinho: 31 dias.' }
+      ];
+
+      const PONTOS_MAO_DIR = [
+        { idx: 7, abrev: 'Ago', dias: '31', tipo: 'calombo', fala: 'Agosto, ossinho da outra mão: 31 dias.' },
+        { idx: 8, abrev: 'Set', dias: '30', tipo: 'vale', fala: 'Setembro, vão: 30 dias.' },
+        { idx: 9, abrev: 'Out', dias: '31', tipo: 'calombo', fala: 'Outubro, ossinho: 31 dias.' },
+        { idx: 10, abrev: 'Nov', dias: '30', tipo: 'vale', fala: 'Novembro, vão: 30 dias.' },
+        { idx: 11, abrev: 'Dez', dias: '31', tipo: 'calombo', fala: 'Dezembro, ossinho: 31 dias.' }
+      ];
+
+      const TODOS_PONTOS = [...PONTOS_MAO_ESQ, ...PONTOS_MAO_DIR];
+      let seqMaoId = 0;
+
+      area.innerHTML = `
+        <div class="palco-calendario">
+          <div class="cartao-explicacao-ordem">
+            <h2 class="titulo-explicacao">✊ Truque dos Ossinhos da Mão</h2>
+            <div class="legenda-bissexto">
+              <span class="tag-duracao tag-31">⛰️ Ossinho = 31 dias</span>
+              <span class="tag-duracao tag-30">🕳️ Vão = 30 dias</span>
+              <span class="tag-duracao tag-fev">⭐ Fev = 28 dias (29 no ano bissexto!)</span>
+            </div>
+            <div class="maos-calombo-wrapper">
+              <div class="mao-bloco">
+                <div class="mao-titulo">✊ Mão Esquerda</div>
+                <div class="linha-ossos-mao">
+                  ${PONTOS_MAO_ESQ.map(p => `
+                    <div class="ponto-mao ${p.tipo}" id="ponto-mao-${p.idx}">
+                      <span class="mes-abrev">${p.abrev}</span>
+                      <span class="dias-num">${p.dias}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="mao-bloco">
+                <div class="mao-titulo">✊ Mão Direita</div>
+                <div class="linha-ossos-mao">
+                  ${PONTOS_MAO_DIR.map(p => `
+                    <div class="ponto-mao ${p.tipo}" id="ponto-mao-${p.idx}">
+                      <span class="mes-abrev">${p.abrev}</span>
+                      <span class="dias-num">${p.dias}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+            <div class="botoes-explicacao-ordem">
+              <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f12-ouvir-mao" aria-label="Ouvir novamente">❓</button>
+              <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f12-avancar-mao" aria-label="Continuar">👍</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      function limparMao() {
+        area.querySelectorAll('.ativo-mao').forEach(el => el.classList.remove('ativo-mao'));
+      }
+
+      function narrarCalomboMao() {
+        seqMaoId++;
+        const idAtual = seqMaoId;
+        limparMao();
+
+        const percorrerMes = (i) => {
+          if (idAtual !== seqMaoId) return;
+          limparMao();
+          if (i >= TODOS_PONTOS.length) {
+            const fevEl = document.getElementById('ponto-mao-1');
+            if (fevEl) fevEl.classList.add('ativo-mao');
+            falar(
+              'Fevereiro normalmente tem 28 dias. Mas a cada 4 anos acontece o ano bissexto, e fevereiro ganha 1 dia a mais, ficando com 29 dias! Aperte o joinha para continuar!',
+              () => { if (idAtual === seqMaoId) limparMao(); }
+            );
+            return;
+          }
+          const item = TODOS_PONTOS[i];
+          const el = document.getElementById(`ponto-mao-${item.idx}`);
+          if (el) el.classList.add('ativo-mao');
+          falar(item.fala, () => percorrerMes(i + 1));
+        };
+
+        falar(
+          'Nem todos os meses têm a mesma quantidade de dias! Feche as duas mãos: cada ossinho alto tem 31 dias, e cada vão entre os ossinhos tem 30 dias, menos fevereiro. Vamos contar juntos:',
+          () => percorrerMes(0)
+        );
+      }
+
+      document.getElementById('btn-f12-ouvir-mao').onclick = narrarCalomboMao;
+      document.getElementById('btn-f12-avancar-mao').onclick = () => {
+        seqMaoId++;
+        tocarSom('acerto');
+        renderizarEtapa2();
+      };
+
+      narrarCalomboMao();
+    }
 
       function limparDestaques() {
         area.querySelectorAll('.pill-destaque-fala').forEach(el => el.classList.remove('pill-destaque-fala'));
@@ -671,7 +903,7 @@ style.textContent = `
       document.getElementById('btn-f12-avancar1').onclick = () => {
         sequenciaId++;
         tocarSom('acerto');
-        renderizarEtapa2();
+        renderizarEtapaCalomboMao();
       };
 
       iniciarNarraçãoSincronizada();
