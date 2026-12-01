@@ -364,6 +364,48 @@ window.Fases[12] = {
           .mini-tag-cal { font-size: 0.38rem; }
         }
 
+        /* Destaque animado das pílulas (funciona em pé, deitado e no computador) */
+        .pill-mes, .pill-dia-sem {
+          transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+          position: relative;
+        }
+        .pill-destaque-fala {
+          transform: scale(1.65);
+          z-index: 20;
+          border-width: 3px !important;
+          box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+          white-space: nowrap;
+          padding-left: 10px !important;
+          padding-right: 10px !important;
+        }
+        .pill-mes.pill-destaque-fala {
+          background: #E3F2FD !important;
+          border-color: #1E88E5 !important;
+          color: #0D47A1 !important;
+        }
+        .pill-dia-sem.pill-destaque-fala {
+          background: #FFF3E0 !important;
+          border-color: #FB8C00 !important;
+          color: #E65100 !important;
+        }
+        .pill-dia-sem.fim-semana.pill-destaque-fala {
+          background: #FFEBEE !important;
+          border-color: #E53935 !important;
+          color: #B71C1C !important;
+        }
+        .grade-meses-mini .pill-mes:nth-child(4n+1).pill-destaque-fala,
+        .grade-semana-mini .pill-dia-sem:first-child.pill-destaque-fala {
+          transform-origin: left center;
+        }
+        .grade-meses-mini .pill-mes:nth-child(4n).pill-destaque-fala,
+        .grade-semana-mini .pill-dia-sem:last-child.pill-destaque-fala {
+          transform-origin: right center;
+        }
+        .btn-concluir-niver {
+          background: linear-gradient(180deg, #43A047 0%, #2E7D32 100%);
+          box-shadow: 0 5px 0 #1B5E20;
+        }
+
         /* Ajustes específicos para TELEMÓVEL DEITADO (Landscape) */
         @media (orientation: landscape) and (max-height: 540px) {
           .palco-calendario {
@@ -374,6 +416,56 @@ window.Fases[12] = {
           .barra-titulo-f12 {
             padding: 4px 10px;
             font-size: 0.86rem;
+          }
+          .cartao-explicacao-ordem {
+            padding: 8px 12px !important;
+            gap: 5px !important;
+          }
+          .cartao-explicacao-ordem .titulo-explicacao {
+            font-size: 1rem !important;
+            margin: 0 !important;
+          }
+          .cartao-explicacao-ordem .texto-explicacao {
+            font-size: 0.85rem !important;
+            margin: 0 !important;
+          }
+          .grade-meses-mini {
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 4px;
+          }
+          .pill-mes, .pill-dia-sem {
+            padding: 3px 2px;
+            font-size: 0.72rem;
+          }
+          .pill-destaque-fala {
+            transform: scale(1.45);
+          }
+          .grade-meses-mini .pill-mes:nth-child(4n+1).pill-destaque-fala,
+          .grade-meses-mini .pill-mes:nth-child(4n).pill-destaque-fala {
+            transform-origin: center center;
+          }
+          .grade-meses-mini .pill-mes:nth-child(6n+1).pill-destaque-fala {
+            transform-origin: left center;
+          }
+          .grade-meses-mini .pill-mes:nth-child(6n).pill-destaque-fala {
+            transform-origin: right center;
+          }
+          .botoes-explicacao-ordem {
+            margin-top: 2px !important;
+          }
+          .btn-acao-explicacao {
+            padding: 6px 16px !important;
+            font-size: 1.1rem !important;
+          }
+          .duplo-calendario-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            width: 100%;
+          }
+          .duplo-calendario-box .celula-dia-cal {
+            height: 21px;
+            font-size: 0.74rem;
           }
           .layout-aniversario-grid {
             display: grid;
@@ -423,53 +515,6 @@ window.Fases[12] = {
           .mini-tag-cal {
             display: none;
           }
-
-          .cartao-explicacao-ordem {
-            padding: 8px 12px !important;
-            gap: 5px !important;
-          }
-          .cartao-explicacao-ordem .titulo-explicacao {
-            font-size: 1rem !important;
-            margin: 0 !important;
-          }
-          .cartao-explicacao-ordem .texto-explicacao {
-            font-size: 0.85rem !important;
-            margin: 0 !important;
-          }
-          .grade-meses-mini {
-            grid-template-columns: repeat(6, minmax(0, 1fr));
-            gap: 4px;
-          }
-          .pill-mes, .pill-dia-sem {
-            transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
-          }
-            .pill-destaque-fala {
-            transform: scale(1.16);
-            background: #FFF176 !important;
-            border-color: #F57F17 !important;
-            color: #BF360C !important;
-            box-shadow: 0 4px 10px rgba(245, 127, 23, 0.45);
-            z-index: 2;
-            position: relative;
-          }
-          .botoes-explicacao-ordem {
-            margin-top: 2px !important;
-          }
-          .btn-acao-explicacao {
-            padding: 6px 16px !important;
-            font-size: 1.1rem !important;
-          }
-          .duplo-calendario-box {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            width: 100%;
-          }
-          .duplo-calendario-box .celula-dia-cal {
-            height: 21px;
-            font-size: 0.74rem;
-          }
-
           .layout-aniversario-grid .celula-dia-cal {
             height: 19px;
             font-size: 0.72rem;
@@ -485,24 +530,10 @@ window.Fases[12] = {
             margin-bottom: 2px;
           }
           .btn-concluir-niver {
-            background: linear-gradient(180deg, #43A047 0%, #2E7D32 100%);
-            box-shadow: 0 5px 0 #1B5E20;
+            padding: 5px 14px !important;
+            font-size: 0.84rem !important;
+            width: auto !important;
           }
-          @media (orientation: landscape) and (max-height: 540px) {
-            .cartao-explicacao-ordem { padding: 8px 12px !important; gap: 5px !important; }
-            .cartao-explicacao-ordem .titulo-explicacao { font-size: 1rem !important; margin: 0 !important; }
-            .cartao-explicacao-ordem .texto-explicacao { font-size: 0.85rem !important; margin: 0 !important; }
-            .grade-meses-mini { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
-            .pill-mes, .pill-dia-sem { padding: 3px 2px; font-size: 0.72rem; }
-            .botoes-explicacao-ordem { margin-top: 2px !important; }
-            .btn-acao-explicacao { padding: 6px 16px !important; font-size: 1.1rem !important; }
-            .duplo-calendario-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
-            .duplo-calendario-box .celula-dia-cal { height: 21px; font-size: 0.74rem; }
-            .layout-aniversario-grid .celula-dia-cal { height: 19px; font-size: 0.72rem; border-radius: 5px; }
-            .layout-aniversario-grid .cab-dia-cal { font-size: 0.65rem; padding-bottom: 1px; }
-            .layout-aniversario-grid .cabecalho-calendario { font-size: 0.84rem; padding: 2px 6px; margin-bottom: 2px; }
-            .btn-concluir-niver { padding: 5px 14px !important; font-size: 0.84rem !important; width: auto !important; }
-          }  
         }
       `;
       document.head.appendChild(style);
