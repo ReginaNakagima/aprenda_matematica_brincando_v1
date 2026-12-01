@@ -178,89 +178,55 @@ window.Fases[12] = {
           color: #C62828;
         }
 
-        /* Estilos do Truque dos Ossinhos (Calombos) da Mão */
+        /* Estilos do Truque dos Ossinhos (Calombos) das Duas Mãos em SVG */
         .maos-calombo-wrapper {
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: center;
-          align-items: flex-end;
-          gap: 14px;
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
           width: 100%;
-          padding: 6px 0;
-        }
-        .mao-bloco {
-          display: flex;
-          flex-direction: column;
           align-items: center;
-          background: #FFF8E1;
+          padding: 2px 0;
+        }
+        .mao-svg-card {
+          background: #FFFDF7;
           border: 2px solid #FFCA28;
           border-radius: 16px;
-          padding: 8px 10px 6px;
-        }
-        .mao-titulo {
-          font-size: 0.72rem;
-          font-weight: 800;
-          color: #E65100;
-          margin-bottom: 6px;
-          text-transform: uppercase;
-        }
-        .linha-ossos-mao {
-          display: flex;
-          align-items: flex-end;
-          gap: 4px;
-          height: 68px;
-        }
-        .ponto-mao {
+          padding: 4px 6px 2px;
           display: flex;
           flex-direction: column;
           align-items: center;
-          justify-content: flex-end;
-          width: 34px;
-          border-radius: 10px 10px 6px 6px;
-          font-weight: 900;
-          transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
-          padding: 4px 2px;
           box-sizing: border-box;
         }
-        .ponto-mao.calombo {
-          height: 64px;
-          background: #FFE0B2;
-          border: 2px solid #FB8C00;
-          color: #E65100;
-        }
-        .ponto-mao.vale {
-          height: 44px;
-          background: #E1F5FE;
-          border: 2px solid #29B6F6;
-          color: #0277BD;
-        }
-        .ponto-mao.fevereiro {
-          background: #FCE4EC;
-          border-color: #EC407A;
-          color: #AD1457;
-        }
-        .ponto-mao .mes-abrev {
+        .mao-svg-titulo {
           font-size: 0.72rem;
-          line-height: 1.1;
+          font-weight: 900;
+          color: #E65100;
+          text-transform: uppercase;
+          margin-bottom: 2px;
         }
-        .ponto-mao .dias-num {
-          font-size: 0.65rem;
-          opacity: 0.9;
+        .svg-mao-ilustrada {
+          width: 100%;
+          max-width: 310px;
+          height: auto;
+          overflow: visible;
         }
-        .ponto-mao.ativo-mao {
-          transform: scale(1.25) translateY(-4px);
-          z-index: 10;
-          box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
-          background: #FFF176 !important;
-          border-color: #F57F17 !important;
-          color: #BF360C !important;
+        .grupo-mes-mao {
+          transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+          transform-box: fill-box;
+          transform-origin: center bottom;
+        }
+        .grupo-mes-mao.ativo-mao {
+          transform: scale(1.22) translateY(-4px);
+        }
+        .grupo-mes-mao.ativo-mao .bolha-destaque-svg {
+          opacity: 1 !important;
         }
         .legenda-bissexto {
           display: flex;
           flex-wrap: wrap;
           justify-content: center;
           gap: 6px;
-          font-size: 0.78rem;
+          font-size: 0.76rem;
           font-weight: 800;
         }
         .tag-duracao {
@@ -269,7 +235,7 @@ window.Fases[12] = {
         }
         .tag-31 { background: #FFE0B2; color: #E65100; border: 1.5px solid #FB8C00; }
         .tag-30 { background: #E1F5FE; color: #0277BD; border: 1.5px solid #29B6F6; }
-        .tag-fev { background: #FCE4EC; color: #AD1457; border: 1.5px solid #EC407A; }
+        .tag-fev { background: #FCE4EC; color: #AD1457; border: 1.5px solid #EC407A; }       
 
         .folha-calendario {
           width: 100%;
@@ -527,10 +493,13 @@ window.Fases[12] = {
             transform: scale(1.32);
             padding: 5px 10px !important;
           }
-          .maos-calombo-wrapper { gap: 8px; }
-          .mao-bloco { padding: 6px 6px 4px; }
-          .ponto-mao { width: 31px; }
-        }
+          .maos-calombo-wrapper {
+            grid-template-columns: 1fr;
+            gap: 6px;
+          }
+          .svg-mao-ilustrada {
+            max-width: 270px;
+          }
 
         /* Ajustes específicos para TELEMÓVEL DEITADO (Landscape) */
         @media (orientation: landscape) and (max-height: 540px) {
@@ -590,32 +559,22 @@ window.Fases[12] = {
             transform-origin: right center;
           }
           .maos-calombo-wrapper {
-            gap: 8px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
             padding: 2px 0;
           }
-          .mao-bloco {
-            padding: 4px 6px;
+          .mao-svg-card {
+            padding: 2px 4px;
           }
-          .mao-titulo {
-            margin-bottom: 3px;
-            font-size: 0.68rem;
+          .mao-svg-titulo {
+            font-size: 0.65rem;
+            margin-bottom: 1px;
           }
-          .linha-ossos-mao {
-            height: 48px;
-            gap: 3px;
-          }
-          .ponto-mao {
-            width: 29px;
-            padding: 2px 1px;
-          }
-          .ponto-mao.calombo {
-            height: 46px;
-          }
-          .ponto-mao.vale {
-            height: 33px;
+          .svg-mao-ilustrada {
+            max-width: 235px;
           }
           .legenda-bissexto {
-            font-size: 0.7rem;
+            font-size: 0.68rem;
           }
           .botoes-explicacao-ordem {
             margin-top: 2px !important;
@@ -741,25 +700,101 @@ window.Fases[12] = {
         </div>
       `;
       
-      // ETAPA 1B: QUANTOS DIAS TEM CADA MÊS (CALOMBO DA MÃO E ANO BISSEXTO)
+    // ETAPA 1B: QUANTOS DIAS TEM CADA MÊS (DESENHO DAS DUAS MÃOS E ANO BISSEXTO)
     function renderizarEtapaCalomboMao() {
       const PONTOS_MAO_ESQ = [
-        { idx: 0, abrev: 'Jan', dias: '31', tipo: 'calombo', fala: 'Janeiro, ossinho alto: 31 dias.' },
-        { idx: 1, abrev: 'Fev', dias: '28/29', tipo: 'vale fevereiro', fala: 'Fevereiro, no vão: 28 ou 29 dias.' },
-        { idx: 2, abrev: 'Mar', dias: '31', tipo: 'calombo', fala: 'Março, ossinho: 31 dias.' },
-        { idx: 3, abrev: 'Abr', dias: '30', tipo: 'vale', fala: 'Abril, vão: 30 dias.' },
-        { idx: 4, abrev: 'Mai', dias: '31', tipo: 'calombo', fala: 'Maio, ossinho: 31 dias.' },
-        { idx: 5, abrev: 'Jun', dias: '30', tipo: 'vale', fala: 'Junho, vão: 30 dias.' },
-        { idx: 6, abrev: 'Jul', dias: '31', tipo: 'calombo', fala: 'Julho, ossinho: 31 dias.' }
+        { idx: 0, abrev: 'Jan', dias: '31', x: 52, yLabel: 24, yNum: 66, tipo: 'calombo', fala: 'Janeiro, ossinho alto: 31 dias.' },
+        { idx: 1, abrev: 'Fev', dias: '28/29', x: 92, yLabel: 32, yNum: 72, tipo: 'vale', fala: 'Fevereiro, no vão: 28 ou 29 dias.' },
+        { idx: 2, abrev: 'Mar', dias: '31', x: 132, yLabel: 20, yNum: 62, tipo: 'calombo', fala: 'Março, ossinho: 31 dias.' },
+        { idx: 3, abrev: 'Abr', dias: '30', x: 172, yLabel: 30, yNum: 70, tipo: 'vale', fala: 'Abril, vão: 30 dias.' },
+        { idx: 4, abrev: 'Mai', dias: '31', x: 212, yLabel: 18, yNum: 60, tipo: 'calombo', fala: 'Maio, ossinho: 31 dias.' },
+        { idx: 5, abrev: 'Jun', dias: '30', x: 252, yLabel: 30, yNum: 70, tipo: 'vale', fala: 'Junho, vão: 30 dias.' },
+        { idx: 6, abrev: 'Jul', dias: '31', x: 292, yLabel: 22, yNum: 64, tipo: 'calombo', fala: 'Julho, ossinho: 31 dias.' }
       ];
 
       const PONTOS_MAO_DIR = [
-        { idx: 7, abrev: 'Ago', dias: '31', tipo: 'calombo', fala: 'Agosto, ossinho da outra mão: 31 dias.' },
-        { idx: 8, abrev: 'Set', dias: '30', tipo: 'vale', fala: 'Setembro, vão: 30 dias.' },
-        { idx: 9, abrev: 'Out', dias: '31', tipo: 'calombo', fala: 'Outubro, ossinho: 31 dias.' },
-        { idx: 10, abrev: 'Nov', dias: '30', tipo: 'vale', fala: 'Novembro, vão: 30 dias.' },
-        { idx: 11, abrev: 'Dez', dias: '31', tipo: 'calombo', fala: 'Dezembro, ossinho: 31 dias.' }
+        { idx: 7, abrev: 'Ago', dias: '31', x: 52, yLabel: 22, yNum: 64, tipo: 'calombo', fala: 'Agosto, primeiro ossinho da outra mão: 31 dias.' },
+        { idx: 8, abrev: 'Set', dias: '30', x: 92, yLabel: 30, yNum: 70, tipo: 'vale', fala: 'Setembro, vão: 30 dias.' },
+        { idx: 9, abrev: 'Out', dias: '31', x: 132, yLabel: 18, yNum: 60, tipo: 'calombo', fala: 'Outubro, ossinho: 31 dias.' },
+        { idx: 10, abrev: 'Nov', dias: '30', x: 172, yLabel: 30, yNum: 70, tipo: 'vale', fala: 'Novembro, vão: 30 dias.' },
+        { idx: 11, abrev: 'Dez', dias: '31', x: 212, yLabel: 20, yNum: 62, tipo: 'calombo', fala: 'Dezembro, ossinho: 31 dias.' }
       ];
+
+      function desenharPunhoSVG(pontos, ehMaoEsquerda) {
+        // Mão esquerda tem o polegar dobrado à direita; mão direita é espelhada (polegar à esquerda)
+        const corpoMao = ehMaoEsquerda
+          ? `
+            <!-- Punho cerrado com 4 calombos (nós dos dedos) e 3 vales -->
+            <path d="M 24 115
+                     C 20 82, 32 46, 52 46
+                     C 68 46, 76 54, 92 54
+                     C 108 54, 114 40, 132 40
+                     C 150 40, 156 52, 172 52
+                     C 188 52, 194 38, 212 38
+                     C 230 38, 236 52, 252 52
+                     C 268 52, 274 42, 292 42
+                     C 314 42, 326 74, 322 112
+                     C 320 134, 298 148, 260 148
+                     L 68 148
+                     C 36 148, 26 134, 24 115 Z"
+                  fill="#F9C59B" stroke="#5D2E17" stroke-width="3.5" stroke-linejoin="round" />
+            <!-- Divisórias dos dedos dobrados -->
+            <path d="M 92 78 L 92 126 M 172 76 L 172 128 M 252 76 L 252 126"
+                  stroke="#A8643B" stroke-width="2.5" stroke-linecap="round" opacity="0.65" />
+            <!-- Polegar dobrado na frente (direita) -->
+            <path d="M 225 130 C 225 114, 248 110, 286 112 C 308 113, 316 124, 314 136 C 312 148, 292 152, 254 150 C 232 149, 225 142, 225 130 Z"
+                  fill="#F5B687" stroke="#5D2E17" stroke-width="3" />
+            <rect x="233" y="121" width="22" height="17" rx="7" fill="#FAD7BD" stroke="#A8643B" stroke-width="1.8" />
+          `
+          : `
+            <!-- Punho cerrado espelhado (polegar à esquerda) -->
+            <path d="M 22 112
+                     C 18 74, 30 42, 52 42
+                     C 70 42, 76 52, 92 52
+                     C 108 52, 114 38, 132 38
+                     C 150 38, 156 52, 172 52
+                     C 188 52, 194 40, 212 40
+                     C 230 40, 236 54, 252 54
+                     C 268 54, 276 46, 292 46
+                     C 312 46, 324 82, 320 115
+                     C 318 134, 308 148, 276 148
+                     L 84 148
+                     C 46 148, 24 134, 22 112 Z"
+                  fill="#F9C59B" stroke="#5D2E17" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M 92 76 L 92 126 M 172 76 L 172 128 M 252 78 L 252 126"
+                  stroke="#A8643B" stroke-width="2.5" stroke-linecap="round" opacity="0.65" />
+            <!-- Polegar dobrado na frente (esquerda) -->
+            <path d="M 119 130 C 119 114, 96 110, 58 112 C 36 113, 28 124, 30 136 C 32 148, 52 152, 90 150 C 112 149, 119 142, 119 130 Z"
+                  fill="#F5B687" stroke="#5D2E17" stroke-width="3" />
+            <rect x="89" y="121" width="22" height="17" rx="7" fill="#FAD7BD" stroke="#A8643B" stroke-width="1.8" />
+          `;
+
+        const marcacoesMeses = pontos.map(p => `
+          <g class="grupo-mes-mao" id="ponto-mao-${p.idx}">
+            <!-- Círculo amarelo de destaque quando a voz fala o mês -->
+            <circle class="bolha-destaque-svg" cx="${p.x}" cy="${p.yNum - 4}" r="18"
+                    fill="#FFF176" stroke="#F57F17" stroke-width="2.5" opacity="0" />
+            <!-- Nome do mês em vermelho -->
+            <text x="${p.x}" y="${p.yLabel}" text-anchor="middle"
+                  fill="#C62828" font-size="15" font-weight="900" font-family="inherit">${p.abrev}</text>
+            <!-- Setinha vermelha apontando para o ossinho ou vale -->
+            <line x1="${p.x}" y1="${p.yLabel + 4}" x2="${p.x}" y2="${p.yLabel + 16}"
+                  stroke="#C62828" stroke-width="2.3" stroke-linecap="round" />
+            <polyline points="${p.x - 4},${p.yLabel + 12} ${p.x},${p.yLabel + 17} ${p.x + 4},${p.yLabel + 12}"
+                      fill="none" stroke="#C62828" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Quantidade de dias em azul escuro dentro do ossinho/vale -->
+            <text x="${p.x}" y="${p.yNum}" text-anchor="middle"
+                  fill="#0D47A1" font-size="${p.dias.length > 2 ? '11.5' : '14.5'}" font-weight="900" font-family="inherit">${p.dias}</text>
+          </g>
+        `).join('');
+
+        return `
+          <svg class="svg-mao-ilustrada" viewBox="0 0 344 158" aria-hidden="true">
+            ${corpoMao}
+            ${marcacoesMeses}
+          </svg>
+        `;
+      }
 
       const TODOS_PONTOS = [...PONTOS_MAO_ESQ, ...PONTOS_MAO_DIR];
       let seqMaoId = 0;
@@ -771,30 +806,16 @@ window.Fases[12] = {
             <div class="legenda-bissexto">
               <span class="tag-duracao tag-31">⛰️ Ossinho = 31 dias</span>
               <span class="tag-duracao tag-30">🕳️ Vão = 30 dias</span>
-              <span class="tag-duracao tag-fev">⭐ Fev = 28 dias (29 no ano bissexto!)</span>
+              <span class="tag-duracao tag-fev">⭐ Fev = 28 (ou 29 no ano bissexto)</span>
             </div>
             <div class="maos-calombo-wrapper">
-              <div class="mao-bloco">
-                <div class="mao-titulo">✊ Mão Esquerda</div>
-                <div class="linha-ossos-mao">
-                  ${PONTOS_MAO_ESQ.map(p => `
-                    <div class="ponto-mao ${p.tipo}" id="ponto-mao-${p.idx}">
-                      <span class="mes-abrev">${p.abrev}</span>
-                      <span class="dias-num">${p.dias}</span>
-                    </div>
-                  `).join('')}
-                </div>
+              <div class="mao-svg-card">
+                <div class="mao-svg-titulo">1ª Mão (Jan a Jul)</div>
+                ${desenharPunhoSVG(PONTOS_MAO_ESQ, true)}
               </div>
-              <div class="mao-bloco">
-                <div class="mao-titulo">✊ Mão Direita</div>
-                <div class="linha-ossos-mao">
-                  ${PONTOS_MAO_DIR.map(p => `
-                    <div class="ponto-mao ${p.tipo}" id="ponto-mao-${p.idx}">
-                      <span class="mes-abrev">${p.abrev}</span>
-                      <span class="dias-num">${p.dias}</span>
-                    </div>
-                  `).join('')}
-                </div>
+              <div class="mao-svg-card">
+                <div class="mao-svg-titulo">2ª Mão (Ago a Dez)</div>
+                ${desenharPunhoSVG(PONTOS_MAO_DIR, false)}
               </div>
             </div>
             <div class="botoes-explicacao-ordem">
