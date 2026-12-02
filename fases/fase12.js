@@ -842,21 +842,21 @@ window.Fases[12] = {
     // ETAPA 1B: QUANTOS DIAS TEM CADA MÊS (FOTOS REAIS INDIVIDUAIS DAS MÃOS)
     function renderizarEtapaCalomboMao() {
       const mao1 = [
-        { idx: 0, abrev: 'Jan', dias: '31',    fala: 'Janeiro, 31 dias.',           x: 68,  yLabel: 44, yNum: 138 },
-        { idx: 1, abrev: 'Fev', dias: '28/29', fala: 'Fevereiro, 28 ou 29 dias.', x: 130, yLabel: 60, yNum: 158 },
-        { idx: 2, abrev: 'Mar', dias: '31',    fala: 'Março, 31 dias.',             x: 192, yLabel: 38, yNum: 132 },
-        { idx: 3, abrev: 'Abr', dias: '30',    fala: 'Abril, 30 dias.',             x: 254, yLabel: 60, yNum: 158 },
-        { idx: 4, abrev: 'Mai', dias: '31',    fala: 'Maio, 31 dias.',              x: 316, yLabel: 38, yNum: 132 },
-        { idx: 5, abrev: 'Jun', dias: '30',    fala: 'Junho, 30 dias.',             x: 376, yLabel: 60, yNum: 158 },
-        { idx: 6, abrev: 'Jul', dias: '31',    fala: 'Julho, 31 dias.',             x: 434, yLabel: 44, yNum: 138 }
+        { idx: 0, abrev: 'Jan', dias: '31',    fala: 'Ossinho: Janeiro, 31 dias.',           x: 68,  yLabel: 44, yNum: 138 },
+        { idx: 1, abrev: 'Fev', dias: '28/29', fala: 'Vão: Fevereiro, 28 ou 29 dias.',     x: 130, yLabel: 60, yNum: 158 },
+        { idx: 2, abrev: 'Mar', dias: '31',    fala: 'Ossinho: Março, 31 dias.',             x: 192, yLabel: 38, yNum: 132 },
+        { idx: 3, abrev: 'Abr', dias: '30',    fala: 'Vão: Abril, 30 dias.',                 x: 254, yLabel: 60, yNum: 158 },
+        { idx: 4, abrev: 'Mai', dias: '31',    fala: 'Ossinho: Maio, 31 dias.',              x: 316, yLabel: 38, yNum: 132 },
+        { idx: 5, abrev: 'Jun', dias: '30',    fala: 'Vão: Junho, 30 dias.',                 x: 376, yLabel: 60, yNum: 158 },
+        { idx: 6, abrev: 'Jul', dias: '31',    fala: 'Ossinho: Julho, 31 dias.',             x: 434, yLabel: 44, yNum: 138 }
       ];
 
       const mao2 = [
-        { idx: 7,  abrev: 'Ago', dias: '31', fala: 'Agosto, 31 dias.',   x: 68,  yLabel: 44, yNum: 138 },
-        { idx: 8,  abrev: 'Set', dias: '30', fala: 'Setembro, 30 dias.', x: 130, yLabel: 60, yNum: 158 },
-        { idx: 9,  abrev: 'Out', dias: '31', fala: 'Outubro, 31 dias.',  x: 192, yLabel: 38, yNum: 132 },
-        { idx: 10, abrev: 'Nov', dias: '30', fala: 'Novembro, 30 dias.', x: 254, yLabel: 60, yNum: 158 },
-        { idx: 11, abrev: 'Dez', dias: '31', fala: 'Dezembro, 31 dias.', x: 316, yLabel: 38, yNum: 132 }
+        { idx: 7,  abrev: 'Ago', dias: '31', fala: 'Ossinho: Agosto, 31 dias.',   x: 78,  yLabel: 44, yNum: 138 },
+        { idx: 8,  abrev: 'Set', dias: '30', fala: 'Vão: Setembro, 30 dias.',     x: 142, yLabel: 60, yNum: 158 },
+        { idx: 9,  abrev: 'Out', dias: '31', fala: 'Ossinho: Outubro, 31 dias.',  x: 204, yLabel: 38, yNum: 132 },
+        { idx: 10, abrev: 'Nov', dias: '30', fala: 'Vão: Novembro, 30 dias.',     x: 268, yLabel: 60, yNum: 158 },
+        { idx: 11, abrev: 'Dez', dias: '31', fala: 'Ossinho: Dezembro, 31 dias.', x: 332, yLabel: 38, yNum: 132 }
       ];
 
       function montarQuadroMao(pontos, caminhoImagem) {
