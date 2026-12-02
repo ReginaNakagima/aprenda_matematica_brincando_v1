@@ -777,7 +777,68 @@ window.Fases[12] = {
           </div>
         </div>
       `;
-      
+
+      function limparDestaques() {
+        area.querySelectorAll('.pill-destaque-fala').forEach(el => el.classList.remove('pill-destaque-fala'));
+        DIAS_SEMANA_CURTO.forEach((curto, i) => {
+          const el = document.getElementById(`pill-dia-${i}`);
+          if (el) el.textContent = curto;
+        });
+      }
+
+      function iniciarNarraçãoSincronizada() {
+        sequenciaId++;
+        const idAtual = sequenciaId;
+        limparDestaques();
+
+        const falarMes = (idx) => {
+          if (idAtual !== sequenciaId) return;
+          limparDestaques();
+          if (idx >= MESES.length) {
+            falar('E cada semana tem 7 dias:', () => falarDia(0));
+            return;
+          }
+          const elMes = document.getElementById(`pill-mes-${idx}`);
+          if (elMes) elMes.classList.add('pill-destaque-fala');
+          falar(MESES[idx], () => falarMes(idx + 1));
+        };
+
+        const falarDia = (idx) => {
+          if (idAtual !== sequenciaId) return;
+          limparDestaques();
+          if (idx >= DIAS_SEMANA_EXTENSO.length) {
+            const domEl = document.getElementById('pill-dia-0');
+            const sabEl = document.getElementById('pill-dia-6');
+            if (domEl) { domEl.textContent = 'Domingo'; domEl.classList.add('pill-destaque-fala'); }
+            if (sabEl) { sabEl.textContent = 'Sábado'; sabEl.classList.add('pill-destaque-fala'); }
+
+            falar(
+              'Sábado e domingo são o fim de semana, os dias de descanso da escola! Aperte o joinha para continuar!',
+              () => { if (idAtual === sequenciaId) limparDestaques(); }
+            );
+            return;
+          }
+          const elDia = document.getElementById(`pill-dia-${idx}`);
+          if (elDia) {
+            elDia.textContent = DIAS_SEMANA_EXTENSO[idx];
+            elDia.classList.add('pill-destaque-fala');
+          }
+          falar(DIAS_SEMANA_EXTENSO[idx], () => falarDia(idx + 1));
+        };
+
+        falar('O calendário organiza o ano em 12 meses:', () => falarMes(0));
+      }
+
+      document.getElementById('btn-f12-ouvir1').onclick = iniciarNarraçãoSincronizada;
+      document.getElementById('btn-f12-avancar1').onclick = () => {
+        sequenciaId++;
+        tocarSom('acerto');
+        renderizarEtapaCalomboMao();
+      };
+
+      iniciarNarraçãoSincronizada();
+    }
+
     // ETAPA 1B: QUANTOS DIAS TEM CADA MÊS (DESENHO DAS DUAS MÃOS E ANO BISSEXTO)
     function renderizarEtapaCalomboMao() {
       const mao1 = [
@@ -1389,6 +1450,5 @@ window.Fases[12] = {
     }
 
     renderizarEtapa1();
-  }
   }
 };
