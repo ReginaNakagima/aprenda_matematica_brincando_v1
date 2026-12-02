@@ -908,7 +908,7 @@ window.Fases[12] = {
         `).join('');
 
         return `
-          <svg class="svg-mao-foto-real" viewBox="0 10 500 410" aria-hidden="true">
+          <svg class="svg-mao-foto-real" viewBox="0 10 500 410" style="width: auto; max-width: 100%; height: clamp(105px, 34vh, 270px); display: block;" aria-hidden="true">
             <image href="${caminhoImagem}" x="5" y="15" width="490" height="470" preserveAspectRatio="xMidYMid meet" />
             ${marcacoes}
           </svg>
@@ -919,28 +919,32 @@ window.Fases[12] = {
       let seqMaoId = 0;
 
       area.innerHTML = `
-        <div class="palco-calendario palco-maos-f12">
-          <div class="cartao-explicacao-ordem">
-            <h2 class="titulo-explicacao">✊ Truque dos Ossinhos da Mão</h2>
-            <div class="legenda-bissexto">
-              <span class="tag-duracao tag-31">⛰️ Ossinho = 31 dias</span>
-              <span class="tag-duracao tag-30">🕳️ Vão = 30 dias</span>
-              <span class="tag-duracao tag-fev">⭐ Fev = 28 (ou 29 no ano bissexto)</span>
+        <div class="palco-calendario" style="width: min(94vw, 940px); max-width: 94vw;">
+          <div class="cartao-explicacao-ordem" style="width: 100%; max-width: 100%; padding: clamp(4px, 1.2vh, 16px) clamp(10px, 1.8vw, 22px); gap: clamp(2px, 0.8vh, 8px);">
+            <h2 class="titulo-explicacao" style="margin: 0; font-size: clamp(0.9rem, 2.2vh, 1.45rem);">✊ Truque dos Ossinhos da Mão</h2>
+            <div class="legenda-bissexto" style="margin: 0; gap: 4px;">
+              <span class="tag-duracao tag-31" style="font-size: clamp(0.62rem, 1.5vh, 0.85rem); padding: 2px 7px;">⛰️ Ossinho = 31 dias</span>
+              <span class="tag-duracao tag-30" style="font-size: clamp(0.62rem, 1.5vh, 0.85rem); padding: 2px 7px;">🕳️ Vão = 30 dias</span>
+              <span class="tag-duracao tag-fev" style="font-size: clamp(0.62rem, 1.5vh, 0.85rem); padding: 2px 7px;">⭐ Fev = 28 (ou 29 no ano bissexto)</span>
             </div>
 
-            <div class="grade-maos-f12">
-              <div class="quadro-mao-item">
-                <div class="titulo-mao-item">1ª MÃO (JAN A JUL)</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.5vw, 18px); width: 100%; margin: 2px auto;">
+              <div style="background: #FFFDF7; border: 3px solid #FFD54F; border-radius: 16px; padding: clamp(3px, 0.8vh, 8px) 6px 2px; overflow: hidden; display: flex; flex-direction: column; align-items: center;">
+                <div style="text-align: center; font-weight: 900; color: #E65100; font-size: clamp(0.75rem, 1.8vh, 1.25rem); margin-bottom: 1px;">
+                  1ª MÃO (JAN A JUL)
+                </div>
                 ${montarQuadroMao(mao1, 'img/mao_esquerda.png')}
               </div>
 
-              <div class="quadro-mao-item">
-                <div class="titulo-mao-item">2ª MÃO (AGO A DEZ)</div>
+              <div style="background: #FFFDF7; border: 3px solid #FFD54F; border-radius: 16px; padding: clamp(3px, 0.8vh, 8px) 6px 2px; overflow: hidden; display: flex; flex-direction: column; align-items: center;">
+                <div style="text-align: center; font-weight: 900; color: #E65100; font-size: clamp(0.75rem, 1.8vh, 1.25rem); margin-bottom: 1px;">
+                  2ª MÃO (AGO A DEZ)
+                </div>
                 ${montarQuadroMao(mao2, 'img/mao_direita.png')}
               </div>
             </div>
 
-            <div class="botoes-explicacao-ordem">
+            <div class="botoes-explicacao-ordem" style="margin-top: 2px;">
               <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f12-ouvir-mao" aria-label="Ouvir novamente">❓</button>
               <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f12-avancar-mao" aria-label="Continuar">👍</button>
             </div>
