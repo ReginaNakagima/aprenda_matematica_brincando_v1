@@ -724,52 +724,51 @@ window.Fases[12] = {
             font-size: 0.8rem !important;
             width: auto !important;
           }
-        }
-        
-        /* Ajuste exclusivo para telemóvel/ecrã baixo na horizontal (landscape) */
-        @media (orientation: landscape) and (max-height: 520px) {
           .palco-maos-f12 {
-            width: min(92vw, 760px) !important;
-            margin-top: 2px !important;
+            width: min(88vw, 680px) !important;
           }
           .palco-maos-f12 .cartao-explicacao-ordem {
-            padding: 6px 12px !important;
+            padding: 4px 10px !important;
+            gap: 2px !important;
           }
           .palco-maos-f12 .titulo-explicacao {
-            font-size: 0.95rem !important;
-            margin-bottom: 2px !important;
+            font-size: 0.88rem !important;
+            margin: 0 !important;
           }
           .palco-maos-f12 .legenda-bissexto {
-            margin-bottom: 4px !important;
+            margin: 0 !important;
             gap: 4px !important;
           }
           .palco-maos-f12 .tag-duracao {
-            font-size: 0.68rem !important;
-            padding: 2px 7px !important;
+            font-size: 0.62rem !important;
+            padding: 1px 6px !important;
           }
           .palco-maos-f12 .grade-maos-f12 {
             gap: 8px !important;
-            margin: 0 auto 4px !important;
+            margin: 2px auto !important;
           }
           .palco-maos-f12 .quadro-mao-item {
-            padding: 4px 6px 2px !important;
+            padding: 3px 6px 0 !important;
+            border-width: 2px !important;
             border-radius: 12px !important;
           }
           .palco-maos-f12 .titulo-mao-item {
-            font-size: 0.78rem !important;
-            margin-bottom: 0 !important;
+            font-size: 0.72rem !important;
+            margin: 0 !important;
           }
           .palco-maos-f12 .svg-mao-foto-real {
-            max-height: 36vh !important;
+            max-height: 31vh !important;
+            width: auto !important;
+            max-width: 100% !important;
           }
           .palco-maos-f12 .botoes-explicacao-ordem {
             margin-top: 2px !important;
-            gap: 10px !important;
+            gap: 12px !important;
           }
           .palco-maos-f12 .btn-acao-explicacao {
-            width: 40px !important;
-            height: 40px !important;
-            font-size: 1.15rem !important;
+            width: 36px !important;
+            height: 36px !important;
+            font-size: 1.05rem !important;
           }
         }
       `;
@@ -894,21 +893,14 @@ window.Fases[12] = {
       function montarQuadroMao(pontos, caminhoImagem) {
         const marcacoes = pontos.map(p => `
           <g class="grupo-mes-mao" id="ponto-mao-${p.idx}">
-            <!-- Círculo amarelo que acende na vez de cada mês -->
             <circle class="bolha-destaque-svg" cx="${p.x}" cy="${p.yNum - 7}" r="24"
                     fill="#FFF176" stroke="#F57F17" stroke-width="3.5" opacity="0" />
-
-            <!-- Nome do mês em vermelho -->
             <text x="${p.x}" y="${p.yLabel}" text-anchor="middle"
                   fill="#D50000" font-size="24" font-weight="900" font-family="inherit">${p.abrev}</text>
-
-            <!-- Setinha vermelha -->
             <line x1="${p.x}" y1="${p.yLabel + 6}" x2="${p.x}" y2="${p.yLabel + 29}"
                   stroke="#D50000" stroke-width="3.8" stroke-linecap="round" />
             <polyline points="${p.x - 6},${p.yLabel + 21} ${p.x},${p.yLabel + 30} ${p.x + 6},${p.yLabel + 21}"
                       fill="none" stroke="#D50000" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
-
-            <!-- Número de dias em azul com contorno branco para leitura perfeita -->
             <text x="${p.x}" y="${p.yNum}" text-anchor="middle"
                   fill="#0D47A1" stroke="#ffffff" stroke-width="4" paint-order="stroke"
                   font-size="${p.dias.length > 2 ? '18' : '24'}" font-weight="900" font-family="inherit">${p.dias}</text>
@@ -916,7 +908,7 @@ window.Fases[12] = {
         `).join('');
 
         return `
-          <svg class="svg-mao-foto-real" viewBox="0 10 500 410" style="width: 100%; height: auto; max-height: 46vh; display: block;" aria-hidden="true">
+          <svg class="svg-mao-foto-real" viewBox="0 10 500 410" aria-hidden="true">
             <image href="${caminhoImagem}" x="5" y="15" width="490" height="470" preserveAspectRatio="xMidYMid meet" />
             ${marcacoes}
           </svg>
@@ -927,27 +919,23 @@ window.Fases[12] = {
       let seqMaoId = 0;
 
       area.innerHTML = `
-        <div class="palco-calendario" style="width: min(94vw, 940px); max-width: 94vw;">
-          <div class="cartao-explicacao-ordem" style="width: 100%; max-width: 100%; padding: clamp(10px, 1.6vh, 16px) clamp(12px, 1.8vw, 22px);">
-            <h2 class="titulo-explicacao" style="margin-bottom: 6px;">✊ Truque dos Ossinhos da Mão</h2>
-            <div class="legenda-bissexto" style="margin-bottom: 8px;">
+        <div class="palco-calendario palco-maos-f12">
+          <div class="cartao-explicacao-ordem">
+            <h2 class="titulo-explicacao">✊ Truque dos Ossinhos da Mão</h2>
+            <div class="legenda-bissexto">
               <span class="tag-duracao tag-31">⛰️ Ossinho = 31 dias</span>
               <span class="tag-duracao tag-30">🕳️ Vão = 30 dias</span>
               <span class="tag-duracao tag-fev">⭐ Fev = 28 (ou 29 no ano bissexto)</span>
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 1.6vw, 18px); width: 100%; margin: 2px auto 8px;">
-              <div style="background: #FFFDF7; border: 3px solid #FFD54F; border-radius: 18px; padding: 8px 8px 4px; overflow: hidden;">
-                <div style="text-align: center; font-weight: 900; color: #E65100; font-size: clamp(0.95rem, 1.7vw, 1.25rem); margin-bottom: 2px;">
-                  1ª MÃO (JAN A JUL)
-                </div>
+            <div class="grade-maos-f12">
+              <div class="quadro-mao-item">
+                <div class="titulo-mao-item">1ª MÃO (JAN A JUL)</div>
                 ${montarQuadroMao(mao1, 'img/mao_esquerda.png')}
               </div>
 
-              <div style="background: #FFFDF7; border: 3px solid #FFD54F; border-radius: 18px; padding: 8px 8px 4px; overflow: hidden;">
-                <div style="text-align: center; font-weight: 900; color: #E65100; font-size: clamp(0.95rem, 1.7vw, 1.25rem); margin-bottom: 2px;">
-                  2ª MÃO (AGO A DEZ)
-                </div>
+              <div class="quadro-mao-item">
+                <div class="titulo-mao-item">2ª MÃO (AGO A DEZ)</div>
                 ${montarQuadroMao(mao2, 'img/mao_direita.png')}
               </div>
             </div>
