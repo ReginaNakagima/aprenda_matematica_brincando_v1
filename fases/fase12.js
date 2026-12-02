@@ -619,21 +619,6 @@ window.Fases[12] = {
             justify-self: end !important;
             transform-origin: right center !important;
           }
-          .maos-calombo-wrapper {
-            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-            gap: 8px !important;
-            padding: 0 !important;
-          }
-          .mao-svg-card {
-            padding: 2px 4px 0 !important;
-          }
-          .mao-svg-titulo {
-            font-size: 0.64rem !important;
-            margin-bottom: 0 !important;
-          }
-          .svg-mao-ilustrada {
-            max-width: 215px !important;
-          }
           .legenda-bissexto {
             font-size: 0.66rem !important;
             gap: 4px !important;
@@ -738,6 +723,53 @@ window.Fases[12] = {
             padding: 4px 12px !important;
             font-size: 0.8rem !important;
             width: auto !important;
+          }
+        }
+        
+        /* Ajuste exclusivo para telemóvel/ecrã baixo na horizontal (landscape) */
+        @media (orientation: landscape) and (max-height: 520px) {
+          .palco-maos-f12 {
+            width: min(92vw, 760px) !important;
+            margin-top: 2px !important;
+          }
+          .palco-maos-f12 .cartao-explicacao-ordem {
+            padding: 6px 12px !important;
+          }
+          .palco-maos-f12 .titulo-explicacao {
+            font-size: 0.95rem !important;
+            margin-bottom: 2px !important;
+          }
+          .palco-maos-f12 .legenda-bissexto {
+            margin-bottom: 4px !important;
+            gap: 4px !important;
+          }
+          .palco-maos-f12 .tag-duracao {
+            font-size: 0.68rem !important;
+            padding: 2px 7px !important;
+          }
+          .palco-maos-f12 .grade-maos-f12 {
+            gap: 8px !important;
+            margin: 0 auto 4px !important;
+          }
+          .palco-maos-f12 .quadro-mao-item {
+            padding: 4px 6px 2px !important;
+            border-radius: 12px !important;
+          }
+          .palco-maos-f12 .titulo-mao-item {
+            font-size: 0.78rem !important;
+            margin-bottom: 0 !important;
+          }
+          .palco-maos-f12 .svg-mao-foto-real {
+            max-height: 36vh !important;
+          }
+          .palco-maos-f12 .botoes-explicacao-ordem {
+            margin-top: 2px !important;
+            gap: 10px !important;
+          }
+          .palco-maos-f12 .btn-acao-explicacao {
+            width: 40px !important;
+            height: 40px !important;
+            font-size: 1.15rem !important;
           }
         }
       `;
