@@ -839,142 +839,50 @@ window.Fases[12] = {
       iniciarNarraçãoSincronizada();
     }
 
-    // ETAPA 1B: QUANTOS DIAS TEM CADA MÊS (DESENHO DAS DUAS MÃOS E ANO BISSEXTO)
+    // ETAPA 1B: QUANTOS DIAS TEM CADA MÊS (FOTO REAL DOS PUNHOS E ANO BISSEXTO)
     function renderizarEtapaCalomboMao() {
-      const mao1 = [
-        { idx: 0, abrev: 'Jan', dias: '31',    fala: 'Janeiro, 31 dias.',               x: 220, yLabel: 135, yNum: 325 },
-        { idx: 1, abrev: 'Fev', dias: '28/29', fala: 'Fevereiro, 28 ou 29 dias.',     x: 375, yLabel: 175, yNum: 380 },
-        { idx: 2, abrev: 'Mar', dias: '31',    fala: 'Março, 31 dias.',                 x: 520, yLabel: 120, yNum: 320 },
-        { idx: 3, abrev: 'Abr', dias: '30',    fala: 'Abril, 30 dias.',                 x: 675, yLabel: 175, yNum: 380 },
-        { idx: 4, abrev: 'Mai', dias: '31',    fala: 'Maio, 31 dias.',                  x: 820, yLabel: 115, yNum: 315 },
-        { idx: 5, abrev: 'Jun', dias: '30',    fala: 'Junho, 30 dias.',                 x: 975, yLabel: 175, yNum: 380 },
-        { idx: 6, abrev: 'Jul', dias: '31',    fala: 'Julho, 31 dias.',                 x: 1120, yLabel: 135, yNum: 325 }
+      const PONTOS_MAOS = [
+        // 1ª MÃO (Esquerda: Jan a Jul)
+        { idx: 0,  abrev: 'Jan', dias: '31',    fala: 'Janeiro, 31 dias.',           x: 75,  yLabel: 70, yNum: 158 },
+        { idx: 1,  abrev: 'Fev', dias: '28/29', fala: 'Fevereiro, 28 ou 29 dias.', x: 132, yLabel: 85, yNum: 175 },
+        { idx: 2,  abrev: 'Mar', dias: '31',    fala: 'Março, 31 dias.',             x: 192, yLabel: 65, yNum: 154 },
+        { idx: 3,  abrev: 'Abr', dias: '30',    fala: 'Abril, 30 dias.',             x: 248, yLabel: 85, yNum: 175 },
+        { idx: 4,  abrev: 'Mai', dias: '31',    fala: 'Maio, 31 dias.',              x: 308, yLabel: 65, yNum: 154 },
+        { idx: 5,  abrev: 'Jun', dias: '30',    fala: 'Junho, 30 dias.',             x: 368, yLabel: 85, yNum: 175 },
+        { idx: 6,  abrev: 'Jul', dias: '31',    fala: 'Julho, 31 dias.',             x: 432, yLabel: 70, yNum: 158 },
+
+        // 2ª MÃO (Direita: Ago a Dez)
+        { idx: 7,  abrev: 'Ago', dias: '31',    fala: 'Agosto, 31 dias.',            x: 568, yLabel: 70, yNum: 158 },
+        { idx: 8,  abrev: 'Set', dias: '30',    fala: 'Setembro, 30 dias.',          x: 632, yLabel: 85, yNum: 175 },
+        { idx: 9,  abrev: 'Out', dias: '31',    fala: 'Outubro, 31 dias.',           x: 692, yLabel: 65, yNum: 154 },
+        { idx: 10, abrev: 'Nov', dias: '30',    fala: 'Novembro, 30 dias.',          x: 752, yLabel: 85, yNum: 175 },
+        { idx: 11, abrev: 'Dez', dias: '31',    fala: 'Dezembro, 31 dias.',          x: 810, yLabel: 65, yNum: 154 }
       ];
 
-      const mao2 = [
-        { idx: 7,  abrev: 'Ago', dias: '31', fala: 'Agosto, 31 dias.',    x: 230, yLabel: 135, yNum: 325 },
-        { idx: 8,  abrev: 'Set', dias: '30', fala: 'Setembro, 30 dias.',  x: 375, yLabel: 175, yNum: 380 },
-        { idx: 9,  abrev: 'Out', dias: '31', fala: 'Outubro, 31 dias.',   x: 530, yLabel: 115, yNum: 315 },
-        { idx: 10, abrev: 'Nov', dias: '30', fala: 'Novembro, 30 dias.',  x: 675, yLabel: 175, yNum: 380 },
-        { idx: 11, abrev: 'Dez', dias: '31', fala: 'Dezembro, 31 dias.',  x: 830, yLabel: 120, yNum: 320 }
-      ];
-
-      function desenharPunhoSVG(pontos, ehMaoEsquerda) {
-        const uid = ehMaoEsquerda ? 'esq' : 'dir';
-
-        const defs = `
-          <defs>
-            <linearGradient id="skin-${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#f3d0b2"/>
-              <stop offset="100%" stop-color="#dca277"/>
-            </linearGradient>
-            <radialGradient id="highlight-${uid}">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
-              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-            </radialGradient>
-            <filter id="shadow-${uid}" x="-5%" y="-5%" width="110%" height="115%">
-              <feDropShadow dx="0" dy="8" stdDeviation="8"
-                            flood-color="#8a4e25"
-                            flood-opacity="0.35"/>
-            </filter>
-          </defs>
-        `;
-
-        // Espelha apenas o desenho da mão direita para o polegar ficar voltado para dentro
-        const transformMao = ehMaoEsquerda ? '' : 'transform="translate(1350, 0) scale(-1, 1)"';
-
-        const desenhoMao = `
-          <g ${transformMao}>
-            <g filter="url(#shadow-${uid})">
-              <!-- Base da mão -->
-              <path
-                d="
-                M120 420
-                C120 260,180 220,240 250
-                C290 275,340 275,390 240
-                C450 200,520 200,580 245
-                C630 280,690 280,740 240
-                C800 200,870 200,930 245
-                C980 280,1040 280,1090 240
-                C1140 210,1220 240,1230 340
-                L1230 470
-                C1230 560,1160 610,1060 610
-                L260 610
-                C170 610,120 560,120 470
-                Z"
-                fill="url(#skin-${uid})"
-                stroke="#8f5132"
-                stroke-width="6"/>
-
-              <!-- Polegar -->
-              <ellipse cx="980"
-                       cy="500"
-                       rx="180"
-                       ry="95"
-                       fill="url(#skin-${uid})"
-                       stroke="#8f5132"
-                       stroke-width="6"/>
-
-              <!-- Unha -->
-              <rect x="930"
-                    y="460"
-                    width="70"
-                    height="52"
-                    rx="18"
-                    fill="#f7dfcf"
-                    stroke="#c18f6e"
-                    stroke-width="3"/>
-
-              <!-- Relevos dos nós -->
-              <ellipse cx="220" cy="260" rx="82" ry="58" fill="url(#highlight-${uid})"/>
-              <ellipse cx="520" cy="245" rx="92" ry="65" fill="url(#highlight-${uid})"/>
-              <ellipse cx="820" cy="245" rx="92" ry="65" fill="url(#highlight-${uid})"/>
-              <ellipse cx="1120" cy="260" rx="82" ry="58" fill="url(#highlight-${uid})"/>
-            </g>
-
-            <!-- Linhas entre dedos -->
-            <line x1="380" y1="260" x2="380" y2="510"
-                  stroke="#c68a68" stroke-width="4" opacity="0.5"/>
-            <line x1="680" y1="240" x2="680" y2="520"
-                  stroke="#c68a68" stroke-width="4" opacity="0.5"/>
-            <line x1="980" y1="240" x2="980" y2="500"
-                  stroke="#c68a68" stroke-width="4" opacity="0.5"/>
-          </g>
-        `;
-
-        const marcacoesMeses = pontos.map(p => `
-          <g class="grupo-mes-mao" id="ponto-mao-${p.idx}">
-            <!-- Círculo amarelo que acende na vez de cada mês -->
-            <circle class="bolha-destaque-svg" cx="${p.x}" cy="${p.yNum - 16}" r="54"
-                    fill="#ffe45c" opacity="0" stroke="#ffbe00" stroke-width="6"/>
-
-            <!-- Nome do mês -->
-            <text x="${p.x}" y="${p.yLabel}" text-anchor="middle"
-                  font-family="inherit" font-size="40" font-weight="900" fill="#d80000">${p.abrev}</text>
-
-            <!-- Seta vermelha -->
-            <line x1="${p.x}" y1="${p.yLabel + 12}" x2="${p.x}" y2="${p.yLabel + 48}"
-                  stroke="#d80000" stroke-width="6" stroke-linecap="round"/>
-            <polyline points="${p.x - 12},${p.yLabel + 36} ${p.x},${p.yLabel + 52} ${p.x + 12},${p.yLabel + 36}"
-                      fill="none" stroke="#d80000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-
-            <!-- Número de dias -->
-            <text x="${p.x}" y="${p.yNum}" text-anchor="middle"
-                  font-family="inherit" font-size="${p.dias.length > 2 ? '36' : '48'}" font-weight="900" fill="#1150c5">${p.dias}</text>
-          </g>
-        `).join('');
-
-        return `
-          <svg class="svg-mao-ilustrada" viewBox="60 40 1230 600" aria-hidden="true">
-            ${defs}
-            ${desenhoMao}
-            ${marcacoesMeses}
-          </svg>
-        `;
-      }
-
-      const TODOS_PONTOS = [...mao1, ...mao2];
       let seqMaoId = 0;
+
+      const marcacoesSVG = PONTOS_MAOS.map(p => `
+        <g class="grupo-mes-mao" id="ponto-mao-${p.idx}">
+          <!-- Círculo amarelo que acende na vez de cada mês -->
+          <circle class="bolha-destaque-svg" cx="${p.x}" cy="${p.yNum - 6}" r="24"
+                  fill="#FFF176" stroke="#F57F17" stroke-width="3.5" opacity="0" />
+
+          <!-- Nome do mês em vermelho -->
+          <text x="${p.x}" y="${p.yLabel}" text-anchor="middle"
+                fill="#D50000" font-size="22" font-weight="900" font-family="inherit">${p.abrev}</text>
+
+          <!-- Setinha vermelha -->
+          <line x1="${p.x}" y1="${p.yLabel + 6}" x2="${p.x}" y2="${p.yLabel + 24}"
+                stroke="#D50000" stroke-width="3.5" stroke-linecap="round" />
+          <polyline points="${p.x - 6},${p.yLabel + 18} ${p.x},${p.yLabel + 25} ${p.x + 6},${p.yLabel + 18}"
+                    fill="none" stroke="#D50000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Número de dias em azul sobre a mão -->
+          <text x="${p.x}" y="${p.yNum}" text-anchor="middle"
+                fill="#0D47A1" stroke="#ffffff" stroke-width="3" paint-order="stroke"
+                font-size="${p.dias.length > 2 ? '17' : '22'}" font-weight="900" font-family="inherit">${p.dias}</text>
+        </g>
+      `).join('');
 
       area.innerHTML = `
         <div class="palco-calendario">
@@ -985,16 +893,18 @@ window.Fases[12] = {
               <span class="tag-duracao tag-30">🕳️ Vão = 30 dias</span>
               <span class="tag-duracao tag-fev">⭐ Fev = 28 (ou 29 no ano bissexto)</span>
             </div>
-            <div class="maos-calombo-wrapper">
-              <div class="mao-svg-card">
-                <div class="mao-svg-titulo">1ª Mão (Jan a Jul)</div>
-                ${desenharPunhoSVG(mao1, true)}
+
+            <div class="maos-foto-container" style="width: 100%; max-width: 780px; margin: 4px auto; background: #FFFDF7; border: 3px solid #FFD54F; border-radius: 16px; padding: 8px 10px 4px;">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; text-align: center; font-weight: 900; color: #E65100; font-size: clamp(0.85rem, 1.5vw, 1.1rem); margin-bottom: -8px;">
+                <span>1ª MÃO (JAN A JUL)</span>
+                <span>2ª MÃO (AGO A DEZ)</span>
               </div>
-              <div class="mao-svg-card">
-                <div class="mao-svg-titulo">2ª Mão (Ago a Dez)</div>
-                ${desenharPunhoSVG(mao2, false)}
-              </div>
+              <svg class="svg-mao-ilustrada" viewBox="0 30 1000 410" style="width: 100%; height: auto; max-height: 44vh; display: block;" aria-hidden="true">
+                <image href="img/punhos.png" x="0" y="35" width="1000" height="420" preserveAspectRatio="xMidYMid meet" />
+                ${marcacoesSVG}
+              </svg>
             </div>
+
             <div class="botoes-explicacao-ordem">
               <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f12-ouvir-mao" aria-label="Ouvir novamente">❓</button>
               <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f12-avancar-mao" aria-label="Continuar">👍</button>
@@ -1015,7 +925,7 @@ window.Fases[12] = {
         const percorrerMes = (i) => {
           if (idAtual !== seqMaoId) return;
           limparMao();
-          if (i >= TODOS_PONTOS.length) {
+          if (i >= PONTOS_MAOS.length) {
             const fevEl = document.getElementById('ponto-mao-1');
             if (fevEl) fevEl.classList.add('ativo-mao');
             falar(
@@ -1024,7 +934,7 @@ window.Fases[12] = {
             );
             return;
           }
-          const item = TODOS_PONTOS[i];
+          const item = PONTOS_MAOS[i];
           const el = document.getElementById(`ponto-mao-${item.idx}`);
           if (el) el.classList.add('ativo-mao');
           falar(item.fala, () => percorrerMes(i + 1));
