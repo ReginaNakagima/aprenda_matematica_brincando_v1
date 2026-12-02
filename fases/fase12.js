@@ -908,7 +908,7 @@ window.Fases[12] = {
         `).join('');
 
         return `
-          <svg class="svg-mao-foto-real" viewBox="0 10 500 410" style="width: auto; max-width: 100%; height: clamp(105px, 34vh, 270px); display: block;" aria-hidden="true">
+          <svg class="svg-mao-foto-real" viewBox="0 10 500 410" style="width: auto; max-width: 100%; height: clamp(88px, 27vh, 270px); display: block;" aria-hidden="true">
             <image href="${caminhoImagem}" x="5" y="15" width="490" height="470" preserveAspectRatio="xMidYMid meet" />
             ${marcacoes}
           </svg>
@@ -944,9 +944,9 @@ window.Fases[12] = {
               </div>
             </div>
 
-            <div class="botoes-explicacao-ordem" style="margin-top: 2px;">
-              <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f12-ouvir-mao" aria-label="Ouvir novamente">❓</button>
-              <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f12-avancar-mao" aria-label="Continuar">👍</button>
+            <div class="botoes-explicacao-ordem" style="margin-top: 0;">
+              <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f12-ouvir-mao" aria-label="Ouvir novamente" style="width: clamp(40px, 11vh, 62px); height: clamp(40px, 11vh, 62px); font-size: clamp(1.1rem, 3.2vh, 1.8rem);">❓</button>
+              <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f12-avancar-mao" aria-label="Continuar" style="width: clamp(40px, 11vh, 62px); height: clamp(40px, 11vh, 62px); font-size: clamp(1.1rem, 3.2vh, 1.8rem);">👍</button>
             </div>
           </div>
         </div>
