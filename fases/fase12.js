@@ -839,54 +839,67 @@ window.Fases[12] = {
       iniciarNarraçãoSincronizada();
     }
 
-    // ETAPA 1B: QUANTOS DIAS TEM CADA MÊS (FOTO REAL DOS PUNHOS E ANO BISSEXTO)
+    // ETAPA 1B: QUANTOS DIAS TEM CADA MÊS (FOTO REAL DOS PUNHOS EM DOIS QUADROS GRANDES)
     function renderizarEtapaCalomboMao() {
-      const PONTOS_MAOS = [
-        // 1ª MÃO (Esquerda: Jan a Jul) — calibrado exatamente nos ossinhos e vãos de img/punhos.png
-        { idx: 0,  abrev: 'Jan', dias: '31',    fala: 'Janeiro, 31 dias.',           x: 78,  yLabel: 52, yNum: 158 },
-        { idx: 1,  abrev: 'Fev', dias: '28/29', fala: 'Fevereiro, 28 ou 29 dias.', x: 145, yLabel: 70, yNum: 178 },
-        { idx: 2,  abrev: 'Mar', dias: '31',    fala: 'Março, 31 dias.',             x: 212, yLabel: 48, yNum: 154 },
-        { idx: 3,  abrev: 'Abr', dias: '30',    fala: 'Abril, 30 dias.',             x: 278, yLabel: 70, yNum: 178 },
-        { idx: 4,  abrev: 'Mai', dias: '31',    fala: 'Maio, 31 dias.',              x: 342, yLabel: 48, yNum: 154 },
-        { idx: 5,  abrev: 'Jun', dias: '30',    fala: 'Junho, 30 dias.',             x: 405, yLabel: 70, yNum: 178 },
-        { idx: 6,  abrev: 'Jul', dias: '31',    fala: 'Julho, 31 dias.',             x: 462, yLabel: 52, yNum: 158 },
-
-        // 2ª MÃO (Direita: Ago a Dez)
-        { idx: 7,  abrev: 'Ago', dias: '31',    fala: 'Agosto, 31 dias.',            x: 542, yLabel: 52, yNum: 158 },
-        { idx: 8,  abrev: 'Set', dias: '30',    fala: 'Setembro, 30 dias.',          x: 602, yLabel: 70, yNum: 178 },
-        { idx: 9,  abrev: 'Out', dias: '31',    fala: 'Outubro, 31 dias.',           x: 668, yLabel: 48, yNum: 154 },
-        { idx: 10, abrev: 'Nov', dias: '30',    fala: 'Novembro, 30 dias.',          x: 732, yLabel: 70, yNum: 178 },
-        { idx: 11, abrev: 'Dez', dias: '31',    fala: 'Dezembro, 31 dias.',          x: 798, yLabel: 48, yNum: 154 }
+      const mao1 = [
+        { idx: 0, abrev: 'Jan', dias: '31',    fala: 'Janeiro, 31 dias.',           x: 52,  yLabel: 44, yNum: 122 },
+        { idx: 1, abrev: 'Fev', dias: '28/29', fala: 'Fevereiro, 28 ou 29 dias.', x: 115, yLabel: 58, yNum: 140 },
+        { idx: 2, abrev: 'Mar', dias: '31',    fala: 'Março, 31 dias.',             x: 178, yLabel: 40, yNum: 118 },
+        { idx: 3, abrev: 'Abr', dias: '30',    fala: 'Abril, 30 dias.',             x: 242, yLabel: 58, yNum: 140 },
+        { idx: 4, abrev: 'Mai', dias: '31',    fala: 'Maio, 31 dias.',              x: 306, yLabel: 40, yNum: 118 },
+        { idx: 5, abrev: 'Jun', dias: '30',    fala: 'Junho, 30 dias.',             x: 372, yLabel: 58, yNum: 140 },
+        { idx: 6, abrev: 'Jul', dias: '31',    fala: 'Julho, 31 dias.',             x: 438, yLabel: 44, yNum: 122 }
       ];
 
+      const mao2 = [
+        { idx: 7,  abrev: 'Ago', dias: '31', fala: 'Agosto, 31 dias.',   x: 52,  yLabel: 44, yNum: 122 },
+        { idx: 8,  abrev: 'Set', dias: '30', fala: 'Setembro, 30 dias.', x: 115, yLabel: 58, yNum: 140 },
+        { idx: 9,  abrev: 'Out', dias: '31', fala: 'Outubro, 31 dias.',  x: 182, yLabel: 40, yNum: 118 },
+        { idx: 10, abrev: 'Nov', dias: '30', fala: 'Novembro, 30 dias.', x: 248, yLabel: 58, yNum: 140 },
+        { idx: 11, abrev: 'Dez', dias: '31', fala: 'Dezembro, 31 dias.', x: 314, yLabel: 40, yNum: 118 }
+      ];
+
+      function montarQuadroMao(pontos, ehPrimeiraMao) {
+        // Recorta exatamente a 1ª mão (esquerda) ou a 2ª mão (direita) da imagem img/punhos.png
+        const imgX = ehPrimeiraMao ? -8 : -502;
+
+        const marcacoes = pontos.map(p => `
+          <g class="grupo-mes-mao" id="ponto-mao-${p.idx}">
+            <!-- Círculo amarelo que acende na vez de cada mês -->
+            <circle class="bolha-destaque-svg" cx="${p.x}" cy="${p.yNum - 6}" r="22"
+                    fill="#FFF176" stroke="#F57F17" stroke-width="3.5" opacity="0" />
+
+            <!-- Nome do mês em vermelho -->
+            <text x="${p.x}" y="${p.yLabel}" text-anchor="middle"
+                  fill="#D50000" font-size="22" font-weight="900" font-family="inherit">${p.abrev}</text>
+
+            <!-- Setinha vermelha -->
+            <line x1="${p.x}" y1="${p.yLabel + 6}" x2="${p.x}" y2="${p.yLabel + 27}"
+                  stroke="#D50000" stroke-width="3.5" stroke-linecap="round" />
+            <polyline points="${p.x - 6},${p.yLabel + 20} ${p.x},${p.yLabel + 28} ${p.x + 6},${p.yLabel + 20}"
+                      fill="none" stroke="#D50000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Número de dias em azul com contorno branco para leitura perfeita -->
+            <text x="${p.x}" y="${p.yNum}" text-anchor="middle"
+                  fill="#0D47A1" stroke="#ffffff" stroke-width="3.5" paint-order="stroke"
+                  font-size="${p.dias.length > 2 ? '16' : '22'}" font-weight="900" font-family="inherit">${p.dias}</text>
+          </g>
+        `).join('');
+
+        return `
+          <svg class="svg-mao-foto-real" viewBox="0 10 490 315" style="width: 100%; height: auto; max-height: 44vh; display: block;" aria-hidden="true">
+            <image href="img/punhos.png" x="${imgX}" y="8" width="1000" height="430" preserveAspectRatio="xMidYMid meet" />
+            ${marcacoes}
+          </svg>
+        `;
+      }
+
+      const TODOS_PONTOS = [...mao1, ...mao2];
       let seqMaoId = 0;
 
-      const marcacoesSVG = PONTOS_MAOS.map(p => `
-        <g class="grupo-mes-mao" id="ponto-mao-${p.idx}">
-          <!-- Círculo amarelo que acende na vez de cada mês -->
-          <circle class="bolha-destaque-svg" cx="${p.x}" cy="${p.yNum - 7}" r="26"
-                  fill="#FFF176" stroke="#F57F17" stroke-width="4" opacity="0" />
-
-          <!-- Nome do mês em vermelho -->
-          <text x="${p.x}" y="${p.yLabel}" text-anchor="middle"
-                fill="#D50000" font-size="25" font-weight="900" font-family="inherit">${p.abrev}</text>
-
-          <!-- Setinha vermelha -->
-          <line x1="${p.x}" y1="${p.yLabel + 8}" x2="${p.x}" y2="${p.yLabel + 34}"
-                stroke="#D50000" stroke-width="4" stroke-linecap="round" />
-          <polyline points="${p.x - 7},${p.yLabel + 26} ${p.x},${p.yLabel + 35} ${p.x + 7},${p.yLabel + 26}"
-                    fill="none" stroke="#D50000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-
-          <!-- Número de dias em azul com contorno branco nítido -->
-          <text x="${p.x}" y="${p.yNum}" text-anchor="middle"
-                fill="#0D47A1" stroke="#ffffff" stroke-width="4" paint-order="stroke"
-                font-size="${p.dias.length > 2 ? '19' : '25'}" font-weight="900" font-family="inherit">${p.dias}</text>
-        </g>
-      `).join('');
-
       area.innerHTML = `
-        <div class="palco-calendario" style="width: min(95vw, 1020px); max-width: 95vw;">
-          <div class="cartao-explicacao-ordem" style="width: 100%; max-width: 100%; padding: clamp(10px, 1.8vh, 18px) clamp(14px, 2vw, 26px);">
+        <div class="palco-calendario" style="width: min(94vw, 940px); max-width: 94vw;">
+          <div class="cartao-explicacao-ordem" style="width: 100%; max-width: 100%; padding: clamp(10px, 1.6vh, 16px) clamp(12px, 1.8vw, 22px);">
             <h2 class="titulo-explicacao" style="margin-bottom: 6px;">✊ Truque dos Ossinhos da Mão</h2>
             <div class="legenda-bissexto" style="margin-bottom: 8px;">
               <span class="tag-duracao tag-31">⛰️ Ossinho = 31 dias</span>
@@ -894,15 +907,20 @@ window.Fases[12] = {
               <span class="tag-duracao tag-fev">⭐ Fev = 28 (ou 29 no ano bissexto)</span>
             </div>
 
-            <div class="maos-foto-container" style="width: 100%; margin: 2px auto 8px; background: #FFFDF7; border: 3px solid #FFD54F; border-radius: 18px; padding: 10px 12px 6px; box-sizing: border-box;">
-              <div style="display: grid; grid-template-columns: 1fr 1fr; text-align: center; font-weight: 900; color: #E65100; font-size: clamp(0.95rem, 1.8vw, 1.3rem); letter-spacing: 0.4px; margin-bottom: 2px;">
-                <span>1ª MÃO (JAN A JUL)</span>
-                <span>2ª MÃO (AGO A DEZ)</span>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.4vw, 16px); width: 100%; margin: 2px auto 8px;">
+              <div style="background: #FFFDF7; border: 3px solid #FFD54F; border-radius: 18px; padding: 8px 8px 2px; overflow: hidden;">
+                <div style="text-align: center; font-weight: 900; color: #E65100; font-size: clamp(0.95rem, 1.7vw, 1.25rem); margin-bottom: 2px;">
+                  1ª MÃO (JAN A JUL)
+                </div>
+                ${montarQuadroMao(mao1, true)}
               </div>
-              <svg class="svg-mao-ilustrada" viewBox="0 15 1000 395" style="width: 100%; height: auto; max-height: 52vh; display: block;" aria-hidden="true">
-                <image href="img/punhos.png" x="-12" y="10" width="1024" height="445" preserveAspectRatio="xMidYMid meet" />
-                ${marcacoesSVG}
-              </svg>
+
+              <div style="background: #FFFDF7; border: 3px solid #FFD54F; border-radius: 18px; padding: 8px 8px 2px; overflow: hidden;">
+                <div style="text-align: center; font-weight: 900; color: #E65100; font-size: clamp(0.95rem, 1.7vw, 1.25rem); margin-bottom: 2px;">
+                  2ª MÃO (AGO A DEZ)
+                </div>
+                ${montarQuadroMao(mao2, false)}
+              </div>
             </div>
 
             <div class="botoes-explicacao-ordem">
@@ -925,7 +943,7 @@ window.Fases[12] = {
         const percorrerMes = (i) => {
           if (idAtual !== seqMaoId) return;
           limparMao();
-          if (i >= PONTOS_MAOS.length) {
+          if (i >= TODOS_PONTOS.length) {
             const fevEl = document.getElementById('ponto-mao-1');
             if (fevEl) fevEl.classList.add('ativo-mao');
             falar(
@@ -934,7 +952,7 @@ window.Fases[12] = {
             );
             return;
           }
-          const item = PONTOS_MAOS[i];
+          const item = TODOS_PONTOS[i];
           const el = document.getElementById(`ponto-mao-${item.idx}`);
           if (el) el.classList.add('ativo-mao');
           falar(item.fala, () => percorrerMes(i + 1));
