@@ -642,11 +642,13 @@ window.Fases[12] = {
             padding: 2px 6px !important;
           }
           .botoes-explicacao-ordem {
-            margin-top: 2px !important;
+            position: relative;
+            z-index: 50 !important;
+            pointer-events: auto !important;
           }
           .btn-acao-explicacao {
-            padding: 5px 15px !important;
-            font-size: 1.05rem !important;
+            cursor: pointer;
+            pointer-events: auto !important;
           }
           .duplo-calendario-box {
             grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -779,21 +781,21 @@ window.Fases[12] = {
     // ETAPA 1B: QUANTOS DIAS TEM CADA MÊS (DESENHO DAS DUAS MÃOS E ANO BISSEXTO)
     function renderizarEtapaCalomboMao() {
       const mao1 = [
-        { idx: 0, abrev: 'Jan', dias: '31',    x: 220, yLabel: 135, yNum: 325 },
-        { idx: 1, abrev: 'Fev', dias: '28/29', x: 375, yLabel: 175, yNum: 380 },
-        { idx: 2, abrev: 'Mar', dias: '31',    x: 520, yLabel: 120, yNum: 320 },
-        { idx: 3, abrev: 'Abr', dias: '30',    x: 675, yLabel: 175, yNum: 380 },
-        { idx: 4, abrev: 'Mai', dias: '31',    x: 820, yLabel: 115, yNum: 315 },
-        { idx: 5, abrev: 'Jun', dias: '30',    x: 975, yLabel: 175, yNum: 380 },
-        { idx: 6, abrev: 'Jul', dias: '31',    x: 1120, yLabel: 135, yNum: 325 }
+        { idx: 0, abrev: 'Jan', dias: '31',    fala: 'Janeiro, 31 dias.',               x: 220, yLabel: 135, yNum: 325 },
+        { idx: 1, abrev: 'Fev', dias: '28/29', fala: 'Fevereiro, 28 ou 29 dias.',     x: 375, yLabel: 175, yNum: 380 },
+        { idx: 2, abrev: 'Mar', dias: '31',    fala: 'Março, 31 dias.',                 x: 520, yLabel: 120, yNum: 320 },
+        { idx: 3, abrev: 'Abr', dias: '30',    fala: 'Abril, 30 dias.',                 x: 675, yLabel: 175, yNum: 380 },
+        { idx: 4, abrev: 'Mai', dias: '31',    fala: 'Maio, 31 dias.',                  x: 820, yLabel: 115, yNum: 315 },
+        { idx: 5, abrev: 'Jun', dias: '30',    fala: 'Junho, 30 dias.',                 x: 975, yLabel: 175, yNum: 380 },
+        { idx: 6, abrev: 'Jul', dias: '31',    fala: 'Julho, 31 dias.',                 x: 1120, yLabel: 135, yNum: 325 }
       ];
 
       const mao2 = [
-        { idx: 7,  abrev: 'Ago', dias: '31', x: 230, yLabel: 135, yNum: 325 },
-        { idx: 8,  abrev: 'Set', dias: '30', x: 375, yLabel: 175, yNum: 380 },
-        { idx: 9,  abrev: 'Out', dias: '31', x: 530, yLabel: 115, yNum: 315 },
-        { idx: 10, abrev: 'Nov', dias: '30', x: 675, yLabel: 175, yNum: 380 },
-        { idx: 11, abrev: 'Dez', dias: '31', x: 830, yLabel: 120, yNum: 320 }
+        { idx: 7,  abrev: 'Ago', dias: '31', fala: 'Agosto, 31 dias.',    x: 230, yLabel: 135, yNum: 325 },
+        { idx: 8,  abrev: 'Set', dias: '30', fala: 'Setembro, 30 dias.',  x: 375, yLabel: 175, yNum: 380 },
+        { idx: 9,  abrev: 'Out', dias: '31', fala: 'Outubro, 31 dias.',   x: 530, yLabel: 115, yNum: 315 },
+        { idx: 10, abrev: 'Nov', dias: '30', fala: 'Novembro, 30 dias.',  x: 675, yLabel: 175, yNum: 380 },
+        { idx: 11, abrev: 'Dez', dias: '31', fala: 'Dezembro, 31 dias.',  x: 830, yLabel: 120, yNum: 320 }
       ];
 
       function desenharPunhoSVG(pontos, ehMaoEsquerda) {
@@ -910,7 +912,7 @@ window.Fases[12] = {
         `;
       }
 
-      const TODOS_PONTOS = [...PONTOS_MAO_ESQ, ...PONTOS_MAO_DIR];
+      const TODOS_PONTOS = [...mao1, ...mao2];
       let seqMaoId = 0;
 
       area.innerHTML = `
@@ -925,11 +927,11 @@ window.Fases[12] = {
             <div class="maos-calombo-wrapper">
               <div class="mao-svg-card">
                 <div class="mao-svg-titulo">1ª Mão (Jan a Jul)</div>
-                ${desenharPunhoSVG(PONTOS_MAO_ESQ, true)}
+                ${desenharPunhoSVG(mao1, true)}
               </div>
               <div class="mao-svg-card">
                 <div class="mao-svg-titulo">2ª Mão (Ago a Dez)</div>
-                ${desenharPunhoSVG(PONTOS_MAO_DIR, false)}
+                ${desenharPunhoSVG(mao2, false)}
               </div>
             </div>
             <div class="botoes-explicacao-ordem">
@@ -982,6 +984,41 @@ window.Fases[12] = {
 
       narrarCalomboMao();
     }
+
+    // ETAPA 1: EXPLICAÇÃO DO CALENDÁRIO E DIAS DA SEMANA
+    function renderizarEtapa1() {
+      const DIAS_SEMANA_EXTENSO = [
+        'Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'
+      ];
+      let sequenciaId = 0;
+
+      area.innerHTML = `
+        <div class="palco-calendario">
+          <div class="cartao-explicacao-ordem">
+            <h2 class="titulo-explicacao">📅 O Calendário e os Dias da Semana</h2>
+            <p class="texto-explicacao">
+              Um ano tem <strong>12 meses</strong> e cada semana tem <strong>7 dias</strong>!
+            </p>
+            <div class="grade-meses-mini">
+              ${MESES.map((m, idx) => `
+                <div class="pill-mes" id="pill-mes-${idx}">
+                  <span class="num-mes">${idx + 1}.</span>
+                  <span class="nome-mes">${m}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="grade-semana-mini">
+              ${DIAS_SEMANA_CURTO.map((d, i) => `
+                <div class="pill-dia-sem ${i === 0 || i === 6 ? 'fim-semana' : ''}" id="pill-dia-${i}">${d}</div>
+              `).join('')}
+            </div>
+            <div class="botoes-explicacao-ordem">
+              <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f12-ouvir1" aria-label="Ouvir novamente">❓</button>
+              <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f12-avancar1" aria-label="Continuar">👍</button>
+            </div>
+          </div>
+        </div>
+      `;
 
       function limparDestaques() {
         area.querySelectorAll('.pill-destaque-fala').forEach(el => el.classList.remove('pill-destaque-fala'));
