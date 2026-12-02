@@ -1390,4 +1390,5 @@ window.Fases[12] = {
 
     renderizarEtapa1();
   }
+  }
 };
