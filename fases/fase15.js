@@ -700,7 +700,7 @@ window.Fases[15] = {
                   bloqueado = false;
                   mostrarTabelaPergunta(false);
                 } else {
-                  falar('Parabéns! Você cuidou do Pedro, da Ana e do Lucas, leu o termômetro e completou todas as fases do 1º Ano!', () => {
+                  falar('Parabéns! Você cuidou do Pedro, da Ana e do Lucas, leu o termômetro, completou todas as fases, ganhou uma estrela e passou para o 2º ano!', () => {
                     if (typeof Jogo !== 'undefined' && typeof Jogo.concluirFase === 'function') {
                       Jogo.concluirFase();
                     } else if (window.Jogo && typeof window.Jogo.concluirFase === 'function') {
