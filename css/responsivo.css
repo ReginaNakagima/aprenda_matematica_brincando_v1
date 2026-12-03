@@ -460,7 +460,7 @@
   .titulo-f14 { font-size: 1rem !important; }
   .subtitulo-f14 { font-size: 0.76rem !important; }
   .svg-moeda-f14 { width: 34px !important; height: 34px !important; }
-  .svg-nota-f14 { width: 64px !important; }
+  .img-nota-f14 { width: 68px !important; }
   .layout-mercadinho-f14, .layout-caixa-f14 { grid-template-columns: 1fr !important; gap: 6px !important; }
   .gondola-mercadinho { gap: 5px !important; padding: 5px !important; }
   .emoji-produto-f14 { font-size: 1.35rem !important; }
@@ -724,7 +724,7 @@
   .subtitulo-f14 { font-size: 0.72rem !important; }
   .bloco-moedas-notas { padding: 4px 8px !important; gap: 3px !important; }
   .svg-moeda-f14 { width: 34px !important; height: 34px !important; }
-  .svg-nota-f14 { width: 66px !important; }
+  .img-nota-f14 { width: 68px !important; }
   .barra-topo-f14 { padding: 3px 8px !important; font-size: 0.78rem !important; }
   .gondola-mercadinho { padding: 5px !important; gap: 5px !important; }
   .produto-prateleira { padding: 3px !important; }

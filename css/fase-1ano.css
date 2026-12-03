@@ -2309,11 +2309,14 @@ body.fundo-1ano #area-jogo {
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.2));
 }
 
-.svg-nota-f14 {
-  width: clamp(86px, 12vw, 118px);
-  height: auto;
+.img-nota-f14 {
+  width: clamp(92px, 12.5vw, 128px);
+  aspect-ratio: 2.08 / 1;
+  object-fit: cover;
   border-radius: 6px;
-  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.22));
+  border: 1.5px solid #37474F;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.24));
+  display: block;
 }
 
 /* Mercadinho: Prateleiras + Cesta */

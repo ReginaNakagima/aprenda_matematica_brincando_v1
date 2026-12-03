@@ -129,6 +129,12 @@ window.Fases[14] = {
       return `${valor} reais`;
     }
 
+    // Pré-carrega as imagens das cédulas para exibição instantânea
+    [2, 5, 10, 20, 50, 100, 200].forEach(v => {
+      const img = new Image();
+      img.src = `imagens/nota_${v}.jpg`;
+    });
+
     // Ilustrações SVG das moedas brasileiras
     function svgMoeda(valorTexto, unidade, corBorda, corMiolo) {
       return `
@@ -141,17 +147,15 @@ window.Fases[14] = {
       `;
     }
 
-    // Ilustrações SVG das cédulas brasileiras (cores oficiais do Real)
-    function svgCedula(valor, corFundo, corFaixa, animal) {
+    // Imagem real das cédulas brasileiras
+    function imgCedula(valor, label) {
       return `
-        <svg class="svg-nota-f14" viewBox="0 0 150 74" aria-label="Nota de ${valor} reais">
-          <rect x="2" y="2" width="146" height="70" rx="8" fill="${corFundo}" stroke="#263238" stroke-width="2.5" />
-          <rect x="10" y="10" width="130" height="54" rx="5" fill="none" stroke="${corFaixa}" stroke-width="2" stroke-dasharray="4 2" />
-          <rect x="16" y="15" width="44" height="24" rx="5" fill="${corFaixa}" />
-          <text x="38" y="32" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="900" font-family="inherit">R$${valor}</text>
-          <text x="104" y="42" text-anchor="middle" font-size="25">${animal}</text>
-          <text x="38" y="55" text-anchor="middle" fill="#1B2631" font-size="10" font-weight="900" font-family="inherit">${valor} REAIS</text>
-        </svg>
+        <img
+          src="imagens/nota_${valor}.jpg"
+          alt="Nota de ${label}"
+          class="img-nota-f14"
+          draggable="false"
+        />
       `;
     }
 
@@ -165,13 +169,13 @@ window.Fases[14] = {
     ];
 
     const NOTAS_BRASIL = [
-      { valor: 2, label: '2 reais', svg: svgCedula(2, '#AED6F1', '#1B4F72', '🐢') },
-      { valor: 5, label: '5 reais', svg: svgCedula(5, '#E8DAEF', '#6C3483', '🦩') },
-      { valor: 10, label: '10 reais', svg: svgCedula(10, '#FADBD8', '#922B21', '🦜') },
-      { valor: 20, label: '20 reais', svg: svgCedula(20, '#FCF3CF', '#B7950B', '🐒') },
-      { valor: 50, label: '50 reais', svg: svgCedula(50, '#FDEBD0', '#A04000', '🐆') },
-      { valor: 100, label: '100 reais', svg: svgCedula(100, '#D1F2EB', '#117864', '🐟') },
-      { valor: 200, label: '200 reais', svg: svgCedula(200, '#E5E8E8', '#424949', '🐺') }
+      { valor: 2,   label: '2 reais',   svg: imgCedula(2, '2 reais') },
+      { valor: 5,   label: '5 reais',   svg: imgCedula(5, '5 reais') },
+      { valor: 10,  label: '10 reais',  svg: imgCedula(10, '10 reais') },
+      { valor: 20,  label: '20 reais',  svg: imgCedula(20, '20 reais') },
+      { valor: 50,  label: '50 reais',  svg: imgCedula(50, '50 reais') },
+      { valor: 100, label: '100 reais', svg: imgCedula(100, '100 reais') },
+      { valor: 200, label: '200 reais', svg: imgCedula(200, '200 reais') }
     ];
 
     // ETAPA 1: CONHECENDO AS MOEDAS E NOTAS DO BRASIL
