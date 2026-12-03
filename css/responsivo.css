@@ -475,10 +475,12 @@
   .titulo-f15 { font-size: 1rem !important; }
   .subtitulo-f15 { font-size: 0.76rem !important; }
   .grade-explicacao-temp { grid-template-columns: 1fr !important; gap: 5px !important; }
-  .layout-enfermaria-f15 { grid-template-columns: 1fr !important; gap: 6px !important; }
-  .svg-termometro-f15 { width: 62px !important; }
-  .avatar-paciente-f15 { font-size: 1.5rem !important; }
-  .palco-enfermaria-f15 .btn-acao-explicacao { width: 52px !important; height: 40px !important; min-width: 52px !important; font-size: 1.2rem !important; }
+  .grade-camas-f15 { gap: 6px !important; }
+  .svg-cama-paciente-f15 { width: 64px !important; }
+  .estacao-termometro-f15 { padding: 4px 8px !important; gap: 8px !important; }
+  .svg-pistola-frontal-f15 { width: 58px !important; }
+  .info-pistola-f15 { flex-direction: row !important; align-items: center !important; }
+  .palco-enfermaria-f15 .btn-acao-explicacao { width: 46px !important; height: 36px !important; min-width: 46px !important; font-size: 1.1rem !important; }
 
 }
 
@@ -761,24 +763,25 @@
   .btn-nota-pagar { padding: 1px !important; border-width: 2px !important; }
   .btn-limpar-pagamento, .btn-confirmar-pagamento, .btn-ir-caixa-f14 { padding: 4px 10px !important; font-size: 0.74rem !important; }
 
-  /* Fase 15 (Enfermaria e Tabela) deitado */
+  /* Fase 15 (Enfermaria e Tabela) deitado — sem cortes na estação do termômetro */
   .palco-enfermaria-f15 { width: min(94vw, 820px) !important; gap: 2px !important; }
-  .cartao-f15 { padding: 4px 10px !important; gap: 3px !important; border-radius: 14px !important; border-width: 2.5px !important; }
-  .titulo-f15 { font-size: 0.88rem !important; }
-  .subtitulo-f15 { font-size: 0.7rem !important; line-height: 1.15 !important; }
-  .barra-topo-f15 { padding: 3px 8px !important; font-size: 0.72rem !important; line-height: 1.15 !important; }
+  .cartao-f15 { padding: 3px 10px !important; gap: 2px !important; border-radius: 14px !important; border-width: 2.5px !important; }
+  .titulo-f15 { font-size: 0.86rem !important; }
+  .subtitulo-f15 { font-size: 0.68rem !important; line-height: 1.1 !important; }
+  .barra-topo-f15 { padding: 2px 8px !important; font-size: 0.7rem !important; line-height: 1.1 !important; }
   .card-clima-temp { padding: 4px !important; gap: 2px !important; }
-  .palco-enfermaria-f15 .btn-acao-explicacao { width: 42px !important; height: 32px !important; min-width: 42px !important; font-size: 0.95rem !important; }
-  .cena-enfermaria-f15 { gap: 4px !important; }
-  .grade-camas-f15 { gap: 8px !important; }
-  .cama-paciente-f15 { padding: 3px 4px 4px !important; gap: 1px !important; border-radius: 12px !important; }
-  .svg-cama-paciente-f15 { width: 58px !important; }
-  .nome-paciente-f15 { font-size: 0.74rem !important; }
-  .visor-temp-paciente { font-size: 0.7rem !important; padding: 1px 5px !important; }
-  .btn-acao-paciente-f15 { padding: 3px !important; font-size: 0.68rem !important; }
-  .estacao-termometro-f15 { padding: 2px 10px !important; gap: 10px !important; border-radius: 12px !important; }
-  .svg-pistola-frontal-f15 { width: 54px !important; }
-  .leitura-termometro-legenda { font-size: 0.72rem !important; padding: 3px 8px !important; }
+  .palco-enfermaria-f15 .btn-acao-explicacao { width: 38px !important; height: 28px !important; min-width: 38px !important; font-size: 0.9rem !important; }
+  .cena-enfermaria-f15 { gap: 3px !important; }
+  .grade-camas-f15 { gap: 6px !important; }
+  .cama-paciente-f15 { padding: 2px 4px 3px !important; gap: 1px !important; border-radius: 11px !important; border-bottom-width: 4px !important; }
+  .svg-cama-paciente-f15 { width: 44px !important; }
+  .nome-paciente-f15 { font-size: 0.7rem !important; }
+  .visor-temp-paciente { font-size: 0.66rem !important; padding: 0px 5px !important; }
+  .btn-acao-paciente-f15 { padding: 2px 4px !important; font-size: 0.64rem !important; border-bottom-width: 2px !important; }
+  .estacao-termometro-f15 { padding: 2px 10px !important; gap: 10px !important; border-radius: 11px !important; border-width: 2px !important; }
+  .svg-pistola-frontal-f15 { width: 42px !important; }
+  .info-pistola-f15 { flex-direction: row !important; align-items: center !important; gap: 8px !important; max-width: none !important; }
+  .leitura-termometro-legenda { font-size: 0.68rem !important; padding: 2px 8px !important; }
   .tabela-prontuario-f15 th, .tabela-prontuario-f15 td { padding: 4px 6px !important; font-size: 0.76rem !important; }
   .btn-opcao-tabela-f15 { padding: 5px 12px !important; font-size: 0.78rem !important; }
 

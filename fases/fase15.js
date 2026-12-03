@@ -332,7 +332,7 @@ window.Fases[15] = {
             limparDestaques();
             if (cFebre) cFebre.classList.add('destaque-temp');
 
-            falar('Quando passa de 37 vírgula 5 graus, a pessoa está com febre! Aperte o joinha para cuidar do Pedro, da Ana e do Lucas!', () => {
+            falar('Quando passa de 37 vírgula 5 graus, a pessoa está com febre! Aperte o joinha. Vamos brincar de enfermagem!', () => {
               if (atual === seqId) limparDestaques();
             });
           });
@@ -478,7 +478,10 @@ window.Fases[15] = {
         `;
 
         if (falarAgora) {
-          falar(instrucao);
+          const textoFalaInicial = primeiraVez
+            ? `Vamos brincar de enfermagem! ${instrucao}`
+            : instrucao;
+          falar(textoFalaInicial);
         }
 
         document.getElementById('btn-f15-ouvir-enf').onclick = () => falar(instrucao);
@@ -601,7 +604,7 @@ window.Fases[15] = {
         });
       }
 
-      renderizarTelaEnfermaria(true);
+      renderizarTelaEnfermaria(true, true);
     }
 
     // ETAPA 3: TABELAS SIMPLES (PRONTUÁRIO DE PEDRO, ANA E LUCAS)
