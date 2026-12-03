@@ -717,25 +717,37 @@
     border-radius: 10px !important;
   }
 
-  /* Fase 14 (Mercadinho) deitado */
-  .palco-mercadinho-f14 { width: min(95vw, 840px) !important; gap: 3px !important; }
-  .cartao-f14 { padding: 5px 10px !important; gap: 4px !important; border-radius: 14px !important; border-width: 3px !important; }
-  .titulo-f14 { font-size: 0.92rem !important; }
-  .subtitulo-f14 { font-size: 0.72rem !important; }
-  .bloco-moedas-notas { padding: 4px 8px !important; gap: 3px !important; }
-  .svg-moeda-f14 { width: 34px !important; height: 34px !important; }
-  .img-nota-f14 { width: 68px !important; }
-  .barra-topo-f14 { padding: 3px 8px !important; font-size: 0.78rem !important; }
-  .gondola-mercadinho { padding: 5px !important; gap: 5px !important; }
-  .produto-prateleira { padding: 3px !important; }
-  .emoji-produto-f14 { font-size: 1.35rem !important; }
-  .nome-produto-f14 { font-size: 0.7rem !important; }
-  .etiqueta-preco-f14 { font-size: 0.72rem !important; padding: 1px 6px !important; }
-  .lista-itens-cesta { min-height: 62px !important; max-height: 92px !important; }
-  .visor-caixa-registradora, .painel-pagamento-f14 { padding: 6px 8px !important; gap: 4px !important; }
-  .cupom-itens-caixa { min-height: 44px !important; gap: 2px !important; }
-  .carteira-notas-f14 { padding: 4px 6px !important; gap: 3px !important; }
-  .btn-limpar-pagamento, .btn-confirmar-pagamento, .btn-ir-caixa-f14 { padding: 5px 10px !important; font-size: 0.76rem !important; }
+  /* Fase 14 (Mercadinho) deitado — ajuste completo sem cortes */
+  .palco-mercadinho-f14 { width: min(94vw, 820px) !important; gap: 2px !important; }
+  .cartao-f14 { padding: 4px 10px !important; gap: 3px !important; border-radius: 14px !important; border-width: 2.5px !important; }
+  .titulo-f14 { font-size: 0.88rem !important; }
+  .subtitulo-f14 { font-size: 0.7rem !important; line-height: 1.15 !important; }
+  .bloco-moedas-notas { padding: 3px 8px !important; gap: 2px !important; }
+  .label-bloco-dinheiro { font-size: 0.72rem !important; }
+  .svg-moeda-f14 { width: 28px !important; height: 28px !important; }
+  .item-moeda-card span { font-size: 0.64rem !important; }
+  .img-nota-f14 { width: 58px !important; }
+  .palco-mercadinho-f14 .botoes-explicacao-ordem { margin-top: 2px !important; }
+  .palco-mercadinho-f14 .btn-acao-explicacao { width: 44px !important; height: 34px !important; min-width: 44px !important; font-size: 1rem !important; }
+  .barra-topo-f14 { padding: 3px 8px !important; font-size: 0.74rem !important; line-height: 1.2 !important; }
+  .gondola-mercadinho { padding: 4px !important; gap: 4px !important; }
+  .produto-prateleira { padding: 2px !important; }
+  .emoji-produto-f14 { font-size: 1.2rem !important; }
+  .nome-produto-f14 { font-size: 0.68rem !important; }
+  .etiqueta-preco-f14 { font-size: 0.68rem !important; padding: 1px 5px !important; }
+  .lista-itens-cesta { min-height: 54px !important; max-height: 82px !important; }
+  .layout-caixa-f14 { gap: 6px !important; }
+  .visor-caixa-registradora, .painel-pagamento-f14 { padding: 4px 8px !important; gap: 2px !important; }
+  .cabecalho-visor-caixa { font-size: 0.68rem !important; padding-bottom: 2px !important; }
+  .cupom-itens-caixa { min-height: 36px !important; gap: 1px !important; }
+  .linha-cupom-caixa { font-size: 0.74rem !important; }
+  .total-visor-caixa { padding-top: 3px !important; font-size: 0.88rem !important; }
+  .resumo-pago-troco { font-size: 0.76rem !important; gap: 1px !important; }
+  .destaque-troco-box { padding: 3px 6px !important; font-size: 0.74rem !important; }
+  .carteira-notas-f14 { padding: 3px 6px !important; gap: 2px !important; }
+  .botoes-notas-pagamento { gap: 4px !important; }
+  .btn-nota-pagar { padding: 1px !important; border-width: 2px !important; }
+  .btn-limpar-pagamento, .btn-confirmar-pagamento, .btn-ir-caixa-f14 { padding: 4px 10px !important; font-size: 0.74rem !important; }
 
 }
 

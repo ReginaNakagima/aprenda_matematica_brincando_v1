@@ -21,7 +21,7 @@ window.Fases[14] = {
       return !estaNoMapa && !mudouDeFase;
     }
 
-    function falar(texto, aoTerminar = null) {
+    function falar(texto, aoTerminar = null, atualizarBanner = true) {
       if (!faseEstaAtiva()) {
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
         return;
@@ -29,7 +29,7 @@ window.Fases[14] = {
 
       const sessaoAtual = tokenSessao;
 
-      if (typeof Jogo !== 'undefined' && typeof Jogo.definirInstrucao === 'function') {
+      if (atualizarBanner && typeof Jogo !== 'undefined' && typeof Jogo.definirInstrucao === 'function') {
         Jogo.definirInstrucao(texto, false);
       }
 
@@ -64,7 +64,7 @@ window.Fases[14] = {
           }
         };
 
-        let timerFallback = setTimeout(finalizar, Math.max(2500, texto.length * 130 + 2200));
+        let timerFallback = setTimeout(finalizar, Math.max(2200, texto.length * 130 + 2000));
 
         fala.onstart = () => {
           if (!faseEstaAtiva()) {
@@ -72,7 +72,7 @@ window.Fases[14] = {
             return;
           }
           clearTimeout(timerFallback);
-          timerFallback = setTimeout(finalizar, Math.max(2500, texto.length * 130 + 2000));
+          timerFallback = setTimeout(finalizar, Math.max(2200, texto.length * 130 + 1800));
           if (mascoteFase) mascoteFase.classList.add('falando');
         };
         fala.onend = finalizar;
@@ -135,7 +135,6 @@ window.Fases[14] = {
       img.src = `img/nota_${v}.jpg`;
     });
 
-    // Ilustrações SVG das moedas brasileiras
     function svgMoeda(valorTexto, unidade, corBorda, corMiolo) {
       return `
         <svg class="svg-moeda-f14" viewBox="0 0 80 80" aria-label="${valorTexto} ${unidade}">
@@ -147,7 +146,6 @@ window.Fases[14] = {
       `;
     }
 
-    // Imagem real das cédulas brasileiras
     function imgCedula(valor, label) {
       return `
         <img
@@ -160,25 +158,25 @@ window.Fases[14] = {
     }
 
     const MOEDAS_BRASIL = [
-      { label: '1 centavo', svg: svgMoeda('1', 'CENTAVO', '#D87A4A', '#E59866') },
-      { label: '5 centavos', svg: svgMoeda('5', 'CENTAVOS', '#D87A4A', '#E59866') },
-      { label: '10 centavos', svg: svgMoeda('10', 'CENTAVOS', '#F4C430', '#F9E79F') },
-      { label: '25 centavos', svg: svgMoeda('25', 'CENTAVOS', '#F4C430', '#F9E79F') },
-      { label: '50 centavos', svg: svgMoeda('50', 'CENTAVOS', '#BDC3C7', '#ECF0F1') },
-      { label: '1 real', svg: svgMoeda('1', 'REAL', '#F4C430', '#ECF0F1') }
+      { id: 'm1',  label: '1 centavo',   fala: '1 centavo',   svg: svgMoeda('1', 'CENTAVO', '#D87A4A', '#E59866') },
+      { id: 'm5',  label: '5 centavos',  fala: '5 centavos',  svg: svgMoeda('5', 'CENTAVOS', '#D87A4A', '#E59866') },
+      { id: 'm10', label: '10 centavos', fala: '10 centavos', svg: svgMoeda('10', 'CENTAVOS', '#F4C430', '#F9E79F') },
+      { id: 'm25', label: '25 centavos', fala: '25 centavos', svg: svgMoeda('25', 'CENTAVOS', '#F4C430', '#F9E79F') },
+      { id: 'm50', label: '50 centavos', fala: '50 centavos', svg: svgMoeda('50', 'CENTAVOS', '#BDC3C7', '#ECF0F1') },
+      { id: 'm1r', label: '1 real',      fala: 'um real',     svg: svgMoeda('1', 'REAL', '#F4C430', '#ECF0F1') }
     ];
 
     const NOTAS_BRASIL = [
-      { valor: 2,   label: '2 reais',   svg: imgCedula(2, '2 reais') },
-      { valor: 5,   label: '5 reais',   svg: imgCedula(5, '5 reais') },
-      { valor: 10,  label: '10 reais',  svg: imgCedula(10, '10 reais') },
-      { valor: 20,  label: '20 reais',  svg: imgCedula(20, '20 reais') },
-      { valor: 50,  label: '50 reais',  svg: imgCedula(50, '50 reais') },
-      { valor: 100, label: '100 reais', svg: imgCedula(100, '100 reais') },
-      { valor: 200, label: '200 reais', svg: imgCedula(200, '200 reais') }
+      { id: 'n2',   valor: 2,   label: '2 reais',   fala: 'dois reais', svg: imgCedula(2, '2 reais') },
+      { id: 'n5',   valor: 5,   label: '5 reais',   fala: '5 reais',    svg: imgCedula(5, '5 reais') },
+      { id: 'n10',  valor: 10,  label: '10 reais',  fala: '10 reais',   svg: imgCedula(10, '10 reais') },
+      { id: 'n20',  valor: 20,  label: '20 reais',  fala: '20 reais',   svg: imgCedula(20, '20 reais') },
+      { id: 'n50',  valor: 50,  label: '50 reais',  fala: '50 reais',   svg: imgCedula(50, '50 reais') },
+      { id: 'n100', valor: 100, label: '100 reais', fala: '100 reais',  svg: imgCedula(100, '100 reais') },
+      { id: 'n200', valor: 200, label: '200 reais', fala: '200 reais',  svg: imgCedula(200, '200 reais') }
     ];
 
-    // ETAPA 1: CONHECENDO AS MOEDAS E NOTAS DO BRASIL
+    // ETAPA 1: CONHECENDO AS MOEDAS E NOTAS COM DESTAQUE INDIVIDUAL
     function renderizarEtapa1() {
       let seqId = 0;
 
@@ -195,7 +193,7 @@ window.Fases[14] = {
                 <div class="label-bloco-dinheiro">🪙 Moedas Brasileiras:</div>
                 <div class="grade-itens-dinheiro">
                   ${MOEDAS_BRASIL.map(m => `
-                    <div class="item-moeda-card">
+                    <div class="item-moeda-card" id="card-${m.id}">
                       ${m.svg}
                       <span>${m.label}</span>
                     </div>
@@ -207,7 +205,7 @@ window.Fases[14] = {
                 <div class="label-bloco-dinheiro">💵 Notas (Cédulas) Brasileiras:</div>
                 <div class="grade-itens-dinheiro">
                   ${NOTAS_BRASIL.map(n => `
-                    <div class="item-moeda-card">
+                    <div class="item-moeda-card" id="card-${n.id}">
                       ${n.svg}
                     </div>
                   `).join('')}
@@ -229,6 +227,25 @@ window.Fases[14] = {
       function limparDestaques() {
         if (blocoMoedas) blocoMoedas.classList.remove('destaque-dinheiro');
         if (blocoNotas) blocoNotas.classList.remove('destaque-dinheiro');
+        area.querySelectorAll('.item-falando-destaque').forEach(el => el.classList.remove('item-falando-destaque'));
+      }
+
+      function destacarListaSequencial(lista, idx, atual, aoConcluirLista) {
+        if (atual !== seqId || !faseEstaAtiva()) return;
+        area.querySelectorAll('.item-falando-destaque').forEach(el => el.classList.remove('item-falando-destaque'));
+
+        if (idx >= lista.length) {
+          aoConcluirLista();
+          return;
+        }
+
+        const item = lista[idx];
+        const card = document.getElementById(`card-${item.id}`);
+        if (card) card.classList.add('item-falando-destaque');
+
+        falar(item.fala, () => {
+          destacarListaSequencial(lista, idx + 1, atual, aoConcluirLista);
+        }, false);
       }
 
       function narrarEtapa1() {
@@ -240,13 +257,19 @@ window.Fases[14] = {
           if (atual !== seqId) return;
           if (blocoMoedas) blocoMoedas.classList.add('destaque-dinheiro');
 
-          falar('As moedas são de 1, 5, 10, 25 e 50 centavos, e a moeda de um real.', () => {
-            if (atual !== seqId) return;
-            limparDestaques();
-            if (blocoNotas) blocoNotas.classList.add('destaque-dinheiro');
+          falar('As moedas são:', () => {
+            destacarListaSequencial(MOEDAS_BRASIL, 0, atual, () => {
+              if (atual !== seqId) return;
+              limparDestaques();
+              if (blocoNotas) blocoNotas.classList.add('destaque-dinheiro');
 
-            falar('E as notas são de 2, 5, 10, 20, 50, 100 e 200 reais! Aperte o joinha para ir ao mercadinho!', () => {
-              if (atual === seqId) limparDestaques();
+              falar('E as notas são:', () => {
+                destacarListaSequencial(NOTAS_BRASIL, 0, atual, () => {
+                  if (atual !== seqId) return;
+                  limparDestaques();
+                  falar('Aperte o joinha para ir ao mercadinho!');
+                });
+              });
             });
           });
         });
@@ -263,7 +286,7 @@ window.Fases[14] = {
       narrarEtapa1();
     }
 
-  // ETAPA 2 e 3: MERCADINHO (ALIMENTOS -> HIGIENE COM ORÇAMENTO -> BRINQUEDOS COM ORÇAMENTO)
+    // ETAPA 2 e 3: MERCADINHO (ALIMENTOS -> HIGIENE COM R$ 40 EXATOS -> BRINQUEDOS COM R$ 50 EXATOS)
     function renderizarMercadinho() {
       if (typeof Jogo !== 'undefined') Jogo.estado = 'jogando';
 
@@ -273,6 +296,7 @@ window.Fases[14] = {
           minItens: 3,
           maxItens: 3,
           orcamento: null,
+          notasCarteira: null, // Carteira livre na primeira compra
           texto: 'Escolha 3 produtos da prateleira para colocar na cesta e depois vá ao caixa!',
           produtos: [
             { id: 'maca', emoji: '🍎', nome: 'Maçã', preco: 2 },
@@ -288,7 +312,8 @@ window.Fases[14] = {
           minItens: 1,
           maxItens: 3,
           orcamento: 40,
-          texto: 'Você tem apenas 40 reais! Escolha até 3 produtos de higiene que caibam no seu dinheiro.',
+          notasCarteira: [20, 10, 5, 5], // Exatamente R$ 40,00 em notas variadas
+          texto: 'Você tem 40 reais na carteira! Escolha até 3 produtos de higiene sem passar desse valor.',
           produtos: [
             { id: 'sabonete', emoji: '🧼', nome: 'Sabonete', preco: 4 },
             { id: 'pasta', emoji: '🪥', nome: 'Pasta Dental', preco: 6 },
@@ -303,12 +328,13 @@ window.Fases[14] = {
           minItens: 1,
           maxItens: 3,
           orcamento: 50,
-          texto: 'Você tem 50 reais! Pense bem: escolha até 3 brinquedos ou um brinquedo especial dentro dos 50 reais.',
+          notasCarteira: [20, 10, 10, 5, 5], // Exatamente R$ 50,00 em notas variadas
+          texto: 'Você ganhou 50 reais para gastar nos brinquedos! Escolha bem o que deseja levar sem ultrapassar os 50 reais.',
           produtos: [
-            { id: 'bola', emoji: '⚽', nome: 'Bola', preco: 15 },
+            { id: 'bola', emoji: '⚽', nome: 'Bola', preco: 10 },
             { id: 'carrinho', emoji: '🚗', nome: 'Carrinho', preco: 18 },
             { id: 'quebracabeca', emoji: '🧩', nome: 'Quebra-Cabeça', preco: 20 },
-            { id: 'boneca', emoji: '🪆', nome: 'Boneca', preco: 28 },
+            { id: 'boneca', emoji: '🪆', nome: 'Boneca', preco: 22 },
             { id: 'urso', emoji: '🧸', nome: 'Ursinho', preco: 35 },
             { id: 'patinete', emoji: '🛴', nome: 'Patinete', preco: 48 }
           ]
@@ -325,8 +351,8 @@ window.Fases[14] = {
         const podeIrCaixa = cesta.length >= meta.minItens && (meta.orcamento === null || totalCesta <= meta.orcamento);
 
         const badgeOrcamento = meta.orcamento !== null
-          ? `<div style="margin-top:4px; display:inline-block; background:#FFF8E1; border:2px solid #FFB300; color:#E65100; padding:2px 10px; border-radius:10px; font-size:0.88em;">
-               💰 Seu dinheiro: <strong>${formatarReal(meta.orcamento)}</strong> | Na cesta: <strong>${formatarReal(totalCesta)}</strong> | Sobra: <strong>${formatarReal(restante)}</strong>
+          ? `<div style="margin-top:3px; display:inline-block; background:#FFF8E1; border:2px solid #FFB300; color:#E65100; padding:1px 10px; border-radius:10px; font-size:0.86em;">
+               💰 Na carteira: <strong>${formatarReal(meta.orcamento)}</strong> | Na cesta: <strong>${formatarReal(totalCesta)}</strong> | Sobra: <strong>${formatarReal(restante)}</strong>
              </div>`
           : '';
 
@@ -343,7 +369,7 @@ window.Fases[14] = {
                   ${meta.produtos.map(p => {
                     const estouraOrcamento = meta.orcamento !== null && (totalCesta + p.preco > meta.orcamento);
                     return `
-                      <button type="button" class="produto-prateleira" data-id="${p.id}" style="${estouraOrcamento ? 'opacity:0.55;' : ''}">
+                      <button type="button" class="produto-prateleira" data-id="${p.id}" style="${estouraOrcamento ? 'opacity:0.52;' : ''}">
                         <span class="emoji-produto-f14">${p.emoji}</span>
                         <span class="nome-produto-f14">${p.nome}</span>
                         <span class="etiqueta-preco-f14">${formatarReal(p.preco)}</span>
@@ -359,7 +385,7 @@ window.Fases[14] = {
 
                   <div class="lista-itens-cesta">
                     ${cesta.length === 0
-                      ? '<span style="color:#607D8B; font-size:0.82rem; text-align:center; margin:auto;">Toque nos produtos ao lado para colocar na cesta!</span>'
+                      ? '<span style="color:#607D8B; font-size:0.8rem; text-align:center; margin:auto;">Toque nos produtos ao lado para colocar na cesta!</span>'
                       : cesta.map((item, idx) => `
                           <div class="linha-item-cesta">
                             <span>${item.emoji} ${item.nome} (${formatarReal(item.preco)})</span>
@@ -369,7 +395,7 @@ window.Fases[14] = {
                   </div>
 
                   <div class="botoes-cesta-f14">
-                    <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f14-ouvir-loja" aria-label="Ouvir novamente" style="width:42px; height:40px; min-width:42px; font-size:1.15rem;">❓</button>
+                    <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f14-ouvir-loja" aria-label="Ouvir novamente" style="width:42px; height:38px; min-width:42px; font-size:1.1rem;">❓</button>
                     <button type="button" class="btn-ir-caixa-f14" id="btn-ir-caixa" ${!podeIrCaixa ? 'disabled' : ''}>
                       🛒 Ir para o Caixa
                     </button>
@@ -398,7 +424,7 @@ window.Fases[14] = {
 
             if (meta.orcamento !== null && totalCesta + prod.preco > meta.orcamento) {
               tocarSom('erro');
-              falar(`Esse item custa ${textoReaisPorExtenso(prod.preco)} e passa dos seus ${textoReaisPorExtenso(meta.orcamento)}! Escolha outro item mais barato ou finalize a compra.`);
+              falar(`Com esse item o valor passa dos seus ${textoReaisPorExtenso(meta.orcamento)}! Escolha outro produto ou vá para o caixa.`);
               return;
             }
 
@@ -425,10 +451,25 @@ window.Fases[14] = {
         }
       }
 
-      // ETAPA 3: CAIXA REGISTRADORA (COMPUTANDO ITENS + ESCOLHA DE NOTAS + TROCO)
+      // ETAPA 3: CAIXA REGISTRADORA
       function abrirCaixaRegistradora() {
+        const meta = metasCompras[rodada];
         const totalCompra = cesta.reduce((acc, item) => acc + item.preco, 0);
-        const notasCarteira = NOTAS_BRASIL.filter(n => n.valor <= 50);
+        const carteiraLimitada = Array.isArray(meta.notasCarteira);
+
+        // Na rodada 1 mostra as notas de 2 a 50; nas rodadas 2 e 3 mostra apenas as notas exatas da carteira
+        const listaNotasExibir = carteiraLimitada
+          ? meta.notasCarteira.map((v, idx) => ({
+              uid: idx,
+              valor: v,
+              svg: NOTAS_BRASIL.find(n => n.valor === v).svg
+            }))
+          : NOTAS_BRASIL.filter(n => n.valor <= 50).map((n, idx) => ({
+              uid: idx,
+              valor: n.valor,
+              svg: n.svg
+            }));
+
         let valorPago = 0;
         let notasUsadas = [];
         let itensComputados = 0;
@@ -454,7 +495,7 @@ window.Fases[14] = {
                 <div class="painel-pagamento-f14">
                   <div class="resumo-pago-troco">
                     <div>💵 Você entregou: <span id="valor-pago-f14" style="color:#1565C0;">R$ 0,00</span></div>
-                    <div id="notas-selecionadas-texto" style="font-size:0.78rem; color:#546E7A;">Nenhuma nota selecionada</div>
+                    <div id="notas-selecionadas-texto" style="font-size:0.75rem; color:#546E7A;">Nenhuma nota selecionada</div>
                   </div>
 
                   <div class="destaque-troco-box" id="box-troco-f14">
@@ -462,7 +503,7 @@ window.Fases[14] = {
                   </div>
 
                   <div class="acoes-pagamento-f14">
-                    <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f14-ouvir-caixa" aria-label="Ouvir novamente" style="width:40px; height:38px; min-width:40px; font-size:1.1rem;">❓</button>
+                    <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f14-ouvir-caixa" aria-label="Ouvir novamente" style="width:38px; height:34px; min-width:38px; font-size:1rem;">❓</button>
                     <button type="button" class="btn-limpar-pagamento" id="btn-limpar-notas" disabled>🔄 Limpar</button>
                     <button type="button" class="btn-confirmar-pagamento" id="btn-pagar-caixa" disabled>💰 Pagar</button>
                   </div>
@@ -470,10 +511,14 @@ window.Fases[14] = {
               </div>
 
               <div class="carteira-notas-f14">
-                <div style="font-size:0.82rem; font-weight:900; color:#37474F;">👇 Toque nas notas abaixo para pagar a compra:</div>
+                <div style="font-size:0.78rem; font-weight:900; color:#37474F;">
+                  ${carteiraLimitada
+                    ? `👇 Suas notas na carteira (Total: ${formatarReal(meta.orcamento)}) — toque para pagar:`
+                    : '👇 Toque nas notas abaixo para pagar a compra:'}
+                </div>
                 <div class="botoes-notas-pagamento">
-                  ${notasCarteira.map(n => `
-                    <button type="button" class="btn-nota-pagar" data-valor="${n.valor}" disabled>
+                  ${listaNotasExibir.map(n => `
+                    <button type="button" class="btn-nota-pagar" data-uid="${n.uid}" data-valor="${n.valor}" disabled>
                       ${n.svg}
                     </button>
                   `).join('')}
@@ -543,6 +588,12 @@ window.Fases[14] = {
             tocarSom('bip');
             valorPago += v;
             notasUsadas.push(v);
+
+            // Se a carteira tem notas contadas (rodadas 2 e 3), marca a nota usada
+            if (carteiraLimitada) {
+              btn.classList.add('nota-usada');
+            }
+
             atualizarDisplayPagamento();
           });
         });
@@ -551,6 +602,7 @@ window.Fases[14] = {
           if (finalizado) return;
           valorPago = 0;
           notasUsadas = [];
+          btnsNotas.forEach(b => b.classList.remove('nota-usada'));
           atualizarDisplayPagamento();
           boxTrocoEl.textContent = `Total a pagar: ${formatarReal(totalCompra)}. Escolha suas notas!`;
         };
