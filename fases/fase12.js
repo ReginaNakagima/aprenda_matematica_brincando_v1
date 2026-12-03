@@ -12,6 +12,12 @@ window.Fases[12] = {
     area.classList.remove('bloqueado');
     area.style.background = 'transparent';
 
+    // Pré-carrega as imagens das mãos imediatamente ao entrar na Fase 12
+    ['img/mao_esquerda.png', 'img/mao_direita.png'].forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+
     const MESES = [
       'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
       'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
@@ -24,20 +30,33 @@ window.Fases[12] = {
     ];
 
     let desafioAtual = 'ontem';
+    let tokenSessao = Date.now();
 
-    function atualizarInstrucaoGlobal(texto) {
-      if (typeof Jogo !== 'undefined') {
-        Jogo.instrucaoAtual = texto;
-      } else if (window.Jogo) {
-        window.Jogo.instrucaoAtual = texto;
-      }
+    function faseEstaAtiva() {
+      const telaFase = document.getElementById('tela-fase');
+      const estaNoMapa = telaFase && telaFase.classList.contains('oculto');
+      const mudouDeFase = typeof Jogo !== 'undefined' && Jogo.faseAtual !== 12;
+      return !estaNoMapa && !mudouDeFase;
     }
 
     function falar(texto, aoTerminar = null) {
-      atualizarInstrucaoGlobal(texto);
+      if (!faseEstaAtiva()) {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        return;
+      }
+
+      const sessaoAtual = tokenSessao;
+
+      if (typeof Jogo !== 'undefined' && typeof Jogo.definirInstrucao === 'function') {
+        Jogo.definirInstrucao(texto, false);
+      }
 
       if (!('speechSynthesis' in window)) {
-        if (typeof aoTerminar === 'function') setTimeout(aoTerminar, 1200);
+        if (typeof aoTerminar === 'function') {
+          setTimeout(() => {
+            if (sessaoAtual === tokenSessao && faseEstaAtiva()) aoTerminar();
+          }, 900);
+        }
         return;
       }
 
@@ -47,7 +66,7 @@ window.Fases[12] = {
 
         const fala = new SpeechSynthesisUtterance(texto);
         fala.lang = 'pt-BR';
-        fala.rate = 0.95;
+        fala.rate = 0.98;
         fala.pitch = 1.15;
 
         const mascoteFase = document.getElementById('mascote-fase');
@@ -58,12 +77,18 @@ window.Fases[12] = {
           concluido = true;
           clearTimeout(timerFallback);
           if (mascoteFase) mascoteFase.classList.remove('falando');
-          if (typeof aoTerminar === 'function') aoTerminar();
+          if (sessaoAtual === tokenSessao && faseEstaAtiva() && typeof aoTerminar === 'function') {
+            aoTerminar();
+          }
         };
 
-        const timerFallback = setTimeout(finalizar, Math.max(950, texto.length * 95 + 650));
+        const timerFallback = setTimeout(finalizar, Math.max(850, texto.length * 85 + 500));
 
         fala.onstart = () => {
+          if (!faseEstaAtiva()) {
+            window.speechSynthesis.cancel();
+            return;
+          }
           if (mascoteFase) mascoteFase.classList.add('falando');
         };
         fala.onend = finalizar;
@@ -72,7 +97,11 @@ window.Fases[12] = {
         window._falaFase12 = fala;
         window.speechSynthesis.speak(fala);
       } catch (e) {
-        if (typeof aoTerminar === 'function') setTimeout(aoTerminar, 1200);
+        if (typeof aoTerminar === 'function') {
+          setTimeout(() => {
+            if (sessaoAtual === tokenSessao && faseEstaAtiva()) aoTerminar();
+          }, 900);
+        }
       }
     }
 
@@ -144,7 +173,7 @@ window.Fases[12] = {
         limparDestaques();
 
         const falarMes = (idx) => {
-          if (idAtual !== sequenciaId) return;
+          if (idAtual !== sequenciaId || !faseEstaAtiva()) return;
           limparDestaques();
           if (idx >= MESES.length) {
             falar('E cada semana tem 7 dias:', () => falarDia(0));
@@ -156,7 +185,7 @@ window.Fases[12] = {
         };
 
         const falarDia = (idx) => {
-          if (idAtual !== sequenciaId) return;
+          if (idAtual !== sequenciaId || !faseEstaAtiva()) return;
           limparDestaques();
           if (idx >= DIAS_SEMANA_EXTENSO.length) {
             const domEl = document.getElementById('pill-dia-0');
@@ -184,6 +213,7 @@ window.Fases[12] = {
       document.getElementById('btn-f12-ouvir1').onclick = iniciarNarraçãoSincronizada;
       document.getElementById('btn-f12-avancar1').onclick = () => {
         sequenciaId++;
+        tokenSessao++;
         tocarSom('acerto');
         renderizarEtapaCalomboMao();
       };
@@ -283,13 +313,13 @@ window.Fases[12] = {
         limparMao();
 
         const percorrerMes = (i) => {
-          if (idAtual !== seqMaoId) return;
+          if (idAtual !== seqMaoId || !faseEstaAtiva()) return;
           limparMao();
           if (i >= TODOS_PONTOS.length) {
             const fevEl = document.getElementById('ponto-mao-1');
             if (fevEl) fevEl.classList.add('ativo-mao');
             falar(
-              'Fevereiro normalmente tem 28 dias. Mas a cada 4 anos acontece o ano bissexto, e fevereiro ganha 1 dia a mais, ficando com 29 dias! Aperte o joinha para continuar!',
+              'Fevereiro tem 28 dias, ou 29 no ano bissexto. Aperte o joinha para continuar!',
               () => { if (idAtual === seqMaoId) limparMao(); }
             );
             return;
@@ -301,7 +331,7 @@ window.Fases[12] = {
         };
 
         falar(
-          'Agora eu vou te ensinar o truque dos ossinhos das mãos! Feche as duas mãos: cada ossinho alto tem 31 dias, e cada vão entre os ossinhos tem 30 dias, menos fevereiro. Vamos contar juntos:',
+          'Truque dos ossinhos! Ossinho alto tem 31 dias, e o vão tem 30 dias. Vamos contar:',
           () => percorrerMes(0)
         );
       }
@@ -309,11 +339,13 @@ window.Fases[12] = {
       document.getElementById('btn-f12-ouvir-mao').onclick = narrarCalomboMao;
       document.getElementById('btn-f12-avancar-mao').onclick = () => {
         seqMaoId++;
+        tokenSessao++;
         tocarSom('acerto');
         renderizarEtapa2();
       };
 
-      narrarCalomboMao();
+      // Inicia a contagem imediatamente no próximo frame após desenhar as mãos
+      requestAnimationFrame(() => narrarCalomboMao());
     }
 
     // ETAPA 2: EXPLICAÇÃO DE ONTEM, HOJE E AMANHÃ
@@ -341,6 +373,7 @@ window.Fases[12] = {
 
       document.getElementById('btn-f12-ouvir2').onclick = () => falar(textoFala);
       document.getElementById('btn-f12-avancar2').onclick = () => {
+        tokenSessao++;
         tocarSom('acerto');
         desafioAtual = 'ontem';
         renderizarEtapa3();
@@ -349,7 +382,7 @@ window.Fases[12] = {
       falar(textoFala);
     }
 
-    // ETAPA 3: CALENDÁRIO DO MÊS ATUAL (E PRÓXIMO/ANTERIOR QUANDO VIRAR O MÊS)
+    // ETAPA 3: CALENDÁRIO DO MÊS ATUAL
     function montarFolhaMes(anoAlvo, mesAlvo, hojeReal) {
       const totalDias = new Date(anoAlvo, mesAlvo + 1, 0).getDate();
       const primeiroDiaSem = new Date(anoAlvo, mesAlvo, 1).getDay();
@@ -611,6 +644,7 @@ window.Fases[12] = {
         falar(fraseResultado);
 
         document.getElementById('btn-concluir-f12').addEventListener('click', () => {
+          tokenSessao++;
           tocarSom('acerto');
           if (typeof Jogo !== 'undefined' && typeof Jogo.concluirFase === 'function') {
             Jogo.concluirFase();

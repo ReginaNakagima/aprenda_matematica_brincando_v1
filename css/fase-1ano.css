@@ -2111,3 +2111,63 @@ body.fundo-1ano #area-jogo {
 .num-clicavel-relogio:hover circle {
   fill: #FFF9C4;
 }
+
+/* =========================================================
+   FASE 13 (COMPLEMENTO): PONTEIRO SEGUNDOS E DIA DE 24 HORAS
+   ========================================================= */
+.card-ponteiro-info.destaque-segundo {
+  background: #E8F5E9;
+  border-color: #2E7D32;
+  transform: scale(1.03);
+}
+
+.dig-seg { color: #69F0AE; }
+
+.duplo-digital-f13 {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.grade-24h-f13 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 740px;
+}
+
+.card-periodo-24h {
+  background: #F5F7FA;
+  border: 3px solid #90CAF9;
+  border-radius: 16px;
+  padding: 8px 12px;
+  text-align: center;
+  font-size: clamp(0.8rem, 1.6vw, 1rem);
+  font-weight: 700;
+  color: #263238;
+}
+
+.card-periodo-24h.noite {
+  background: #EDE7F6;
+  border-color: #9575CD;
+}
+
+.tabela-horas-24h {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.chip-24h {
+  background: #FFF3E0;
+  border: 2px solid #FFB74D;
+  border-radius: 10px;
+  padding: 4px 8px;
+  font-size: clamp(0.74rem, 1.5vw, 0.9rem);
+  font-weight: 800;
+  color: #E65100;
+}
