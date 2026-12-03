@@ -343,20 +343,20 @@ window.Fases[13] = {
       falar(textoFala);
     }
 
-    // ETAPA 2B: O DIA TEM 24 HORAS (DEMONSTRAÇÃO SINCRONIZADA PARANDO EM 15:00)
+    // ETAPA 2B: O DIA TEM 24 HORAS (DEMONSTRAÇÃO SINCRONIZADA PARANDO EM 23:59)
     function renderizarEtapa24Horas() {
       let timerAnimacao = null;
       let animId = 0;
 
       const textoFala =
-        'Um dia inteiro tem 24 horas! Observe os relógios: na primeira volta, vai da meia-noite até o meio-dia. Na segunda volta, à tarde, o digital continua contando: 13, 14, 15 horas, que são 3 horas da tarde! Aperte o joinha para jogar!';
+        'Um dia inteiro tem 24 horas! Observe os relógios: na primeira volta, vai da meia-noite até o meio-dia. Na segunda volta, à tarde e à noite, o digital continua contando: 13, 14, 15, até chegar em 23 horas e 59 minutos, que é quase meia-noite de novo! Aperte o joinha para jogar!';
 
       area.innerHTML = `
         <div class="palco-relogio-f13">
           <div class="cartao-f13">
             <h2 class="titulo-f13">🌞🌛 O Dia Tem 24 Horas!</h2>
             <p class="subtitulo-f13">
-              O ponteiro pequeno dá <strong>2 voltas de 12 horas</strong> enquanto o digital conta de <strong>00:00 a 23:59</strong>:
+              O ponteiro pequeno dá <strong>2 voltas de 12 horas</strong> enquanto o digital conta de <strong>00:00 até 23:59</strong>:
             </p>
 
             <div class="grade-explicacao-relogio" style="justify-items: center;">
@@ -368,7 +368,7 @@ window.Fases[13] = {
                   <div class="visor-digital-numeros">
                     <span class="dig-hora" id="dig-hora-24h">00</span>
                     <span class="dig-sep">:</span>
-                    <span class="dig-min">00</span>
+                    <span class="dig-min" id="dig-min-24h">00</span>
                   </div>
                   <div class="visor-digital-legenda">
                     <span style="color: #FF8A80;">HORAS (24H)</span>
@@ -378,7 +378,7 @@ window.Fases[13] = {
                 <div class="tabela-horas-24h">
                   <span class="chip-24h">1h tarde = 13:00</span>
                   <span class="chip-24h">3h tarde = 15:00</span>
-                  <span class="chip-24h">9h noite = 21:00</span>
+                  <span class="chip-24h">11h59 noite = 23:59</span>
                 </div>
               </div>
             </div>
@@ -396,29 +396,31 @@ window.Fases[13] = {
         const atualAnim = animId;
         clearInterval(timerAnimacao);
 
-        let horaSimulada = 0;
+        let passo = 0;
 
-        const atualizarVisor24h = (h) => {
+        const atualizarVisor24h = (h, m, terminou = false) => {
           const boxRel = document.getElementById('box-relogio-24h');
           const digHora = document.getElementById('dig-hora-24h');
+          const digMin = document.getElementById('dig-min-24h');
           const badgeTurno = document.getElementById('badge-turno-24h');
-          if (!boxRel || !digHora || !badgeTurno) return;
+          if (!boxRel || !digHora || !digMin || !badgeTurno) return;
 
-          boxRel.innerHTML = montarSvgRelogio(h, 0, 0);
+          boxRel.innerHTML = montarSvgRelogio(h, m, 0);
           digHora.textContent = String(h).padStart(2, '0');
+          digMin.textContent = String(m).padStart(2, '0');
 
-          if (h < 12) {
+          if (terminou) {
+            badgeTurno.textContent = '✅ Parou em 23:59 (fim das 24 horas do dia)!';
+          } else if (h < 12) {
             badgeTurno.textContent = `☀️ 1ª Volta (Manhã): ${String(h).padStart(2, '0')}:00`;
           } else if (h === 12) {
             badgeTurno.textContent = '🌞 Meio-dia (12:00) — Começa a 2ª Volta!';
-          } else if (h < 15) {
-            badgeTurno.textContent = `🌤️ 2ª Volta (Tarde): ${h - 12}h da tarde = ${h}:00`;
           } else {
-            badgeTurno.textContent = '✅ Parou em 15:00 (3 horas da tarde)!';
+            badgeTurno.textContent = `🌙 2ª Volta (Tarde/Noite): ${h - 12}h = ${h}:00`;
           }
         };
 
-        atualizarVisor24h(0);
+        atualizarVisor24h(0, 0, false);
         falar(textoFala);
 
         timerAnimacao = setInterval(() => {
@@ -427,13 +429,14 @@ window.Fases[13] = {
             return;
           }
 
-          horaSimulada++;
-          atualizarVisor24h(horaSimulada);
-
-          if (horaSimulada >= 15) {
+          passo++;
+          if (passo <= 23) {
+            atualizarVisor24h(passo, 0, false);
+          } else {
+            atualizarVisor24h(23, 59, true);
             clearInterval(timerAnimacao);
           }
-        }, 620);
+        }, 450);
       }
 
       document.getElementById('btn-f13-ouvir24').onclick = iniciarDemonstracao24h;
@@ -448,7 +451,7 @@ window.Fases[13] = {
       iniciarDemonstracao24h();
     }
 
-    // ETAPA 3: JOGO 1 — QUE HORAS SÃO NO RELÓGIO?
+    // ETAPA 3: JOGO 1 — COMO FICA NO RELÓGIO DIGITAL?
     function renderizarEtapa3() {
       if (typeof Jogo !== 'undefined') Jogo.estado = 'jogando';
 
@@ -456,7 +459,7 @@ window.Fases[13] = {
         {
           h: 4, m: 30, s: 0,
           comSegundos: false,
-          pergunta: 'O ponteiro pequeno está no 4 e o grande no 6 (meia hora). Que horas são?',
+          pergunta: 'O ponteiro pequeno está no 4 e o grande no 6 (meia hora). Como fica no relógio digital?',
           opcoes: [
             { h: 4, m: 0,  s: null },
             { h: 4, m: 30, s: null },
@@ -547,15 +550,15 @@ window.Fases[13] = {
       mostrarQuestao();
     }
 
-    // ETAPA 4: JOGO 2 — ACERTE OS PONTEIROS CONFORME O RELÓGIO DIGITAL (COM BOTÃO ❓)
+    // ETAPA 4: JOGO 2 — ACERTE OS PONTEIROS CONFORME O RELÓGIO DIGITAL
     function renderizarEtapa4() {
       const metas = [
         {
           hAlvo: 2,
           mAlvo: 30,
           sAlvo: 0,
+          ajustarSegundos: false,
           textoDigital: '02:30',
-          mostrarVisorDigital: true,
           enunciado: 'Acerte o relógio conforme o horário mostrado no relógio digital:',
           fala: 'Acerte o relógio conforme o horário mostrado no relógio digital: duas horas e trinta minutos!'
         },
@@ -563,17 +566,17 @@ window.Fases[13] = {
           hAlvo: 6,
           mAlvo: 15,
           sAlvo: 30,
+          ajustarSegundos: true,
           textoDigital: '06:15:30',
-          mostrarVisorDigital: true,
-          enunciado: 'Acerte o relógio conforme o horário mostrado no relógio digital:',
-          fala: 'Agora acerte o relógio conforme o horário do relógio digital: seis horas, quinze minutos e trinta segundos!'
+          enunciado: 'Acerte os 3 ponteiros (horas, minutos e segundos) conforme o relógio digital:',
+          fala: 'Agora acerte os três ponteiros conforme o relógio digital: seis horas, quinze minutos e trinta segundos!'
         },
         {
           hAlvo: 9,
           mAlvo: 45,
           sAlvo: 0,
+          ajustarSegundos: false,
           textoDigital: '21:45',
-          mostrarVisorDigital: true,
           enunciado: '21:45 são 9 horas e 45 minutos da noite! Acerte o relógio conforme o relógio digital:',
           fala: 'O relógio digital mostra 21 horas e 45 minutos, que são 9 horas e 45 minutos da noite! Acerte os ponteiros do relógio!'
         }
@@ -581,6 +584,7 @@ window.Fases[13] = {
       let indice = 0;
       let horaSel = 12;
       let minSel = 0;
+      let segSel = 0;
 
       function atualizarTelaAjuste(falarPergunta = true) {
         const alvo = metas[indice];
@@ -593,14 +597,15 @@ window.Fases[13] = {
                 ⏰ Acerte o relógio (${indice + 1}/${metas.length}): ${alvo.enunciado}
               </div>
 
-              ${alvo.mostrarVisorDigital ? `<div class="visor-alvo-ajuste">${alvo.textoDigital}</div>` : ''}
+              <div class="visor-alvo-ajuste">${alvo.textoDigital}</div>
 
-              ${montarSvgRelogio(horaSel, minSel, alvo.sAlvo, { clicavel: true })}
+              ${montarSvgRelogio(horaSel, minSel, segSel, { clicavel: true })}
 
               <div class="controles-ajuste-hora">
-                <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f13-ouvir-ajuste" aria-label="Ouvir novamente" style="width:44px; height:44px; font-size:1.25rem;">❓</button>
+                <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f13-ouvir-ajuste" aria-label="Ouvir novamente" style="width:42px; height:42px; font-size:1.2rem;">❓</button>
                 <button type="button" class="btn-girar-ponteiro" id="btn-hora-mais">🔴 Hora (+1h)</button>
                 <button type="button" class="btn-girar-ponteiro" id="btn-min-mais">🔵 Minutos (+15m)</button>
+                ${alvo.ajustarSegundos ? `<button type="button" class="btn-girar-ponteiro" id="btn-seg-mais" style="background:#2E7D32; border-bottom-color:#1B5E20;">🟢 Segundos (+15s)</button>` : ''}
                 <button type="button" class="btn-confirmar-hora" id="btn-confirmar-f13">✅ Confirmar</button>
               </div>
             </div>
@@ -635,18 +640,30 @@ window.Fases[13] = {
           atualizarTelaAjuste(false);
         };
 
+        const btnSeg = document.getElementById('btn-seg-mais');
+        if (btnSeg) {
+          btnSeg.onclick = () => {
+            if (bloqueado) return;
+            segSel = (segSel + 15) % 60;
+            atualizarTelaAjuste(false);
+          };
+        }
+
         document.getElementById('btn-confirmar-f13').onclick = () => {
           if (bloqueado) return;
 
-          if (horaSel === alvo.hAlvo && minSel === alvo.mAlvo) {
+          const segundosOk = alvo.ajustarSegundos ? segSel === alvo.sAlvo : true;
+
+          if (horaSel === alvo.hAlvo && minSel === alvo.mAlvo && segundosOk) {
             bloqueado = true;
             tocarSom('acerto');
 
-            falar(`Perfeito! Você acertou o relógio para ${textoHoraPorExtenso(alvo.hAlvo, alvo.mAlvo, alvo.sAlvo)}!`, () => {
+            falar(`Perfeito! Você acertou o relógio para ${textoHoraPorExtenso(alvo.hAlvo, alvo.mAlvo, alvo.ajustarSegundos ? alvo.sAlvo : null)}!`, () => {
               indice++;
               if (indice < metas.length) {
                 horaSel = 12;
                 minSel = 0;
+                segSel = 0;
                 atualizarTelaAjuste(true);
               } else {
                 falar('Parabéns! Você dominou as horas, minutos, segundos e o dia de 24 horas!', () => {
@@ -660,7 +677,7 @@ window.Fases[13] = {
             });
           } else {
             tocarSom('erro');
-            falar(`Agora está marcando ${textoHoraPorExtenso(horaSel, minSel)}. Ajuste para ${textoHoraPorExtenso(alvo.hAlvo, alvo.mAlvo)}!`);
+            falar(`Agora está marcando ${textoHoraPorExtenso(horaSel, minSel, alvo.ajustarSegundos ? segSel : null)}. Ajuste conforme o relógio digital!`);
           }
         };
       }

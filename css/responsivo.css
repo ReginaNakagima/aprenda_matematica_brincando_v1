@@ -399,6 +399,58 @@
     grid-template-columns: 1fr;
     justify-items: center;
   }
+
+  /* =========================================================
+     FASE 13 EM PÉ (PORTRAIT): TUDO CABE SEM CORTAR BOTÕES
+     ========================================================= */
+  .palco-relogio-f13 {
+    width: 95vw !important;
+    gap: 4px !important;
+  }
+
+  .cartao-f13 {
+    padding: 6px 10px !important;
+    gap: 5px !important;
+    border-radius: 16px !important;
+  }
+
+  .titulo-f13 { font-size: 1rem !important; margin: 0 !important; }
+  .subtitulo-f13 { font-size: 0.78rem !important; line-height: 1.2 !important; margin: 0 !important; }
+  .barra-pergunta-f13 { padding: 5px 8px !important; font-size: 0.82rem !important; }
+
+  .grade-explicacao-relogio {
+    grid-template-columns: 1fr !important;
+    justify-items: center !important;
+    gap: 5px !important;
+  }
+
+  .svg-relogio-f13 {
+    width: 122px !important;
+    height: 122px !important;
+  }
+
+  .lista-ponteiros-f13 { gap: 4px !important; width: 100% !important; }
+  .card-ponteiro-info { padding: 5px 8px !important; font-size: 0.75rem !important; border-radius: 10px !important; border-width: 2px !important; }
+  .duplo-digital-f13 { gap: 4px !important; width: 100% !important; }
+  .visor-digital-box { padding: 4px 12px !important; border-width: 3px !important; border-radius: 12px !important; gap: 2px !important; }
+  .visor-digital-numeros { font-size: 1.45rem !important; letter-spacing: 1px !important; }
+  .visor-digital-legenda { font-size: 0.68rem !important; gap: 8px !important; }
+  .badge-turno-24h { font-size: 0.74rem !important; padding: 3px 8px !important; }
+  .tabela-horas-24h { gap: 4px !important; }
+  .chip-24h { font-size: 0.68rem !important; padding: 2px 6px !important; }
+  .opcoes-digitais-grid { gap: 5px !important; }
+  .btn-opcao-digital { font-size: 0.82rem !important; padding: 8px 2px !important; border-radius: 10px !important; }
+  .controles-ajuste-hora { gap: 6px !important; }
+  .btn-girar-ponteiro, .btn-confirmar-hora { padding: 7px 10px !important; font-size: 0.78rem !important; }
+
+  .palco-relogio-f13 .botoes-explicacao-ordem { margin-top: 2px !important; gap: 12px !important; }
+  .palco-relogio-f13 .btn-acao-explicacao {
+    width: 52px !important;
+    height: 40px !important;
+    min-width: 52px !important;
+    font-size: 1.2rem !important;
+    border-radius: 12px !important;
+  }
 }
 
 @media (orientation: landscape) and (max-height: 680px), (orientation: landscape) and (pointer: coarse) {
@@ -572,41 +624,41 @@
   }
 
   /* Fase 13 em pé (evita corte dos botões inferiores e ajusta opções com segundos) */
+  /* =========================================================
+     FASE 13 DEITADO (LANDSCAPE): RELÓGIO À ESQUERDA, TEXTOS À DIREITA
+     ========================================================= */
   .palco-relogio-f13 {
-    width: 95vw;
-    gap: 6px;
+    width: min(94vw, 800px) !important;
+    gap: 3px !important;
   }
 
   .cartao-f13 {
-    padding: 8px 10px;
-    gap: 6px;
-    border-radius: 18px;
+    padding: 4px 12px !important;
+    gap: 3px !important;
+    border-radius: 14px !important;
+    border-width: 3px !important;
   }
 
-  .titulo-f13 { font-size: 1.05rem; }
-  .subtitulo-f13 { font-size: 0.82rem; line-height: 1.25; }
+  .titulo-f13 { font-size: 0.92rem !important; }
+  .subtitulo-f13 { font-size: 0.74rem !important; line-height: 1.15 !important; }
+  .barra-pergunta-f13 { padding: 3px 8px !important; font-size: 0.78rem !important; border-radius: 10px !important; }
 
   .grade-explicacao-relogio {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 6px;
+    grid-template-columns: auto 1fr !important;
+    align-items: center !important;
+    gap: 12px !important;
   }
 
-  .svg-relogio-f13 {
-    width: 148px;
-    height: 148px;
+  .svg-relogio-f13 { width: 122px !important; height: 122px !important; }
+  .lista-ponteiros-f13 { gap: 4px !important; }
+  .card-ponteiro-info { padding: 4px 8px !important; font-size: 0.72rem !important; border-radius: 10px !important; border-width: 2px !important; }
+  .duplo-digital-f13 { gap: 4px !important; }
+  .visor-digital-box { padding: 3px 10px !important; border-width: 2.5px !important; border-radius: 10px !important; gap: 1px !important; }
+  .visor-digital-numeros { font-size: 1.35rem !important; letter-spacing: 1px !important; }
+  .visor-digital-legenda { font-size: 0.64rem !important; gap: 8px !important; }
+  .badge-turno-24h { font-size: 0.7rem !important; padding: 2px 8px !important; }
+  .chip-24h { font-size: 0.64rem !important; padding: 2px 5px !important; }
+  .btn-opcao-digital { padding: 5px 4px !important; font-size: 1rem !important; border-width: 2.5px !important; border-radius: 10px !important; }
+  .btn-girar-ponteiro, .btn-confirmar-hora { padding: 5px 10px !important; font-size: 0.76rem !important; border-radius: 10px !important; 
   }
-
-  .lista-ponteiros-f13 { gap: 5px; width: 100%; }
-  .card-ponteiro-info { padding: 6px 10px; font-size: 0.8rem; border-radius: 12px; }
-  .visor-digital-box { padding: 6px 14px; border-width: 3px; border-radius: 14px; }
-  .visor-digital-numeros { font-size: 1.65rem; letter-spacing: 1px; }
-  .visor-digital-legenda { font-size: 0.72rem; gap: 10px; }
-  .duplo-digital-f13 { gap: 5px; }
-  .grade-24h-f13 { grid-template-columns: 1fr; gap: 5px; }
-  .card-periodo-24h { padding: 6px 8px; font-size: 0.78rem; }
-  .chip-24h { font-size: 0.72rem; padding: 3px 6px; }
-  .opcoes-digitais-grid { gap: 5px; }
-  .btn-opcao-digital { font-size: 0.86rem; padding: 9px 2px; border-radius: 12px; }
-  .botoes-explicacao-ordem { margin-top: 2px; }
 }
