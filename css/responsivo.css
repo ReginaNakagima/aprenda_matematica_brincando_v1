@@ -343,3 +343,271 @@
   .opcoes-sequencia { gap: 14px; }
   .btn-opcao-num { min-width: 82px; height: 54px; font-size: 2rem; }
 }
+
+/* =========================================================
+   FASES 12 E 13: AJUSTES PARA TELEMÓVEL EM PÉ E DEITADO
+   ========================================================= */
+
+/* 3. Telemóvel em pé (Portrait) */
+@media (orientation: portrait) {
+  .palco-calendario { padding: 4px; gap: 5px; }
+  .barra-titulo-f12 { padding: 5px 8px; font-size: 0.88rem; }
+  .folha-calendario { padding: 5px 6px; border-width: 3px; border-radius: 14px; }
+  .duplo-calendario-box { grid-template-columns: 1fr; gap: 6px; }
+
+  .duplo-calendario-box .cabecalho-calendario {
+    padding: 3px 8px;
+    margin-bottom: 3px;
+    font-size: 0.92rem;
+    border-radius: 8px;
+  }
+
+  .duplo-calendario-box .cab-dia-cal {
+    font-size: 0.68rem;
+    padding-bottom: 1px;
+  }
+
+  .duplo-calendario-box .celula-dia-cal {
+    aspect-ratio: auto;
+    height: 25px;
+    font-size: 0.8rem;
+    border-radius: 6px;
+  }
+
+  .duplo-calendario-box .mini-tag-cal {
+    font-size: 0.36rem;
+  }
+
+  .grade-dias-calendario { gap: 2px; }
+
+  .celula-dia-cal {
+    border-radius: 8px;
+    border-width: 1.5px;
+    font-size: 0.84rem;
+  }
+
+  .celula-dia-cal.aniversario-ok { font-size: 0.78rem; }
+  .mini-tag-cal { font-size: 0.38rem; }
+  .trio-tempo-cards { gap: 5px; }
+  .card-tempo { padding: 8px 3px; font-size: 0.74rem; border-radius: 11px; }
+
+  .pill-dia-sem.pill-destaque-fala {
+    transform: scale(1.22);
+    padding: 5px 7px !important;
+    font-size: 0.72rem !important;
+  }
+
+  .pill-mes.pill-destaque-fala {
+    transform: scale(1.32);
+    padding: 5px 10px !important;
+  }
+
+  /* Fase 13 em pé */
+  .grade-explicacao-relogio {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+}
+
+/* 4. Telemóvel deitado (Landscape em ecrã tátil ou altura baixa) */
+@media (orientation: landscape) and (max-height: 680px), (orientation: landscape) and (pointer: coarse) {
+  .palco-calendario {
+    max-width: 96vw !important;
+    gap: 4px !important;
+    padding: 2px 6px !important;
+  }
+
+  .barra-titulo-f12 {
+    padding: 3px 10px !important;
+    font-size: 0.84rem !important;
+    border-width: 2px !important;
+    border-radius: 12px !important;
+  }
+
+  .cartao-explicacao-ordem {
+    padding: 6px 12px !important;
+    gap: 4px !important;
+  }
+
+  .cartao-explicacao-ordem .titulo-explicacao {
+    font-size: 0.96rem !important;
+    margin: 0 !important;
+  }
+
+  .cartao-explicacao-ordem .texto-explicacao {
+    font-size: 0.82rem !important;
+    margin: 0 !important;
+  }
+
+  .grade-meses-mini {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+  }
+
+  .pill-mes {
+    flex-direction: row !important;
+    gap: 3px !important;
+    padding: 3px 2px !important;
+    font-size: 0.72rem !important;
+  }
+
+  .pill-mes .num-mes { font-size: 1em !important; }
+
+  .pill-dia-sem {
+    padding: 3px 2px !important;
+    font-size: 0.72rem !important;
+  }
+
+  .pill-destaque-fala {
+    transform: scale(1.24) !important;
+    padding: 4px 10px !important;
+  }
+
+  .grade-meses-mini .pill-mes:nth-child(4n+1).pill-destaque-fala,
+  .grade-meses-mini .pill-mes:nth-child(4n).pill-destaque-fala {
+    justify-self: center !important;
+    transform-origin: center center !important;
+  }
+
+  .grade-meses-mini .pill-mes:nth-child(6n+1).pill-destaque-fala {
+    justify-self: start !important;
+    transform-origin: left center !important;
+  }
+
+  .grade-meses-mini .pill-mes:nth-child(6n).pill-destaque-fala {
+    justify-self: end !important;
+    transform-origin: right center !important;
+  }
+
+  .legenda-bissexto {
+    font-size: 0.66rem !important;
+    gap: 4px !important;
+  }
+
+  .tag-duracao { padding: 2px 6px !important; }
+
+  .botoes-explicacao-ordem {
+    position: relative;
+    z-index: 50 !important;
+    pointer-events: auto !important;
+  }
+
+  .btn-acao-explicacao {
+    cursor: pointer;
+    pointer-events: auto !important;
+  }
+
+  .duplo-calendario-box {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .folha-calendario {
+    max-width: 380px !important;
+    padding: 4px 8px !important;
+    border-width: 3px !important;
+    border-radius: 14px !important;
+  }
+
+  .duplo-calendario-box .folha-calendario { max-width: 100% !important; }
+
+  .cabecalho-calendario {
+    padding: 2px 8px !important;
+    margin-bottom: 2px !important;
+    font-size: 0.86rem !important;
+    border-radius: 8px !important;
+  }
+
+  .cab-dia-cal {
+    font-size: 0.65rem !important;
+    padding-bottom: 1px !important;
+  }
+
+  .grade-dias-calendario { gap: 2px !important; }
+
+  .celula-dia-cal {
+    aspect-ratio: auto !important;
+    height: 20px !important;
+    font-size: 0.76rem !important;
+    border-radius: 5px !important;
+    border-width: 1.5px !important;
+  }
+
+  .mini-tag-cal { display: none !important; }
+
+  .layout-aniversario-grid {
+    display: grid !important;
+    grid-template-columns: 230px 1fr !important;
+    align-items: start !important;
+    gap: 8px !important;
+  }
+
+  .form-aniversario-box {
+    padding: 5px 8px !important;
+    gap: 5px !important;
+    border-radius: 14px !important;
+  }
+
+  .campo-niver label { font-size: 0.65rem !important; }
+  .campo-niver select { font-size: 0.84rem !important; padding: 3px 5px !important; }
+
+  .btn-ver-calendario {
+    padding: 6px 10px !important;
+    font-size: 0.84rem !important;
+    width: 100% !important;
+  }
+
+  #area-resultado-niver { gap: 3px !important; }
+
+  .resultado-aniversario-banner {
+    padding: 3px 8px !important;
+    font-size: 0.76rem !important;
+    border-radius: 10px !important;
+  }
+
+  .layout-aniversario-grid .folha-calendario { max-width: 100% !important; }
+
+  .layout-aniversario-grid .celula-dia-cal {
+    height: 18px !important;
+    font-size: 0.7rem !important;
+    border-radius: 4px !important;
+  }
+
+  .layout-aniversario-grid .cab-dia-cal {
+    font-size: 0.62rem !important;
+    padding-bottom: 0 !important;
+  }
+
+  .layout-aniversario-grid .cabecalho-calendario {
+    font-size: 0.8rem !important;
+    padding: 2px 6px !important;
+    margin-bottom: 2px !important;
+  }
+
+  .btn-concluir-niver {
+    padding: 4px 12px !important;
+    font-size: 0.8rem !important;
+    width: auto !important;
+  }
+
+  /* Fase 13 em paisagem */
+  .palco-relogio-f13 {
+    width: min(92vw, 760px);
+    gap: 4px;
+  }
+
+  .cartao-f13 {
+    padding: 6px 14px;
+    gap: 4px;
+    border-radius: 16px;
+  }
+
+  .titulo-f13 { font-size: 1rem; }
+  .subtitulo-f13 { font-size: 0.82rem; }
+  .svg-relogio-f13 { width: 138px; height: 138px; }
+  .card-ponteiro-info { padding: 5px 10px; font-size: 0.78rem; }
+  .visor-digital-box { padding: 6px 14px; }
+  .visor-digital-numeros { font-size: 1.7rem; }
+  .btn-opcao-digital { padding: 6px 4px; font-size: 1.2rem; }
+  .btn-girar-ponteiro, .btn-confirmar-hora { padding: 6px 12px; font-size: 0.85rem; }
+}

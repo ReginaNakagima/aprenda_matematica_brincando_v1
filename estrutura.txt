@@ -4,7 +4,7 @@ aprenda_matematica_brincando_v1/
 ├── css/
 │   ├── base.css          (fontes, reset, botões superiores, animações)
 │   ├── mapa.css          (cenário SVG, pedras da trilha, setas e coruja do mapa)
-│   ├── fase-1ano.css    (fases 1 a 9 + plano de fundo responsivo do 1º ano)
+│   ├── fase-1ano.css    (fases 1 a 15 + plano de fundo responsivo do 1º ano)
 │   ├── fase-2ano.css 
 │   ├── fase-3ano.css
 │   ├── fase-4ano.css
@@ -28,6 +28,7 @@ aprenda_matematica_brincando_v1/
 │   ├── fase10.js    (Grandezas e Medidas: metro, centímetro)
 │   ├── fase11.js    (Massa / Peso (Quilograma e Grama) e Capacidade (Litro e Mililitro))   
 │   ├── fase12.js    (Calendário)
+│   ├── fase13.js    (Relógio)
 │   │      :
 │   │      
 │   └── fase?.js     (Próxima fase que você criar!)

@@ -1454,3 +1454,660 @@ body.fundo-1ano #area-jogo {
   width: 100%;
   flex-wrap: wrap;
 }
+
+/* =========================================================
+   FASE 11 (1º ANO): MASSA / PESO (kg/g) E CAPACIDADE (L/ml)
+   ========================================================= */
+.btn-opcao-ml {
+  padding: 13px 26px;
+  font-size: 1.22rem;
+  font-weight: 900;
+  color: #FFF;
+  background: #1E88E5;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 4px 0 #0D47A1;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-opcao-ml:hover {
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   FASE 12 (1º ANO): CALENDÁRIO, DIAS DA SEMANA E ANIVERSÁRIO
+   ========================================================= */
+.palco-calendario {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 6px;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+.barra-titulo-f12 {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.96);
+  border: 3px solid #FFB300;
+  border-radius: 16px;
+  padding: 7px 12px;
+  text-align: center;
+  font-size: clamp(0.85rem, 2.8vw, 1.15rem);
+  font-weight: 800;
+  color: #E65100;
+  box-shadow: 0 4px 0 rgba(255, 179, 0, 0.28);
+  box-sizing: border-box;
+}
+
+.grade-meses-mini {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+
+.pill-mes {
+  background: #E3F2FD;
+  border: 2px solid #64B5F6;
+  color: #1565C0;
+  border-radius: 10px;
+  padding: 5px 4px;
+  font-size: clamp(0.72rem, 2.4vw, 0.9rem);
+  font-weight: 800;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.15;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  position: relative;
+}
+
+.pill-mes .num-mes {
+  font-size: 0.85em;
+  opacity: 0.9;
+}
+
+.grade-semana-mini {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+}
+
+.pill-dia-sem {
+  background: #FFF3E0;
+  border: 2px solid #FFB74D;
+  color: #E65100;
+  border-radius: 10px;
+  padding: 5px 2px;
+  font-size: clamp(0.68rem, 2.2vw, 0.85rem);
+  font-weight: 800;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  position: relative;
+}
+
+.pill-dia-sem.fim-semana {
+  background: #FFEBEE;
+  border-color: #EF9A9A;
+  color: #C62828;
+}
+
+/* Truque dos Ossinhos das Duas Mãos */
+.grupo-mes-mao {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.grupo-mes-mao.ativo-mao {
+  transform: scale(1.14);
+}
+
+.grupo-mes-mao.ativo-mao .bolha-destaque-svg {
+  opacity: 1 !important;
+}
+
+.legenda-bissexto {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.tag-duracao {
+  padding: 3px 8px;
+  border-radius: 8px;
+}
+
+.tag-31 { background: #FFE0B2; color: #E65100; border: 1.5px solid #FB8C00; }
+.tag-30 { background: #E1F5FE; color: #0277BD; border: 1.5px solid #29B6F6; }
+.tag-fev { background: #FCE4EC; color: #AD1457; border: 1.5px solid #EC407A; }
+
+/* Calendário duplo lado a lado */
+.duplo-calendario-box {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  align-items: start;
+}
+
+.duplo-calendario-box .folha-calendario {
+  max-width: 100%;
+}
+
+.folha-calendario {
+  width: 100%;
+  max-width: 460px;
+  background: #FFFDF7;
+  border: 4px solid #26A69A;
+  border-radius: 20px;
+  padding: 8px 10px;
+  box-shadow: 0 6px 0 rgba(0, 137, 123, 0.25);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.cabecalho-calendario {
+  background: linear-gradient(180deg, #26A69A 0%, #00897B 100%);
+  color: #FFF;
+  font-size: clamp(1rem, 3.5vw, 1.35rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: 12px;
+  text-align: center;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.grade-dias-calendario {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+}
+
+.cab-dia-cal {
+  text-align: center;
+  font-size: clamp(0.68rem, 2.3vw, 0.8rem);
+  font-weight: 800;
+  color: #00695C;
+  padding-bottom: 2px;
+}
+
+.cab-dia-cal.dom { color: #D32F2F; }
+
+.celula-dia-cal {
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  min-height: 0;
+  max-height: 44px;
+  border-radius: 10px;
+  border: 2px solid #CFD8DC;
+  background: #FFFFFF;
+  color: #263238;
+  font-size: clamp(0.85rem, 3.1vw, 1.15rem);
+  font-weight: 800;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+  overflow: hidden;
+}
+
+.celula-dia-cal.vazia {
+  border: none;
+  background: transparent;
+  cursor: default;
+}
+
+.celula-dia-cal.outro-mes {
+  background: #F5F7F8;
+  border: 2px dashed #B0BEC5;
+  color: #546E7A;
+}
+
+.celula-dia-cal.clicavel:hover {
+  transform: scale(1.06);
+  border-color: #26A69A;
+}
+
+.celula-dia-cal.hoje {
+  background: #FFF9C4;
+  border: 3px solid #FBC02D;
+  color: #E65100;
+  box-shadow: 0 2px 0 rgba(251, 192, 45, 0.45);
+}
+
+.celula-dia-cal.ontem-ok {
+  background: #BBDEFB;
+  border: 3px solid #1E88E5;
+  color: #0D47A1;
+}
+
+.celula-dia-cal.amanha-ok {
+  background: #C8E6C9;
+  border: 3px solid #43A047;
+  color: #1B5E20;
+}
+
+.celula-dia-cal.aniversario-ok {
+  background: #FCE4EC;
+  border: 3px solid #EC407A;
+  color: #880E4F;
+}
+
+.celula-dia-cal.erro-dia {
+  background: #FFCDD2 !important;
+  border-color: #E53935 !important;
+}
+
+.mini-tag-cal {
+  font-size: clamp(0.42rem, 1.4vw, 0.54rem);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Caixinhas lado a lado de Ontem, Hoje e Amanhã */
+.trio-tempo-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin: 4px 0;
+}
+
+.card-tempo {
+  border-radius: 14px;
+  padding: 10px 6px;
+  text-align: center;
+  font-weight: 800;
+  font-size: clamp(0.78rem, 2.5vw, 0.92rem);
+  line-height: 1.25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  box-sizing: border-box;
+}
+
+.card-tempo.ontem {
+  background: #E3F2FD;
+  color: #1565C0;
+  border: 2.5px solid #64B5F6;
+}
+
+.card-tempo.hoje {
+  background: #FFF9C4;
+  color: #E65100;
+  border: 2.5px solid #FFD54F;
+}
+
+.card-tempo.amanha {
+  background: #E8F5E9;
+  color: #2E7D32;
+  border: 2.5px solid #81C784;
+}
+
+/* Etapa 4 (Aniversário) */
+.layout-aniversario-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.form-aniversario-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background: #FFFDF7;
+  border: 3px solid #EC407A;
+  border-radius: 18px;
+  padding: 8px 10px;
+  box-sizing: border-box;
+}
+
+.campo-niver {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.campo-niver label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #AD1457;
+  text-transform: uppercase;
+}
+
+.campo-niver select {
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #263238;
+  background: #FFF;
+  border: 2px solid #F48FB1;
+  border-radius: 10px;
+  padding: 5px 8px;
+  text-align: center;
+  outline: none;
+}
+
+.btn-ver-calendario {
+  background: linear-gradient(180deg, #EC407A 0%, #D81B60 100%);
+  color: #FFF;
+  border: none;
+  border-radius: 14px;
+  padding: 9px 15px;
+  font-size: 0.98rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #880E4F;
+}
+
+.btn-concluir-niver {
+  background: linear-gradient(180deg, #43A047 0%, #2E7D32 100%);
+  box-shadow: 0 5px 0 #1B5E20;
+}
+
+.resultado-aniversario-banner {
+  background: #FCE4EC;
+  border: 2px solid #EC407A;
+  color: #880E4F;
+  border-radius: 14px;
+  padding: 6px 10px;
+  font-size: clamp(0.84rem, 2.8vw, 1.05rem);
+  font-weight: 800;
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Destaque animado das pílulas */
+.pill-destaque-fala {
+  transform: scale(1.42);
+  z-index: 20;
+  border-width: 3px !important;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+  width: max-content !important;
+  min-width: 100%;
+  justify-self: center;
+  white-space: nowrap;
+  padding: 6px 12px !important;
+  box-sizing: border-box;
+}
+
+.pill-mes.pill-destaque-fala {
+  background: #E3F2FD !important;
+  border-color: #1E88E5 !important;
+  color: #0D47A1 !important;
+}
+
+.pill-dia-sem.pill-destaque-fala {
+  background: #FFF3E0 !important;
+  border-color: #FB8C00 !important;
+  color: #E65100 !important;
+  font-size: 0.78rem !important;
+}
+
+.pill-dia-sem.fim-semana.pill-destaque-fala {
+  background: #FFEBEE !important;
+  border-color: #E53935 !important;
+  color: #B71C1C !important;
+}
+
+.grade-meses-mini .pill-mes:nth-child(4n+1).pill-destaque-fala,
+.grade-semana-mini .pill-dia-sem:first-child.pill-destaque-fala {
+  justify-self: start;
+  transform-origin: left center;
+}
+
+.grade-meses-mini .pill-mes:nth-child(4n).pill-destaque-fala,
+.grade-semana-mini .pill-dia-sem:last-child.pill-destaque-fala {
+  justify-self: end;
+  transform-origin: right center;
+}
+
+/* =========================================================
+   FASE 13 (1º ANO): RELÓGIO DE PONTEIROS E RELÓGIO DIGITAL
+   ========================================================= */
+.palco-relogio-f13 {
+  width: min(94vw, 880px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 1.4vh, 14px);
+  user-select: none;
+}
+
+.cartao-f13 {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.96);
+  border: 4px solid #FFB300;
+  border-radius: 24px;
+  padding: clamp(10px, 2vh, 20px) clamp(14px, 2.4vw, 28px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 1.3vh, 12px);
+  box-sizing: border-box;
+}
+
+.titulo-f13 {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.6vw, 1.65rem);
+  font-weight: 900;
+  color: #E65100;
+  text-align: center;
+}
+
+.subtitulo-f13 {
+  margin: 0;
+  font-size: clamp(0.9rem, 1.8vw, 1.15rem);
+  font-weight: 700;
+  color: #37474F;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.barra-pergunta-f13 {
+  width: 100%;
+  background: #FFF8E1;
+  border: 3px solid #FFD54F;
+  border-radius: 16px;
+  padding: clamp(6px, 1.2vh, 12px) 16px;
+  text-align: center;
+  font-size: clamp(0.95rem, 2vw, 1.25rem);
+  font-weight: 800;
+  color: #BF360C;
+  box-sizing: border-box;
+}
+
+.grade-explicacao-relogio {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(12px, 2.5vw, 28px);
+  width: 100%;
+  max-width: 720px;
+}
+
+.svg-relogio-f13 {
+  width: clamp(165px, 28vh, 245px);
+  height: clamp(165px, 28vh, 245px);
+  display: block;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.14));
+}
+
+.lista-ponteiros-f13 {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-ponteiro-info {
+  background: #F5F7FA;
+  border: 3px solid #CFD8DC;
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: clamp(0.88rem, 1.7vw, 1.08rem);
+  font-weight: 700;
+  color: #263238;
+  transition: transform 0.25s, border-color 0.25s, background 0.25s;
+}
+
+.card-ponteiro-info.destaque-hora {
+  background: #FFEBEE;
+  border-color: #E53935;
+  transform: scale(1.03);
+}
+
+.card-ponteiro-info.destaque-minuto {
+  background: #E3F2FD;
+  border-color: #1E88E5;
+  transform: scale(1.03);
+}
+
+.visor-digital-box {
+  background: #1B2631;
+  border: 5px solid #546E7A;
+  border-radius: 20px;
+  padding: clamp(10px, 2vh, 18px) clamp(18px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.5), 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+.visor-digital-numeros {
+  font-family: 'Courier New', monospace;
+  font-size: clamp(2rem, 5vw, 3.3rem);
+  font-weight: 900;
+  letter-spacing: 3px;
+  display: flex;
+  align-items: center;
+}
+
+.dig-hora { color: #FF5252; }
+.dig-sep  { color: #FFFFFF; margin: 0 2px; }
+.dig-min  { color: #40C4FF; }
+
+.visor-digital-legenda {
+  display: flex;
+  gap: 18px;
+  font-size: clamp(0.75rem, 1.4vw, 0.92rem);
+  font-weight: 800;
+}
+
+.opcoes-digitais-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.8vw, 18px);
+  width: 100%;
+  max-width: 560px;
+}
+
+.btn-opcao-digital {
+  background: #263238;
+  border: 4px solid #78909C;
+  border-radius: 18px;
+  padding: clamp(10px, 1.8vh, 16px) 8px;
+  font-family: 'Courier New', monospace;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-weight: 900;
+  color: #00E676;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, background 0.15s;
+  box-shadow: 0 5px 0 #102027;
+}
+
+.btn-opcao-digital:hover {
+  transform: translateY(-2px);
+  border-color: #FFD54F;
+}
+
+.btn-opcao-digital.correto {
+  background: #1B5E20;
+  border-color: #69F0AE;
+  color: #FFFFFF;
+}
+
+.btn-opcao-digital.errado {
+  background: #B71C1C;
+  border-color: #FF8A80;
+  animation: tremer 0.35s;
+}
+
+.controles-ajuste-hora {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-girar-ponteiro {
+  background: #0288D1;
+  color: #FFFFFF;
+  border: none;
+  border-bottom: 4px solid #01579B;
+  border-radius: 16px;
+  padding: 10px 18px;
+  font-size: clamp(0.95rem, 1.9vw, 1.15rem);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.btn-girar-ponteiro:active {
+  transform: translateY(2px);
+}
+
+.btn-confirmar-hora {
+  background: #43A047;
+  color: #FFFFFF;
+  border: none;
+  border-bottom: 4px solid #1B5E20;
+  border-radius: 16px;
+  padding: 10px 22px;
+  font-size: clamp(0.95rem, 1.9vw, 1.15rem);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.num-clicavel-relogio {
+  cursor: pointer;
+}
+
+.num-clicavel-relogio:hover circle {
+  fill: #FFF9C4;
+}
