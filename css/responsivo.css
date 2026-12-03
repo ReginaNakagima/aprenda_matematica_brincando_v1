@@ -469,6 +469,17 @@
   .lista-itens-cesta { min-height: 46px !important; max-height: 74px !important; }
   .palco-mercadinho-f14 .btn-acao-explicacao { width: 52px !important; height: 40px !important; min-width: 52px !important; font-size: 1.2rem !important; }
 
+  /* Fase 15 (Enfermaria e Tabela) em pé */
+  .palco-enfermaria-f15 { width: 95vw !important; gap: 4px !important; }
+  .cartao-f15 { padding: 6px 8px !important; gap: 5px !important; border-radius: 16px !important; }
+  .titulo-f15 { font-size: 1rem !important; }
+  .subtitulo-f15 { font-size: 0.76rem !important; }
+  .grade-explicacao-temp { grid-template-columns: 1fr !important; gap: 5px !important; }
+  .layout-enfermaria-f15 { grid-template-columns: 1fr !important; gap: 6px !important; }
+  .svg-termometro-f15 { width: 62px !important; }
+  .avatar-paciente-f15 { font-size: 1.5rem !important; }
+  .palco-enfermaria-f15 .btn-acao-explicacao { width: 52px !important; height: 40px !important; min-width: 52px !important; font-size: 1.2rem !important; }
+
 }
 
 @media (orientation: landscape) and (max-height: 680px), (orientation: landscape) and (pointer: coarse) {
@@ -749,6 +760,26 @@
   .botoes-notas-pagamento { gap: 4px !important; }
   .btn-nota-pagar { padding: 1px !important; border-width: 2px !important; }
   .btn-limpar-pagamento, .btn-confirmar-pagamento, .btn-ir-caixa-f14 { padding: 4px 10px !important; font-size: 0.74rem !important; }
+
+  /* Fase 15 (Enfermaria e Tabela) deitado */
+  .palco-enfermaria-f15 { width: min(94vw, 820px) !important; gap: 2px !important; }
+  .cartao-f15 { padding: 5px 10px !important; gap: 4px !important; border-radius: 14px !important; border-width: 2.5px !important; }
+  .titulo-f15 { font-size: 0.9rem !important; }
+  .subtitulo-f15 { font-size: 0.72rem !important; line-height: 1.15 !important; }
+  .barra-topo-f15 { padding: 3px 8px !important; font-size: 0.74rem !important; }
+  .card-clima-temp { padding: 5px !important; gap: 2px !important; }
+  .palco-enfermaria-f15 .btn-acao-explicacao { width: 44px !important; height: 34px !important; min-width: 44px !important; font-size: 1rem !important; }
+  .layout-enfermaria-f15 { gap: 8px !important; }
+  .painel-termometro-f15 { padding: 5px !important; gap: 3px !important; }
+  .svg-termometro-f15 { width: 68px !important; }
+  .leitura-termometro-legenda { font-size: 0.68rem !important; padding: 2px 4px !important; }
+  .cama-paciente-f15 { padding: 4px !important; gap: 2px !important; }
+  .avatar-paciente-f15 { font-size: 1.45rem !important; }
+  .nome-paciente-f15 { font-size: 0.76rem !important; }
+  .visor-temp-paciente { font-size: 0.74rem !important; padding: 1px 6px !important; }
+  .btn-acao-paciente-f15 { padding: 4px !important; font-size: 0.7rem !important; }
+  .tabela-prontuario-f15 th, .tabela-prontuario-f15 td { padding: 4px 6px !important; font-size: 0.76rem !important; }
+  .btn-opcao-tabela-f15 { padding: 5px 12px !important; font-size: 0.78rem !important; }
 
 }
 

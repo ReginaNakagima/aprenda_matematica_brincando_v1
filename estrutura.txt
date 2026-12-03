@@ -30,6 +30,7 @@ aprenda_matematica_brincando_v1/
 │   ├── fase12.js    (Calendário)
 │   ├── fase13.js    (Relógio)
 │   ├── fase14.js    (Sistema Monetário Brasileiro)
+│   ├── fase15.js    (Temperatura e tabelas simples)
 │   │      :
 │   │      
 │   └── fase?.js     (Próxima fase que você criar!)
