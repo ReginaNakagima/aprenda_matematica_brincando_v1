@@ -132,7 +132,7 @@ window.Fases[14] = {
     // Pré-carrega as imagens das cédulas para exibição instantânea
     [2, 5, 10, 20, 50, 100, 200].forEach(v => {
       const img = new Image();
-      img.src = `imagens/nota_${v}.jpg`;
+      img.src = `img/nota_${v}.jpg`;
     });
 
     // Ilustrações SVG das moedas brasileiras
@@ -151,7 +151,7 @@ window.Fases[14] = {
     function imgCedula(valor, label) {
       return `
         <img
-          src="imagens/nota_${valor}.jpg"
+          src="img/nota_${valor}.jpg"
           alt="Nota de ${label}"
           class="img-nota-f14"
           draggable="false"
