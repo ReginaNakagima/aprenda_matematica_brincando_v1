@@ -263,23 +263,56 @@ window.Fases[14] = {
       narrarEtapa1();
     }
 
-    // ETAPA 2 e 3: MERCADINHO (PRATELEIRAS -> CESTA -> CAIXA -> PAGAMENTO E TROCO)
+  // ETAPA 2 e 3: MERCADINHO (ALIMENTOS -> HIGIENE COM ORÇAMENTO -> BRINQUEDOS COM ORÇAMENTO)
     function renderizarMercadinho() {
       if (typeof Jogo !== 'undefined') Jogo.estado = 'jogando';
 
-      const produtosPrateleira = [
-        { id: 'maca', emoji: '🍎', nome: 'Maçã', preco: 2 },
-        { id: 'leite', emoji: '🥛', nome: 'Leite', preco: 4 },
-        { id: 'pao', emoji: '🍞', nome: 'Pão', preco: 3 },
-        { id: 'suco', emoji: '🧃', nome: 'Suco', preco: 5 },
-        { id: 'queijo', emoji: '🧀', nome: 'Queijo', preco: 7 },
-        { id: 'bolo', emoji: '🎂', nome: 'Bolo', preco: 10 }
-      ];
-
       const metasCompras = [
-        { qtdItens: 2, texto: 'Escolha 2 produtos na prateleira para colocar na cesta e depois vá ao caixa!' },
-        { qtdItens: 2, texto: 'Muito bem! Agora escolha mais 2 produtos diferentes ou iguais para comprar!' },
-        { qtdItens: 3, texto: 'Última compra! Escolha 3 produtos da prateleira e passe no caixa!' }
+        {
+          setor: '🍎 Setor de Alimentos',
+          minItens: 3,
+          maxItens: 3,
+          orcamento: null,
+          texto: 'Escolha 3 produtos da prateleira para colocar na cesta e depois vá ao caixa!',
+          produtos: [
+            { id: 'maca', emoji: '🍎', nome: 'Maçã', preco: 2 },
+            { id: 'leite', emoji: '🥛', nome: 'Leite', preco: 4 },
+            { id: 'pao', emoji: '🍞', nome: 'Pão', preco: 3 },
+            { id: 'suco', emoji: '🧃', nome: 'Suco', preco: 5 },
+            { id: 'queijo', emoji: '🧀', nome: 'Queijo', preco: 7 },
+            { id: 'bolo', emoji: '🎂', nome: 'Bolo', preco: 10 }
+          ]
+        },
+        {
+          setor: '🧼 Setor de Higiene',
+          minItens: 1,
+          maxItens: 3,
+          orcamento: 40,
+          texto: 'Você tem apenas 40 reais! Escolha até 3 produtos de higiene que caibam no seu dinheiro.',
+          produtos: [
+            { id: 'sabonete', emoji: '🧼', nome: 'Sabonete', preco: 4 },
+            { id: 'pasta', emoji: '🪥', nome: 'Pasta Dental', preco: 6 },
+            { id: 'escova', emoji: '✨', nome: 'Escova', preco: 8 },
+            { id: 'shampoo', emoji: '🧴', nome: 'Shampoo', preco: 15 },
+            { id: 'protetor', emoji: '☀️', nome: 'Protetor', preco: 25 },
+            { id: 'perfume', emoji: '🫧', nome: 'Colônia', preco: 30 }
+          ]
+        },
+        {
+          setor: '🧸 Setor de Brinquedos',
+          minItens: 1,
+          maxItens: 3,
+          orcamento: 50,
+          texto: 'Você tem 50 reais! Pense bem: escolha até 3 brinquedos ou um brinquedo especial dentro dos 50 reais.',
+          produtos: [
+            { id: 'bola', emoji: '⚽', nome: 'Bola', preco: 15 },
+            { id: 'carrinho', emoji: '🚗', nome: 'Carrinho', preco: 18 },
+            { id: 'quebracabeca', emoji: '🧩', nome: 'Quebra-Cabeça', preco: 20 },
+            { id: 'boneca', emoji: '🪆', nome: 'Boneca', preco: 28 },
+            { id: 'urso', emoji: '🧸', nome: 'Ursinho', preco: 35 },
+            { id: 'patinete', emoji: '🛴', nome: 'Patinete', preco: 48 }
+          ]
+        }
       ];
 
       let rodada = 0;
@@ -287,27 +320,42 @@ window.Fases[14] = {
 
       function mostrarPrateleiras(falarInstrucao = true) {
         const meta = metasCompras[rodada];
+        const totalCesta = cesta.reduce((acc, item) => acc + item.preco, 0);
+        const restante = meta.orcamento !== null ? meta.orcamento - totalCesta : null;
+        const podeIrCaixa = cesta.length >= meta.minItens && (meta.orcamento === null || totalCesta <= meta.orcamento);
+
+        const badgeOrcamento = meta.orcamento !== null
+          ? `<div style="margin-top:4px; display:inline-block; background:#FFF8E1; border:2px solid #FFB300; color:#E65100; padding:2px 10px; border-radius:10px; font-size:0.88em;">
+               💰 Seu dinheiro: <strong>${formatarReal(meta.orcamento)}</strong> | Na cesta: <strong>${formatarReal(totalCesta)}</strong> | Sobra: <strong>${formatarReal(restante)}</strong>
+             </div>`
+          : '';
 
         area.innerHTML = `
           <div class="palco-mercadinho-f14">
             <div class="cartao-f14">
               <div class="barra-topo-f14">
-                🏪 Mercadinho (${rodada + 1}/${metasCompras.length}): ${meta.texto}
+                <div>${meta.setor} (${rodada + 1}/${metasCompras.length}): ${meta.texto}</div>
+                ${badgeOrcamento}
               </div>
 
               <div class="layout-mercadinho-f14">
                 <div class="gondola-mercadinho">
-                  ${produtosPrateleira.map(p => `
-                    <button type="button" class="produto-prateleira" data-id="${p.id}">
-                      <span class="emoji-produto-f14">${p.emoji}</span>
-                      <span class="nome-produto-f14">${p.nome}</span>
-                      <span class="etiqueta-preco-f14">${formatarReal(p.preco)}</span>
-                    </button>
-                  `).join('')}
+                  ${meta.produtos.map(p => {
+                    const estouraOrcamento = meta.orcamento !== null && (totalCesta + p.preco > meta.orcamento);
+                    return `
+                      <button type="button" class="produto-prateleira" data-id="${p.id}" style="${estouraOrcamento ? 'opacity:0.55;' : ''}">
+                        <span class="emoji-produto-f14">${p.emoji}</span>
+                        <span class="nome-produto-f14">${p.nome}</span>
+                        <span class="etiqueta-preco-f14">${formatarReal(p.preco)}</span>
+                      </button>
+                    `;
+                  }).join('')}
                 </div>
 
                 <div class="painel-cesta-f14">
-                  <div class="titulo-cesta-f14">🧺 Cesta de Compras (${cesta.length}/${meta.qtdItens})</div>
+                  <div class="titulo-cesta-f14">
+                    🧺 Cesta (${cesta.length}/${meta.maxItens} ${meta.minItens === meta.maxItens ? 'itens' : 'até ' + meta.maxItens})
+                  </div>
 
                   <div class="lista-itens-cesta">
                     ${cesta.length === 0
@@ -322,7 +370,7 @@ window.Fases[14] = {
 
                   <div class="botoes-cesta-f14">
                     <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f14-ouvir-loja" aria-label="Ouvir novamente" style="width:42px; height:40px; min-width:42px; font-size:1.15rem;">❓</button>
-                    <button type="button" class="btn-ir-caixa-f14" id="btn-ir-caixa" ${cesta.length < meta.qtdItens ? 'disabled' : ''}>
+                    <button type="button" class="btn-ir-caixa-f14" id="btn-ir-caixa" ${!podeIrCaixa ? 'disabled' : ''}>
                       🛒 Ir para o Caixa
                     </button>
                   </div>
@@ -340,16 +388,23 @@ window.Fases[14] = {
 
         area.querySelectorAll('.produto-prateleira').forEach(btn => {
           btn.addEventListener('click', () => {
-            if (cesta.length >= meta.qtdItens) {
-              falar(`Sua cesta já tem ${meta.qtdItens} produtos! Aperte em Ir para o Caixa!`);
+            if (cesta.length >= meta.maxItens) {
+              tocarSom('erro');
+              falar(`Sua cesta já tem ${meta.maxItens} produtos! Aperte em Ir para o Caixa ou tire um item.`);
               return;
             }
-            const prod = produtosPrateleira.find(p => p.id === btn.dataset.id);
-            if (prod) {
-              tocarSom('bip');
-              cesta.push(prod);
-              mostrarPrateleiras(false);
+            const prod = meta.produtos.find(p => p.id === btn.dataset.id);
+            if (!prod) return;
+
+            if (meta.orcamento !== null && totalCesta + prod.preco > meta.orcamento) {
+              tocarSom('erro');
+              falar(`Esse item custa ${textoReaisPorExtenso(prod.preco)} e passa dos seus ${textoReaisPorExtenso(meta.orcamento)}! Escolha outro item mais barato ou finalize a compra.`);
+              return;
             }
+
+            tocarSom('bip');
+            cesta.push(prod);
+            mostrarPrateleiras(false);
           });
         });
 
@@ -363,7 +418,7 @@ window.Fases[14] = {
         const btnCaixa = document.getElementById('btn-ir-caixa');
         if (btnCaixa) {
           btnCaixa.onclick = () => {
-            if (cesta.length < meta.qtdItens) return;
+            if (!podeIrCaixa) return;
             tocarSom('acerto');
             abrirCaixaRegistradora();
           };
@@ -445,7 +500,6 @@ window.Fases[14] = {
             : 'Nenhuma nota selecionada';
         }
 
-        // Anima cada item passando no leitor do caixa com bip!
         let somaParcial = 0;
         const timerBip = setInterval(() => {
           if (!faseEstaAtiva()) {
