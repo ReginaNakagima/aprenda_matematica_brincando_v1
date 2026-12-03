@@ -115,7 +115,9 @@ window.Fases[13] = {
 
     function textoHoraPorExtenso(h, m = 0, s = null) {
       const h12 = h === 0 ? 12 : (h > 12 ? h - 12 : h);
-      let parteHora = h12 === 1 ? '1 hora' : `${h12} horas`;
+      let parteHora = `${h12} horas`;
+      if (h12 === 1) parteHora = 'uma hora';
+      if (h12 === 2) parteHora = 'duas horas';
       if (h === 12) parteHora = '12 horas';
       if (h === 0) parteHora = 'meia-noite';
 
@@ -438,12 +440,12 @@ window.Fases[13] = {
 
             // Passo 2: 13:00 sincronizado com a fala
             atualizarVisor24h(13, 0, '🌤️ 2ª Volta (Tarde): 1h da tarde = 13:00');
-            falar('Na segunda volta, à tarde, o digital continua contando: 13 horas, que é 1 da tarde.', () => {
+            falar('Na segunda volta, à tarde, o digital continua contando: 13 horas, que é uma da tarde.', () => {
               if (atualAnim !== animId) return;
 
               // Passo 3: 14:00 sincronizado com a fala
               atualizarVisor24h(14, 0, '🌤️ 2ª Volta (Tarde): 2h da tarde = 14:00');
-              falar('14 horas, que são 2 da tarde.', () => {
+              falar('14 horas, que são duas da tarde.', () => {
                 if (atualAnim !== animId) return;
 
                 // Passo 4: 15:00 sincronizado com a fala
