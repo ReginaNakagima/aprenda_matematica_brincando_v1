@@ -734,6 +734,7 @@
   .produto-prateleira { padding: 2px !important; }
   .emoji-produto-f14 { font-size: 1.2rem !important; }
   .nome-produto-f14 { font-size: 0.68rem !important; }
+  .svg-produto-f14 { width: 38px !important; height: 30px !important; }
   .etiqueta-preco-f14 { font-size: 0.68rem !important; padding: 1px 5px !important; }
   .lista-itens-cesta { min-height: 54px !important; max-height: 82px !important; }
   .layout-caixa-f14 { gap: 6px !important; }

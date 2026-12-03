@@ -2653,3 +2653,18 @@ body.fundo-1ano #area-jogo {
   pointer-events: none;
   filter: grayscale(0.7);
 }
+
+.svg-produto-f14 {
+  width: clamp(44px, 6.2vw, 66px);
+  height: clamp(36px, 5vw, 54px);
+  display: block;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.14));
+}
+
+.svg-produto-mini-f14 {
+  width: 20px;
+  height: 17px;
+  vertical-align: middle;
+  margin-right: 4px;
+  display: inline-block;
+}

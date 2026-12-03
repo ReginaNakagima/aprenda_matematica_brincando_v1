@@ -129,7 +129,7 @@ window.Fases[14] = {
       return `${valor} reais`;
     }
 
-    // Pré-carrega as imagens das cédulas para exibição instantânea
+    // Pré-carrega as imagens reais das cédulas
     [2, 5, 10, 20, 50, 100, 200].forEach(v => {
       const img = new Image();
       img.src = `img/nota_${v}.jpg`;
@@ -175,6 +175,95 @@ window.Fases[14] = {
       { id: 'n100', valor: 100, label: '100 reais', fala: '100 reais',  svg: imgCedula(100, '100 reais') },
       { id: 'n200', valor: 200, label: '200 reais', fala: '200 reais',  svg: imgCedula(200, '200 reais') }
     ];
+
+    // Ilustrações vetoriais coloridas dos produtos de higiene
+    const ICONES_HIGIENE = {
+      sabonete: (cls = 'svg-produto-f14') => `
+        <svg class="${cls}" viewBox="0 0 100 80" aria-hidden="true">
+          <circle cx="20" cy="24" r="7" fill="#B3E5FC" stroke="#4FC3F7" stroke-width="2"/>
+          <circle cx="80" cy="20" r="6" fill="#B3E5FC" stroke="#4FC3F7" stroke-width="2"/>
+          <circle cx="85" cy="34" r="4" fill="#E1F5FE" stroke="#4FC3F7" stroke-width="1.5"/>
+          <path d="M16 58 Q22 46 34 52 Q44 45 55 52 Q68 46 78 54 Q88 56 84 66 Q50 72 18 66 Z" fill="#E1F5FE" stroke="#81D4FA" stroke-width="2"/>
+          <rect x="24" y="24" width="52" height="32" rx="15" fill="#26C6DA" stroke="#00838F" stroke-width="2.5"/>
+          <rect x="31" y="29" width="38" height="16" rx="8" fill="#80DEEA"/>
+          <ellipse cx="42" cy="34" rx="8" ry="3" fill="#E0F7FA" opacity="0.85"/>
+        </svg>`,
+      pasta: (cls = 'svg-produto-f14') => `
+        <svg class="${cls}" viewBox="0 0 110 80" aria-hidden="true">
+          <g transform="rotate(-12 55 40)">
+            <rect x="10" y="31" width="14" height="18" rx="3" fill="#ECEFF1" stroke="#78909C" stroke-width="2.2"/>
+            <path d="M24 27 L84 20 L84 60 L24 53 Z" fill="#1E88E5" stroke="#0D47A1" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="84" y="19" width="9" height="42" rx="2" fill="#BBDEFB" stroke="#0D47A1" stroke-width="2"/>
+            <path d="M58 42 Q70 30 82 40 L82 48 Q70 39 58 49 Z" fill="#FFFFFF"/>
+            <path d="M58 45 Q70 35 82 44" fill="none" stroke="#E53935" stroke-width="3"/>
+            <path d="M40 31 C35 31 33 36 35 42 C36 47 38 51 40 51 C42 51 43 46 44 46 C45 46 46 51 48 51 C50 51 52 47 53 42 C55 36 53 31 48 31 C46 31 45 33 44 33 C43 33 42 31 40 31 Z" fill="#FFFFFF" stroke="#0D47A1" stroke-width="1.6"/>
+            <circle cx="41.5" cy="38" r="1.3" fill="#0D47A1"/>
+            <circle cx="46.5" cy="38" r="1.3" fill="#0D47A1"/>
+            <path d="M41.5 41.5 Q44 44 46.5 41.5" fill="none" stroke="#0D47A1" stroke-width="1.4" stroke-linecap="round"/>
+          </g>
+        </svg>`,
+      escova: (cls = 'svg-produto-f14') => `
+        <svg class="${cls}" viewBox="0 0 110 80" aria-hidden="true">
+          <g transform="rotate(-18 55 42)">
+            <rect x="16" y="22" width="26" height="14" rx="3" fill="#FFFFFF" stroke="#90CAF9" stroke-width="2"/>
+            <line x1="22" y1="22" x2="22" y2="36" stroke="#90CAF9" stroke-width="1.6"/>
+            <line x1="29" y1="22" x2="29" y2="36" stroke="#90CAF9" stroke-width="1.6"/>
+            <line x1="36" y1="22" x2="36" y2="36" stroke="#90CAF9" stroke-width="1.6"/>
+            <path d="M16 22 Q22 17 29 21 Q36 17 42 22 L42 26 L16 26 Z" fill="#29B6F6"/>
+            <path d="M12 36 L46 36 Q54 36 62 40 L94 40 Q100 40 100 45 Q100 50 94 50 L60 49 Q50 48 44 44 L12 44 Q8 44 8 40 Q8 36 12 36 Z" fill="#1E88E5" stroke="#0D47A1" stroke-width="2.4"/>
+            <ellipse cx="78" cy="45" rx="12" ry="2.5" fill="#64B5F6"/>
+          </g>
+        </svg>`,
+      shampoo: (cls = 'svg-produto-f14') => `
+        <svg class="${cls}" viewBox="0 0 100 80" aria-hidden="true">
+          <circle cx="22" cy="32" r="5" fill="#E1F5FE" stroke="#4FC3F7" stroke-width="1.6"/>
+          <circle cx="80" cy="48" r="6" fill="#E1F5FE" stroke="#4FC3F7" stroke-width="1.6"/>
+          <path d="M44 10 L62 10 L62 15 L54 15 L54 21 L46 21 L46 15 L44 15 Z" fill="#5E35B1" stroke="#311B92" stroke-width="2"/>
+          <rect x="41" y="20" width="18" height="7" rx="3" fill="#7E57C2" stroke="#311B92" stroke-width="2"/>
+          <rect x="29" y="27" width="42" height="46" rx="14" fill="#9575CD" stroke="#4527A0" stroke-width="2.5"/>
+          <rect x="34" y="34" width="32" height="32" rx="10" fill="#D1C4E9"/>
+          <circle cx="50" cy="50" r="10" fill="#FFCCBC" stroke="#6D4C41" stroke-width="1.5"/>
+          <path d="M40 48 Q42 39 50 39 Q58 39 60 48 Q55 43 50 44 Q45 43 40 48 Z" fill="#6D4C41"/>
+          <circle cx="47" cy="50" r="1.3" fill="#3E2723"/>
+          <circle cx="53" cy="50" r="1.3" fill="#3E2723"/>
+          <path d="M47.5 53.5 Q50 56 52.5 53.5" fill="none" stroke="#3E2723" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="38" cy="60" r="4.5" fill="#FFFFFF" stroke="#81D4FA" stroke-width="1.3"/>
+          <circle cx="62" cy="60" r="4.5" fill="#FFFFFF" stroke="#81D4FA" stroke-width="1.3"/>
+        </svg>`,
+      protetor: (cls = 'svg-produto-f14') => `
+        <svg class="${cls}" viewBox="0 0 100 80" aria-hidden="true">
+          <line x1="16" y1="30" x2="26" y2="34" stroke="#FBC02D" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="14" y1="44" x2="25" y2="44" stroke="#FBC02D" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="84" y1="30" x2="74" y2="34" stroke="#FBC02D" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="86" y1="44" x2="75" y2="44" stroke="#FBC02D" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M31 12 L69 12 L63 62 L37 62 Z" fill="#FFCA28" stroke="#EF6C00" stroke-width="2.5" stroke-linejoin="round"/>
+          <rect x="39" y="62" width="22" height="10" rx="3" fill="#FF7043" stroke="#D84315" stroke-width="2.2"/>
+          <circle cx="50" cy="28" r="8" fill="#FFF176" stroke="#F57F17" stroke-width="1.6"/>
+          <circle cx="47.5" cy="27" r="1.1" fill="#E65100"/>
+          <circle cx="52.5" cy="27" r="1.1" fill="#E65100"/>
+          <path d="M48 30 Q50 32 52 30" fill="none" stroke="#E65100" stroke-width="1.3" stroke-linecap="round"/>
+          <text x="50" y="46" text-anchor="middle" fill="#BF360C" font-size="8.5" font-weight="900" font-family="inherit">FPS</text>
+          <text x="50" y="56" text-anchor="middle" fill="#BF360C" font-size="11" font-weight="900" font-family="inherit">50</text>
+        </svg>`,
+      colonia: (cls = 'svg-produto-f14') => `
+        <svg class="${cls}" viewBox="0 0 100 80" aria-hidden="true">
+          <circle cx="24" cy="30" r="5" fill="#F48FB1"/>
+          <circle cx="24" cy="30" r="2" fill="#FFF59D"/>
+          <circle cx="18" cy="48" r="4" fill="#F48FB1"/>
+          <circle cx="78" cy="28" r="5" fill="#F48FB1"/>
+          <circle cx="78" cy="28" r="2" fill="#FFF59D"/>
+          <rect x="44" y="10" width="12" height="11" rx="3" fill="#EC407A" stroke="#AD1457" stroke-width="2"/>
+          <rect x="42" y="21" width="16" height="6" rx="2" fill="#F8BBD0" stroke="#AD1457" stroke-width="2"/>
+          <circle cx="50" cy="49" r="23" fill="#FCE4EC" stroke="#AD1457" stroke-width="2.5"/>
+          <path d="M29 50 A21 21 0 0 0 71 50 Z" fill="#F8BBD0"/>
+          <circle cx="50" cy="44" r="3.5" fill="#F06292"/>
+          <circle cx="55" cy="48" r="3.5" fill="#F06292"/>
+          <circle cx="53" cy="54" r="3.5" fill="#F06292"/>
+          <circle cx="47" cy="54" r="3.5" fill="#F06292"/>
+          <circle cx="45" cy="48" r="3.5" fill="#F06292"/>
+          <circle cx="50" cy="49.5" r="3" fill="#FDD835"/>
+        </svg>`
+    };
 
     // ETAPA 1: CONHECENDO AS MOEDAS E NOTAS COM DESTAQUE INDIVIDUAL
     function renderizarEtapa1() {
@@ -296,7 +385,7 @@ window.Fases[14] = {
           minItens: 3,
           maxItens: 3,
           orcamento: null,
-          notasCarteira: null, // Carteira livre na primeira compra
+          notasCarteira: null,
           texto: 'Escolha 3 produtos da prateleira para colocar na cesta e depois vá ao caixa!',
           produtos: [
             { id: 'maca', emoji: '🍎', nome: 'Maçã', preco: 2 },
@@ -312,15 +401,15 @@ window.Fases[14] = {
           minItens: 1,
           maxItens: 3,
           orcamento: 40,
-          notasCarteira: [20, 10, 5, 5], // Exatamente R$ 40,00 em notas variadas
+          notasCarteira: [20, 10, 5, 5],
           texto: 'Você tem 40 reais na carteira! Escolha até 3 produtos de higiene sem passar desse valor.',
           produtos: [
-            { id: 'sabonete', emoji: '🧼', nome: 'Sabonete', preco: 4 },
-            { id: 'pasta', emoji: '🪥', nome: 'Pasta Dental', preco: 6 },
-            { id: 'escova', emoji: '✨', nome: 'Escova', preco: 8 },
-            { id: 'shampoo', emoji: '🧴', nome: 'Shampoo', preco: 15 },
-            { id: 'protetor', emoji: '☀️', nome: 'Protetor', preco: 25 },
-            { id: 'perfume', emoji: '🫧', nome: 'Colônia', preco: 30 }
+            { id: 'sabonete', emoji: '🧼', icone: ICONES_HIGIENE.sabonete, nome: 'Sabonete', preco: 4 },
+            { id: 'pasta', emoji: '🪥', icone: ICONES_HIGIENE.pasta, nome: 'Pasta Dental', preco: 6 },
+            { id: 'escova', emoji: '✨', icone: ICONES_HIGIENE.escova, nome: 'Escova', preco: 8 },
+            { id: 'shampoo', emoji: '🧴', icone: ICONES_HIGIENE.shampoo, nome: 'Shampoo', preco: 15 },
+            { id: 'protetor', emoji: '☀️', icone: ICONES_HIGIENE.protetor, nome: 'Protetor Solar', preco: 25 },
+            { id: 'perfume', emoji: '🫧', icone: ICONES_HIGIENE.colonia, nome: 'Colônia', preco: 30 }
           ]
         },
         {
@@ -328,7 +417,7 @@ window.Fases[14] = {
           minItens: 1,
           maxItens: 3,
           orcamento: 50,
-          notasCarteira: [20, 10, 10, 5, 5], // Exatamente R$ 50,00 em notas variadas
+          notasCarteira: [20, 10, 10, 5, 5],
           texto: 'Você ganhou 50 reais para gastar nos brinquedos! Escolha bem o que deseja levar sem ultrapassar os 50 reais.',
           produtos: [
             { id: 'bola', emoji: '⚽', nome: 'Bola', preco: 10 },
@@ -370,7 +459,7 @@ window.Fases[14] = {
                     const estouraOrcamento = meta.orcamento !== null && (totalCesta + p.preco > meta.orcamento);
                     return `
                       <button type="button" class="produto-prateleira" data-id="${p.id}" style="${estouraOrcamento ? 'opacity:0.52;' : ''}">
-                        <span class="emoji-produto-f14">${p.emoji}</span>
+                        ${p.icone ? p.icone('svg-produto-f14') : `<span class="emoji-produto-f14">${p.emoji}</span>`}
                         <span class="nome-produto-f14">${p.nome}</span>
                         <span class="etiqueta-preco-f14">${formatarReal(p.preco)}</span>
                       </button>
@@ -388,7 +477,7 @@ window.Fases[14] = {
                       ? '<span style="color:#607D8B; font-size:0.8rem; text-align:center; margin:auto;">Toque nos produtos ao lado para colocar na cesta!</span>'
                       : cesta.map((item, idx) => `
                           <div class="linha-item-cesta">
-                            <span>${item.emoji} ${item.nome} (${formatarReal(item.preco)})</span>
+                            <span>${item.icone ? item.icone('svg-produto-mini-f14') : item.emoji} ${item.nome} (${formatarReal(item.preco)})</span>
                             <button type="button" class="btn-remover-item-cesta" data-idx="${idx}" aria-label="Remover">✕</button>
                           </div>
                         `).join('')}
@@ -457,7 +546,6 @@ window.Fases[14] = {
         const totalCompra = cesta.reduce((acc, item) => acc + item.preco, 0);
         const carteiraLimitada = Array.isArray(meta.notasCarteira);
 
-        // Na rodada 1 mostra as notas de 2 a 50; nas rodadas 2 e 3 mostra apenas as notas exatas da carteira
         const listaNotasExibir = carteiraLimitada
           ? meta.notasCarteira.map((v, idx) => ({
               uid: idx,
@@ -559,7 +647,7 @@ window.Fases[14] = {
 
             const linha = document.createElement('div');
             linha.className = 'linha-cupom-caixa';
-            linha.innerHTML = `<span>${item.emoji} ${item.nome}</span><span>${formatarReal(item.preco)}</span>`;
+            linha.innerHTML = `<span>${item.icone ? item.icone('svg-produto-mini-f14') : item.emoji} ${item.nome}</span><span>${formatarReal(item.preco)}</span>`;
             cupomEl.appendChild(linha);
 
             totalEl.textContent = formatarReal(somaParcial);
@@ -589,7 +677,6 @@ window.Fases[14] = {
             valorPago += v;
             notasUsadas.push(v);
 
-            // Se a carteira tem notas contadas (rodadas 2 e 3), marca a nota usada
             if (carteiraLimitada) {
               btn.classList.add('nota-usada');
             }
