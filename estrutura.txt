@@ -29,6 +29,7 @@ aprenda_matematica_brincando_v1/
 │   ├── fase11.js    (Massa / Peso (Quilograma e Grama) e Capacidade (Litro e Mililitro))   
 │   ├── fase12.js    (Calendário)
 │   ├── fase13.js    (Relógio)
+│   ├── fase14.js    (Sistema Monetário Brasileiro)
 │   │      :
 │   │      
 │   └── fase?.js     (Próxima fase que você criar!)

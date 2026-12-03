@@ -2213,3 +2213,413 @@ body.fundo-1ano #area-jogo {
   font-size: 1.15rem;
   border-radius: 12px;
 }
+
+/* =========================================================================
+   FASE 14 (1º ANO): SISTEMA MONETÁRIO BRASILEIRO — MERCADINHO DO REAL
+   ========================================================================= */
+.palco-mercadinho-f14 {
+  width: min(94vw, 900px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.cartao-f14 {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.96);
+  border: 4px solid #2E7D32;
+  border-radius: 22px;
+  padding: clamp(10px, 1.8vh, 18px) clamp(12px, 2vw, 22px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.4vh, 14px);
+}
+
+.titulo-f14 {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.5vw, 1.75rem);
+  font-weight: 900;
+  color: #1B5E20;
+  text-align: center;
+}
+
+.subtitulo-f14 {
+  margin: 0;
+  font-size: clamp(0.9rem, 1.8vw, 1.15rem);
+  font-weight: 700;
+  color: #37474F;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* Vitrine de Moedas e Notas (Explicação) */
+.vitrine-dinheiro-f14 {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bloco-moedas-notas {
+  background: #F1F8E9;
+  border: 3px solid #AED581;
+  border-radius: 16px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.bloco-moedas-notas.destaque-dinheiro {
+  background: #FFFDE7;
+  border-color: #FFB300;
+  transform: scale(1.015);
+}
+
+.label-bloco-dinheiro {
+  font-size: clamp(0.85rem, 1.7vw, 1.05rem);
+  font-weight: 900;
+  color: #2E7D32;
+}
+
+.grade-itens-dinheiro {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(6px, 1.2vw, 12px);
+}
+
+.item-moeda-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #37474F;
+}
+
+.svg-moeda-f14 {
+  width: clamp(44px, 6vw, 58px);
+  height: clamp(44px, 6vw, 58px);
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.2));
+}
+
+.svg-nota-f14 {
+  width: clamp(86px, 12vw, 118px);
+  height: auto;
+  border-radius: 6px;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.22));
+}
+
+/* Mercadinho: Prateleiras + Cesta */
+.barra-topo-f14 {
+  width: 100%;
+  background: #E8F5E9;
+  border: 2.5px solid #43A047;
+  border-radius: 14px;
+  padding: 6px 12px;
+  font-size: clamp(0.9rem, 1.8vw, 1.15rem);
+  font-weight: 900;
+  color: #1B5E20;
+  text-align: center;
+}
+
+.layout-mercadinho-f14 {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.gondola-mercadinho {
+  background: linear-gradient(180deg, #FFF8E1 0%, #FFE0B2 100%);
+  border: 3px solid #E65100;
+  border-radius: 16px;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.produto-prateleira {
+  background: #FFFFFF;
+  border: 2.5px solid #FFB74D;
+  border-bottom: 5px solid #FB8C00;
+  border-radius: 14px;
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.12s;
+}
+
+.produto-prateleira:hover {
+  transform: translateY(-2px);
+  border-color: #2E7D32;
+}
+
+.produto-prateleira:active {
+  transform: scale(0.96);
+}
+
+.emoji-produto-f14 {
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  line-height: 1.1;
+}
+
+.nome-produto-f14 {
+  font-size: clamp(0.75rem, 1.5vw, 0.92rem);
+  font-weight: 800;
+  color: #37474F;
+  text-align: center;
+}
+
+.etiqueta-preco-f14 {
+  background: #2E7D32;
+  color: #FFFFFF;
+  font-size: clamp(0.8rem, 1.6vw, 0.98rem);
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+
+.painel-cesta-f14 {
+  background: #E3F2FD;
+  border: 3px solid #1E88E5;
+  border-radius: 16px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.titulo-cesta-f14 {
+  font-size: clamp(0.88rem, 1.7vw, 1.05rem);
+  font-weight: 900;
+  color: #0D47A1;
+  text-align: center;
+}
+
+.lista-itens-cesta {
+  flex: 1;
+  min-height: 76px;
+  max-height: 140px;
+  overflow-y: auto;
+  background: #FFFFFF;
+  border: 2px dashed #90CAF9;
+  border-radius: 12px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.linha-item-cesta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #F5F9FF;
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #263238;
+}
+
+.btn-remover-item-cesta {
+  background: #FFCDD2;
+  border: none;
+  border-radius: 6px;
+  color: #B71C1C;
+  font-weight: 900;
+  cursor: pointer;
+  padding: 1px 6px;
+}
+
+.botoes-cesta-f14 {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.btn-ir-caixa-f14 {
+  flex: 1;
+  background: #2E7D32;
+  color: #FFFFFF;
+  border: none;
+  border-bottom: 4px solid #1B5E20;
+  border-radius: 12px;
+  padding: 8px 10px;
+  font-size: clamp(0.85rem, 1.7vw, 1rem);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.btn-ir-caixa-f14:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Tela do Caixa Registradora e Pagamento */
+.layout-caixa-f14 {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.visor-caixa-registradora {
+  background: #1C2833;
+  border: 4px solid #455A64;
+  border-radius: 16px;
+  padding: 10px 12px;
+  color: #00E676;
+  font-family: 'Courier New', monospace;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.cabecalho-visor-caixa {
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: #80D8FF;
+  border-bottom: 1px dashed #546E7A;
+  padding-bottom: 4px;
+  text-align: center;
+}
+
+.cupom-itens-caixa {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 68px;
+}
+
+.linha-cupom-caixa {
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(0.88rem, 1.7vw, 1.05rem);
+  font-weight: 900;
+}
+
+.total-visor-caixa {
+  border-top: 2px solid #00E676;
+  padding-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+  font-weight: 900;
+  color: #FFD54F;
+}
+
+.painel-pagamento-f14 {
+  background: #FFFDE7;
+  border: 3px solid #FBC02D;
+  border-radius: 16px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.resumo-pago-troco {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+  font-weight: 900;
+  color: #263238;
+}
+
+.destaque-troco-box {
+  background: #E8F5E9;
+  border: 2.5px solid #2E7D32;
+  border-radius: 12px;
+  padding: 6px 10px;
+  color: #1B5E20;
+  font-size: clamp(0.92rem, 1.8vw, 1.12rem);
+  font-weight: 900;
+  text-align: center;
+}
+
+.carteira-notas-f14 {
+  width: 100%;
+  background: #F5F5F5;
+  border: 2.5px solid #BDBDBD;
+  border-radius: 14px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.botoes-notas-pagamento {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-nota-pagar {
+  background: transparent;
+  border: 3px solid transparent;
+  border-radius: 10px;
+  padding: 2px;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.12s;
+}
+
+.btn-nota-pagar:hover {
+  transform: translateY(-3px) scale(1.04);
+  border-color: #2E7D32;
+}
+
+.btn-nota-pagar:active {
+  transform: scale(0.95);
+}
+
+.acoes-pagamento-f14 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-limpar-pagamento {
+  background: #FF7043;
+  color: #FFFFFF;
+  border: none;
+  border-bottom: 4px solid #D84315;
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-size: clamp(0.82rem, 1.6vw, 0.98rem);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.btn-confirmar-pagamento {
+  background: #2E7D32;
+  color: #FFFFFF;
+  border: none;
+  border-bottom: 4px solid #1B5E20;
+  border-radius: 12px;
+  padding: 8px 18px;
+  font-size: clamp(0.85rem, 1.7vw, 1.05rem);
+  font-weight: 900;
+  cursor: pointer;
+}

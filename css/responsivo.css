@@ -344,11 +344,12 @@
   .btn-opcao-num { min-width: 82px; height: 54px; font-size: 2rem; }
 }
 
-/* =========================================================
+@media (orientation: portrait) {
+
+  /* =========================================================
    FASES 12 E 13: AJUSTES PARA TELEMÓVEL EM PÉ E DEITADO
    ========================================================= */
 
-@media (orientation: portrait) {
   .palco-calendario { padding: 4px; gap: 5px; }
   .barra-titulo-f12 { padding: 5px 8px; font-size: 0.88rem; }
   .folha-calendario { padding: 5px 6px; border-width: 3px; border-radius: 14px; }
@@ -451,6 +452,23 @@
     font-size: 1.2rem !important;
     border-radius: 12px !important;
   }
+
+  /* Fase 14 (Mercadinho) em pé */
+
+  .palco-mercadinho-f14 { width: 95vw !important; gap: 4px !important; }
+  .cartao-f14 { padding: 6px 8px !important; gap: 5px !important; border-radius: 16px !important; }
+  .titulo-f14 { font-size: 1rem !important; }
+  .subtitulo-f14 { font-size: 0.76rem !important; }
+  .svg-moeda-f14 { width: 34px !important; height: 34px !important; }
+  .svg-nota-f14 { width: 64px !important; }
+  .layout-mercadinho-f14, .layout-caixa-f14 { grid-template-columns: 1fr !important; gap: 6px !important; }
+  .gondola-mercadinho { gap: 5px !important; padding: 5px !important; }
+  .emoji-produto-f14 { font-size: 1.35rem !important; }
+  .nome-produto-f14 { font-size: 0.7rem !important; }
+  .etiqueta-preco-f14 { font-size: 0.72rem !important; padding: 1px 6px !important; }
+  .lista-itens-cesta { min-height: 46px !important; max-height: 74px !important; }
+  .palco-mercadinho-f14 .btn-acao-explicacao { width: 52px !important; height: 40px !important; min-width: 52px !important; font-size: 1.2rem !important; }
+
 }
 
 @media (orientation: landscape) and (max-height: 680px), (orientation: landscape) and (pointer: coarse) {
@@ -698,4 +716,26 @@
     font-size: 0.74rem !important;
     border-radius: 10px !important;
   }
+
+  /* Fase 14 (Mercadinho) deitado */
+  .palco-mercadinho-f14 { width: min(95vw, 840px) !important; gap: 3px !important; }
+  .cartao-f14 { padding: 5px 10px !important; gap: 4px !important; border-radius: 14px !important; border-width: 3px !important; }
+  .titulo-f14 { font-size: 0.92rem !important; }
+  .subtitulo-f14 { font-size: 0.72rem !important; }
+  .bloco-moedas-notas { padding: 4px 8px !important; gap: 3px !important; }
+  .svg-moeda-f14 { width: 34px !important; height: 34px !important; }
+  .svg-nota-f14 { width: 66px !important; }
+  .barra-topo-f14 { padding: 3px 8px !important; font-size: 0.78rem !important; }
+  .gondola-mercadinho { padding: 5px !important; gap: 5px !important; }
+  .produto-prateleira { padding: 3px !important; }
+  .emoji-produto-f14 { font-size: 1.35rem !important; }
+  .nome-produto-f14 { font-size: 0.7rem !important; }
+  .etiqueta-preco-f14 { font-size: 0.72rem !important; padding: 1px 6px !important; }
+  .lista-itens-cesta { min-height: 62px !important; max-height: 92px !important; }
+  .visor-caixa-registradora, .painel-pagamento-f14 { padding: 6px 8px !important; gap: 4px !important; }
+  .cupom-itens-caixa { min-height: 44px !important; gap: 2px !important; }
+  .carteira-notas-f14 { padding: 4px 6px !important; gap: 3px !important; }
+  .btn-limpar-pagamento, .btn-confirmar-pagamento, .btn-ir-caixa-f14 { padding: 5px 10px !important; font-size: 0.76rem !important; }
+
 }
+
