@@ -661,4 +661,41 @@
   .btn-opcao-digital { padding: 5px 4px !important; font-size: 1rem !important; border-width: 2.5px !important; border-radius: 10px !important; }
   .btn-girar-ponteiro, .btn-confirmar-hora { padding: 5px 10px !important; font-size: 0.76rem !important; border-radius: 10px !important; 
   }
+
+  /* Etapa 4 (Acerte o relógio) no celular deitado: visor digital ao lado do analógico */
+  .area-relogios-ajuste-f13 {
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 16px !important;
+  }
+
+  .area-relogios-ajuste-f13 .svg-relogio-f13 {
+    width: 112px !important;
+    height: 112px !important;
+  }
+
+  .visor-alvo-ajuste {
+    padding: 6px 14px !important;
+    font-size: 1.45rem !important;
+  }
+
+  .controles-ajuste-hora {
+    gap: 6px !important;
+    margin-top: 2px !important;
+  }
+
+  .btn-duvida-ajuste-f13 {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    font-size: 1rem !important;
+    border-radius: 10px !important;
+  }
+
+  .btn-girar-ponteiro, .btn-confirmar-hora {
+    padding: 4px 9px !important;
+    font-size: 0.74rem !important;
+    border-radius: 10px !important;
+  }
 }

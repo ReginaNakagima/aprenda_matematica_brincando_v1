@@ -64,13 +64,15 @@ window.Fases[13] = {
           }
         };
 
-        const timerFallback = setTimeout(finalizar, Math.max(850, texto.length * 85 + 500));
+        let timerFallback = setTimeout(finalizar, Math.max(2500, texto.length * 130 + 2200));
 
         fala.onstart = () => {
           if (!faseEstaAtiva()) {
             window.speechSynthesis.cancel();
             return;
           }
+          clearTimeout(timerFallback);
+          timerFallback = setTimeout(finalizar, Math.max(2500, texto.length * 130 + 2000));
           if (mascoteFase) mascoteFase.classList.add('falando');
         };
         fala.onend = finalizar;
@@ -343,13 +345,9 @@ window.Fases[13] = {
       falar(textoFala);
     }
 
-    // ETAPA 2B: O DIA TEM 24 HORAS (DEMONSTRAÇÃO SINCRONIZADA PARANDO EM 23:59)
+    // ETAPA 2B: O DIA TEM 24 HORAS (100% SINCRONIZADO COM A FALA)
     function renderizarEtapa24Horas() {
-      let timerAnimacao = null;
       let animId = 0;
-
-      const textoFala =
-        'Um dia inteiro tem 24 horas! Observe os relógios: na primeira volta, vai da meia-noite até o meio-dia. Na segunda volta, à tarde e à noite, o digital continua contando: 13, 14, 15, até chegar em 23 horas e 59 minutos, que é quase meia-noite de novo! Aperte o joinha para jogar!';
 
       area.innerHTML = `
         <div class="palco-relogio-f13">
@@ -391,58 +389,84 @@ window.Fases[13] = {
         </div>
       `;
 
+      function atualizarVisor24h(h, m, textoBadge) {
+        const boxRel = document.getElementById('box-relogio-24h');
+        const digHora = document.getElementById('dig-hora-24h');
+        const digMin = document.getElementById('dig-min-24h');
+        const badgeTurno = document.getElementById('badge-turno-24h');
+        if (!boxRel || !digHora || !digMin || !badgeTurno) return;
+
+        boxRel.innerHTML = montarSvgRelogio(h, m, 0);
+        digHora.textContent = String(h).padStart(2, '0');
+        digMin.textContent = String(m).padStart(2, '0');
+        badgeTurno.textContent = textoBadge;
+      }
+
+      function animarAteHora(hInicio, hFim, passoMs, atualAnim, aoConcluir) {
+        let h = hInicio;
+        const iv = setInterval(() => {
+          if (atualAnim !== animId || !faseEstaAtiva()) {
+            clearInterval(iv);
+            return;
+          }
+          h++;
+          const turno = h < 12
+            ? `☀️ 1ª Volta (Manhã): ${String(h).padStart(2, '0')}:00`
+            : (h === 12
+              ? '🌞 Meio-dia (12:00) — Começa a 2ª Volta!'
+              : `🌙 2ª Volta (Tarde/Noite): ${h - 12}h = ${h}:00`);
+          atualizarVisor24h(h, 0, turno);
+
+          if (h >= hFim) {
+            clearInterval(iv);
+            if (typeof aoConcluir === 'function') aoConcluir();
+          }
+        }, passoMs);
+      }
+
       function iniciarDemonstracao24h() {
         animId++;
         const atualAnim = animId;
-        clearInterval(timerAnimacao);
 
-        let passo = 0;
+        atualizarVisor24h(0, 0, '🌑 Meia-noite (00:00) — Começa o dia!');
 
-        const atualizarVisor24h = (h, m, terminou = false) => {
-          const boxRel = document.getElementById('box-relogio-24h');
-          const digHora = document.getElementById('dig-hora-24h');
-          const digMin = document.getElementById('dig-min-24h');
-          const badgeTurno = document.getElementById('badge-turno-24h');
-          if (!boxRel || !digHora || !digMin || !badgeTurno) return;
+        // Passo 1: Introdução + 1ª volta (00:00 até 12:00)
+        falar('Um dia inteiro tem 24 horas! Na primeira volta, o ponteiro vai da meia-noite até o meio-dia.', () => {
+          if (atualAnim !== animId) return;
+          animarAteHora(0, 12, 180, atualAnim, () => {
+            if (atualAnim !== animId) return;
 
-          boxRel.innerHTML = montarSvgRelogio(h, m, 0);
-          digHora.textContent = String(h).padStart(2, '0');
-          digMin.textContent = String(m).padStart(2, '0');
+            // Passo 2: 13:00 sincronizado com a fala
+            atualizarVisor24h(13, 0, '🌤️ 2ª Volta (Tarde): 1h da tarde = 13:00');
+            falar('Na segunda volta, à tarde, o digital continua contando: 13 horas, que é 1 da tarde.', () => {
+              if (atualAnim !== animId) return;
 
-          if (terminou) {
-            badgeTurno.textContent = '✅ Parou em 23:59 (fim das 24 horas do dia)!';
-          } else if (h < 12) {
-            badgeTurno.textContent = `☀️ 1ª Volta (Manhã): ${String(h).padStart(2, '0')}:00`;
-          } else if (h === 12) {
-            badgeTurno.textContent = '🌞 Meio-dia (12:00) — Começa a 2ª Volta!';
-          } else {
-            badgeTurno.textContent = `🌙 2ª Volta (Tarde/Noite): ${h - 12}h = ${h}:00`;
-          }
-        };
+              // Passo 3: 14:00 sincronizado com a fala
+              atualizarVisor24h(14, 0, '🌤️ 2ª Volta (Tarde): 2h da tarde = 14:00');
+              falar('14 horas, que são 2 da tarde.', () => {
+                if (atualAnim !== animId) return;
 
-        atualizarVisor24h(0, 0, false);
-        falar(textoFala);
+                // Passo 4: 15:00 sincronizado com a fala
+                atualizarVisor24h(15, 0, '🌤️ 2ª Volta (Tarde): 3h da tarde = 15:00');
+                falar('15 horas, que são 3 da tarde.', () => {
+                  if (atualAnim !== animId) return;
 
-        timerAnimacao = setInterval(() => {
-          if (atualAnim !== animId || !faseEstaAtiva()) {
-            clearInterval(timerAnimacao);
-            return;
-          }
-
-          passo++;
-          if (passo <= 23) {
-            atualizarVisor24h(passo, 0, false);
-          } else {
-            atualizarVisor24h(23, 59, true);
-            clearInterval(timerAnimacao);
-          }
-        }, 450);
+                  // Passo 5: Avança até 23:59 sincronizado com a fala final
+                  animarAteHora(15, 23, 160, atualAnim, () => {
+                    if (atualAnim !== animId) return;
+                    atualizarVisor24h(23, 59, '✅ Parou em 23:59 (fim das 24 horas do dia)!');
+                    falar('E segue até 23 horas e 59 minutos, completando as 24 horas do dia! Aperte o joinha para jogar!');
+                  });
+                });
+              });
+            });
+          });
+        });
       }
 
       document.getElementById('btn-f13-ouvir24').onclick = iniciarDemonstracao24h;
       document.getElementById('btn-f13-avancar24').onclick = () => {
         animId++;
-        clearInterval(timerAnimacao);
         tokenSessao++;
         tocarSom('acerto');
         renderizarEtapa3();
@@ -597,12 +621,13 @@ window.Fases[13] = {
                 ⏰ Acerte o relógio (${indice + 1}/${metas.length}): ${alvo.enunciado}
               </div>
 
-              <div class="visor-alvo-ajuste">${alvo.textoDigital}</div>
-
-              ${montarSvgRelogio(horaSel, minSel, segSel, { clicavel: true })}
+              <div class="area-relogios-ajuste-f13">
+                <div class="visor-alvo-ajuste">${alvo.textoDigital}</div>
+                ${montarSvgRelogio(horaSel, minSel, segSel, { clicavel: true })}
+              </div>
 
               <div class="controles-ajuste-hora">
-                <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f13-ouvir-ajuste" aria-label="Ouvir novamente" style="width:42px; height:42px; font-size:1.2rem;">❓</button>
+                <button type="button" class="btn-acao-explicacao btn-duvida-ordem btn-duvida-ajuste-f13" id="btn-f13-ouvir-ajuste" aria-label="Ouvir novamente">❓</button>
                 <button type="button" class="btn-girar-ponteiro" id="btn-hora-mais">🔴 Hora (+1h)</button>
                 <button type="button" class="btn-girar-ponteiro" id="btn-min-mais">🔵 Minutos (+15m)</button>
                 ${alvo.ajustarSegundos ? `<button type="button" class="btn-girar-ponteiro" id="btn-seg-mais" style="background:#2E7D32; border-bottom-color:#1B5E20;">🟢 Segundos (+15s)</button>` : ''}
