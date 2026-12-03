@@ -13,6 +13,7 @@ window.Fases[15] = {
     area.style.background = 'transparent';
 
     let tokenSessao = Date.now();
+    let timerFalaPendente = null;
 
     function faseEstaAtiva() {
       const telaFase = document.getElementById('tela-fase');
@@ -22,6 +23,11 @@ window.Fases[15] = {
     }
 
     function falar(texto, aoTerminar = null, atualizarBanner = true) {
+      if (timerFalaPendente) {
+        clearTimeout(timerFalaPendente);
+        timerFalaPendente = null;
+      }
+
       if (!faseEstaAtiva()) {
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
         return;
@@ -44,49 +50,58 @@ window.Fases[15] = {
 
       try {
         window.speechSynthesis.cancel();
-        window.speechSynthesis.resume();
+      } catch (e) {}
 
-        const fala = new SpeechSynthesisUtterance(texto);
-        fala.lang = 'pt-BR';
-        fala.rate = 0.98;
-        fala.pitch = 1.15;
+      // Pequeno atraso após cancel() evita que o Chrome ignore o próximo speak()
+      timerFalaPendente = setTimeout(() => {
+        timerFalaPendente = null;
+        if (sessaoAtual !== tokenSessao || !faseEstaAtiva()) return;
 
-        const mascoteFase = document.getElementById('mascote-fase');
-        let concluido = false;
+        try {
+          window.speechSynthesis.resume();
 
-        const finalizar = () => {
-          if (concluido) return;
-          concluido = true;
-          clearTimeout(timerFallback);
-          if (mascoteFase) mascoteFase.classList.remove('falando');
-          if (sessaoAtual === tokenSessao && faseEstaAtiva() && typeof aoTerminar === 'function') {
-            aoTerminar();
+          const fala = new SpeechSynthesisUtterance(texto);
+          fala.lang = 'pt-BR';
+          fala.rate = 0.98;
+          fala.pitch = 1.15;
+
+          const mascoteFase = document.getElementById('mascote-fase');
+          let concluido = false;
+
+          const finalizar = () => {
+            if (concluido) return;
+            concluido = true;
+            clearTimeout(timerFallback);
+            if (mascoteFase) mascoteFase.classList.remove('falando');
+            if (sessaoAtual === tokenSessao && faseEstaAtiva() && typeof aoTerminar === 'function') {
+              aoTerminar();
+            }
+          };
+
+          let timerFallback = setTimeout(finalizar, Math.max(2200, texto.length * 130 + 2000));
+
+          fala.onstart = () => {
+            if (sessaoAtual !== tokenSessao || !faseEstaAtiva()) {
+              window.speechSynthesis.cancel();
+              return;
+            }
+            clearTimeout(timerFallback);
+            timerFallback = setTimeout(finalizar, Math.max(2200, texto.length * 130 + 1800));
+            if (mascoteFase) mascoteFase.classList.add('falando');
+          };
+          fala.onend = finalizar;
+          fala.onerror = finalizar;
+
+          window._falaFase15 = fala;
+          window.speechSynthesis.speak(fala);
+        } catch (e) {
+          if (typeof aoTerminar === 'function') {
+            setTimeout(() => {
+              if (sessaoAtual === tokenSessao && faseEstaAtiva()) aoTerminar();
+            }, 900);
           }
-        };
-
-        let timerFallback = setTimeout(finalizar, Math.max(2200, texto.length * 130 + 2000));
-
-        fala.onstart = () => {
-          if (!faseEstaAtiva()) {
-            window.speechSynthesis.cancel();
-            return;
-          }
-          clearTimeout(timerFallback);
-          timerFallback = setTimeout(finalizar, Math.max(2200, texto.length * 130 + 1800));
-          if (mascoteFase) mascoteFase.classList.add('falando');
-        };
-        fala.onend = finalizar;
-        fala.onerror = finalizar;
-
-        window._falaFase15 = fala;
-        window.speechSynthesis.speak(fala);
-      } catch (e) {
-        if (typeof aoTerminar === 'function') {
-          setTimeout(() => {
-            if (sessaoAtual === tokenSessao && faseEstaAtiva()) aoTerminar();
-          }, 900);
         }
-      }
+      }, 90);
     }
 
     function tocarSom(tipo) {
@@ -167,24 +182,18 @@ window.Fases[15] = {
       `;
     }
 
-    // Desenho SVG das camas com Pedro, Ana e Lucas (idênticos aos personagens da Fase 10)
+    // Desenho SVG das camas com Pedro, Ana e Lucas (mesmos personagens da Fase 10)
     function svgCamaCrianca(id, comFebre) {
       if (id === 'pedro') {
-        // Pedro: cama madeira, travesseiro azul claro, cobertor azul, cabelo castanho liso
         return `
           <svg class="svg-cama-paciente-f15" viewBox="0 0 140 165" aria-hidden="true">
-            <!-- Cabeceira -->
             <rect x="18" y="14" width="12" height="140" rx="5" fill="#C68B45"/>
             <rect x="110" y="14" width="12" height="140" rx="5" fill="#C68B45"/>
             <rect x="26" y="24" width="88" height="30" rx="4" fill="#D49B54"/>
-            <!-- Travesseiro azul -->
             <rect x="30" y="28" width="80" height="36" rx="12" fill="#CFE8FC"/>
-            <!-- Cabeça do Pedro -->
             <circle cx="70" cy="48" r="22" fill="#4E342E"/>
             <circle cx="70" cy="50" r="18" fill="${comFebre ? '#FFCCBC' : '#FAD2B8'}"/>
-            <!-- Cabelo / franja Pedro -->
             <path d="M52 46 C54 30 86 30 88 46 C82 38 58 38 52 46 Z" fill="#4E342E"/>
-            <!-- Olhos -->
             <circle cx="63" cy="50" r="2.3" fill="#263238"/>
             <circle cx="77" cy="50" r="2.3" fill="#263238"/>
             ${comFebre
@@ -193,10 +202,8 @@ window.Fases[15] = {
                  <path d="M65 59 Q70 54 75 59" fill="none" stroke="#D32F2F" stroke-width="2.2" stroke-linecap="round"/>`
               : `<path d="M64 56 Q70 62 76 56" fill="none" stroke="#D32F2F" stroke-width="2.2" stroke-linecap="round"/>`
             }
-            <!-- Cobertor azul -->
             <path d="M26 66 Q70 60 114 66 L116 132 L24 132 Z" fill="#90CAF9"/>
             <path d="M26 66 Q70 60 114 66 L114 78 Q70 72 26 78 Z" fill="#64B5F6"/>
-            <!-- Peseira da cama -->
             <rect x="14" y="128" width="112" height="16" rx="5" fill="#C68B45"/>
             <rect x="14" y="124" width="12" height="34" rx="5" fill="#B57936"/>
             <rect x="114" y="124" width="12" height="34" rx="5" fill="#B57936"/>
@@ -205,28 +212,21 @@ window.Fases[15] = {
       }
 
       if (id === 'ana') {
-        // Ana: cama madeira, travesseiro rosa claro, cobertor rosa, tiarinha rosa e sorrindo
         return `
           <svg class="svg-cama-paciente-f15" viewBox="0 0 140 165" aria-hidden="true">
             <rect x="18" y="14" width="12" height="140" rx="5" fill="#C68B45"/>
             <rect x="110" y="14" width="12" height="140" rx="5" fill="#C68B45"/>
             <rect x="26" y="24" width="88" height="30" rx="4" fill="#D49B54"/>
-            <!-- Travesseiro rosa -->
             <rect x="30" y="28" width="80" height="36" rx="12" fill="#FCE4EC"/>
-            <!-- Cabeça da Ana -->
             <circle cx="70" cy="48" r="22" fill="#4E342E"/>
             <circle cx="70" cy="50" r="18" fill="#FAD2B8"/>
-            <!-- Cabelo e tiarinha rosa da Ana -->
             <path d="M52 45 C54 30 86 30 88 45 C80 39 60 39 52 45 Z" fill="#4E342E"/>
             <path d="M53 41 Q70 35 87 41 L85 46 Q70 40 55 46 Z" fill="#F48FB1"/>
-            <!-- Olhos e sorriso -->
             <circle cx="63" cy="50" r="2.3" fill="#263238"/>
             <circle cx="77" cy="50" r="2.3" fill="#263238"/>
             <path d="M64 56 Q70 62 76 56" fill="none" stroke="#D32F2F" stroke-width="2.2" stroke-linecap="round"/>
-            <!-- Cobertor rosa -->
             <path d="M26 66 Q70 60 114 66 L116 132 L24 132 Z" fill="#F8BBD0"/>
             <path d="M26 66 Q70 60 114 66 L114 78 Q70 72 26 78 Z" fill="#F48FB1"/>
-            <!-- Peseira da cama -->
             <rect x="14" y="128" width="112" height="16" rx="5" fill="#C68B45"/>
             <rect x="14" y="124" width="12" height="34" rx="5" fill="#B57936"/>
             <rect x="114" y="124" width="12" height="34" rx="5" fill="#B57936"/>
@@ -234,35 +234,27 @@ window.Fases[15] = {
         `;
       }
 
-      // Lucas: cama madeira, travesseiro verde claro, cobertor verde água, cabelo preto, corado e suando quando com febre
       return `
         <svg class="svg-cama-paciente-f15" viewBox="0 0 140 165" aria-hidden="true">
           <rect x="18" y="14" width="12" height="140" rx="5" fill="#C68B45"/>
           <rect x="110" y="14" width="12" height="140" rx="5" fill="#C68B45"/>
           <rect x="26" y="24" width="88" height="30" rx="4" fill="#D49B54"/>
-          <!-- Travesseiro verde -->
           <rect x="30" y="28" width="80" height="36" rx="12" fill="#D5F5E3"/>
-          <!-- Cabeça do Lucas -->
           <circle cx="70" cy="48" r="22" fill="#212121"/>
           <circle cx="70" cy="50" r="18" fill="${comFebre ? '#FFAB91' : '#FAD2B8'}"/>
-          <!-- Cabelo preto Lucas -->
           <path d="M52 46 C54 30 86 30 88 46 C82 38 58 38 52 46 Z" fill="#212121"/>
-          <!-- Olhos -->
           <circle cx="63" cy="50" r="2.3" fill="#263238"/>
           <circle cx="77" cy="50" r="2.3" fill="#263238"/>
           ${comFebre
             ? `<path d="M59 46 L66 48" stroke="#212121" stroke-width="2" stroke-linecap="round"/>
                <path d="M81 46 L74 48" stroke="#212121" stroke-width="2" stroke-linecap="round"/>
                <path d="M65 59 Q70 54 75 59" fill="none" stroke="#C62828" stroke-width="2.2" stroke-linecap="round"/>
-               <!-- Gotinhas de suor -->
                <path d="M88 38 Q91 43 88 45 Q85 43 88 38 Z" fill="#4FC3F7"/>
                <path d="M91 47 Q94 52 91 54 Q88 52 91 47 Z" fill="#4FC3F7"/>`
             : `<path d="M64 56 Q70 62 76 56" fill="none" stroke="#D32F2F" stroke-width="2.2" stroke-linecap="round"/>`
           }
-          <!-- Cobertor verde -->
           <path d="M26 66 Q70 60 114 66 L116 132 L24 132 Z" fill="#A3E4D7"/>
           <path d="M26 66 Q70 60 114 66 L114 78 Q70 72 26 78 Z" fill="#76D7C4"/>
-          <!-- Peseira da cama -->
           <rect x="14" y="128" width="112" height="16" rx="5" fill="#C68B45"/>
           <rect x="14" y="124" width="12" height="34" rx="5" fill="#B57936"/>
           <rect x="114" y="124" width="12" height="34" rx="5" fill="#B57936"/>
@@ -304,7 +296,7 @@ window.Fases[15] = {
 
             <div class="botoes-explicacao-ordem">
               <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f15-ouvir1" aria-label="Ouvir novamente">❓</button>
-              <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f15-avancar1" aria-label="Brincar de Enfermeira">👍</button>
+              <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f15-avancar1" aria-label="Vamos brincar de enfermagem">👍</button>
             </div>
           </div>
         </div>
@@ -343,6 +335,13 @@ window.Fases[15] = {
       document.getElementById('btn-f15-avancar1').onclick = () => {
         seqId++;
         tokenSessao++;
+        if (timerFalaPendente) {
+          clearTimeout(timerFalaPendente);
+          timerFalaPendente = null;
+        }
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
         tocarSom('acerto');
         renderizarEnfermaria();
       };
@@ -357,7 +356,7 @@ window.Fases[15] = {
       { id: 'lucas', numero: 3, nome: 'Lucas', angulo: 32,  tempAntes: 39.0, tempDepois: 36.7, temFebre: true,  medido1: false, medicado: false, medido2: false }
     ];
 
-    // ETAPA 2: BRINCANDO DE ENFERMEIRA COM PISTOLA GIRATÓRIA NA FRENTE DAS CAMAS
+    // ETAPA 2: BRINCANDO DE ENFERMAGEM COM PISTOLA GIRATÓRIA NA FRENTE DAS CAMAS
     function renderizarEnfermaria() {
       if (typeof Jogo !== 'undefined') Jogo.estado = 'jogando';
 
@@ -386,7 +385,7 @@ window.Fases[15] = {
           : 'Parabéns! Todos estão sem febre!';
       }
 
-      function renderizarTelaEnfermaria(falarAgora = false) {
+      function renderizarTelaEnfermaria(falarAgora = false, primeiraVez = false) {
         const instrucao = obterInstrucaoAtual();
 
         area.innerHTML = `
@@ -504,7 +503,7 @@ window.Fases[15] = {
             visorEstado = pac.temFebre ? 'febre' : 'normal';
             legendaTermometro = `${pac.nome}: ${visorTexto} (${pac.temFebre ? 'Febre!' : 'Normal'})`;
 
-            renderizarTelaEnfermaria(false);
+            renderizarTelaEnfermaria(false, false);
 
             const avisoFebre = pac.temFebre ? 'Está com febre!' : 'Temperatura normal!';
             falar(`${pac.nome}: ${falarTemp(pac.tempAntes)}. ${avisoFebre}`, () => {
@@ -514,11 +513,11 @@ window.Fases[15] = {
                 pacienteDestacadoId = null;
                 anguloPistola = 0;
                 legendaTermometro = 'Dê remédio para quem tem febre!';
-                renderizarTelaEnfermaria(true);
+                renderizarTelaEnfermaria(true, false);
               } else {
                 const prox = pacientes.find(p => !p.medido1);
                 legendaTermometro = `Agora aponte para ${prox.nome}`;
-                renderizarTelaEnfermaria(true);
+                renderizarTelaEnfermaria(true, false);
               }
             });
             return;
@@ -531,7 +530,7 @@ window.Fases[15] = {
             if (!pac.temFebre) {
               tocarSom('erro');
               anguloPistola = pac.angulo;
-              renderizarTelaEnfermaria(false);
+              renderizarTelaEnfermaria(false, false);
               falar(`${pac.nome} está com ${falarTemp(pac.tempAntes)}, temperatura normal! Não precisa de remédio.`);
               return;
             }
@@ -539,7 +538,7 @@ window.Fases[15] = {
             tocarSom('acerto');
             pac.medicado = true;
             pacienteDestacadoId = pac.id;
-            renderizarTelaEnfermaria(false);
+            renderizarTelaEnfermaria(false, false);
 
             const todosMedicados = pacientes.filter(p => p.temFebre).every(p => p.medicado);
             falar(`Muito bem! Você deu o remedinho para ${pac.nome}.`, () => {
@@ -550,7 +549,7 @@ window.Fases[15] = {
                 anguloPistola = 0;
                 const prox2 = pacientes.find(p => p.temFebre && !p.medido2);
                 legendaTermometro = `Meça ${prox2.nome} novamente!`;
-                renderizarTelaEnfermaria(true);
+                renderizarTelaEnfermaria(true, false);
               }
             });
             return;
@@ -570,7 +569,7 @@ window.Fases[15] = {
             visorEstado = 'normal';
             legendaTermometro = `${pac.nome}: ${visorTexto} (Sem febre!)`;
 
-            renderizarTelaEnfermaria(false);
+            renderizarTelaEnfermaria(false, false);
 
             falar(`${pac.nome}: agora está com ${falarTemp(pac.tempDepois)}. A febre baixou!`, () => {
               disparandoLaser = false;
@@ -578,7 +577,7 @@ window.Fases[15] = {
               if (faltaMedir) {
                 const prox2 = pacientes.find(p => p.temFebre && !p.medido2);
                 legendaTermometro = `Agora meça ${prox2.nome} novamente!`;
-                renderizarTelaEnfermaria(true);
+                renderizarTelaEnfermaria(true, false);
               } else {
                 tocarSom('acerto');
                 falar('Excelente trabalho! Agora vamos anotar os resultados do Pedro, da Ana e do Lucas em uma tabela simples!', () => {
@@ -589,7 +588,6 @@ window.Fases[15] = {
           }
         }
 
-        // Permite clicar tanto na cama quanto no botão
         area.querySelectorAll('.cama-paciente-f15').forEach(card => {
           card.addEventListener('click', (e) => {
             if (e.target.closest('button')) return;
