@@ -215,3 +215,81 @@
   box-shadow: 0 8px 0 #3949AB;
   opacity: 0.92;
 }
+
+/* =========================================================================
+   CORES E ESTILOS DAS SETAS POR ANO (1º ANO LARANJA / 2º ANO ROXO)
+   ========================================================================= */
+
+/* Setas internas do 2º Ano (pedras 16 a 30) -> ROXAS */
+#btn-pag-anterior.seta-tema-2ano,
+#btn-pag-proxima.seta-tema-2ano {
+  background: linear-gradient(180deg, #AB47BC 0%, #7B1FA2 100%) !important;
+  border: 4px solid #FFFFFF !important;
+  box-shadow: 0 7px 0 #4A148C, 0 12px 20px rgba(0, 0, 0, 0.25) !important;
+  color: #FFFFFF !important;
+}
+
+/* Seta direita na tela 11..15 -> Entra no 2º Ano (ROXA com plaquinha) */
+#btn-pag-proxima.seta-proximo-ano {
+  width: auto !important;
+  min-width: 88px !important;
+  height: auto !important;
+  padding: 10px 14px !important;
+  border-radius: 22px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  background: linear-gradient(180deg, #AB47BC 0%, #7B1FA2 100%) !important;
+  border: 4px solid #FFFFFF !important;
+  box-shadow: 0 7px 0 #4A148C, 0 12px 20px rgba(0, 0, 0, 0.28) !important;
+  color: #FFFFFF !important;
+}
+
+#btn-pag-proxima.seta-proximo-ano .rotulo-proximo-ano {
+  background: #FFFFFF !important;
+  color: #6A1B9A !important;
+  font-size: 0.8rem !important;
+  font-weight: 900 !important;
+  padding: 2px 9px !important;
+  border-radius: 10px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+
+/* Seta esquerda na tela 16..20 -> Volta para o 1º Ano (LARANJA com plaquinha) */
+#btn-pag-anterior.seta-ano-anterior {
+  width: auto !important;
+  min-width: 88px !important;
+  height: auto !important;
+  padding: 10px 14px !important;
+  border-radius: 22px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  background: linear-gradient(180deg, #FFA726 0%, #F57C00 100%) !important;
+  border: 4px solid #FFFFFF !important;
+  box-shadow: 0 7px 0 #E65100, 0 12px 20px rgba(0, 0, 0, 0.28) !important;
+  color: #FFFFFF !important;
+}
+
+#btn-pag-anterior.seta-ano-anterior .rotulo-proximo-ano {
+  background: #FFFFFF !important;
+  color: #E65100 !important;
+  font-size: 0.8rem !important;
+  font-weight: 900 !important;
+  padding: 2px 9px !important;
+  border-radius: 10px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+
+#btn-pag-anterior .icone-seta-ano,
+#btn-pag-proxima .icone-seta-ano {
+  font-size: 1.45rem !important;
+  line-height: 1 !important;
+  display: block !important;
+}

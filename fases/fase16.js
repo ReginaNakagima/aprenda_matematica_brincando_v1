@@ -541,25 +541,36 @@ window.Fases[16] = {
           fim.x > 0.45
         );
 
-      case 5:
-        return (
-          inicio.y < 0.30 &&
-          larguraTopo > 0.48 &&
-          fim.y > 0.72 &&
-          fim.x < 0.58 &&
-          (celulaTemTinta(0, 0) || celulaTemTinta(0, 1)) &&
-          !barrigaFechadaEmbaixo
-        );
+      case 5: {
+        // O 5 tem teto horizontal no topo (y <= 0.25), desce pela esquerda na metade superior
+        // e tem abertura no lado esquerdo inferior (entre y=0.35 e y=0.65 não há traço na esquerda)
+        const temEsquerdaSuperior = norm.some(p => p.x < 0.35 && p.y >= 0.15 && p.y <= 0.52);
+        const temAberturaEsquerdaMeioBaixo = !norm.some(p => p.x < 0.25 && p.y >= 0.48 && p.y <= 0.72);
 
-      case 6:
+        return (
+          larguraTopo >= 0.42 &&
+          temEsquerdaSuperior &&
+          temAberturaEsquerdaMeioBaixo &&
+          fim.y >= 0.62 &&
+          fim.x <= 0.65
+        );
+      }
+
+      case 6: {
+        // O 6 desce contínuo pela esquerda de cima até embaixo (y=0.25 a y=0.80) e fecha o laço no meio
+        const paredeEsquerdaContinua =
+          norm.some(p => p.x < 0.35 && p.y >= 0.25 && p.y <= 0.48) &&
+          norm.some(p => p.x < 0.35 && p.y >= 0.52 && p.y <= 0.78);
+
         return (
           inicio.y < 0.30 &&
-          larguraTopo < 0.65 &&
-          fim.y >= 0.36 &&
+          larguraTopo < 0.60 &&
+          paredeEsquerdaContinua &&
+          fim.y >= 0.35 &&
           fim.y <= 0.76 &&
-          barrigaFechadaEmbaixo &&
-          comprimentoTotal >= 2.0
+          comprimentoTotal >= 1.95
         );
+      }
 
       default:
         return true;
