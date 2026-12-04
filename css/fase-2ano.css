@@ -1,0 +1,496 @@
+/* =========================================================================
+   PLANO DE FUNDO RESPONSIVO DAS FASES DO 2º ANO (FASES 16 A 30)
+   ========================================================================= */
+body.fundo-2ano,
+body.fundo-2ano #tela-fase {
+  background-color: #81D4FA !important;
+  background-image: url('../img/fundo_2ano.png?v=1') !important;
+  background-size: 100% 100% !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+
+@media (orientation: portrait) {
+  body.fundo-2ano,
+  body.fundo-2ano #tela-fase {
+    background-size: cover !important;
+    background-position: center 22% !important;
+  }
+}
+
+body.fundo-2ano #area-jogo {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(2px);
+  border-radius: 24px;
+  padding: 12px;
+}
+
+/* =========================================================================
+   FASE 16 (2º ANO): SISTEMA DE NUMERAÇÃO DECIMAL ATÉ 1.000
+   ========================================================================= */
+.f16-wrapper {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(50px, 8vh, 72px) 14px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+/* Barra de progresso das 5 etapas */
+.f16-barra-progresso {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.f16-ponto {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #CFD8DC;
+  border: 3px solid #FFF;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s, background-color 0.25s;
+}
+
+.f16-ponto.atual {
+  background: #AB47BC;
+  transform: scale(1.25);
+}
+
+.f16-ponto.feito {
+  background: #26C6DA;
+}
+
+/* Cartão principal */
+.f16-cartao {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.96);
+  border: 6px solid #AB47BC;
+  border-radius: 32px;
+  padding: clamp(14px, 2.6vh, 24px);
+  box-shadow: 0 10px 0 #6A1B9A;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(12px, 2.2vh, 20px);
+  box-sizing: border-box;
+}
+
+.f16-enunciado {
+  font-size: clamp(1.2rem, 2.8vw, 1.7rem);
+  font-weight: 800;
+  color: #4A148C;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.f16-destaque-num {
+  display: inline-block;
+  background: #FFF59D;
+  color: #3E2723;
+  padding: 2px 14px;
+  border-radius: 14px;
+  border: 3px solid #FBC02D;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+/* --- ETAPA 1: VITRINE MATERIAL DOURADO (CENTENA, DEZENA, UNIDADE) --- */
+.md-vitrine {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.md-coluna {
+  background: #F8F9FA;
+  border: 3px solid #E0E0E0;
+  border-radius: 22px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-height: 125px;
+}
+
+.md-titulo-col {
+  font-size: clamp(0.85rem, 1.7vw, 1.05rem);
+  font-weight: 900;
+  padding: 4px 12px;
+  border-radius: 12px;
+  color: #FFF;
+  text-align: center;
+}
+
+.col-c { background: #EF5350; }
+.col-d { background: #42A5F5; }
+.col-u { background: #66BB6A; }
+
+.md-itens {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+}
+
+/* Placa de 100 */
+.md-placa {
+  width: 58px;
+  height: 58px;
+  background: linear-gradient(135deg, #FFD54F 0%, #FFB300 100%);
+  border: 3px solid #E65100;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.95rem;
+  color: #4E342E;
+  box-shadow: 0 4px 0 #BF360C;
+  animation: surgirBloco2Ano 0.3s ease;
+}
+
+/* Barra de 10 */
+.md-barra {
+  width: 22px;
+  height: 62px;
+  background: linear-gradient(180deg, #4FC3F7 0%, #0288D1 100%);
+  border: 2px solid #01579B;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.72rem;
+  color: #FFF;
+  box-shadow: 0 3px 0 #01579B;
+  animation: surgirBloco2Ano 0.3s ease;
+}
+
+/* Cubinho de 1 */
+.md-cubo {
+  width: 26px;
+  height: 26px;
+  background: linear-gradient(135deg, #AED581 0%, #689F38 100%);
+  border: 2px solid #33691E;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.8rem;
+  color: #FFF;
+  box-shadow: 0 3px 0 #33691E;
+  animation: surgirBloco2Ano 0.3s ease;
+}
+
+/* --- ETAPA 2: QUADRO VALOR DE LUGAR (DECOMPOSIÇÃO) --- */
+.f16-qvl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 18px);
+  flex-wrap: wrap;
+}
+
+.f16-qvl-col {
+  background: #FAFAFA;
+  border: 3px solid #D1C4E9;
+  border-radius: 22px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 112px;
+}
+
+.f16-qvl-sigla {
+  color: #FFF;
+  font-weight: 900;
+  font-size: 0.9rem;
+  padding: 3px 10px;
+  border-radius: 10px;
+}
+
+.f16-qvl-visor {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 900;
+  color: #263238;
+  line-height: 1;
+}
+
+.f16-qvl-controles {
+  display: flex;
+  gap: 8px;
+}
+
+.f16-btn-ajuste {
+  width: 42px;
+  height: 38px;
+  border-radius: 12px;
+  border: 2px solid #FFF;
+  background: #8E24AA;
+  color: #FFF;
+  font-size: 1.4rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #4A148C;
+  transition: transform 0.1s;
+}
+
+.f16-btn-ajuste:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #4A148C;
+}
+
+.f16-qvl-valor {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #6A1B9A;
+}
+
+.f16-qvl-mais {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #8E24AA;
+}
+
+.f16-btn-confirmar {
+  background: linear-gradient(180deg, #66BB6A 0%, #43A047 100%);
+  color: #FFF;
+  border: 4px solid #FFF;
+  border-radius: 22px;
+  padding: 10px 26px;
+  font-family: inherit;
+  font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #2E7D32;
+  transition: transform 0.15s;
+}
+
+.f16-btn-confirmar:hover {
+  transform: scale(1.04);
+}
+
+/* --- ETAPA 3: PLACA ESCRITA POR EXTENSO --- */
+.f16-placa-extenso {
+  background: linear-gradient(180deg, #FFF8E1 0%, #FFECB3 100%);
+  border: 4px solid #FFA000;
+  border-radius: 22px;
+  padding: 14px 26px;
+  font-size: clamp(1.25rem, 2.8vw, 1.8rem);
+  font-weight: 900;
+  color: #4E342E;
+  text-align: center;
+  box-shadow: 0 6px 0 #FF8F00;
+}
+
+/* Botões de múltipla escolha */
+.f16-opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.f16-btn-opcao {
+  min-width: 112px;
+  padding: 12px 22px;
+  border-radius: 22px;
+  border: 4px solid #FFF;
+  background: linear-gradient(180deg, #AB47BC 0%, #8E24AA 100%);
+  color: #FFF;
+  font-family: inherit;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 7px 0 #4A148C;
+  transition: transform 0.15s;
+}
+
+.f16-btn-opcao:hover {
+  transform: scale(1.06);
+}
+
+/* --- ETAPAS 4 E 5: DUELO DE COMPARAÇÃO (<, =, >) --- */
+.f16-duelo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 3vw, 28px);
+}
+
+.f16-card-num {
+  background: #E1F5FE;
+  border: 4px solid #29B6F6;
+  border-radius: 22px;
+  padding: 12px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 6px 0 #0288D1;
+}
+
+.f16-num-grande {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 900;
+  color: #01579B;
+  line-height: 1.05;
+}
+
+.f16-cdu-dica {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #0277BD;
+  margin-top: 4px;
+}
+
+.f16-slot-sinal {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  border: 4px dashed #AB47BC;
+  background: #F3E5F5;
+  color: #8E24AA;
+  font-size: 2.3rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.f16-slot-sinal.preenchido {
+  border-style: solid;
+  border-color: #2E7D32;
+  background: #C8E6C9;
+  color: #1B5E20;
+}
+
+.f16-opcoes-sinais {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+}
+
+.f16-btn-sinal {
+  min-width: 105px;
+  padding: 8px 16px;
+  border-radius: 22px;
+  border: 4px solid #FFF;
+  background: linear-gradient(180deg, #26C6DA 0%, #0097A7 100%);
+  color: #FFF;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 7px 0 #006064;
+  transition: transform 0.15s;
+}
+
+.f16-btn-sinal:hover {
+  transform: scale(1.06);
+}
+
+.f16-btn-sinal .simbolo {
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.f16-btn-sinal .legenda {
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+/* Feedback visual de acerto e erro */
+.f16-btn-opcao.correto,
+.f16-btn-sinal.correto,
+.f16-btn-confirmar.correto {
+  background: linear-gradient(180deg, #66BB6A 0%, #2E7D32 100%) !important;
+  box-shadow: 0 7px 0 #1B5E20 !important;
+  transform: scale(1.08);
+}
+
+.f16-btn-opcao.errado,
+.f16-btn-sinal.errado,
+.f16-btn-confirmar.errado {
+  background: linear-gradient(180deg, #EF5350 0%, #C62828 100%) !important;
+  box-shadow: 0 7px 0 #8E0000 !important;
+  animation: tremerF16 0.35s;
+}
+
+@keyframes surgirBloco2Ano {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes tremerF16 {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* =========================================================================
+   RESPONSIVIDADE PARA CELULAR EM MODO PAISAGEM (LANDSCAPE)
+   ========================================================================= */
+@media (orientation: landscape) and (max-height: 460px) {
+  .f16-wrapper {
+    padding-top: 44px;
+    gap: 6px;
+  }
+
+  .f16-cartao {
+    padding: 10px 14px;
+    gap: 8px;
+    border-radius: 24px;
+  }
+
+  .md-coluna {
+    min-height: 80px;
+    padding: 6px;
+  }
+
+  .md-placa {
+    width: 42px;
+    height: 42px;
+    font-size: 0.8rem;
+  }
+
+  .md-barra {
+    height: 44px;
+    width: 18px;
+  }
+
+  .md-cubo {
+    width: 20px;
+    height: 20px;
+    font-size: 0.7rem;
+  }
+
+  .f16-btn-opcao {
+    padding: 8px 16px;
+    font-size: 1.3rem;
+  }
+
+  .f16-qvl-col {
+    padding: 6px 10px;
+    min-width: 96px;
+    gap: 4px;
+  }
+
+  .f16-card-num {
+    padding: 8px 16px;
+  }
+}

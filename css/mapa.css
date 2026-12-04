@@ -136,3 +136,62 @@
   transform: translateY(-50%) scale(1.08);
   background-color: #FFA726;
 }
+
+/* =========================================================================
+   SETA DE TRANSIÇÃO PARA O 2º ANO (NA ÚLTIMA TELA DO 1º ANO: PEDRAS 11-15)
+   ========================================================================= */
+.btn-navegacao-mapa.seta-proximo-ano {
+  width: auto;
+  min-width: 88px;
+  padding: 8px 14px;
+  background: linear-gradient(180deg, #AB47BC 0%, #8E24AA 100%);
+  box-shadow: 0 8px 0 #4A148C;
+  flex-direction: column;
+  gap: 3px;
+  animation: pulsarSetaAno2 1.4s infinite alternate;
+}
+
+.btn-navegacao-mapa.seta-proximo-ano:hover {
+  background: linear-gradient(180deg, #BA68C8 0%, #9C27B0 100%);
+}
+
+.btn-navegacao-mapa.seta-proximo-ano .rotulo-proximo-ano {
+  font-size: 0.92rem;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  background: #FFD54F;
+  color: #3E2723;
+  padding: 2px 8px;
+  border-radius: 10px;
+  line-height: 1.1;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.btn-navegacao-mapa.seta-proximo-ano .icone-seta-ano {
+  font-size: 2rem;
+  line-height: 0.95;
+}
+
+@keyframes pulsarSetaAno2 {
+  0% { transform: translateY(-50%) scale(1); }
+  100% { transform: translateY(-50%) scale(1.07); }
+}
+
+/* =========================================================================
+   NOVAS CORES DAS PEDRAS NO 2º ANO (A PARTIR DA PEDRA 16)
+   ========================================================================= */
+#tela-mapa.mapa-ano-2 .pedra.desbloqueada {
+  background: linear-gradient(180deg, #AB47BC 0%, #8E24AA 100%);
+  box-shadow: 0 8px 0 #4A148C;
+}
+
+#tela-mapa.mapa-ano-2 .pedra.concluida {
+  background: linear-gradient(180deg, #26C6DA 0%, #0097A7 100%);
+  box-shadow: 0 8px 0 #006064;
+}
+
+#tela-mapa.mapa-ano-2 .pedra.bloqueada {
+  background: linear-gradient(180deg, #9FA8DA 0%, #7986CB 100%);
+  box-shadow: 0 8px 0 #3949AB;
+  opacity: 0.92;
+}

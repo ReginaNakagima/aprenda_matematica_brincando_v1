@@ -17,20 +17,108 @@ const Jogo = {
   faseMaximaDesbloqueada: 1,
   fasesConcluidas: [],
   faseAtual: null,
-  paginaMapa: 0, // 0 = fases 1..5 | 1 = fases 6..10 | 2 = fases 11..15
+  paginaMapa: 0, // 0 = 1..5 | 1 = 6..10 | 2 = 11..15 (1º Ano) | 3 = 16..20 (2º Ano)...
   fasesPorPagina: 5,
-  totalFasesPrevistas: 15, // Aumente para 15, 20 conforme expandir o mapa
+  totalFasesPrevistas: 30, // 1 a 15 (1º Ano) + 16 a 30 (2º Ano)
   estado: 'mapa',
   instrucaoAtual: 'Olá! Bem-vindo ao Aprenda Matemática Brincando! Toque na pedra número 1 para começar!',
+  _cenarioOriginalAno1: null,
 
   // 5 posições calculadas exatamente ao longo da curva da trilha de terra
   slotsTrilha: [
-    { left: '15%', top: '76%' }, // Posição 1 (ex: fase 1 ou 6)
-    { left: '33%', top: '77%' }, // Posição 2 (ex: fase 2 ou 7)
-    { left: '51%', top: '73%' }, // Posição 3 (ex: fase 3 ou 8)
-    { left: '69%', top: '75%' }, // Posição 4 (ex: fase 4 ou 9)
-    { left: '86%', top: '74%' }  // Posição 5 (ex: fase 5 ou 10)
+    { left: '15%', top: '76%' },
+    { left: '33%', top: '77%' },
+    { left: '51%', top: '73%' },
+    { left: '69%', top: '75%' },
+    { left: '86%', top: '74%' }
   ],
+
+  obterCenarioSvgAno2() {
+    return `
+      <defs>
+        <linearGradient id="ceuAno2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#81D4FA"/>
+          <stop offset="100%" stop-color="#E1F5FE"/>
+        </linearGradient>
+        <linearGradient id="montanhaArredondada1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#7986CB"/>
+          <stop offset="100%" stop-color="#5C6BC0"/>
+        </linearGradient>
+        <linearGradient id="montanhaArredondada2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#66BB6A"/>
+          <stop offset="100%" stop-color="#43A047"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Céu -->
+      <rect width="1200" height="700" fill="url(#ceuAno2)"/>
+
+      <!-- Nuvens fofas arredondadas -->
+      <g fill="#FFFFFF" opacity="0.88">
+        <path d="M130 130 Q150 100 185 110 Q210 88 245 110 Q275 106 285 130 Q296 148 270 155 L142 155 Q118 148 130 130 Z"/>
+        <path d="M900 115 Q922 85 958 95 Q985 74 1020 96 Q1050 92 1060 118 Q1072 136 1045 144 L912 144 Q888 136 900 115 Z"/>
+      </g>
+
+      <!-- Montanhas bem arredondadas -->
+      <path d="M80 420 C220 170, 560 170, 720 420 Z" fill="url(#montanhaArredondada1)"/>
+      <path d="M270 255 C345 210, 455 210, 530 255 C460 240, 340 240, 270 255 Z" fill="#9FA8DA" opacity="0.6"/>
+
+      <path d="M460 420 C620 185, 960 185, 1140 420 Z" fill="url(#montanhaArredondada2)"/>
+      <path d="M675 262 C750 218, 860 218, 935 262 C865 246, 745 246, 675 262 Z" fill="#A5D6A7" opacity="0.65"/>
+
+      <!-- Colinas arredondadas -->
+      <path d="M0,365 C300,305 900,305 1200,365 L1200,700 L0,700 Z" fill="#8BC34A"/>
+      <path d="M0,445 C320,390 880,395 1200,455 L1200,700 L0,700 Z" fill="#7CB342"/>
+
+      <!-- Árvore esquerda melhorada (copa em camadas, galhos e sombra) -->
+      <ellipse cx="92" cy="442" rx="58" ry="14" fill="#33691E" opacity="0.35"/>
+      <path d="M74 190 L110 190 L116 440 L68 440 Z" fill="#5D4037"/>
+      <path d="M92 250 L48 215" stroke="#4E342E" stroke-width="10" stroke-linecap="round"/>
+      <path d="M92 240 L138 205" stroke="#4E342E" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="92" cy="165" r="96" fill="#2E7D32"/>
+      <circle cx="38" cy="208" r="64" fill="#388E3C"/>
+      <circle cx="146" cy="208" r="64" fill="#2E7D32"/>
+      <circle cx="92" cy="145" r="72" fill="#43A047"/>
+      <circle cx="68" cy="128" r="28" fill="#81C784" opacity="0.55"/>
+
+      <!-- Árvore direita melhorada -->
+      <ellipse cx="1102" cy="462" rx="58" ry="14" fill="#33691E" opacity="0.35"/>
+      <path d="M1084 200 L1120 200 L1126 460 L1078 460 Z" fill="#5D4037"/>
+      <path d="M1102 260 L1058 225" stroke="#4E342E" stroke-width="10" stroke-linecap="round"/>
+      <path d="M1102 250 L1148 215" stroke="#4E342E" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="1102" cy="175" r="96" fill="#2E7D32"/>
+      <circle cx="1048" cy="218" r="64" fill="#388E3C"/>
+      <circle cx="1156" cy="218" r="64" fill="#2E7D32"/>
+      <circle cx="1102" cy="155" r="72" fill="#43A047"/>
+      <circle cx="1078" cy="138" r="28" fill="#81C784" opacity="0.55"/>
+
+      <!-- Arbustos floridos ao lado da trilha -->
+      <g transform="translate(225, 622)">
+        <circle cx="20" cy="20" r="18" fill="#2E7D32"/>
+        <circle cx="44" cy="15" r="22" fill="#43A047"/>
+        <circle cx="68" cy="20" r="17" fill="#2E7D32"/>
+        <circle cx="24" cy="15" r="4.5" fill="#FF80AB"/>
+        <circle cx="45" cy="11" r="4.5" fill="#FFD54F"/>
+        <circle cx="63" cy="17" r="4.5" fill="#FF80AB"/>
+      </g>
+      <g transform="translate(885, 610)">
+        <circle cx="20" cy="20" r="18" fill="#2E7D32"/>
+        <circle cx="44" cy="15" r="22" fill="#43A047"/>
+        <circle cx="68" cy="20" r="17" fill="#2E7D32"/>
+        <circle cx="25" cy="14" r="4.5" fill="#CE93D8"/>
+        <circle cx="46" cy="11" r="4.5" fill="#FFF176"/>
+        <circle cx="63" cy="17" r="4.5" fill="#CE93D8"/>
+      </g>
+
+      <!-- Trilha de terra aprimorada (mesma curva exata para encaixar as 5 pedras) -->
+      <path d="M -20,620 C 220,520 350,640 560,550 C 760,460 880,620 1220,520"
+            fill="none" stroke="#B6844C" stroke-width="98" stroke-linecap="round"/>
+      <path d="M -20,620 C 220,520 350,640 560,550 C 760,460 880,620 1220,520"
+            fill="none" stroke="#FFE082" stroke-width="76" stroke-linecap="round"/>
+      <path d="M -20,620 C 220,520 350,640 560,550 C 760,460 880,620 1220,520"
+            fill="none" stroke="#FFF8E1" stroke-width="7" stroke-dasharray="16 20" stroke-linecap="round" opacity="0.85"/>
+    `;
+  },
 
   carregarProgresso() {
     try {
@@ -63,15 +151,39 @@ const Jogo = {
   },
 
   renderizarMapa() {
+    const telaMapa = document.getElementById('tela-mapa');
+    const cenarioSvg = telaMapa ? telaMapa.querySelector('.cenario-svg') : null;
     const container = document.getElementById('container-pedras');
     const mascoteMapa = document.getElementById('mascote-mapa');
     const btnAnt = document.getElementById('btn-pag-anterior');
     const btnProx = document.getElementById('btn-pag-proxima');
 
     if (!container) return;
+
+    // Salva o SVG original do 1º Ano na primeira execução
+    if (cenarioSvg && this._cenarioOriginalAno1 === null) {
+      this._cenarioOriginalAno1 = cenarioSvg.innerHTML;
+    }
+
     container.innerHTML = '';
 
     const faseInicial = this.paginaMapa * this.fasesPorPagina + 1;
+    const ehUltimaTelaAno1 = (faseInicial === 11); // Tela com as pedras 11, 12, 13, 14 e 15
+    const ehAno2OuMais = (faseInicial >= 16);     // A partir da pedra 16 -> 2º Ano
+
+    // Atualiza cenário (montanhas arredondadas, árvores, caminho) e cores das pedras no 2º Ano
+    if (telaMapa && cenarioSvg) {
+      if (ehAno2OuMais) {
+        telaMapa.classList.add('mapa-ano-2');
+        cenarioSvg.innerHTML = this.obterCenarioSvgAno2();
+      } else {
+        telaMapa.classList.remove('mapa-ano-2');
+        if (this._cenarioOriginalAno1 !== null) {
+          cenarioSvg.innerHTML = this._cenarioOriginalAno1;
+        }
+      }
+    }
+
     let mascoteVisivelNaPagina = false;
 
     for (let i = 0; i < this.fasesPorPagina; i++) {
@@ -120,7 +232,7 @@ const Jogo = {
       mascoteMapa.style.top = '18%';
     }
 
-    // Controle de visibilidade das setas < e >
+    // Controle de visibilidade e visual das setas < e >
     const totalPaginas = Math.ceil(this.totalFasesPrevistas / this.fasesPorPagina);
     if (this.paginaMapa > 0) {
       btnAnt.classList.remove('oculto');
@@ -130,8 +242,24 @@ const Jogo = {
 
     if (this.paginaMapa < totalPaginas - 1) {
       btnProx.classList.remove('oculto');
+
+      // Na última tela do 1º Ano (pedras 11..15), sinaliza que a seta leva ao 2º Ano
+      if (ehUltimaTelaAno1) {
+        btnProx.classList.add('seta-proximo-ano');
+        btnProx.setAttribute('aria-label', 'Próximas fases: 2º Ano');
+        btnProx.innerHTML = `
+          <span class="rotulo-proximo-ano">2º Ano</span>
+          <span class="icone-seta-ano">❯</span>
+        `;
+      } else {
+        btnProx.classList.remove('seta-proximo-ano');
+        btnProx.setAttribute('aria-label', 'Próximas fases');
+        btnProx.innerHTML = '❯';
+      }
     } else {
       btnProx.classList.add('oculto');
+      btnProx.classList.remove('seta-proximo-ano');
+      btnProx.innerHTML = '❯';
     }
   },
 
@@ -168,8 +296,6 @@ const Jogo = {
       if (aoTerminar) aoTerminar();
     };
 
-    // Palavras curtas de contagem ("Um!", "Dois!") usam limite curto de 850ms para não travar entre 1 e 2;
-    // Frases completas mantêm folga dinâmica de até 4s+ para leitura tranquila no celular.
     const qtdPalavras = texto.trim().split(/\s+/).length;
     const tempoEstimado = qtdPalavras <= 2
       ? 850
@@ -185,7 +311,6 @@ const Jogo = {
     this.falaAtual.onend = concluirFala;
     this.falaAtual.onerror = concluirFala;
 
-    // Só aguarda 80ms se realmente cancelou uma fala anterior
     if (precisouCancelar) {
       setTimeout(() => {
         window.speechSynthesis.speak(this.falaAtual);
@@ -215,15 +340,17 @@ const Jogo = {
       this.faseMaximaDesbloqueada = proximaFase;
     }
 
-    // Salva no navegador imediatamente
     this.salvarProgresso();
 
-    // Se a próxima fase já pertence à página 2 (ex: acabou a 5 e vai para a 6), avança a página
     const paginaProxima = Math.floor((this.faseMaximaDesbloqueada - 1) / this.fasesPorPagina);
     const maxPaginas = Math.ceil(this.totalFasesPrevistas / this.fasesPorPagina) - 1;
     this.paginaMapa = Math.min(paginaProxima, maxPaginas);
 
-    this.falar(`Parabéns! Você completou a fase ${faseConcluida} e ganhou uma estrela!`, () => {
+    const mensagemVitoria = faseConcluida === 15
+      ? `Parabéns! Você completou a fase ${faseConcluida}, ganhou uma estrela e passou para o 2º ano!`
+      : `Parabéns! Você completou a fase ${faseConcluida} e ganhou uma estrela!`;
+
+    this.falar(mensagemVitoria, () => {
       voltarParaMapa();
     });
   }
@@ -239,7 +366,11 @@ function mudarPaginaMapa(direcao) {
 
     const inicio = novaPagina * Jogo.fasesPorPagina + 1;
     const fim = inicio + Jogo.fasesPorPagina - 1;
-    Jogo.falar(`Mostrando as fases de ${inicio} até ${fim}.`);
+    if (inicio === 16) {
+      Jogo.falar(`2º ano! Mostrando as fases de ${inicio} até ${fim}.`);
+    } else {
+      Jogo.falar(`Mostrando as fases de ${inicio} até ${fim}.`);
+    }
   }
 }
 
@@ -252,7 +383,7 @@ function voltarParaMapa() {
   Jogo.estado = 'mapa';
   Jogo.faseAtual = null;
 
-  document.body.classList.remove('fundo-1ano');
+  document.body.classList.remove('fundo-1ano', 'fundo-2ano');
   document.getElementById('tela-fase').classList.add('oculto');
   document.getElementById('btn-mapa').classList.add('oculto');
   document.getElementById('btn-reset').classList.remove('oculto');
@@ -277,10 +408,11 @@ function abrirFase(numeroFase) {
   Jogo.faseAtual = numeroFase;
   Jogo.estado = 'apresentando';
 
+  document.body.classList.remove('fundo-1ano', 'fundo-2ano');
   if (numeroFase >= 1 && numeroFase <= 15) {
     document.body.classList.add('fundo-1ano');
-  } else {
-    document.body.classList.remove('fundo-1ano');
+  } else if (numeroFase >= 16 && numeroFase <= 30) {
+    document.body.classList.add('fundo-2ano');
   }
 
   document.getElementById('tela-mapa').classList.add('oculto');
@@ -304,7 +436,6 @@ function reiniciarProgresso() {
   Jogo.definirInstrucao('O jogo recomeçou! Toque na pedra número 1 para começar!', true);
 }
 
-// Inicializa o mapa carregando o progresso salvo assim que a página abre
 window.addEventListener('DOMContentLoaded', () => {
   Jogo.carregarProgresso();
   Jogo.renderizarMapa();
@@ -314,7 +445,7 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 // =========================================================
-// BOTÃO DE TELA CHEIA (IGUAL AOS VÍDEOS) + PRIMEIRO TOQUE
+// BOTÃO DE TELA CHEIA + PRIMEIRO TOQUE
 // =========================================================
 (function configurarTelaCheia() {
   const btnFullscreen = document.createElement('button');
@@ -374,7 +505,6 @@ window.addEventListener('DOMContentLoaded', () => {
     alternarTelaCheia();
   });
 
-  // Atualiza o visual do botão ao entrar/sair da tela cheia
   const atualizarIcone = () => {
     const emTelaCheia = document.fullscreenElement || document.webkitFullscreenElement;
     btnFullscreen.innerHTML = emTelaCheia ? '✕' : '⛶';
@@ -386,7 +516,6 @@ window.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('fullscreenchange', atualizarIcone);
   document.addEventListener('webkitfullscreenchange', atualizarIcone);
 
-  // Também ativa automaticamente no primeiro toque em celulares
   const ehMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 900;
   if (ehMobile) {
     const aoPrimeiroToque = () => {
