@@ -1,6 +1,6 @@
 // =========================================================================
 // FASE 16 (2º ANO): SISTEMA DE NUMERAÇÃO DECIMAL ATÉ 1.000
-// 1. Corrida das Casas (Dado 3D SVG + Lousa Limpa com Validação Estrutural + Visual)
+// 1. Corrida das Casas (Dado 3D SVG + Lousa Limpa com Validação da Fase 8)
 // 2. Decomposição (C, D, U)
 // 3. Leitura e Escrita por Extenso
 // 4. Explicação dos Sinais (<, =, >)
@@ -456,71 +456,155 @@ window.Fases[16] = {
   },
 
   // =========================================================================
-  // VALIDAÇÃO ESTRUTURAL + VISUAL NORMALIZADA (COM 0..9 E 4 ABERTO/FECHADO)
+  // MOLDES BÉZIER E VALIDAÇÃO DA FASE 8 (COM 4 ABERTO/FECHADO)
   // =========================================================================
-  obterMoldesAlgarismo(numero, w = 320, h = 360) {
-    const moldesNorm = {
-      0: [[
-        [{ x: 0.50, y: 0.12 }, { x: 0.28, y: 0.30 }, { x: 0.28, y: 0.70 },
-         { x: 0.50, y: 0.88 }, { x: 0.72, y: 0.70 }, { x: 0.72, y: 0.30 }, { x: 0.50, y: 0.12 }]
-      ]],
-      1: [
-        // 1 simples reto
-        [[{ x: 0.50, y: 0.12 }, { x: 0.50, y: 0.88 }]],
-        // 1 com narizinho inclinado à esquerda (como na escrita escolar)
-        [[{ x: 0.32, y: 0.32 }, { x: 0.52, y: 0.12 }, { x: 0.52, y: 0.88 }]]
-      ],
-      2: [[
-        [{ x: 0.25, y: 0.30 }, { x: 0.35, y: 0.15 }, { x: 0.55, y: 0.12 },
-         { x: 0.72, y: 0.22 }, { x: 0.72, y: 0.38 }, { x: 0.52, y: 0.58 },
-         { x: 0.24, y: 0.86 }, { x: 0.76, y: 0.86 }]
-      ]],
-      3: [[
-        [{ x: 0.28, y: 0.18 }, { x: 0.52, y: 0.12 }, { x: 0.70, y: 0.24 },
-         { x: 0.68, y: 0.40 }, { x: 0.46, y: 0.48 }, { x: 0.70, y: 0.58 },
-         { x: 0.72, y: 0.76 }, { x: 0.52, y: 0.88 }, { x: 0.26, y: 0.80 }]
-      ]],
-      4: [
-        // 4 fechado (triangular)
-        [
-          [{ x: 0.64, y: 0.12 }, { x: 0.24, y: 0.62 }, { x: 0.78, y: 0.62 }],
-          [{ x: 0.64, y: 0.12 }, { x: 0.64, y: 0.88 }]
-        ],
-        // 4 aberto (cadeirinha escolar)
-        [
-          [{ x: 0.30, y: 0.14 }, { x: 0.30, y: 0.56 }, { x: 0.74, y: 0.56 }],
-          [{ x: 0.66, y: 0.14 }, { x: 0.66, y: 0.88 }]
-        ]
-      ],
-      5: [[
-        [{ x: 0.72, y: 0.14 }, { x: 0.30, y: 0.14 }, { x: 0.28, y: 0.44 },
-         { x: 0.54, y: 0.42 }, { x: 0.74, y: 0.56 }, { x: 0.72, y: 0.76 },
-         { x: 0.50, y: 0.88 }, { x: 0.26, y: 0.80 }]
-      ]],
-      6: [[
-        [{ x: 0.66, y: 0.16 }, { x: 0.44, y: 0.14 }, { x: 0.28, y: 0.34 },
-         { x: 0.26, y: 0.68 }, { x: 0.44, y: 0.86 }, { x: 0.68, y: 0.84 },
-         { x: 0.74, y: 0.64 }, { x: 0.56, y: 0.50 }, { x: 0.28, y: 0.56 }]
-      ]],
-      7: [[
-        [{ x: 0.26, y: 0.14 }, { x: 0.74, y: 0.14 }, { x: 0.44, y: 0.88 }]
-      ]],
-      8: [[
-        [{ x: 0.50, y: 0.48 }, { x: 0.30, y: 0.34 }, { x: 0.32, y: 0.16 },
-         { x: 0.50, y: 0.12 }, { x: 0.68, y: 0.16 }, { x: 0.70, y: 0.34 },
-         { x: 0.50, y: 0.48 }, { x: 0.28, y: 0.64 }, { x: 0.30, y: 0.84 },
-         { x: 0.50, y: 0.88 }, { x: 0.70, y: 0.84 }, { x: 0.72, y: 0.64 }, { x: 0.50, y: 0.48 }]
-      ]],
-      9: [[
-        [{ x: 0.72, y: 0.34 }, { x: 0.54, y: 0.48 }, { x: 0.30, y: 0.44 },
-         { x: 0.26, y: 0.24 }, { x: 0.46, y: 0.12 }, { x: 0.70, y: 0.18 },
-         { x: 0.72, y: 0.50 }, { x: 0.68, y: 0.86 }]
-      ]]
-    };
+  bezierCubica(p0, p1, p2, p3, passos = 36) {
+    const pts = [];
+    for (let i = 0; i <= passos; i++) {
+      const t = i / passos;
+      const u = 1 - t;
+      const tt = t * t;
+      const uu = u * u;
+      const uuu = uu * u;
+      const ttt = tt * t;
 
-    const listaVariantes = moldesNorm[numero] || moldesNorm[1];
-    return listaVariantes.map(variante =>
-      variante.map(traco => traco.map(p => ({ x: p.x * w, y: p.y * h })))
+      pts.push({
+        x: uuu * p0.x + 3 * uu * t * p1.x + 3 * u * tt * p2.x + ttt * p3.x,
+        y: uuu * p0.y + 3 * uu * t * p1.y + 3 * u * tt * p2.y + ttt * p3.y
+      });
+    }
+    return pts;
+  },
+
+  linhaReta(p0, p1, passos = 20) {
+    const pts = [];
+    for (let i = 0; i <= passos; i++) {
+      const t = i / passos;
+      pts.push({
+        x: p0.x + (p1.x - p0.x) * t,
+        y: p0.y + (p1.y - p0.y) * t
+      });
+    }
+    return pts;
+  },
+
+  gerarVariantesNormalizadas(numero) {
+    switch (numero) {
+      case 0:
+        return [[[
+          ...this.bezierCubica({ x: 0.50, y: 0.15 }, { x: 0.22, y: 0.15 }, { x: 0.22, y: 0.85 }, { x: 0.50, y: 0.85 }, 32),
+          ...this.bezierCubica({ x: 0.50, y: 0.85 }, { x: 0.78, y: 0.85 }, { x: 0.78, y: 0.15 }, { x: 0.50, y: 0.15 }, 32)
+        ]]];
+
+      case 1:
+        return [
+          // 1 com narizinho (idêntico à Fase 8)
+          [[
+            ...this.linhaReta({ x: 0.35, y: 0.32 }, { x: 0.52, y: 0.15 }, 14),
+            ...this.linhaReta({ x: 0.52, y: 0.15 }, { x: 0.52, y: 0.85 }, 28)
+          ]],
+          // 1 traço reto vertical
+          [[
+            ...this.linhaReta({ x: 0.50, y: 0.15 }, { x: 0.50, y: 0.85 }, 28)
+          ]]
+        ];
+
+      case 2:
+        return [[[
+          ...this.bezierCubica({ x: 0.30, y: 0.31 }, { x: 0.30, y: 0.11 }, { x: 0.70, y: 0.11 }, { x: 0.70, y: 0.33 }, 28),
+          ...this.bezierCubica({ x: 0.70, y: 0.33 }, { x: 0.70, y: 0.52 }, { x: 0.42, y: 0.66 }, { x: 0.28, y: 0.85 }, 24),
+          ...this.linhaReta({ x: 0.28, y: 0.85 }, { x: 0.73, y: 0.85 }, 18)
+        ]]];
+
+      case 3:
+        return [
+          // 3 padrão da Fase 8
+          [[
+            ...this.bezierCubica({ x: 0.30, y: 0.24 }, { x: 0.40, y: 0.12 }, { x: 0.68, y: 0.14 }, { x: 0.68, y: 0.32 }, 24),
+            ...this.bezierCubica({ x: 0.68, y: 0.32 }, { x: 0.68, y: 0.44 }, { x: 0.56, y: 0.48 }, { x: 0.46, y: 0.48 }, 16),
+            ...this.bezierCubica({ x: 0.46, y: 0.48 }, { x: 0.60, y: 0.48 }, { x: 0.71, y: 0.55 }, { x: 0.71, y: 0.69 }, 20),
+            ...this.bezierCubica({ x: 0.71, y: 0.69 }, { x: 0.71, y: 0.87 }, { x: 0.38, y: 0.88 }, { x: 0.28, y: 0.75 }, 24)
+          ]],
+          // 3 com barriga inferior um pouco maior (escrita natural)
+          [[
+            ...this.bezierCubica({ x: 0.30, y: 0.24 }, { x: 0.42, y: 0.12 }, { x: 0.66, y: 0.14 }, { x: 0.66, y: 0.30 }, 24),
+            ...this.bezierCubica({ x: 0.66, y: 0.30 }, { x: 0.66, y: 0.40 }, { x: 0.56, y: 0.43 }, { x: 0.46, y: 0.43 }, 16),
+            ...this.bezierCubica({ x: 0.46, y: 0.43 }, { x: 0.62, y: 0.43 }, { x: 0.73, y: 0.52 }, { x: 0.73, y: 0.68 }, 20),
+            ...this.bezierCubica({ x: 0.73, y: 0.68 }, { x: 0.73, y: 0.87 }, { x: 0.38, y: 0.88 }, { x: 0.28, y: 0.75 }, 24)
+          ]]
+        ];
+
+      case 4:
+        return [
+          // 4 fechado (idêntico à Fase 8)
+          [
+            [
+              ...this.linhaReta({ x: 0.58, y: 0.15 }, { x: 0.25, y: 0.62 }, 22),
+              ...this.linhaReta({ x: 0.25, y: 0.62 }, { x: 0.75, y: 0.62 }, 20)
+            ],
+            [
+              ...this.linhaReta({ x: 0.58, y: 0.15 }, { x: 0.58, y: 0.85 }, 28)
+            ]
+          ],
+          // 4 aberto (cadeirinha escolar)
+          [
+            [
+              ...this.linhaReta({ x: 0.30, y: 0.15 }, { x: 0.30, y: 0.56 }, 20),
+              ...this.linhaReta({ x: 0.30, y: 0.56 }, { x: 0.74, y: 0.56 }, 20)
+            ],
+            [
+              ...this.linhaReta({ x: 0.66, y: 0.15 }, { x: 0.66, y: 0.85 }, 28)
+            ]
+          ]
+        ];
+
+      case 5:
+        return [[[
+          ...this.linhaReta({ x: 0.68, y: 0.15 }, { x: 0.34, y: 0.15 }, 16),
+          ...this.linhaReta({ x: 0.34, y: 0.15 }, { x: 0.32, y: 0.46 }, 16),
+          ...this.bezierCubica({ x: 0.32, y: 0.46 }, { x: 0.48, y: 0.40 }, { x: 0.71, y: 0.47 }, { x: 0.71, y: 0.66 }, 24),
+          ...this.bezierCubica({ x: 0.71, y: 0.66 }, { x: 0.71, y: 0.86 }, { x: 0.40, y: 0.88 }, { x: 0.29, y: 0.77 }, 24)
+        ]]];
+
+      case 6:
+        return [[[
+          ...this.bezierCubica({ x: 0.64, y: 0.20 }, { x: 0.44, y: 0.10 }, { x: 0.27, y: 0.28 }, { x: 0.27, y: 0.62 }, 28),
+          ...this.bezierCubica({ x: 0.27, y: 0.62 }, { x: 0.27, y: 0.87 }, { x: 0.71, y: 0.87 }, { x: 0.71, y: 0.66 }, 26),
+          ...this.bezierCubica({ x: 0.71, y: 0.66 }, { x: 0.71, y: 0.46 }, { x: 0.34, y: 0.46 }, { x: 0.28, y: 0.63 }, 24)
+        ]]];
+
+      case 7:
+        return [[[
+          ...this.linhaReta({ x: 0.28, y: 0.15 }, { x: 0.72, y: 0.15 }, 18),
+          ...this.linhaReta({ x: 0.72, y: 0.15 }, { x: 0.42, y: 0.85 }, 30)
+        ]]];
+
+      case 8:
+        return [[[
+          ...this.bezierCubica({ x: 0.50, y: 0.48 }, { x: 0.27, y: 0.42 }, { x: 0.29, y: 0.15 }, { x: 0.50, y: 0.15 }, 24),
+          ...this.bezierCubica({ x: 0.50, y: 0.15 }, { x: 0.71, y: 0.15 }, { x: 0.73, y: 0.42 }, { x: 0.50, y: 0.48 }, 24),
+          ...this.bezierCubica({ x: 0.50, y: 0.48 }, { x: 0.24, y: 0.55 }, { x: 0.26, y: 0.85 }, { x: 0.50, y: 0.85 }, 26),
+          ...this.bezierCubica({ x: 0.50, y: 0.85 }, { x: 0.74, y: 0.85 }, { x: 0.76, y: 0.55 }, { x: 0.50, y: 0.48 }, 26)
+        ]]];
+
+      case 9:
+        return [[[
+          ...this.bezierCubica({ x: 0.70, y: 0.34 }, { x: 0.66, y: 0.52 }, { x: 0.29, y: 0.52 }, { x: 0.29, y: 0.33 }, 24),
+          ...this.bezierCubica({ x: 0.29, y: 0.33 }, { x: 0.29, y: 0.13 }, { x: 0.71, y: 0.13 }, { x: 0.71, y: 0.38 }, 26),
+          ...this.bezierCubica({ x: 0.71, y: 0.38 }, { x: 0.71, y: 0.72 }, { x: 0.54, y: 0.88 }, { x: 0.34, y: 0.80 }, 26)
+        ]]];
+
+      default:
+        return [];
+    }
+  },
+
+  obterVariantesEmPixels(numero, largura, altura) {
+    const variantesNorm = this.gerarVariantesNormalizadas(numero);
+    return variantesNorm.map(variante =>
+      variante.map(stroke =>
+        stroke.map(p => ({ x: p.x * largura, y: p.y * altura }))
+      )
     );
   },
 
@@ -541,34 +625,44 @@ window.Fases[16] = {
     }
 
     if (numeroAlvo === 2) {
-      const baseBaixa = norm.filter(p => p.y > 0.80).length;
+      const baseBaixa = norm.filter(p => p.y > 0.82).length;
       const meioEsq = norm.filter(p => p.y >= 0.35 && p.y <= 0.65 && p.x < 0.35).length;
-      return baseBaixa >= 3 && meioEsq <= 3;
+      if (baseBaixa < 4 || meioEsq > 3) {
+        return false;
+      }
     }
 
     if (numeroAlvo === 3) {
-      const meioEsq = norm.filter(p => p.y >= 0.25 && p.y <= 0.75 && p.x < 0.32).length;
-      return meioEsq <= 2 && supDir >= 2 && infDir >= 2;
+      const centroEsq = norm.filter(p => p.y >= 0.36 && p.y <= 0.64 && p.x < 0.28).length;
+      if (centroEsq > 1 || supDir < 2 || infDir < 2) {
+        return false;
+      }
     }
 
     if (numeroAlvo === 4) {
       const travessaoMeio = norm.filter(p => p.y >= 0.40 && p.y <= 0.72 && p.x >= 0.25 && p.x <= 0.75).length;
       const hasteDireitaBaixo = norm.filter(p => p.y > 0.68 && p.x > 0.45).length;
-      return travessaoMeio >= 3 && hasteDireitaBaixo >= 2;
+      if (travessaoMeio < 3 || hasteDireitaBaixo < 2) {
+        return false;
+      }
     }
 
     if (numeroAlvo === 5) {
-      const faixaSupEsq = norm.filter(p => p.y >= 0.16 && p.y <= 0.44 && p.x < 0.48).length;
-      const faixaSupDir = norm.filter(p => p.y >= 0.16 && p.y <= 0.44 && p.x > 0.62).length;
+      const faixaSupEsq = norm.filter(p => p.y >= 0.18 && p.y <= 0.44 && p.x < 0.48).length;
+      const faixaSupDir = norm.filter(p => p.y >= 0.18 && p.y <= 0.44 && p.x > 0.62).length;
       const paredeInfEsq = norm.filter(p => p.y >= 0.50 && p.y <= 0.72 && p.x < 0.28).length;
-      return faixaSupEsq >= 2 && faixaSupDir <= faixaSupEsq && paredeInfEsq === 0;
+      if (faixaSupEsq < 2 || faixaSupDir > faixaSupEsq || paredeInfEsq > 0) {
+        return false;
+      }
     }
 
     if (numeroAlvo === 6) {
       const paredeSupEsq = norm.filter(p => p.y >= 0.22 && p.y <= 0.48 && p.x < 0.45).length;
       const paredeInfEsq = norm.filter(p => p.y >= 0.52 && p.y <= 0.82 && p.x < 0.45).length;
       const lacoSupDir = norm.filter(p => p.y >= 0.22 && p.y <= 0.45 && p.x > 0.65).length;
-      return paredeSupEsq >= 2 && paredeInfEsq >= 2 && lacoSupDir <= 2;
+      if (paredeSupEsq < 2 || paredeInfEsq < 2 || lacoSupDir > 2) {
+        return false;
+      }
     }
 
     return true;
@@ -641,7 +735,7 @@ window.Fases[16] = {
   validarAlgarismoDesenhado(idx, numeroAlvo) {
     const tracosUsuario = this.corrida.tracosPorColuna[idx] || [];
     const todosPontos = tracosUsuario.flat();
-    if (todosPontos.length < 8) return false;
+    if (todosPontos.length < 10) return false;
 
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
     todosPontos.forEach(p => {
@@ -663,24 +757,25 @@ window.Fases[16] = {
       return false;
     }
 
-    // 1º filtro: assinatura estrutural (bloqueia 8 por 6, 6 por 5, 3 por 5, etc.)
+    // 1º filtro: assinatura estrutural (impede 3 passar por 5/8, 6 por 5, 8 por 6)
     if (!this.verificarAssinaturaEstrutural(numeroAlvo, todosPontos, minX, maxX, minY, maxY)) {
       return false;
     }
 
-    // 2º filtro: comparação visual normalizada contra TODOS os dígitos (0 a 9)
-    const gradeUsuario = this.rasterizarNormalizado(tracosUsuario, 64, 7.6);
+    // 2º filtro: comparação visual normalizada com curvas de Bézier da Fase 8
+    const espessura = 8.4;
+    const gradeUsuario = this.rasterizarNormalizado(tracosUsuario, 64, espessura);
 
     let melhorNumero = -1;
     let melhorPontuacao = -1;
     let pontuacaoAlvo = 0;
 
     for (let candidato = 0; candidato <= 9; candidato++) {
-      const variantes = this.obterMoldesAlgarismo(candidato, 320, 360);
+      const variantes = this.obterVariantesEmPixels(candidato, 320, 360);
       let melhorScoreCand = 0;
 
       for (const caminhosCand of variantes) {
-        const gradeCand = this.rasterizarNormalizado(caminhosCand, 64, 7.6);
+        const gradeCand = this.rasterizarNormalizado(caminhosCand, 64, espessura);
         const score = this.calcularSimilaridadeGrade(gradeUsuario, gradeCand);
         if (score > melhorScoreCand) melhorScoreCand = score;
       }
@@ -694,7 +789,7 @@ window.Fases[16] = {
       }
     }
 
-    const limiarMinimo = numeroAlvo === 1 ? 0.40 : 0.45;
+    const limiarMinimo = numeroAlvo === 1 ? 0.42 : 0.46;
     return pontuacaoAlvo >= limiarMinimo && (melhorNumero === numeroAlvo || (melhorPontuacao - pontuacaoAlvo) <= 0.04);
   },
 
