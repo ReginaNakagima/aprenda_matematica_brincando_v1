@@ -389,16 +389,59 @@ window.Fases[16] = {
     const canvas = document.getElementById(`canvas-cdu-${idx}`);
     if (!canvas) return;
 
+    canvas.style.touchAction = 'none';
+    const ctx = canvas.getContext('2d');
+
+    const redesenharTracosSalvos = () => {
+      const tracos = this.corrida.tracosPorColuna[idx] || [];
+      if (tracos.length === 0) return;
+
+      ctx.save();
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#1A237E';
+
+      tracos.forEach(traco => {
+        if (traco.length === 0) return;
+        ctx.beginPath();
+        traco.forEach((p, i) => {
+          if (i === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.stroke();
+      });
+      ctx.restore();
+    };
+
     const ajustarResolucao = () => {
       const rect = canvas.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0 && canvas.width !== Math.round(rect.width)) {
-        canvas.width = Math.round(rect.width);
-        canvas.height = Math.round(rect.height);
+      const novaLargura = Math.round(rect.width);
+      const novaAltura = Math.round(rect.height);
+
+      if (novaLargura > 0 && novaAltura > 0 && (canvas.width !== novaLargura || canvas.height !== novaAltura)) {
+        const larguraAntiga = canvas.width;
+        const alturaAntiga = canvas.height;
+
+        canvas.width = novaLargura;
+        canvas.height = novaAltura;
+
+        // Reproporciona os pontos já desenhados se o celular girar entre retrato e paisagem
+        if (larguraAntiga > 0 && alturaAntiga > 0) {
+          const escalaX = novaLargura / larguraAntiga;
+          const escalaY = novaAltura / alturaAntiga;
+          (this.corrida.tracosPorColuna[idx] || []).forEach(traco => {
+            traco.forEach(p => {
+              p.x *= escalaX;
+              p.y *= escalaY;
+            });
+          });
+          redesenharTracosSalvos();
+        }
       }
     };
     ajustarResolucao();
 
-    const ctx = canvas.getContext('2d');
     let desenhando = false;
     let tracoAtual = [];
 
@@ -416,6 +459,10 @@ window.Fases[16] = {
       if (this.bloqueado) return;
       if (!this.corrida.aguardandoEscrita || this.corrida.lancamentoAtual !== idx) return;
       e.preventDefault();
+      if (e.pointerId !== undefined && canvas.setPointerCapture) {
+        canvas.setPointerCapture(e.pointerId);
+      }
+
       desenhando = true;
       const pos = obterPos(e);
       tracoAtual = [pos];
@@ -438,21 +485,18 @@ window.Fases[16] = {
       ctx.stroke();
     };
 
-    const finalizarTraco = () => {
+    const finalizarTraco = (e) => {
+      if (e && e.pointerId !== undefined && canvas.hasPointerCapture && canvas.hasPointerCapture(e.pointerId)) {
+        canvas.releasePointerCapture(e.pointerId);
+      }
       desenhando = false;
     };
 
     canvas.addEventListener('pointerdown', iniciarTraco);
     canvas.addEventListener('pointermove', moverTraco);
-    window.addEventListener('pointerup', finalizarTraco);
-  },
-
-  limparCanvasCorrida(idx) {
-    const canvas = document.getElementById(`canvas-cdu-${idx}`);
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    this.corrida.tracosPorColuna[idx] = [];
+    canvas.addEventListener('pointerup', finalizarTraco);
+    canvas.addEventListener('pointercancel', finalizarTraco);
+    window.addEventListener('resize', ajustarResolucao);
   },
 
   // =========================================================================
