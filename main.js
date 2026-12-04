@@ -168,8 +168,9 @@ const Jogo = {
     container.innerHTML = '';
 
     const faseInicial = this.paginaMapa * this.fasesPorPagina + 1;
-    const ehUltimaTelaAno1 = (faseInicial === 11); // Tela com as pedras 11, 12, 13, 14 e 15
-    const ehAno2OuMais = (faseInicial >= 16);     // A partir da pedra 16 -> 2º Ano
+    const ehUltimaTelaAno1 = (faseInicial === 11);  // Tela com as pedras 11..15
+    const ehPrimeiraTelaAno2 = (faseInicial === 16); // Tela com as pedras 16..20
+    const ehAno2OuMais = (faseInicial >= 16);      // A partir da pedra 16 -> 2º Ano
 
     // Atualiza cenário (montanhas arredondadas, árvores, caminho) e cores das pedras no 2º Ano
     if (telaMapa && cenarioSvg) {
@@ -233,11 +234,29 @@ const Jogo = {
     }
 
     // Controle de visibilidade e visual das setas < e >
+    // Controle de visibilidade e visual das setas < e >
     const totalPaginas = Math.ceil(this.totalFasesPrevistas / this.fasesPorPagina);
+
     if (this.paginaMapa > 0) {
       btnAnt.classList.remove('oculto');
+
+      // Na primeira tela do 2º Ano (pedras 16..20), sinaliza que a seta volta ao 1º Ano
+      if (ehPrimeiraTelaAno2) {
+        btnAnt.classList.add('seta-proximo-ano');
+        btnAnt.setAttribute('aria-label', 'Voltar para o 1º Ano');
+        btnAnt.innerHTML = `
+          <span class="rotulo-proximo-ano">1º Ano</span>
+          <span class="icone-seta-ano">❮</span>
+        `;
+      } else {
+        btnAnt.classList.remove('seta-proximo-ano');
+        btnAnt.setAttribute('aria-label', 'Fases anteriores');
+        btnAnt.innerHTML = '❮';
+      }
     } else {
       btnAnt.classList.add('oculto');
+      btnAnt.classList.remove('seta-proximo-ano');
+      btnAnt.innerHTML = '❮';
     }
 
     if (this.paginaMapa < totalPaginas - 1) {
