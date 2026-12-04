@@ -240,22 +240,23 @@ const Jogo = {
     if (this.paginaMapa > 0) {
       btnAnt.classList.remove('oculto');
 
-      // Na primeira tela do 2º Ano (pedras 16..20), sinaliza que a seta volta ao 1º Ano
+      // Na primeira tela do 2º Ano (pedras 16..20), sinaliza com a cor LARANJA do 1º Ano
       if (ehPrimeiraTelaAno2) {
-        btnAnt.classList.add('seta-proximo-ano');
+        btnAnt.classList.remove('seta-proximo-ano');
+        btnAnt.classList.add('seta-ano-anterior');
         btnAnt.setAttribute('aria-label', 'Voltar para o 1º Ano');
         btnAnt.innerHTML = `
           <span class="rotulo-proximo-ano">1º Ano</span>
           <span class="icone-seta-ano">❮</span>
         `;
       } else {
-        btnAnt.classList.remove('seta-proximo-ano');
+        btnAnt.classList.remove('seta-proximo-ano', 'seta-ano-anterior');
         btnAnt.setAttribute('aria-label', 'Fases anteriores');
         btnAnt.innerHTML = '❮';
       }
     } else {
       btnAnt.classList.add('oculto');
-      btnAnt.classList.remove('seta-proximo-ano');
+      btnAnt.classList.remove('seta-proximo-ano', 'seta-ano-anterior');
       btnAnt.innerHTML = '❮';
     }
 

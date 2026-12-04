@@ -180,6 +180,26 @@
 /* =========================================================================
    NOVAS CORES DAS PEDRAS NO 2º ANO (A PARTIR DA PEDRA 16)
    ========================================================================= */
+
+/* Seta de retorno para o 1º Ano (cor laranja do 1º Ano) */
+.seta-mapa.seta-ano-anterior {
+  width: auto !important;
+  min-width: 78px;
+  height: auto !important;
+  padding: 10px 14px;
+  border-radius: 22px;
+  flex-direction: column;
+  gap: 2px;
+  background: linear-gradient(180deg, #FFA726 0%, #F57C00 100%) !important;
+  border: 4px solid #FFF !important;
+  box-shadow: 0 7px 0 #E65100, 0 12px 20px rgba(0, 0, 0, 0.28) !important;
+}
+
+.seta-mapa.seta-ano-anterior .rotulo-proximo-ano {
+  background: #FFF;
+  color: #E65100;
+}
+
 #tela-mapa.mapa-ano-2 .pedra.desbloqueada {
   background: linear-gradient(180deg, #AB47BC 0%, #8E24AA 100%);
   box-shadow: 0 8px 0 #4A148C;

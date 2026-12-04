@@ -1,6 +1,6 @@
 // =========================================================================
 // FASE 16 (2º ANO): SISTEMA DE NUMERAÇÃO DECIMAL ATÉ 1.000
-// 1. Corrida das Casas (Dado + Lousa C/D/U com validação de escrita vs Máquina)
+// 1. Corrida das Casas (Dado + Lousa C/D/U com reconhecimento rigoroso)
 // 2. Decomposição (C, D, U)
 // 3. Leitura e Escrita por Extenso
 // 4. Explicação dos Sinais (<, =, >)
@@ -12,7 +12,6 @@ window.Fases[16] = {
   container: null,
   bloqueado: true,
 
-  // Estado do Jogo 1: Corrida das Casas
   corrida: {
     lancamentoAtual: 0, // 0 = Centena, 1 = Dezena, 2 = Unidade, 3 = Concluído
     dadosJogador: [null, null, null],
@@ -23,11 +22,10 @@ window.Fases[16] = {
     tracosPorColuna: [[], [], []]
   },
 
-  // Estado da etapa de decomposição
   decompAtual: { c: 0, d: 0, u: 0 },
 
   etapas: [
-    // ETAPA 1: JOGO CORRIDA DAS CASAS (DADO + LOUSA DIGITAL)
+    // ETAPA 1: JOGO CORRIDA DAS CASAS (DADO + LOUSA DIGITAL LIMPA)
     {
       tipo: 'corrida_casas',
       falaIntro: 'Bem-vindo ao 2º ano! Vamos jogar a Corrida das Casas! Jogue o dado três vezes para formar o maior número. Toque no dado para o primeiro lançamento, na casa da Centena!',
@@ -97,25 +95,6 @@ window.Fases[16] = {
   bloquearInteracao() {
     this.bloqueado = true;
     if (this.container) this.container.classList.add('bloqueado');
-  },
-
-  // Gera SVG pontilhado/guia no padrão escolar do 1º Ano (especialmente o 4 fechado em cima!)
-  gerarGuiaEscolarSvg(num) {
-    if (!num) return '';
-    const caminhos = {
-      1: `<path d="M 38 35 L 54 20 L 54 82 M 36 82 L 70 82" />`,
-      2: `<path d="M 34 34 C 34 18, 68 18, 68 36 C 68 52, 34 66, 32 82 L 70 82" />`,
-      3: `<path d="M 34 26 C 46 16, 68 20, 66 35 C 65 45, 52 49, 45 50 C 56 51, 68 56, 67 69 C 66 83, 44 85, 33 76" />`,
-      // 4 fechado em cima (mesmo padrão ensinado no 1º Ano)
-      4: `<path d="M 60 82 L 60 20 L 32 60 L 70 60" />`,
-      5: `<path d="M 66 22 L 38 22 L 36 47 C 46 42, 68 45, 68 64 C 68 80, 46 85, 34 76" />`,
-      6: `<path d="M 63 24 C 46 18, 33 34, 33 58 C 33 77, 46 84, 58 82 C 69 80, 70 64, 59 56 C 48 49, 36 55, 34 63" />`
-    };
-    return `
-      <svg viewBox="0 0 100 100" class="svg-guia-numero" aria-hidden="true">
-        ${caminhos[num] || ''}
-      </svg>
-    `;
   },
 
   renderizarEtapa() {
@@ -297,7 +276,7 @@ window.Fases[16] = {
   },
 
   // =========================================================================
-  // LÓGICA DO JOGO 1: CORRIDA DAS CASAS (DADO + LOUSA DIGITAL C/D/U)
+  // LÓGICA DO JOGO 1: CORRIDA DAS CASAS (DADO + LOUSA LIMPA C/D/U)
   // =========================================================================
   prepararCorridaCasas() {
     const mC = Math.floor(Math.random() * 4) + 2; // 2 a 5
@@ -352,7 +331,6 @@ window.Fases[16] = {
               <div class="corrida-sorteado" id="sorteado-${idx}">?</div>
               <div class="corrida-canvas-box">
                 <canvas id="canvas-cdu-${idx}" class="corrida-canvas"></canvas>
-                <div class="corrida-marca-dagua" id="guia-${idx}"></div>
               </div>
               <div class="corrida-acoes-col">
                 <button type="button" class="corrida-btn-mini limpar" data-col="${idx}" disabled>🧹</button>
@@ -439,7 +417,7 @@ window.Fases[16] = {
     this.corrida.tracosPorColuna[idx] = [];
   },
 
-  // Valida se o traçado na lousa corresponde ao algarismo sorteado (1 a 6)
+  // Reconhecedor geométrico rigoroso (1 a 6) — diferencia 5 de 6, 3 de 5, 2 de 3, etc.
   validarAlgarismoDesenhado(idx, numeroEsperado) {
     const tracos = this.corrida.tracosPorColuna[idx] || [];
     const pontos = tracos.flat();
@@ -455,9 +433,7 @@ window.Fases[16] = {
 
     const largura = Math.max(1, maxX - minX);
     const altura = Math.max(1, maxY - minY);
-
-    // O traço precisa ter um tamanho mínimo legível
-    if (altura < 28) return false;
+    if (altura < 24) return false;
 
     const norm = pontos.map(p => ({
       x: (p.x - minX) / largura,
@@ -468,46 +444,93 @@ window.Fases[16] = {
     const fim = norm[norm.length - 1];
     const ratio = largura / altura;
 
-    // Mede distância entre início e fim (laço fechado como 0, 6 ou 8)
-    const distInicioFim = Math.hypot(fim.x - inicio.x, fim.y - inicio.y);
+    // Mede distância total percorrida pelo lápis
+    let comprimentoTotal = 0;
+    for (let i = 1; i < norm.length; i++) {
+      comprimentoTotal += Math.hypot(norm[i].x - norm[i - 1].x, norm[i].y - norm[i - 1].y);
+    }
 
-    // Verifica se há segmento horizontal próximo à base (y > 0.78)
-    const pontosBase = norm.filter(p => p.y > 0.78);
-    const larguraBase = pontosBase.length
-      ? Math.max(...pontosBase.map(p => p.x)) - Math.min(...pontosBase.map(p => p.x))
-      : 0;
+    // Divide a grade em 3x3 células para verificar onde há tinta
+    const celulaTemTinta = (cx, cy) => {
+      return norm.some(p =>
+        p.x >= cx / 3 && p.x <= (cx + 1) / 3 &&
+        p.y >= cy / 3 && p.y <= (cy + 1) / 3
+      );
+    };
 
-    // Verifica se há segmento horizontal no topo (y < 0.22)
-    const pontosTopo = norm.filter(p => p.y < 0.22);
+    const pontosTopo = norm.filter(p => p.y <= 0.22);
     const larguraTopo = pontosTopo.length
       ? Math.max(...pontosTopo.map(p => p.x)) - Math.min(...pontosTopo.map(p => p.x))
       : 0;
 
-    // Verifica se termina à esquerda ou à direita no meio/baixo
+    const pontosBase = norm.filter(p => p.y >= 0.78);
+    const larguraBase = pontosBase.length
+      ? Math.max(...pontosBase.map(p => p.x)) - Math.min(...pontosBase.map(p => p.x))
+      : 0;
+
+    // Detecta se a parte inferior forma um laço fechado (como no 6)
+    const pontosInferiores = norm.filter(p => p.y >= 0.45);
+    const esqInferior = pontosInferiores.some(p => p.x < 0.28 && p.y > 0.55);
+    const dirInferior = pontosInferiores.some(p => p.x > 0.72 && p.y > 0.55);
+    const barrigaFechadaEmbaixo = esqInferior && dirInferior && larguraBase > 0.35;
+
     switch (numeroEsperado) {
       case 1:
-        // O 1 é estreito (ratio < 0.68) e começa na metade superior terminando embaixo
-        return ratio < 0.68 && inicio.y < 0.45 && fim.y > 0.75;
+        // Traço vertical estreito (não pode ter barriga nem ser largo)
+        return ratio < 0.62 && inicio.y < 0.45 && fim.y > 0.78 && comprimentoTotal < 1.95;
 
       case 2:
-        // Começa em cima (y < 0.4), termina embaixo à direita (x > 0.6, y > 0.75) com base horizontal
-        return inicio.y < 0.42 && fim.y > 0.75 && fim.x > 0.55 && larguraBase > 0.5;
+        // Começa em cima, tem curva à direita em cima, desce diagonal e termina com base horizontal indo para a direita
+        return (
+          inicio.y < 0.38 &&
+          fim.y > 0.80 &&
+          fim.x > 0.62 &&
+          larguraBase > 0.55 &&
+          !celulaTemTinta(0, 1) // no meio-esquerda não há traço vertical descendo (diferente do 5 e 6)
+        );
 
       case 3:
-        // Começa em cima, termina embaixo à esquerda (x < 0.55) e não é fechado
-        return inicio.y < 0.35 && fim.y > 0.72 && fim.x < 0.55 && distInicioFim > 0.45;
+        // Curva à direita em cima e embaixo, mas lado esquerdo central aberto
+        return (
+          inicio.y < 0.32 &&
+          fim.y > 0.75 &&
+          fim.x < 0.55 &&
+          !celulaTemTinta(0, 1) && // lado esquerdo do meio vazio (não confunde com 5 ou 6)
+          celulaTemTinta(2, 0) &&
+          celulaTemTinta(2, 2)
+        );
 
       case 4:
-        // Aceita tanto o 4 fechado em cima (1 traço contínuo) quanto em 2 traços
-        return ratio >= 0.42 && inicio.y < 0.88 && fim.y > 0.45 && fim.x > 0.45;
+        // Aceita tanto 4 fechado em cima quanto 4 aberto em 2 traços, exigindo barra horizontal no meio
+        return (
+          ratio >= 0.40 &&
+          comprimentoTotal >= 1.55 &&
+          celulaTemTinta(1, 1) && // travessão horizontal no centro
+          fim.y > 0.45 &&
+          fim.x > 0.45
+        );
 
       case 5:
-        // Começa no topo, tem barra superior e termina na curva inferior à esquerda/centro
-        return inicio.y < 0.35 && larguraTopo > 0.42 && fim.y > 0.68 && fim.x < 0.62;
+        // Tem traço superior (topo largo), desce pela esquerda na metade superior (0,0 ou 0,1) e faz barriga aberta à direita embaixo
+        return (
+          inicio.y < 0.30 &&
+          larguraTopo > 0.48 &&
+          fim.y > 0.72 &&
+          fim.x < 0.58 &&
+          (celulaTemTinta(0, 0) || celulaTemTinta(0, 1)) &&
+          !barrigaFechadaEmbaixo // garante que não é um 6 fechado!
+        );
 
       case 6:
-        // Começa no topo (y < 0.32), desce até embaixo e fecha a barriga no meio (fim.y entre 0.35 e 0.78)
-        return inicio.y < 0.32 && fim.y > 0.35 && fim.y < 0.82 && ratio >= 0.38;
+        // Começa no topo, desce pela esquerda até a base e fecha a barriga subindo até o meio (fim.y entre 0.38 e 0.75)
+        return (
+          inicio.y < 0.30 &&
+          larguraTopo < 0.65 && // o 6 não tem teto reto largo como o 5
+          fim.y >= 0.36 &&
+          fim.y <= 0.76 &&
+          barrigaFechadaEmbaixo &&
+          comprimentoTotal >= 2.0
+        );
 
       default:
         return true;
@@ -553,16 +576,15 @@ window.Fases[16] = {
           this.corrida.aguardandoEscrita = true;
 
           document.getElementById(`sorteado-${idx}`).textContent = valorSorteado;
-          document.getElementById(`guia-${idx}`).innerHTML = this.gerarGuiaEscolarSvg(valorSorteado);
 
           const colEl = document.getElementById(`corrida-col-${idx}`);
           colEl.querySelector('.limpar').disabled = false;
           colEl.querySelector('.ok').disabled = false;
 
           dadoTexto.textContent = `Saiu ${valorSorteado}! Escreva na ${nomesCasas[idx]}`;
-          statusEl.innerHTML = `Saiu <strong>${valorSorteado}</strong>! Cubra o número <strong>${valorSorteado}</strong> na lousa da <strong>${nomesCasas[idx]}</strong> e toque em ✔.`;
+          statusEl.innerHTML = `Saiu <strong>${valorSorteado}</strong>! Escreva o número <strong>${valorSorteado}</strong> na lousa da <strong>${nomesCasas[idx]}</strong> e toque em ✔.`;
 
-          Jogo.definirInstrucao(`Saiu ${valorSorteado}! Escreva o número ${valorSorteado} na lousa da ${nomesCasas[idx]} seguindo o pontilhado e toque no botão verde!`, true);
+          Jogo.definirInstrucao(`Saiu ${valorSorteado}! Escreva o número ${valorSorteado} na lousa da ${nomesCasas[idx]} e toque no botão verde!`, true);
         }
       }, 75);
     });
@@ -585,8 +607,8 @@ window.Fases[16] = {
 
         if (!acertouEscrita) {
           this.limparCanvasCorrida(idx);
-          statusEl.innerHTML = `Ops! Esse traço não ficou parecido com o <strong>${esperado}</strong>. Cubra o desenho cinza na lousa!`;
-          Jogo.falar(`Esse número não ficou parecido com o ${esperado}. Olhe o desenho cinza na lousa e escreva o número ${esperado} bem caprichado!`);
+          statusEl.innerHTML = `Ops! Esse número não ficou parecido com o <strong>${esperado}</strong>. Escreva o <strong>${esperado}</strong> novamente!`;
+          Jogo.falar(`Esse número não ficou parecido com o ${esperado}. Apaguei a lousa para você escrever o número ${esperado} bem caprichado!`);
           return;
         }
 

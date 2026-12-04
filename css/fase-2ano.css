@@ -741,15 +741,15 @@ body.fundo-2ano #area-jogo {
 /* =========================================================================
    AJUSTES COMPACTOS PARA CELULAR DEITADO (PAISAGEM - ALTURA REDUZIDA)
    ========================================================================= */
-@media (orientation: landscape) and (max-height: 480px) {
+@media (orientation: landscape) and (max-height: 540px) {
   body.fundo-2ano #area-jogo {
-    padding: 3px;
+    padding: 2px;
   }
 
   .f16-wrapper {
-    padding-top: 38px;
-    padding-bottom: 4px;
-    gap: 3px;
+    padding-top: 32px;
+    padding-bottom: 2px;
+    gap: 2px;
   }
 
   .f16-topo-etapa {
@@ -757,147 +757,189 @@ body.fundo-2ano #area-jogo {
   }
 
   .f16-ponto {
-    width: 11px;
-    height: 11px;
+    width: 10px;
+    height: 10px;
   }
 
   .f16-btn-repetir {
-    padding: 2px 10px;
-    font-size: 0.76rem;
+    padding: 2px 9px;
+    font-size: 0.72rem;
     box-shadow: 0 2px 0 #E65100;
   }
 
   .f16-cartao {
-    padding: 6px 10px;
-    gap: 5px;
-    border-width: 4px;
-    border-radius: 18px;
-    box-shadow: 0 4px 0 #6A1B9A;
+    padding: 4px 8px;
+    gap: 4px;
+    border-width: 3px;
+    border-radius: 16px;
+    box-shadow: 0 3px 0 #6A1B9A;
   }
 
   .f16-enunciado {
-    font-size: 0.96rem;
+    font-size: 0.88rem;
   }
 
-  /* Corrida das casas compacta no paisagem */
-  .corrida-btn-dado {
-    padding: 4px 10px;
-    font-size: 0.8rem;
-  }
-
-  .dado-face {
-    font-size: 1.35rem;
-  }
-
-  .corrida-placar-vs {
-    padding: 2px 10px;
-  }
-
-  .placar-lado strong {
+  .f16-destaque-num {
     font-size: 1rem;
-  }
-
-  .corrida-col-lousa {
-    padding: 3px;
-    gap: 2px;
-  }
-
-  .corrida-cabecalho {
-    font-size: 0.68rem;
-    padding: 2px;
-  }
-
-  .corrida-sorteado {
-    font-size: 0.92rem;
     padding: 0 8px;
   }
 
+  /* Corrida das casas compacta no paisagem */
+  .corrida-topo-controles {
+    gap: 6px;
+  }
+
+  .corrida-btn-dado {
+    padding: 3px 8px;
+    font-size: 0.76rem;
+    box-shadow: 0 3px 0 #BF360C;
+  }
+
+  .dado-face {
+    font-size: 1.2rem;
+  }
+
+  .corrida-placar-vs {
+    padding: 2px 8px;
+    border-width: 2px;
+  }
+
+  .placar-rotulo {
+    font-size: 0.62rem;
+  }
+
+  .placar-lado strong {
+    font-size: 0.9rem;
+  }
+
+  .corrida-lousa-3col {
+    gap: 5px;
+  }
+
+  .corrida-col-lousa {
+    padding: 2px 4px;
+    gap: 2px;
+    border-width: 2px;
+  }
+
+  .corrida-cabecalho {
+    font-size: 0.64rem;
+    padding: 1px 2px;
+  }
+
+  .corrida-sorteado {
+    font-size: 0.82rem;
+    padding: 0 6px;
+  }
+
   .corrida-canvas-box {
-    height: 52px;
+    height: 44px;
+    border-width: 2px;
   }
 
   .corrida-btn-mini {
-    height: 24px;
-    font-size: 0.8rem;
+    height: 20px;
+    font-size: 0.72rem;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
   }
 
   .corrida-barra-status {
-    padding: 3px 8px;
-    font-size: 0.76rem;
+    padding: 2px 6px;
+    font-size: 0.7rem;
   }
 
   /* Decomposição compacta no paisagem */
   .f16-qvl-col {
-    padding: 4px;
-    gap: 2px;
+    padding: 3px;
+    gap: 1px;
+    border-width: 2px;
+  }
+
+  .f16-qvl-sigla {
+    font-size: 0.66rem;
+    padding: 1px 6px;
   }
 
   .f16-qvl-visor {
-    font-size: 1.4rem;
+    font-size: 1.25rem;
   }
 
   .f16-btn-ajuste {
-    width: 30px;
-    height: 26px;
-    font-size: 1rem;
+    width: 26px;
+    height: 22px;
+    font-size: 0.9rem;
+  }
+
+  .f16-qvl-valor {
+    font-size: 0.78rem;
   }
 
   .f16-btn-confirmar {
-    padding: 5px 16px;
-    font-size: 0.9rem;
+    padding: 4px 14px;
+    font-size: 0.84rem;
+    box-shadow: 0 3px 0 #2E7D32;
   }
 
   /* Extenso compacto no paisagem */
   .f16-placa-extenso {
-    padding: 6px 14px;
-    font-size: 1rem;
+    padding: 4px 12px;
+    font-size: 0.92rem;
+    border-width: 3px;
   }
 
   .f16-opcoes {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    max-width: 580px;
-    gap: 6px;
+    max-width: 560px;
+    gap: 5px;
   }
 
   .f16-btn-opcao {
-    padding: 6px 8px;
-    font-size: 1.15rem;
+    padding: 5px 6px;
+    font-size: 1.05rem;
+    box-shadow: 0 3px 0 #4A148C;
   }
 
   /* Explicação e comparação compactas no paisagem */
   .f16-texto-dica {
-    font-size: 0.84rem;
+    font-size: 0.78rem;
   }
 
   .f16-card-dica-sinal {
-    padding: 4px;
+    padding: 3px;
+    border-width: 2px;
   }
 
   .f16-btn-duvida,
   .f16-btn-entendi {
-    padding: 4px 12px;
-    font-size: 0.84rem;
+    padding: 3px 10px;
+    font-size: 0.78rem;
   }
 
   .f16-card-num {
-    padding: 5px 12px;
+    padding: 4px 10px;
+    border-width: 2px;
   }
 
   .f16-num-grande {
-    font-size: 1.5rem;
+    font-size: 1.35rem;
   }
 
   .f16-slot-sinal {
-    width: 44px;
-    height: 44px;
-    font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
+    font-size: 1.35rem;
   }
 
   .f16-btn-sinal {
-    padding: 4px;
+    padding: 3px;
+    box-shadow: 0 3px 0 #006064;
   }
 
   .f16-btn-sinal .simbolo {
-    font-size: 1.4rem;
+    font-size: 1.25rem;
+  }
+
+  .f16-btn-sinal .legenda {
+    font-size: 0.66rem;
   }
 }
