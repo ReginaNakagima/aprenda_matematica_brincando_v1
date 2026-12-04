@@ -1,6 +1,6 @@
 // =========================================================================
 // FASE 16 (2º ANO): SISTEMA DE NUMERAÇÃO DECIMAL ATÉ 1.000
-// 1. Corrida das Casas (Dado 3D SVG + Lousa Limpa C/D/U com reconhecimento rigoroso)
+// 1. Corrida das Casas (Dado 3D SVG + Lousa Limpa com Validação da Fase 8)
 // 2. Decomposição (C, D, U)
 // 3. Leitura e Escrita por Extenso
 // 4. Explicação dos Sinais (<, =, >)
@@ -455,126 +455,212 @@ window.Fases[16] = {
     this.corrida.tracosPorColuna[idx] = [];
   },
 
-  // Reconhecedor geométrico rigoroso (1 a 6) — diferencia 5 de 6, 3 de 5, 2 de 3, etc.
-  validarAlgarismoDesenhado(idx, numeroEsperado) {
-    const tracos = this.corrida.tracosPorColuna[idx] || [];
-    const pontos = tracos.flat();
-    if (pontos.length < 8) return false;
+  // =========================================================================
+  // VALIDAÇÃO ESTRUTURAL + VISUAL NORMALIZADA (PADRÃO DA FASE 8)
+  // =========================================================================
+  obterMoldeAlgarismo(numero, w = 320, h = 360) {
+    const moldesNorm = {
+      1: [
+        [{ x: 0.36, y: 0.28 }, { x: 0.52, y: 0.12 }, { x: 0.52, y: 0.88 }]
+      ],
+      2: [
+        [
+          { x: 0.25, y: 0.30 }, { x: 0.35, y: 0.15 }, { x: 0.55, y: 0.12 },
+          { x: 0.72, y: 0.22 }, { x: 0.72, y: 0.38 }, { x: 0.52, y: 0.58 },
+          { x: 0.24, y: 0.86 }, { x: 0.76, y: 0.86 }
+        ]
+      ],
+      3: [
+        [
+          { x: 0.28, y: 0.18 }, { x: 0.52, y: 0.12 }, { x: 0.70, y: 0.24 },
+          { x: 0.68, y: 0.40 }, { x: 0.46, y: 0.48 }, { x: 0.70, y: 0.58 },
+          { x: 0.72, y: 0.76 }, { x: 0.52, y: 0.88 }, { x: 0.26, y: 0.80 }
+        ]
+      ],
+      4: [
+        [
+          { x: 0.64, y: 0.12 }, { x: 0.24, y: 0.62 }, { x: 0.78, y: 0.62 }
+        ],
+        [
+          { x: 0.64, y: 0.12 }, { x: 0.64, y: 0.88 }
+        ]
+      ],
+      5: [
+        [
+          { x: 0.72, y: 0.14 }, { x: 0.30, y: 0.14 }, { x: 0.28, y: 0.44 },
+          { x: 0.54, y: 0.42 }, { x: 0.74, y: 0.56 }, { x: 0.72, y: 0.76 },
+          { x: 0.50, y: 0.88 }, { x: 0.26, y: 0.80 }
+        ]
+      ],
+      6: [
+        [
+          { x: 0.66, y: 0.16 }, { x: 0.44, y: 0.14 }, { x: 0.28, y: 0.34 },
+          { x: 0.26, y: 0.68 }, { x: 0.44, y: 0.86 }, { x: 0.68, y: 0.84 },
+          { x: 0.74, y: 0.64 }, { x: 0.56, y: 0.50 }, { x: 0.28, y: 0.56 }
+        ]
+      ]
+    };
 
+    const caminhos = moldesNorm[numero] || moldesNorm[1];
+    return caminhos.map(traco =>
+      traco.map(p => ({ x: p.x * w, y: p.y * h }))
+    );
+  },
+
+  verificarAssinaturaEstrutural(numeroAlvo, todosPontos, minX, maxX, minY, maxY) {
+    const w = Math.max(1, maxX - minX);
+    const h = Math.max(1, maxY - minY);
+
+    const norm = todosPontos.map(p => ({
+      x: (p.x - minX) / w,
+      y: (p.y - minY) / h
+    }));
+
+    if (numeroAlvo === 5) {
+      // O 5 tem a haste vertical na metade superior ESQUERDA e NÃO na superior direita (diferente do 3)
+      const faixaSupEsq = norm.filter(p => p.y >= 0.18 && p.y <= 0.44 && p.x < 0.48).length;
+      const faixaSupDir = norm.filter(p => p.y >= 0.18 && p.y <= 0.44 && p.x > 0.62).length;
+      if (faixaSupEsq < 2 || faixaSupDir > faixaSupEsq) {
+        return false;
+      }
+    }
+
+    if (numeroAlvo === 2) {
+      const baseBaixa = norm.filter(p => p.y > 0.82).length;
+      const meioEsq = norm.filter(p => p.y >= 0.35 && p.y <= 0.65 && p.x < 0.35).length;
+      if (baseBaixa < 4 || meioEsq > 3) {
+        return false;
+      }
+    }
+
+    if (numeroAlvo === 6) {
+      // O 6 tem parede esquerda contínua de cima até embaixo
+      const supEsq = norm.filter(p => p.y >= 0.22 && p.y <= 0.48 && p.x < 0.45).length;
+      const infEsq = norm.filter(p => p.y >= 0.52 && p.y <= 0.82 && p.x < 0.45).length;
+      if (supEsq < 2 || infEsq < 2) {
+        return false;
+      }
+    }
+
+    return true;
+  },
+
+  rasterizarNormalizado(listaTracos, tamanhoGrade, espessuraLinha) {
+    const pts = listaTracos.flat();
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    for (const p of pontos) {
+    pts.forEach(p => {
       if (p.x < minX) minX = p.x;
       if (p.x > maxX) maxX = p.x;
       if (p.y < minY) minY = p.y;
       if (p.y > maxY) maxY = p.y;
+    });
+
+    const w = Math.max(1, maxX - minX);
+    const h = Math.max(1, maxY - minY);
+    const margem = 10;
+    const areaUtil = tamanhoGrade - margem * 2;
+    const escala = areaUtil / Math.max(w, h);
+
+    const offsetX = (tamanhoGrade - w * escala) / 2;
+    const offsetY = (tamanhoGrade - h * escala) / 2;
+
+    const c = document.createElement('canvas');
+    c.width = tamanhoGrade;
+    c.height = tamanhoGrade;
+    const g = c.getContext('2d');
+
+    g.lineWidth = espessuraLinha;
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    g.strokeStyle = '#000';
+
+    listaTracos.forEach(traco => {
+      if (traco.length === 0) return;
+      g.beginPath();
+      traco.forEach((p, i) => {
+        const nx = (p.x - minX) * escala + offsetX;
+        const ny = (p.y - minY) * escala + offsetY;
+        if (i === 0) g.moveTo(nx, ny);
+        else g.lineTo(nx, ny);
+      });
+      g.stroke();
+    });
+
+    const data = g.getImageData(0, 0, tamanhoGrade, tamanhoGrade).data;
+    const matriz = new Uint8Array(tamanhoGrade * tamanhoGrade);
+    for (let i = 0; i < matriz.length; i++) {
+      matriz[i] = data[i * 4 + 3] > 60 ? 1 : 0;
+    }
+    return matriz;
+  },
+
+  calcularSimilaridadeGrade(a, b) {
+    let intersecao = 0;
+    let totalA = 0;
+    let totalB = 0;
+
+    for (let i = 0; i < a.length; i++) {
+      if (a[i]) totalA++;
+      if (b[i]) totalB++;
+      if (a[i] && b[i]) intersecao++;
     }
 
-    const largura = Math.max(1, maxX - minX);
-    const altura = Math.max(1, maxY - minY);
-    if (altura < 24) return false;
+    if (totalA === 0 || totalB === 0) return 0;
+    return (2 * intersecao) / (totalA + totalB);
+  },
 
-    const norm = pontos.map(p => ({
-      x: (p.x - minX) / largura,
-      y: (p.y - minY) / altura
-    }));
+  validarAlgarismoDesenhado(idx, numeroAlvo) {
+    const tracosUsuario = this.corrida.tracosPorColuna[idx] || [];
+    const todosPontos = tracosUsuario.flat();
+    if (todosPontos.length < 10) return false;
 
-    const inicio = norm[0];
-    const fim = norm[norm.length - 1];
-    const ratio = largura / altura;
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    todosPontos.forEach(p => {
+      if (p.x < minX) minX = p.x;
+      if (p.x > maxX) maxX = p.x;
+      if (p.y < minY) minY = p.y;
+      if (p.y > maxY) maxY = p.y;
+    });
 
-    let comprimentoTotal = 0;
-    for (let i = 1; i < norm.length; i++) {
-      comprimentoTotal += Math.hypot(norm[i].x - norm[i - 1].x, norm[i].y - norm[i - 1].y);
+    const larguraUser = maxX - minX;
+    const alturaUser = maxY - minY;
+
+    if (alturaUser < 28) return false;
+
+    if (numeroAlvo !== 4 && numeroAlvo !== 5 && tracosUsuario.length > 2) {
+      return false;
+    }
+    if ([2, 3, 5, 6].includes(numeroAlvo) && larguraUser < alturaUser * 0.28) {
+      return false;
     }
 
-    const celulaTemTinta = (cx, cy) => {
-      return norm.some(p =>
-        p.x >= cx / 3 && p.x <= (cx + 1) / 3 &&
-        p.y >= cy / 3 && p.y <= (cy + 1) / 3
-      );
-    };
+    // 1º filtro: assinatura estrutural (idêntico à Fase 8)
+    if (!this.verificarAssinaturaEstrutural(numeroAlvo, todosPontos, minX, maxX, minY, maxY)) {
+      return false;
+    }
 
-    const pontosTopo = norm.filter(p => p.y <= 0.22);
-    const larguraTopo = pontosTopo.length
-      ? Math.max(...pontosTopo.map(p => p.x)) - Math.min(...pontosTopo.map(p => p.x))
-      : 0;
+    // 2º filtro: comparação visual normalizada (idêntico à Fase 8)
+    const gradeUsuario = this.rasterizarNormalizado(tracosUsuario, 64, 7.2);
 
-    const pontosBase = norm.filter(p => p.y >= 0.78);
-    const larguraBase = pontosBase.length
-      ? Math.max(...pontosBase.map(p => p.x)) - Math.min(...pontosBase.map(p => p.x))
-      : 0;
+    let melhorNumero = -1;
+    let melhorPontuacao = -1;
+    let pontuacaoAlvo = 0;
 
-    const pontosInferiores = norm.filter(p => p.y >= 0.45);
-    const esqInferior = pontosInferiores.some(p => p.x < 0.28 && p.y > 0.55);
-    const dirInferior = pontosInferiores.some(p => p.x > 0.72 && p.y > 0.55);
-    const barrigaFechadaEmbaixo = esqInferior && dirInferior && larguraBase > 0.35;
+    for (let candidato = 1; candidato <= 6; candidato++) {
+      const caminhosCand = this.obterMoldeAlgarismo(candidato, 320, 360);
+      const gradeCand = this.rasterizarNormalizado(caminhosCand, 64, 7.2);
+      const score = this.calcularSimilaridadeGrade(gradeUsuario, gradeCand);
 
-    switch (numeroEsperado) {
-      case 1:
-        return ratio < 0.62 && inicio.y < 0.45 && fim.y > 0.78 && comprimentoTotal < 1.95;
-
-      case 2:
-        return (
-          inicio.y < 0.38 &&
-          fim.y > 0.80 &&
-          fim.x > 0.62 &&
-          larguraBase > 0.55 &&
-          !celulaTemTinta(0, 1)
-        );
-
-      case 3:
-        return (
-          inicio.y < 0.32 &&
-          fim.y > 0.75 &&
-          fim.x < 0.55 &&
-          !celulaTemTinta(0, 1) &&
-          celulaTemTinta(2, 0) &&
-          celulaTemTinta(2, 2)
-        );
-
-      case 4:
-        return (
-          ratio >= 0.40 &&
-          comprimentoTotal >= 1.55 &&
-          celulaTemTinta(1, 1) &&
-          fim.y > 0.45 &&
-          fim.x > 0.45
-        );
-
-      case 5: {
-        // O 5 tem teto horizontal no topo (y <= 0.25), desce pela esquerda na metade superior
-        // e tem abertura no lado esquerdo inferior (entre y=0.35 e y=0.65 não há traço na esquerda)
-        const temEsquerdaSuperior = norm.some(p => p.x < 0.35 && p.y >= 0.15 && p.y <= 0.52);
-        const temAberturaEsquerdaMeioBaixo = !norm.some(p => p.x < 0.25 && p.y >= 0.48 && p.y <= 0.72);
-
-        return (
-          larguraTopo >= 0.42 &&
-          temEsquerdaSuperior &&
-          temAberturaEsquerdaMeioBaixo &&
-          fim.y >= 0.62 &&
-          fim.x <= 0.65
-        );
+      if (candidato === numeroAlvo) {
+        pontuacaoAlvo = score;
       }
-
-      case 6: {
-        // O 6 desce contínuo pela esquerda de cima até embaixo (y=0.25 a y=0.80) e fecha o laço no meio
-        const paredeEsquerdaContinua =
-          norm.some(p => p.x < 0.35 && p.y >= 0.25 && p.y <= 0.48) &&
-          norm.some(p => p.x < 0.35 && p.y >= 0.52 && p.y <= 0.78);
-
-        return (
-          inicio.y < 0.30 &&
-          larguraTopo < 0.60 &&
-          paredeEsquerdaContinua &&
-          fim.y >= 0.35 &&
-          fim.y <= 0.76 &&
-          comprimentoTotal >= 1.95
-        );
+      if (score > melhorPontuacao) {
+        melhorPontuacao = score;
+        melhorNumero = candidato;
       }
-
-      default:
-        return true;
     }
+
+    return pontuacaoAlvo >= 0.46 && (melhorNumero === numeroAlvo || (melhorPontuacao - pontuacaoAlvo) <= 0.04);
   },
 
   vincularEventosCorridaCasas(etapa) {
@@ -660,8 +746,8 @@ window.Fases[16] = {
 
         if (!acertouEscrita) {
           this.limparCanvasCorrida(idx);
-          statusEl.innerHTML = `Ops! Esse número não ficou parecido com o <strong>${esperado}</strong>. Escreva o <strong>${esperado}</strong> novamente!`;
-          Jogo.falar(`Esse número não ficou parecido com o ${esperado}. Apaguei a lousa para você escrever o número ${esperado} bem caprichado!`);
+          statusEl.innerHTML = `Ops! Esse traço não parece o número <strong>${esperado}</strong>. Escreva o <strong>${esperado}</strong> novamente!`;
+          Jogo.falar(`Esse traço não parece o número ${esperado}. Apaguei a lousa para você tentar novamente!`);
           return;
         }
 
