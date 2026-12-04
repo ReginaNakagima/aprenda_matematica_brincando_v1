@@ -1,6 +1,6 @@
 // =========================================================================
 // FASE 16 (2º ANO): SISTEMA DE NUMERAÇÃO DECIMAL ATÉ 1.000
-// 1. Corrida das Casas (Dado 3D SVG + Lousa Limpa com Validação da Fase 8)
+// 1. Corrida das Casas (Dado 3D SVG + Lousa Limpa com Validação Estrutural + Visual)
 // 2. Decomposição (C, D, U)
 // 3. Leitura e Escrita por Extenso
 // 4. Explicação dos Sinais (<, =, >)
@@ -456,54 +456,71 @@ window.Fases[16] = {
   },
 
   // =========================================================================
-  // VALIDAÇÃO ESTRUTURAL + VISUAL NORMALIZADA (PADRÃO DA FASE 8)
+  // VALIDAÇÃO ESTRUTURAL + VISUAL NORMALIZADA (COM 0..9 E 4 ABERTO/FECHADO)
   // =========================================================================
-  obterMoldeAlgarismo(numero, w = 320, h = 360) {
+  obterMoldesAlgarismo(numero, w = 320, h = 360) {
     const moldesNorm = {
+      0: [[
+        [{ x: 0.50, y: 0.12 }, { x: 0.28, y: 0.30 }, { x: 0.28, y: 0.70 },
+         { x: 0.50, y: 0.88 }, { x: 0.72, y: 0.70 }, { x: 0.72, y: 0.30 }, { x: 0.50, y: 0.12 }]
+      ]],
       1: [
-        [{ x: 0.36, y: 0.28 }, { x: 0.52, y: 0.12 }, { x: 0.52, y: 0.88 }]
+        // 1 simples reto
+        [[{ x: 0.50, y: 0.12 }, { x: 0.50, y: 0.88 }]],
+        // 1 com narizinho inclinado à esquerda (como na escrita escolar)
+        [[{ x: 0.32, y: 0.32 }, { x: 0.52, y: 0.12 }, { x: 0.52, y: 0.88 }]]
       ],
-      2: [
-        [
-          { x: 0.25, y: 0.30 }, { x: 0.35, y: 0.15 }, { x: 0.55, y: 0.12 },
-          { x: 0.72, y: 0.22 }, { x: 0.72, y: 0.38 }, { x: 0.52, y: 0.58 },
-          { x: 0.24, y: 0.86 }, { x: 0.76, y: 0.86 }
-        ]
-      ],
-      3: [
-        [
-          { x: 0.28, y: 0.18 }, { x: 0.52, y: 0.12 }, { x: 0.70, y: 0.24 },
-          { x: 0.68, y: 0.40 }, { x: 0.46, y: 0.48 }, { x: 0.70, y: 0.58 },
-          { x: 0.72, y: 0.76 }, { x: 0.52, y: 0.88 }, { x: 0.26, y: 0.80 }
-        ]
-      ],
+      2: [[
+        [{ x: 0.25, y: 0.30 }, { x: 0.35, y: 0.15 }, { x: 0.55, y: 0.12 },
+         { x: 0.72, y: 0.22 }, { x: 0.72, y: 0.38 }, { x: 0.52, y: 0.58 },
+         { x: 0.24, y: 0.86 }, { x: 0.76, y: 0.86 }]
+      ]],
+      3: [[
+        [{ x: 0.28, y: 0.18 }, { x: 0.52, y: 0.12 }, { x: 0.70, y: 0.24 },
+         { x: 0.68, y: 0.40 }, { x: 0.46, y: 0.48 }, { x: 0.70, y: 0.58 },
+         { x: 0.72, y: 0.76 }, { x: 0.52, y: 0.88 }, { x: 0.26, y: 0.80 }]
+      ]],
       4: [
+        // 4 fechado (triangular)
         [
-          { x: 0.64, y: 0.12 }, { x: 0.24, y: 0.62 }, { x: 0.78, y: 0.62 }
+          [{ x: 0.64, y: 0.12 }, { x: 0.24, y: 0.62 }, { x: 0.78, y: 0.62 }],
+          [{ x: 0.64, y: 0.12 }, { x: 0.64, y: 0.88 }]
         ],
+        // 4 aberto (cadeirinha escolar)
         [
-          { x: 0.64, y: 0.12 }, { x: 0.64, y: 0.88 }
+          [{ x: 0.30, y: 0.14 }, { x: 0.30, y: 0.56 }, { x: 0.74, y: 0.56 }],
+          [{ x: 0.66, y: 0.14 }, { x: 0.66, y: 0.88 }]
         ]
       ],
-      5: [
-        [
-          { x: 0.72, y: 0.14 }, { x: 0.30, y: 0.14 }, { x: 0.28, y: 0.44 },
-          { x: 0.54, y: 0.42 }, { x: 0.74, y: 0.56 }, { x: 0.72, y: 0.76 },
-          { x: 0.50, y: 0.88 }, { x: 0.26, y: 0.80 }
-        ]
-      ],
-      6: [
-        [
-          { x: 0.66, y: 0.16 }, { x: 0.44, y: 0.14 }, { x: 0.28, y: 0.34 },
-          { x: 0.26, y: 0.68 }, { x: 0.44, y: 0.86 }, { x: 0.68, y: 0.84 },
-          { x: 0.74, y: 0.64 }, { x: 0.56, y: 0.50 }, { x: 0.28, y: 0.56 }
-        ]
-      ]
+      5: [[
+        [{ x: 0.72, y: 0.14 }, { x: 0.30, y: 0.14 }, { x: 0.28, y: 0.44 },
+         { x: 0.54, y: 0.42 }, { x: 0.74, y: 0.56 }, { x: 0.72, y: 0.76 },
+         { x: 0.50, y: 0.88 }, { x: 0.26, y: 0.80 }]
+      ]],
+      6: [[
+        [{ x: 0.66, y: 0.16 }, { x: 0.44, y: 0.14 }, { x: 0.28, y: 0.34 },
+         { x: 0.26, y: 0.68 }, { x: 0.44, y: 0.86 }, { x: 0.68, y: 0.84 },
+         { x: 0.74, y: 0.64 }, { x: 0.56, y: 0.50 }, { x: 0.28, y: 0.56 }]
+      ]],
+      7: [[
+        [{ x: 0.26, y: 0.14 }, { x: 0.74, y: 0.14 }, { x: 0.44, y: 0.88 }]
+      ]],
+      8: [[
+        [{ x: 0.50, y: 0.48 }, { x: 0.30, y: 0.34 }, { x: 0.32, y: 0.16 },
+         { x: 0.50, y: 0.12 }, { x: 0.68, y: 0.16 }, { x: 0.70, y: 0.34 },
+         { x: 0.50, y: 0.48 }, { x: 0.28, y: 0.64 }, { x: 0.30, y: 0.84 },
+         { x: 0.50, y: 0.88 }, { x: 0.70, y: 0.84 }, { x: 0.72, y: 0.64 }, { x: 0.50, y: 0.48 }]
+      ]],
+      9: [[
+        [{ x: 0.72, y: 0.34 }, { x: 0.54, y: 0.48 }, { x: 0.30, y: 0.44 },
+         { x: 0.26, y: 0.24 }, { x: 0.46, y: 0.12 }, { x: 0.70, y: 0.18 },
+         { x: 0.72, y: 0.50 }, { x: 0.68, y: 0.86 }]
+      ]]
     };
 
-    const caminhos = moldesNorm[numero] || moldesNorm[1];
-    return caminhos.map(traco =>
-      traco.map(p => ({ x: p.x * w, y: p.y * h }))
+    const listaVariantes = moldesNorm[numero] || moldesNorm[1];
+    return listaVariantes.map(variante =>
+      variante.map(traco => traco.map(p => ({ x: p.x * w, y: p.y * h })))
     );
   },
 
@@ -516,30 +533,42 @@ window.Fases[16] = {
       y: (p.y - minY) / h
     }));
 
-    if (numeroAlvo === 5) {
-      // O 5 tem a haste vertical na metade superior ESQUERDA e NÃO na superior direita (diferente do 3)
-      const faixaSupEsq = norm.filter(p => p.y >= 0.18 && p.y <= 0.44 && p.x < 0.48).length;
-      const faixaSupDir = norm.filter(p => p.y >= 0.18 && p.y <= 0.44 && p.x > 0.62).length;
-      if (faixaSupEsq < 2 || faixaSupDir > faixaSupEsq) {
-        return false;
-      }
+    const supDir = norm.filter(p => p.y < 0.45 && p.x > 0.55).length;
+    const infDir = norm.filter(p => p.y > 0.55 && p.x > 0.55).length;
+
+    if (numeroAlvo === 1) {
+      return (w / h) <= 0.65;
     }
 
     if (numeroAlvo === 2) {
-      const baseBaixa = norm.filter(p => p.y > 0.82).length;
+      const baseBaixa = norm.filter(p => p.y > 0.80).length;
       const meioEsq = norm.filter(p => p.y >= 0.35 && p.y <= 0.65 && p.x < 0.35).length;
-      if (baseBaixa < 4 || meioEsq > 3) {
-        return false;
-      }
+      return baseBaixa >= 3 && meioEsq <= 3;
+    }
+
+    if (numeroAlvo === 3) {
+      const meioEsq = norm.filter(p => p.y >= 0.25 && p.y <= 0.75 && p.x < 0.32).length;
+      return meioEsq <= 2 && supDir >= 2 && infDir >= 2;
+    }
+
+    if (numeroAlvo === 4) {
+      const travessaoMeio = norm.filter(p => p.y >= 0.40 && p.y <= 0.72 && p.x >= 0.25 && p.x <= 0.75).length;
+      const hasteDireitaBaixo = norm.filter(p => p.y > 0.68 && p.x > 0.45).length;
+      return travessaoMeio >= 3 && hasteDireitaBaixo >= 2;
+    }
+
+    if (numeroAlvo === 5) {
+      const faixaSupEsq = norm.filter(p => p.y >= 0.16 && p.y <= 0.44 && p.x < 0.48).length;
+      const faixaSupDir = norm.filter(p => p.y >= 0.16 && p.y <= 0.44 && p.x > 0.62).length;
+      const paredeInfEsq = norm.filter(p => p.y >= 0.50 && p.y <= 0.72 && p.x < 0.28).length;
+      return faixaSupEsq >= 2 && faixaSupDir <= faixaSupEsq && paredeInfEsq === 0;
     }
 
     if (numeroAlvo === 6) {
-      // O 6 tem parede esquerda contínua de cima até embaixo
-      const supEsq = norm.filter(p => p.y >= 0.22 && p.y <= 0.48 && p.x < 0.45).length;
-      const infEsq = norm.filter(p => p.y >= 0.52 && p.y <= 0.82 && p.x < 0.45).length;
-      if (supEsq < 2 || infEsq < 2) {
-        return false;
-      }
+      const paredeSupEsq = norm.filter(p => p.y >= 0.22 && p.y <= 0.48 && p.x < 0.45).length;
+      const paredeInfEsq = norm.filter(p => p.y >= 0.52 && p.y <= 0.82 && p.x < 0.45).length;
+      const lacoSupDir = norm.filter(p => p.y >= 0.22 && p.y <= 0.45 && p.x > 0.65).length;
+      return paredeSupEsq >= 2 && paredeInfEsq >= 2 && lacoSupDir <= 2;
     }
 
     return true;
@@ -612,7 +641,7 @@ window.Fases[16] = {
   validarAlgarismoDesenhado(idx, numeroAlvo) {
     const tracosUsuario = this.corrida.tracosPorColuna[idx] || [];
     const todosPontos = tracosUsuario.flat();
-    if (todosPontos.length < 10) return false;
+    if (todosPontos.length < 8) return false;
 
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
     todosPontos.forEach(p => {
@@ -627,40 +656,46 @@ window.Fases[16] = {
 
     if (alturaUser < 28) return false;
 
-    if (numeroAlvo !== 4 && numeroAlvo !== 5 && tracosUsuario.length > 2) {
+    if (![4, 5].includes(numeroAlvo) && tracosUsuario.length > 2) {
       return false;
     }
     if ([2, 3, 5, 6].includes(numeroAlvo) && larguraUser < alturaUser * 0.28) {
       return false;
     }
 
-    // 1º filtro: assinatura estrutural (idêntico à Fase 8)
+    // 1º filtro: assinatura estrutural (bloqueia 8 por 6, 6 por 5, 3 por 5, etc.)
     if (!this.verificarAssinaturaEstrutural(numeroAlvo, todosPontos, minX, maxX, minY, maxY)) {
       return false;
     }
 
-    // 2º filtro: comparação visual normalizada (idêntico à Fase 8)
-    const gradeUsuario = this.rasterizarNormalizado(tracosUsuario, 64, 7.2);
+    // 2º filtro: comparação visual normalizada contra TODOS os dígitos (0 a 9)
+    const gradeUsuario = this.rasterizarNormalizado(tracosUsuario, 64, 7.6);
 
     let melhorNumero = -1;
     let melhorPontuacao = -1;
     let pontuacaoAlvo = 0;
 
-    for (let candidato = 1; candidato <= 6; candidato++) {
-      const caminhosCand = this.obterMoldeAlgarismo(candidato, 320, 360);
-      const gradeCand = this.rasterizarNormalizado(caminhosCand, 64, 7.2);
-      const score = this.calcularSimilaridadeGrade(gradeUsuario, gradeCand);
+    for (let candidato = 0; candidato <= 9; candidato++) {
+      const variantes = this.obterMoldesAlgarismo(candidato, 320, 360);
+      let melhorScoreCand = 0;
+
+      for (const caminhosCand of variantes) {
+        const gradeCand = this.rasterizarNormalizado(caminhosCand, 64, 7.6);
+        const score = this.calcularSimilaridadeGrade(gradeUsuario, gradeCand);
+        if (score > melhorScoreCand) melhorScoreCand = score;
+      }
 
       if (candidato === numeroAlvo) {
-        pontuacaoAlvo = score;
+        pontuacaoAlvo = melhorScoreCand;
       }
-      if (score > melhorPontuacao) {
-        melhorPontuacao = score;
+      if (melhorScoreCand > melhorPontuacao) {
+        melhorPontuacao = melhorScoreCand;
         melhorNumero = candidato;
       }
     }
 
-    return pontuacaoAlvo >= 0.46 && (melhorNumero === numeroAlvo || (melhorPontuacao - pontuacaoAlvo) <= 0.04);
+    const limiarMinimo = numeroAlvo === 1 ? 0.40 : 0.45;
+    return pontuacaoAlvo >= limiarMinimo && (melhorNumero === numeroAlvo || (melhorPontuacao - pontuacaoAlvo) <= 0.04);
   },
 
   vincularEventosCorridaCasas(etapa) {
