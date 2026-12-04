@@ -1,6 +1,6 @@
 // =========================================================================
 // FASE 16 (2º ANO): SISTEMA DE NUMERAÇÃO DECIMAL ATÉ 1.000
-// 1. Corrida das Casas (Dado + Lousa C/D/U vs Máquina)
+// 1. Corrida das Casas (Dado + Lousa C/D/U com validação de escrita vs Máquina)
 // 2. Decomposição (C, D, U)
 // 3. Leitura e Escrita por Extenso
 // 4. Explicação dos Sinais (<, =, >)
@@ -19,7 +19,8 @@ window.Fases[16] = {
     escritosJogador: [false, false, false],
     dadoAtualValor: null,
     aguardandoEscrita: false,
-    dadosMaquina: [0, 0, 0]
+    dadosMaquina: [0, 0, 0],
+    tracosPorColuna: [[], [], []]
   },
 
   // Estado da etapa de decomposição
@@ -30,7 +31,7 @@ window.Fases[16] = {
     {
       tipo: 'corrida_casas',
       falaIntro: 'Bem-vindo ao 2º ano! Vamos jogar a Corrida das Casas! Jogue o dado três vezes para formar o maior número. Toque no dado para o primeiro lançamento, na casa da Centena!',
-      falaAcerto: 'Muito bem! Você formou seu número na lousa e venceu a corrida das casas!'
+      falaAcerto: 'Muito bem! Você escreveu cada número certinho e venceu a corrida das casas!'
     },
 
     // ETAPA 2: DECOMPOSIÇÃO INTERATIVA (C, D, U)
@@ -96,6 +97,25 @@ window.Fases[16] = {
   bloquearInteracao() {
     this.bloqueado = true;
     if (this.container) this.container.classList.add('bloqueado');
+  },
+
+  // Gera SVG pontilhado/guia no padrão escolar do 1º Ano (especialmente o 4 fechado em cima!)
+  gerarGuiaEscolarSvg(num) {
+    if (!num) return '';
+    const caminhos = {
+      1: `<path d="M 38 35 L 54 20 L 54 82 M 36 82 L 70 82" />`,
+      2: `<path d="M 34 34 C 34 18, 68 18, 68 36 C 68 52, 34 66, 32 82 L 70 82" />`,
+      3: `<path d="M 34 26 C 46 16, 68 20, 66 35 C 65 45, 52 49, 45 50 C 56 51, 68 56, 67 69 C 66 83, 44 85, 33 76" />`,
+      // 4 fechado em cima (mesmo padrão ensinado no 1º Ano)
+      4: `<path d="M 60 82 L 60 20 L 32 60 L 70 60" />`,
+      5: `<path d="M 66 22 L 38 22 L 36 47 C 46 42, 68 45, 68 64 C 68 80, 46 85, 34 76" />`,
+      6: `<path d="M 63 24 C 46 18, 33 34, 33 58 C 33 77, 46 84, 58 82 C 69 80, 70 64, 59 56 C 48 49, 36 55, 34 63" />`
+    };
+    return `
+      <svg viewBox="0 0 100 100" class="svg-guia-numero" aria-hidden="true">
+        ${caminhos[num] || ''}
+      </svg>
+    `;
   },
 
   renderizarEtapa() {
@@ -199,7 +219,6 @@ window.Fases[16] = {
                 <span class="num-grande">500</span>
               </div>
               <span class="f16-nome-sinal">Menor que (&lt;)</span>
-              <small>Pontinha no menor, boca aberta no maior</small>
             </div>
 
             <div class="f16-card-dica-sinal">
@@ -209,7 +228,6 @@ window.Fases[16] = {
                 <span class="num-pequeno">300</span>
               </div>
               <span class="f16-nome-sinal">Maior que (&gt;)</span>
-              <small>Boca aberta no maior, pontinha no menor</small>
             </div>
 
             <div class="f16-card-dica-sinal">
@@ -219,7 +237,6 @@ window.Fases[16] = {
                 <span class="num-medio">400</span>
               </div>
               <span class="f16-nome-sinal">Igual a (=)</span>
-              <small>Os dois lados têm o mesmo valor</small>
             </div>
           </div>
 
@@ -283,7 +300,6 @@ window.Fases[16] = {
   // LÓGICA DO JOGO 1: CORRIDA DAS CASAS (DADO + LOUSA DIGITAL C/D/U)
   // =========================================================================
   prepararCorridaCasas() {
-    // Gera dados da máquina garantindo um número entre 211 e 645 para a criança ter ótima chance de vencer
     const mC = Math.floor(Math.random() * 4) + 2; // 2 a 5
     const mD = Math.floor(Math.random() * 5) + 1; // 1 a 5
     const mU = Math.floor(Math.random() * 5) + 1; // 1 a 5
@@ -294,7 +310,8 @@ window.Fases[16] = {
       escritosJogador: [false, false, false],
       dadoAtualValor: null,
       aguardandoEscrita: false,
-      dadosMaquina: [mC, mD, mU]
+      dadosMaquina: [mC, mD, mU],
+      tracosPorColuna: [[], [], []]
     };
   },
 
@@ -326,7 +343,6 @@ window.Fases[16] = {
           </div>
         </div>
 
-        <!-- Tabuleiro Lousa com 3 Colunas: Centena, Dezena, Unidade -->
         <div class="corrida-lousa-3col">
           ${[0, 1, 2].map(idx => `
             <div class="corrida-col-lousa ${idx === 0 ? 'ativa' : ''}" id="corrida-col-${idx}">
@@ -336,7 +352,7 @@ window.Fases[16] = {
               <div class="corrida-sorteado" id="sorteado-${idx}">?</div>
               <div class="corrida-canvas-box">
                 <canvas id="canvas-cdu-${idx}" class="corrida-canvas"></canvas>
-                <span class="corrida-marca-dagua" id="guia-${idx}"></span>
+                <div class="corrida-marca-dagua" id="guia-${idx}"></div>
               </div>
               <div class="corrida-acoes-col">
                 <button type="button" class="corrida-btn-mini limpar" data-col="${idx}" disabled>🧹</button>
@@ -359,23 +375,19 @@ window.Fases[16] = {
 
     const ajustarResolucao = () => {
       const rect = canvas.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        canvas.width = rect.width;
-        canvas.height = rect.height;
+      if (rect.width > 0 && rect.height > 0 && canvas.width !== Math.round(rect.width)) {
+        canvas.width = Math.round(rect.width);
+        canvas.height = Math.round(rect.height);
       }
     };
     ajustarResolucao();
 
     const ctx = canvas.getContext('2d');
-    ctx.lineWidth = 6;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.strokeStyle = '#1A237E';
-
     let desenhando = false;
-    canvas.dataset.temTraco = '0';
+    let tracoAtual = [];
 
     const obterPos = (e) => {
+      ajustarResolucao();
       const rect = canvas.getBoundingClientRect();
       const ponto = e.touches ? e.touches[0] : e;
       return {
@@ -389,8 +401,14 @@ window.Fases[16] = {
       if (!this.corrida.aguardandoEscrita || this.corrida.lancamentoAtual !== idx) return;
       e.preventDefault();
       desenhando = true;
-      canvas.dataset.temTraco = '1';
       const pos = obterPos(e);
+      tracoAtual = [pos];
+      this.corrida.tracosPorColuna[idx].push(tracoAtual);
+
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#1A237E';
       ctx.beginPath();
       ctx.moveTo(pos.x, pos.y);
     };
@@ -399,6 +417,7 @@ window.Fases[16] = {
       if (!desenhando) return;
       e.preventDefault();
       const pos = obterPos(e);
+      tracoAtual.push(pos);
       ctx.lineTo(pos.x, pos.y);
       ctx.stroke();
     };
@@ -417,7 +436,82 @@ window.Fases[16] = {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    canvas.dataset.temTraco = '0';
+    this.corrida.tracosPorColuna[idx] = [];
+  },
+
+  // Valida se o traçado na lousa corresponde ao algarismo sorteado (1 a 6)
+  validarAlgarismoDesenhado(idx, numeroEsperado) {
+    const tracos = this.corrida.tracosPorColuna[idx] || [];
+    const pontos = tracos.flat();
+    if (pontos.length < 8) return false;
+
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const p of pontos) {
+      if (p.x < minX) minX = p.x;
+      if (p.x > maxX) maxX = p.x;
+      if (p.y < minY) minY = p.y;
+      if (p.y > maxY) maxY = p.y;
+    }
+
+    const largura = Math.max(1, maxX - minX);
+    const altura = Math.max(1, maxY - minY);
+
+    // O traço precisa ter um tamanho mínimo legível
+    if (altura < 28) return false;
+
+    const norm = pontos.map(p => ({
+      x: (p.x - minX) / largura,
+      y: (p.y - minY) / altura
+    }));
+
+    const inicio = norm[0];
+    const fim = norm[norm.length - 1];
+    const ratio = largura / altura;
+
+    // Mede distância entre início e fim (laço fechado como 0, 6 ou 8)
+    const distInicioFim = Math.hypot(fim.x - inicio.x, fim.y - inicio.y);
+
+    // Verifica se há segmento horizontal próximo à base (y > 0.78)
+    const pontosBase = norm.filter(p => p.y > 0.78);
+    const larguraBase = pontosBase.length
+      ? Math.max(...pontosBase.map(p => p.x)) - Math.min(...pontosBase.map(p => p.x))
+      : 0;
+
+    // Verifica se há segmento horizontal no topo (y < 0.22)
+    const pontosTopo = norm.filter(p => p.y < 0.22);
+    const larguraTopo = pontosTopo.length
+      ? Math.max(...pontosTopo.map(p => p.x)) - Math.min(...pontosTopo.map(p => p.x))
+      : 0;
+
+    // Verifica se termina à esquerda ou à direita no meio/baixo
+    switch (numeroEsperado) {
+      case 1:
+        // O 1 é estreito (ratio < 0.68) e começa na metade superior terminando embaixo
+        return ratio < 0.68 && inicio.y < 0.45 && fim.y > 0.75;
+
+      case 2:
+        // Começa em cima (y < 0.4), termina embaixo à direita (x > 0.6, y > 0.75) com base horizontal
+        return inicio.y < 0.42 && fim.y > 0.75 && fim.x > 0.55 && larguraBase > 0.5;
+
+      case 3:
+        // Começa em cima, termina embaixo à esquerda (x < 0.55) e não é fechado
+        return inicio.y < 0.35 && fim.y > 0.72 && fim.x < 0.55 && distInicioFim > 0.45;
+
+      case 4:
+        // Aceita tanto o 4 fechado em cima (1 traço contínuo) quanto em 2 traços
+        return ratio >= 0.42 && inicio.y < 0.88 && fim.y > 0.45 && fim.x > 0.45;
+
+      case 5:
+        // Começa no topo, tem barra superior e termina na curva inferior à esquerda/centro
+        return inicio.y < 0.35 && larguraTopo > 0.42 && fim.y > 0.68 && fim.x < 0.62;
+
+      case 6:
+        // Começa no topo (y < 0.32), desce até embaixo e fecha a barriga no meio (fim.y entre 0.35 e 0.78)
+        return inicio.y < 0.32 && fim.y > 0.35 && fim.y < 0.82 && ratio >= 0.38;
+
+      default:
+        return true;
+    }
   },
 
   vincularEventosCorridaCasas(etapa) {
@@ -431,7 +525,6 @@ window.Fases[16] = {
     const ordensTexto = ['1º', '2º', '3º'];
     const facesDado = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 
-    // Botão de jogar o dado
     btnDado.addEventListener('click', () => {
       if (this.bloqueado || this.corrida.aguardandoEscrita || this.corrida.lancamentoAtual > 2) return;
 
@@ -449,7 +542,6 @@ window.Fases[16] = {
           clearInterval(animDado);
           dadoFace.classList.remove('girando');
 
-          // Sorteia valor de 1 a 6 (no 1º lançamento garante >= 4 para dar emoção contra a máquina)
           let valorSorteado = Math.floor(Math.random() * 6) + 1;
           if (idx === 0 && valorSorteado < this.corrida.dadosMaquina[0]) {
             valorSorteado = Math.min(6, this.corrida.dadosMaquina[0] + 1);
@@ -460,23 +552,21 @@ window.Fases[16] = {
           this.corrida.dadoAtualValor = valorSorteado;
           this.corrida.aguardandoEscrita = true;
 
-          // Mostra o número sorteado e libera a lousa daquela coluna
           document.getElementById(`sorteado-${idx}`).textContent = valorSorteado;
-          document.getElementById(`guia-${idx}`).textContent = valorSorteado;
+          document.getElementById(`guia-${idx}`).innerHTML = this.gerarGuiaEscolarSvg(valorSorteado);
 
           const colEl = document.getElementById(`corrida-col-${idx}`);
           colEl.querySelector('.limpar').disabled = false;
           colEl.querySelector('.ok').disabled = false;
 
           dadoTexto.textContent = `Saiu ${valorSorteado}! Escreva na ${nomesCasas[idx]}`;
-          statusEl.innerHTML = `Saiu <strong>${valorSorteado}</strong>! Escreva o número <strong>${valorSorteado}</strong> na lousa da <strong>${nomesCasas[idx]}</strong> e toque em ✔.`;
+          statusEl.innerHTML = `Saiu <strong>${valorSorteado}</strong>! Cubra o número <strong>${valorSorteado}</strong> na lousa da <strong>${nomesCasas[idx]}</strong> e toque em ✔.`;
 
-          Jogo.definirInstrucao(`Saiu ${valorSorteado}! Escreva o número ${valorSorteado} na lousa da ${nomesCasas[idx]} e toque no botão verde!`, true);
+          Jogo.definirInstrucao(`Saiu ${valorSorteado}! Escreva o número ${valorSorteado} na lousa da ${nomesCasas[idx]} seguindo o pontilhado e toque no botão verde!`, true);
         }
       }, 75);
     });
 
-    // Botões de limpar lousa
     this.container.querySelectorAll('.corrida-btn-mini.limpar').forEach(btn => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.dataset.col);
@@ -485,15 +575,18 @@ window.Fases[16] = {
       });
     });
 
-    // Botões de confirmar escrita na lousa
     this.container.querySelectorAll('.corrida-btn-mini.ok').forEach(btn => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.dataset.col);
         if (!this.corrida.aguardandoEscrita || this.corrida.lancamentoAtual !== idx) return;
 
-        const canvas = document.getElementById(`canvas-cdu-${idx}`);
-        if (!canvas || canvas.dataset.temTraco !== '1') {
-          Jogo.falar(`Escreva o número ${this.corrida.dadoAtualValor} com o dedo na lousa da ${nomesCasas[idx]} antes de confirmar!`);
+        const esperado = this.corrida.dadoAtualValor;
+        const acertouEscrita = this.validarAlgarismoDesenhado(idx, esperado);
+
+        if (!acertouEscrita) {
+          this.limparCanvasCorrida(idx);
+          statusEl.innerHTML = `Ops! Esse traço não ficou parecido com o <strong>${esperado}</strong>. Cubra o desenho cinza na lousa!`;
+          Jogo.falar(`Esse número não ficou parecido com o ${esperado}. Olhe o desenho cinza na lousa e escreva o número ${esperado} bem caprichado!`);
           return;
         }
 
@@ -507,7 +600,6 @@ window.Fases[16] = {
         colEl.querySelector('.limpar').disabled = true;
         colEl.querySelector('.ok').disabled = true;
 
-        // Atualiza placar parcial do jogador
         const p0 = this.corrida.dadosJogador[0] !== null ? this.corrida.dadosJogador[0] : '-';
         const p1 = this.corrida.dadosJogador[1] !== null ? this.corrida.dadosJogador[1] : '-';
         const p2 = this.corrida.dadosJogador[2] !== null ? this.corrida.dadosJogador[2] : '-';
@@ -525,7 +617,6 @@ window.Fases[16] = {
 
           Jogo.definirInstrucao(`Ótimo! Agora jogue o dado para a ${nomesCasas[proxIdx]}!`, true);
         } else {
-          // 3 lançamentos concluídos -> Revela resultado da máquina e compara!
           const numJogador = Number(`${this.corrida.dadosJogador[0]}${this.corrida.dadosJogador[1]}${this.corrida.dadosJogador[2]}`);
           const numMaquina = Number(`${this.corrida.dadosMaquina[0]}${this.corrida.dadosMaquina[1]}${this.corrida.dadosMaquina[2]}`);
 
@@ -541,7 +632,7 @@ window.Fases[16] = {
               this.renderizarEtapa();
             });
           } else {
-            statusEl.innerHTML = `A Corujinha formou <strong>${numMaquina}</strong> e você <strong>${numJogador}</strong>. Vamos jogar mais uma rodada para vencer!`;
+            statusEl.innerHTML = `A Corujinha formou <strong>${numMaquina}</strong> e você <strong>${numJogador}</strong>. Vamos jogar mais uma rodada!`;
             Jogo.falar(`Você formou ${numJogador} e a Corujinha formou ${numMaquina}. Vamos tentar mais uma rodada para formar um número maior!`, () => {
               this.renderizarEtapa();
             });
