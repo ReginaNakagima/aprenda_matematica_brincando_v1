@@ -1,6 +1,6 @@
 // =========================================================================
 // FASE 16 (2º ANO): SISTEMA DE NUMERAÇÃO DECIMAL ATÉ 1.000
-// 1. Corrida das Casas (Dado + Lousa C/D/U com reconhecimento rigoroso)
+// 1. Corrida das Casas (Dado 3D SVG + Lousa Limpa C/D/U com reconhecimento rigoroso)
 // 2. Decomposição (C, D, U)
 // 3. Leitura e Escrita por Extenso
 // 4. Explicação dos Sinais (<, =, >)
@@ -25,7 +25,7 @@ window.Fases[16] = {
   decompAtual: { c: 0, d: 0, u: 0 },
 
   etapas: [
-    // ETAPA 1: JOGO CORRIDA DAS CASAS (DADO + LOUSA DIGITAL LIMPA)
+    // ETAPA 1: JOGO CORRIDA DAS CASAS (DADO 3D + LOUSA DIGITAL LIMPA)
     {
       tipo: 'corrida_casas',
       falaIntro: 'Bem-vindo ao 2º ano! Vamos jogar a Corrida das Casas! Jogue o dado três vezes para formar o maior número. Toque no dado para o primeiro lançamento, na casa da Centena!',
@@ -95,6 +95,35 @@ window.Fases[16] = {
   bloquearInteracao() {
     this.bloqueado = true;
     if (this.container) this.container.classList.add('bloqueado');
+  },
+
+  // Desenha a face real do dado (1 a 6 bolinhas) em SVG 3D estilo cartoon
+  gerarFaceDadoSvg(valor) {
+    const posicoes = {
+      1: [[50, 50]],
+      2: [[30, 30], [70, 70]],
+      3: [[28, 28], [50, 50], [72, 72]],
+      4: [[30, 30], [70, 30], [30, 70], [70, 70]],
+      5: [[30, 30], [70, 30], [50, 50], [30, 70], [70, 70]],
+      6: [[30, 26], [70, 26], [30, 50], [70, 50], [30, 74], [70, 74]]
+    };
+
+    const pontos = (posicoes[valor] || posicoes[1])
+      .map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="9.5" fill="#1A365D" />`)
+      .join('');
+
+    return `
+      <svg viewBox="0 0 100 100" class="svg-dado-face" aria-hidden="true">
+        <defs>
+          <linearGradient id="gradDado" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="100%" stop-color="#E3F2FD" />
+          </linearGradient>
+        </defs>
+        <rect x="6" y="6" width="88" height="88" rx="20" fill="url(#gradDado)" stroke="#42A5F5" stroke-width="6" />
+        ${pontos}
+      </svg>
+    `;
   },
 
   renderizarEtapa() {
@@ -276,7 +305,7 @@ window.Fases[16] = {
   },
 
   // =========================================================================
-  // LÓGICA DO JOGO 1: CORRIDA DAS CASAS (DADO + LOUSA LIMPA C/D/U)
+  // LÓGICA DO JOGO 1: CORRIDA DAS CASAS (DADO 3D + LOUSA LIMPA C/D/U)
   // =========================================================================
   prepararCorridaCasas() {
     const mC = Math.floor(Math.random() * 4) + 2; // 2 a 5
@@ -303,12 +332,20 @@ window.Fases[16] = {
       <div class="f16-cartao f16-cartao-corrida">
         <div class="f16-enunciado">🎲 Corrida das Casas: Forme o maior número!</div>
 
-        <div class="corrida-topo-controles">
-          <button type="button" id="btn-jogar-dado" class="corrida-btn-dado">
-            <span class="dado-face" id="dado-face">🎲</span>
-            <span class="dado-texto" id="dado-texto">Jogar Dado (1º: Centena)</span>
-          </button>
+        <div class="corrida-arena-superior">
+          <!-- Moldura verde-água do Dado -->
+          <div class="dado-moldura-box" id="btn-jogar-dado" role="button" tabindex="0" aria-label="Jogar o Dado">
+            <div class="dado-placa-topo" id="dado-texto">Jogar o Dado (1º: Centena)</div>
+            <div class="dado-palco-interno">
+              <span class="dado-chamada" id="dado-chamada">Toque no dado</span>
+              <div class="dado-cubo-3d" id="dado-face">
+                ${this.gerarFaceDadoSvg(1)}
+              </div>
+              <div class="dado-base-verde"></div>
+            </div>
+          </div>
 
+          <!-- Placar Você x Corujinha -->
           <div class="corrida-placar-vs">
             <div class="placar-lado voce">
               <span class="placar-rotulo">Você</span>
@@ -322,6 +359,7 @@ window.Fases[16] = {
           </div>
         </div>
 
+        <!-- Lousa grande com 3 colunas para escrever -->
         <div class="corrida-lousa-3col">
           ${[0, 1, 2].map(idx => `
             <div class="corrida-col-lousa ${idx === 0 ? 'ativa' : ''}" id="corrida-col-${idx}">
@@ -444,13 +482,11 @@ window.Fases[16] = {
     const fim = norm[norm.length - 1];
     const ratio = largura / altura;
 
-    // Mede distância total percorrida pelo lápis
     let comprimentoTotal = 0;
     for (let i = 1; i < norm.length; i++) {
       comprimentoTotal += Math.hypot(norm[i].x - norm[i - 1].x, norm[i].y - norm[i - 1].y);
     }
 
-    // Divide a grade em 3x3 células para verificar onde há tinta
     const celulaTemTinta = (cx, cy) => {
       return norm.some(p =>
         p.x >= cx / 3 && p.x <= (cx + 1) / 3 &&
@@ -468,7 +504,6 @@ window.Fases[16] = {
       ? Math.max(...pontosBase.map(p => p.x)) - Math.min(...pontosBase.map(p => p.x))
       : 0;
 
-    // Detecta se a parte inferior forma um laço fechado (como no 6)
     const pontosInferiores = norm.filter(p => p.y >= 0.45);
     const esqInferior = pontosInferiores.some(p => p.x < 0.28 && p.y > 0.55);
     const dirInferior = pontosInferiores.some(p => p.x > 0.72 && p.y > 0.55);
@@ -476,56 +511,50 @@ window.Fases[16] = {
 
     switch (numeroEsperado) {
       case 1:
-        // Traço vertical estreito (não pode ter barriga nem ser largo)
         return ratio < 0.62 && inicio.y < 0.45 && fim.y > 0.78 && comprimentoTotal < 1.95;
 
       case 2:
-        // Começa em cima, tem curva à direita em cima, desce diagonal e termina com base horizontal indo para a direita
         return (
           inicio.y < 0.38 &&
           fim.y > 0.80 &&
           fim.x > 0.62 &&
           larguraBase > 0.55 &&
-          !celulaTemTinta(0, 1) // no meio-esquerda não há traço vertical descendo (diferente do 5 e 6)
+          !celulaTemTinta(0, 1)
         );
 
       case 3:
-        // Curva à direita em cima e embaixo, mas lado esquerdo central aberto
         return (
           inicio.y < 0.32 &&
           fim.y > 0.75 &&
           fim.x < 0.55 &&
-          !celulaTemTinta(0, 1) && // lado esquerdo do meio vazio (não confunde com 5 ou 6)
+          !celulaTemTinta(0, 1) &&
           celulaTemTinta(2, 0) &&
           celulaTemTinta(2, 2)
         );
 
       case 4:
-        // Aceita tanto 4 fechado em cima quanto 4 aberto em 2 traços, exigindo barra horizontal no meio
         return (
           ratio >= 0.40 &&
           comprimentoTotal >= 1.55 &&
-          celulaTemTinta(1, 1) && // travessão horizontal no centro
+          celulaTemTinta(1, 1) &&
           fim.y > 0.45 &&
           fim.x > 0.45
         );
 
       case 5:
-        // Tem traço superior (topo largo), desce pela esquerda na metade superior (0,0 ou 0,1) e faz barriga aberta à direita embaixo
         return (
           inicio.y < 0.30 &&
           larguraTopo > 0.48 &&
           fim.y > 0.72 &&
           fim.x < 0.58 &&
           (celulaTemTinta(0, 0) || celulaTemTinta(0, 1)) &&
-          !barrigaFechadaEmbaixo // garante que não é um 6 fechado!
+          !barrigaFechadaEmbaixo
         );
 
       case 6:
-        // Começa no topo, desce pela esquerda até a base e fecha a barriga subindo até o meio (fim.y entre 0.38 e 0.75)
         return (
           inicio.y < 0.30 &&
-          larguraTopo < 0.65 && // o 6 não tem teto reto largo como o 5
+          larguraTopo < 0.65 &&
           fim.y >= 0.36 &&
           fim.y <= 0.76 &&
           barrigaFechadaEmbaixo &&
@@ -543,34 +572,38 @@ window.Fases[16] = {
     const btnDado = document.getElementById('btn-jogar-dado');
     const dadoFace = document.getElementById('dado-face');
     const dadoTexto = document.getElementById('dado-texto');
+    const dadoChamada = document.getElementById('dado-chamada');
     const statusEl = document.getElementById('corrida-status');
     const nomesCasas = ['Centena', 'Dezena', 'Unidade'];
     const ordensTexto = ['1º', '2º', '3º'];
-    const facesDado = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 
-    btnDado.addEventListener('click', () => {
+    const acionarDado = () => {
       if (this.bloqueado || this.corrida.aguardandoEscrita || this.corrida.lancamentoAtual > 2) return;
+      if (btnDado.dataset.rolando === '1') return;
 
       const idx = this.corrida.lancamentoAtual;
-      btnDado.disabled = true;
+      btnDado.dataset.rolando = '1';
+      btnDado.classList.add('desativado');
       dadoFace.classList.add('girando');
+      if (dadoChamada) dadoChamada.textContent = 'Sorteando...';
 
       let giros = 0;
       const animDado = setInterval(() => {
-        const temp = Math.floor(Math.random() * 6);
-        dadoFace.textContent = facesDado[temp];
+        const temp = Math.floor(Math.random() * 6) + 1;
+        dadoFace.innerHTML = this.gerarFaceDadoSvg(temp);
         giros++;
 
-        if (giros >= 8) {
+        if (giros >= 9) {
           clearInterval(animDado);
           dadoFace.classList.remove('girando');
+          btnDado.dataset.rolando = '0';
 
           let valorSorteado = Math.floor(Math.random() * 6) + 1;
           if (idx === 0 && valorSorteado < this.corrida.dadosMaquina[0]) {
             valorSorteado = Math.min(6, this.corrida.dadosMaquina[0] + 1);
           }
 
-          dadoFace.textContent = facesDado[valorSorteado - 1];
+          dadoFace.innerHTML = this.gerarFaceDadoSvg(valorSorteado);
           this.corrida.dadosJogador[idx] = valorSorteado;
           this.corrida.dadoAtualValor = valorSorteado;
           this.corrida.aguardandoEscrita = true;
@@ -581,12 +614,21 @@ window.Fases[16] = {
           colEl.querySelector('.limpar').disabled = false;
           colEl.querySelector('.ok').disabled = false;
 
-          dadoTexto.textContent = `Saiu ${valorSorteado}! Escreva na ${nomesCasas[idx]}`;
+          dadoTexto.textContent = `Saiu ${valorSorteado}! (${nomesCasas[idx]})`;
+          if (dadoChamada) dadoChamada.textContent = `Número ${valorSorteado}`;
           statusEl.innerHTML = `Saiu <strong>${valorSorteado}</strong>! Escreva o número <strong>${valorSorteado}</strong> na lousa da <strong>${nomesCasas[idx]}</strong> e toque em ✔.`;
 
           Jogo.definirInstrucao(`Saiu ${valorSorteado}! Escreva o número ${valorSorteado} na lousa da ${nomesCasas[idx]} e toque no botão verde!`, true);
         }
       }, 75);
+    };
+
+    btnDado.addEventListener('click', acionarDado);
+    btnDado.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        acionarDado();
+      }
     });
 
     this.container.querySelectorAll('.corrida-btn-mini.limpar').forEach(btn => {
@@ -632,9 +674,9 @@ window.Fases[16] = {
         if (this.corrida.lancamentoAtual <= 2) {
           const proxIdx = this.corrida.lancamentoAtual;
           document.getElementById(`corrida-col-${proxIdx}`).classList.add('ativa');
-          btnDado.disabled = false;
-          dadoFace.textContent = '🎲';
-          dadoTexto.textContent = `Jogar Dado (${ordensTexto[proxIdx]}: ${nomesCasas[proxIdx]})`;
+          btnDado.classList.remove('desativado');
+          if (dadoChamada) dadoChamada.textContent = 'Toque no dado';
+          dadoTexto.textContent = `Jogar o Dado (${ordensTexto[proxIdx]}: ${nomesCasas[proxIdx]})`;
           statusEl.innerHTML = `Muito bem! Agora jogue o dado para a <strong>${nomesCasas[proxIdx]}</strong>!`;
 
           Jogo.definirInstrucao(`Ótimo! Agora jogue o dado para a ${nomesCasas[proxIdx]}!`, true);
@@ -644,6 +686,7 @@ window.Fases[16] = {
 
           document.getElementById('placar-maquina').textContent = numMaquina;
           dadoTexto.textContent = `Você: ${numJogador} × Corujinha: ${numMaquina}`;
+          if (dadoChamada) dadoChamada.textContent = 'Fim da rodada!';
 
           if (numJogador >= numMaquina) {
             this.bloquearInteracao();
