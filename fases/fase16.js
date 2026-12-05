@@ -1,7 +1,3 @@
-// =========================================================================
-// FASE 16 (2º ANO): SISTEMA DE NUMERAÇÃO DECIMAL ATÉ 1.000
-// =========================================================================
-
 window.Fases = window.Fases || {};
 
 window.Fases[16] = {
@@ -30,13 +26,54 @@ window.Fases[16] = {
 
     const faseEstaAtiva = () => area && area.dataset.fase16Token === sessaoToken;
 
+    /* Aplica o plano de fundo img/fundo_2ano.png a partir da Fase 16 e limpa ao sair */
+    function aplicarFundoFase16() {
+      const telaFase = document.getElementById('tela-fase');
+      const aplicarEstilos = (el) => {
+        if (!el) return;
+        el.classList.add('f16-fundo-2ano');
+        el.style.setProperty('background-image', "url('img/fundo_2ano.png')", 'important');
+        el.style.setProperty('background-size', 'cover', 'important');
+        el.style.setProperty('background-position', 'center center', 'important');
+        el.style.setProperty('background-repeat', 'no-repeat', 'important');
+      };
+
+      aplicarEstilos(document.body);
+      aplicarEstilos(telaFase);
+    }
+
+    function removerFundoFase16() {
+      const telaFase = document.getElementById('tela-fase');
+      const limparEstilos = (el) => {
+        if (!el) return;
+        el.classList.remove('f16-fundo-2ano');
+        el.style.removeProperty('background-image');
+        el.style.removeProperty('background-size');
+        el.style.removeProperty('background-position');
+        el.style.removeProperty('background-repeat');
+      };
+
+      limparEstilos(document.body);
+      limparEstilos(telaFase);
+    }
+
+    aplicarFundoFase16();
+
+    const observadorSaida = new MutationObserver(() => {
+      if (!faseEstaAtiva() || !area.querySelector('.f16-wrapper')) {
+        removerFundoFase16();
+        observadorSaida.disconnect();
+      }
+    });
+    observadorSaida.observe(area, { childList: true });
+
     function falar(texto, aoTerminar) {
       if (!faseEstaAtiva()) return;
       ultimaFala = texto;
 
       if (!('speechSynthesis' in window)) {
         if (typeof aoTerminar === 'function') {
-          setTimeout(() => { if (faseEstaAtiva()) aoTerminar(); }, 1400);
+          setTimeout(() => { if (faseEstaAtiva()) aoTerminar(); }, 1800);
         }
         return;
       }
@@ -49,9 +86,12 @@ window.Fases[16] = {
         fala.pitch = 1.08;
 
         let finalizado = false;
+        let timerSeguranca = null;
+
         const concluir = () => {
           if (finalizado) return;
           finalizado = true;
+          if (timerSeguranca) clearTimeout(timerSeguranca);
           if (typeof aoTerminar === 'function' && faseEstaAtiva()) {
             aoTerminar();
           }
@@ -60,13 +100,14 @@ window.Fases[16] = {
         fala.onend = concluir;
         fala.onerror = concluir;
 
-        const tempoSeguranca = Math.min(9000, Math.max(2400, texto.length * 75));
-        setTimeout(concluir, tempoSeguranca);
+        // Tempo proporcional completo (~130ms por letra) para nunca cortar a fala antes do fim
+        const tempoSeguranca = Math.min(22000, Math.max(4500, texto.length * 130));
+        timerSeguranca = setTimeout(concluir, tempoSeguranca);
 
         window.speechSynthesis.speak(fala);
       } catch (_) {
         if (typeof aoTerminar === 'function') {
-          setTimeout(() => { if (faseEstaAtiva()) aoTerminar(); }, 1200);
+          setTimeout(() => { if (faseEstaAtiva()) aoTerminar(); }, 2500);
         }
       }
     }
@@ -183,7 +224,6 @@ window.Fases[16] = {
       const distInicioFim = Math.hypot((ultimo.x - primeiro.x) / larg, (ultimo.y - primeiro.y) / alt);
       const fechado = distInicioFim < 0.28;
 
-      // Verifica se o traço fecha uma barriga na metade inferior (característico do 6)
       let fechouEmbaixo = false;
       if (tracos.length === 1 && todos.length > 10) {
         const inicioNormY = (primeiro.y - minY) / alt;
@@ -292,13 +332,11 @@ window.Fases[16] = {
 
         case 2:
           if (variante === 0) {
-            // 2 tradicional com base reta
             g.moveTo(19, 20);
             g.bezierCurveTo(22, 8, 45, 8, 45, 21);
             g.bezierCurveTo(45, 33, 18, 44, 18, 55);
             g.lineTo(46, 55);
           } else {
-            // 2 com pequena volta na base
             g.moveTo(20, 19);
             g.bezierCurveTo(23, 8, 44, 8, 44, 21);
             g.bezierCurveTo(44, 33, 24, 42, 19, 51);
@@ -324,11 +362,9 @@ window.Fases[16] = {
 
         case 4:
           if (variante === 0) {
-            // 4 aberto
             g.moveTo(21, 10); g.lineTo(19, 36); g.lineTo(46, 36);
             g.moveTo(40, 10); g.lineTo(40, 55);
           } else {
-            // 4 fechado
             g.moveTo(39, 55); g.lineTo(39, 10); g.lineTo(17, 38); g.lineTo(47, 38);
           }
           break;
@@ -456,7 +492,6 @@ window.Fases[16] = {
           const cobertura = somaM > 0 ? interMolde / somaM : 0;
           let score = (precisao + cobertura) > 0 ? (2 * precisao * cobertura) / (precisao + cobertura) : 0;
 
-          // Compara balanço horizontal (esquerda vs. direita) para bloquear dígitos espelhados (ex: 5 ao contrário)
           let uSupDir = 0, uSupEsq = 0, uInfDir = 0, uInfEsq = 0;
           let mSupDir = 0, mSupEsq = 0, mInfDir = 0, mInfEsq = 0;
           for (let y = 0; y < 64; y++) {
@@ -621,7 +656,7 @@ window.Fases[16] = {
         if (
           novaLargura > 0 &&
           novaAltura > 0 &&
-          (Math.abs(canvas.width - novaLargura) > 4 || Math.abs(canvas.height - novaAltura) > 4)
+          (Math.abs(canvas.width - novaLargura) > 2 || Math.abs(canvas.height - novaAltura) > 2)
         ) {
           const larguraAntiga = canvas.width;
           const alturaAntiga = canvas.height;
@@ -817,7 +852,7 @@ window.Fases[16] = {
 
         const containerLousas = area.querySelector('.corrida-lousa-3col');
         if (containerLousas) containerLousas.classList.add('modo-escrita-ampliada');
-        setTimeout(() => window.dispatchEvent(new Event('resize')), 270);
+        requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
 
         const sorteadoEl = document.getElementById(`sorteado-${idx}`);
         if (sorteadoEl) sorteadoEl.textContent = valorSorteado;
@@ -928,7 +963,7 @@ window.Fases[16] = {
 
         const containerLousas = area.querySelector('.corrida-lousa-3col');
         if (containerLousas) containerLousas.classList.remove('modo-escrita-ampliada');
-        setTimeout(() => window.dispatchEvent(new Event('resize')), 270);
+        requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
 
         const colEl = document.getElementById(`corrida-col-${idx}`);
         colEl.classList.remove('ativa');
@@ -1277,6 +1312,7 @@ window.Fases[16] = {
           falaErro: 'Compare primeiro as centenas: 760 tem 7 centenas e 670 tem 6 centenas.'
         });
       } else {
+        removerFundoFase16();
         if (typeof window.concluirFase === 'function') {
           window.concluirFase(16);
         } else {
@@ -1289,6 +1325,7 @@ window.Fases[16] = {
             </div>
           `;
           document.getElementById('btn-jogar-novamente-f16').addEventListener('click', () => {
+            aplicarFundoFase16();
             etapaAtual = 0;
             renderizarEtapa();
           });
