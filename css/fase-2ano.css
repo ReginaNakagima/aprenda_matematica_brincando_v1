@@ -5,7 +5,7 @@ body.f16-fundo-2ano,
 #tela-fase.f16-fundo-2ano {
   background-image: url('../img/fundo_2ano.png') !important;
   background-size: cover !important;
-  background-position: center center !important;
+  background-position: center top !important;
   background-repeat: no-repeat !important;
 }
 
@@ -24,7 +24,7 @@ body.f16-fundo-2ano,
   width: 100%;
   max-width: 960px;
   margin: 0 auto;
-  padding: 10px 16px 16px;
+  padding: 54px 16px 16px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -741,7 +741,7 @@ body.f16-fundo-2ano,
 }
 
 /* ==========================================================================
-   RESPONSIVIDADE COMPLETA FASE 16 (ZERO ROLAGEM + LOUSA FLUTUANTE FIXA)
+   RESPONSIVIDADE COMPLETA FASE 16 (PROPORCIONAL EM PÉ + LOUSA FLUTUANTE FIXA)
    ========================================================================== */
 @media (max-width: 920px) {
   html,
@@ -761,28 +761,29 @@ body.f16-fundo-2ano,
     margin: 0 auto !important;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: flex-start !important;
+    justify-content: center !important;
     overflow: hidden !important;
     box-sizing: border-box !important;
   }
 
   .f16-cartao {
     width: 100% !important;
-    flex: 1 1 auto !important;
-    min-height: 0 !important;
-    padding: 8px 10px !important;
-    margin: 0 !important;
+    height: auto !important;
+    flex: none !important;
+    max-height: 100% !important;
+    padding: 10px 12px 12px !important;
+    margin: auto 0 !important;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: space-between !important;
-    gap: 5px !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
     overflow: hidden !important;
     box-sizing: border-box !important;
   }
 
   .f16-topo-interno {
     padding-bottom: 6px !important;
-    margin-bottom: 2px !important;
+    margin-bottom: 0 !important;
     flex-shrink: 0 !important;
   }
 
@@ -793,15 +794,15 @@ body.f16-fundo-2ano,
   }
 
   .f16-enunciado {
-    font-size: 0.9rem !important;
+    font-size: 0.94rem !important;
     margin: 0 !important;
-    line-height: 1.15 !important;
+    line-height: 1.2 !important;
     flex-shrink: 0 !important;
   }
 
   .f16-destaque-num {
     padding: 1px 8px !important;
-    font-size: 0.96rem !important;
+    font-size: 1rem !important;
   }
 
   /* Destaque da lousa ativa à frente do quadro principal com largura e altura FIXAS */
@@ -877,42 +878,43 @@ body.f16-fundo-2ano,
     font-size: 1.1rem !important;
   }
 
-  /* Etapa 2: Decomposição sempre lado a lado (em pé e deitado), sem rolagem */
+  /* Etapa 2: Decomposição sempre lado a lado, compacta e sem esticar */
   .f16-qvl {
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: nowrap !important;
-    align-items: stretch !important;
+    align-items: center !important;
     justify-content: space-between !important;
     gap: 4px !important;
-    margin: 0 !important;
+    margin: 4px 0 !important;
     width: 100% !important;
-    flex: 1 1 auto !important;
-    min-height: 0 !important;
+    flex: none !important;
   }
 
   .f16-qvl-col {
-    padding: 5px 4px !important;
+    padding: 8px 4px !important;
     flex: 1 1 0 !important;
     min-width: 0 !important;
+    height: auto !important;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: space-between !important;
+    justify-content: center !important;
     align-items: center !important;
+    gap: 6px !important;
   }
 
   .f16-qvl-mais {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    font-size: 1rem !important;
+    font-size: 1.05rem !important;
     padding: 0 1px !important;
     flex-shrink: 0 !important;
   }
 
   .f16-qvl-sigla {
-    font-size: 0.68rem !important;
-    padding: 2px 4px !important;
+    font-size: 0.7rem !important;
+    padding: 3px 4px !important;
     margin: 0 !important;
     width: 100% !important;
     text-align: center !important;
@@ -922,16 +924,16 @@ body.f16-fundo-2ano,
   }
 
   .f16-qvl-visor {
-    width: 42px !important;
-    height: 36px !important;
-    font-size: 1.25rem !important;
-    margin: 2px auto !important;
+    width: 44px !important;
+    height: 38px !important;
+    font-size: 1.3rem !important;
+    margin: 0 auto !important;
   }
 
   .f16-qvl-controles {
     display: flex !important;
-    gap: 5px !important;
-    margin: 2px 0 !important;
+    gap: 6px !important;
+    margin: 0 !important;
   }
 
   .f16-btn-ajuste {
@@ -942,21 +944,21 @@ body.f16-fundo-2ano,
   }
 
   .f16-qvl-valor {
-    font-size: 0.82rem !important;
+    font-size: 0.85rem !important;
     margin: 0 !important;
   }
 
   .f16-btn-confirmar {
-    padding: 7px 16px !important;
-    font-size: 0.9rem !important;
-    margin: 0 auto !important;
+    padding: 9px 18px !important;
+    font-size: 0.94rem !important;
+    margin: 2px auto 0 !important;
     flex-shrink: 0 !important;
   }
 
   /* Etapa 3: Leitura por Extenso */
   .f16-placa-extenso {
-    padding: 7px 12px !important;
-    font-size: 1.05rem !important;
+    padding: 10px 12px !important;
+    font-size: 1.08rem !important;
     margin: 0 !important;
     flex-shrink: 0 !important;
   }
@@ -964,17 +966,14 @@ body.f16-fundo-2ano,
   .f16-opcoes {
     display: grid !important;
     grid-template-columns: repeat(2, 1fr) !important;
-    gap: 6px !important;
+    gap: 8px !important;
     margin: 0 !important;
-    flex: 1 1 auto !important;
-    min-height: 0 !important;
+    flex: none !important;
   }
 
   .f16-btn-opcao {
-    padding: 6px 8px !important;
-    font-size: 1.15rem !important;
-    min-height: 0 !important;
-    height: 100% !important;
+    padding: 12px 8px !important;
+    font-size: 1.25rem !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -982,7 +981,7 @@ body.f16-fundo-2ano,
 
   /* Etapa 4: Explicação dos Sinais */
   .f16-texto-dica {
-    font-size: 0.84rem !important;
+    font-size: 0.86rem !important;
     margin: 0 !important;
   }
 
@@ -992,7 +991,7 @@ body.f16-fundo-2ano,
   }
 
   .f16-card-dica-sinal {
-    padding: 6px !important;
+    padding: 8px 4px !important;
   }
 
   .f16-acoes-explicacao {
@@ -1002,32 +1001,32 @@ body.f16-fundo-2ano,
 
   .f16-btn-duvida,
   .f16-btn-entendi {
-    padding: 7px 14px !important;
+    padding: 8px 14px !important;
     font-size: 0.88rem !important;
   }
 
   /* Etapas 5 e 6: Comparação */
   .f16-duelo {
     gap: 8px !important;
-    margin: 0 !important;
+    margin: 4px 0 !important;
   }
 
   .f16-card-num {
-    padding: 6px 12px !important;
+    padding: 8px 14px !important;
   }
 
   .f16-num-grande {
-    font-size: 1.5rem !important;
+    font-size: 1.6rem !important;
   }
 
   .f16-cdu-dica {
-    font-size: 0.72rem !important;
+    font-size: 0.75rem !important;
   }
 
   .f16-slot-sinal {
-    width: 46px !important;
-    height: 46px !important;
-    font-size: 1.45rem !important;
+    width: 48px !important;
+    height: 48px !important;
+    font-size: 1.5rem !important;
   }
 
   .f16-opcoes-sinais {
@@ -1036,15 +1035,15 @@ body.f16-fundo-2ano,
   }
 
   .f16-btn-sinal {
-    padding: 6px 10px !important;
+    padding: 8px 12px !important;
   }
 
   .f16-btn-sinal .simbolo {
-    font-size: 1.3rem !important;
+    font-size: 1.35rem !important;
   }
 
   .f16-btn-sinal .legenda {
-    font-size: 0.72rem !important;
+    font-size: 0.74rem !important;
   }
 }
 
@@ -1057,7 +1056,9 @@ body.f16-fundo-2ano,
   }
 
   .f16-cartao {
+    height: 100% !important;
     padding: 4px 10px !important;
+    gap: 3px !important;
   }
 
   .f16-topo-interno {
@@ -1234,7 +1235,7 @@ body.f16-fundo-2ano,
   .f16-cartao-corrida .corrida-arena-superior {
     flex-direction: row !important;
     gap: 6px !important;
-    margin-bottom: 4px !important;
+    margin-bottom: 2px !important;
   }
 
   .f16-cartao-corrida .dado-moldura-box {
@@ -1255,21 +1256,18 @@ body.f16-fundo-2ano,
 
   .f16-cartao-corrida .corrida-lousa-3col {
     gap: 5px !important;
-    flex: 1 !important;
-    min-height: 0 !important;
-    margin-bottom: 4px !important;
+    margin-bottom: 2px !important;
   }
 
   .f16-cartao-corrida .corrida-col-lousa {
     display: flex !important;
     flex-direction: column !important;
-    padding: 4px !important;
+    padding: 5px 4px !important;
   }
 
   .f16-cartao-corrida .corrida-canvas-box {
-    flex: 1 !important;
-    height: 0 !important;
-    min-height: 68px !important;
+    height: 92px !important;
+    min-height: 92px !important;
     margin-bottom: 4px !important;
   }
 

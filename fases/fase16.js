@@ -19,6 +19,7 @@ window.Fases[16] = {
       dadosJogador: [null, null, null],
       dadosMaquina: [null, null, null],
       escritosJogador: [false, false, false],
+      tentativasColuna: [0, 0, 0],
       aguardandoEscrita: false,
       dadoAtualValor: null,
       tracosPorColuna: [[], [], []]
@@ -26,7 +27,7 @@ window.Fases[16] = {
 
     const faseEstaAtiva = () => area && area.dataset.fase16Token === sessaoToken;
 
-    /* Aplica o plano de fundo img/fundo_2ano.png somente no cenário principal (sem duplicar dentro do frame) */
+    /* Aplica o plano de fundo img/fundo_2ano.png com enquadramento mostrando "2º Ano" */
     function aplicarFundoFase16() {
       const telaFase = document.getElementById('tela-fase');
       const aplicarEstilos = (el) => {
@@ -34,7 +35,7 @@ window.Fases[16] = {
         el.classList.add('f16-fundo-2ano');
         el.style.setProperty('background-image', "url('img/fundo_2ano.png')", 'important');
         el.style.setProperty('background-size', 'cover', 'important');
-        el.style.setProperty('background-position', 'center center', 'important');
+        el.style.setProperty('background-position', 'center top', 'important');
         el.style.setProperty('background-repeat', 'no-repeat', 'important');
       };
 
@@ -196,138 +197,9 @@ window.Fases[16] = {
     }
 
     /* ========================================================================
-       RECONHECEDOR DE ESCRITA MANUSCRITA (RIGOROSO CONTRA DÍGITOS TROCADOS)
+       DESENHO DO MOLDE E PONTILHADO CINZA DE APOIO NA 3ª TENTATIVA
        ======================================================================== */
-    function extrairAssinaturaEstrutural(tracos) {
-      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-      const todos = [];
-
-      tracos.forEach(t => t.forEach(p => {
-        if (p.x < minX) minX = p.x;
-        if (p.x > maxX) maxX = p.x;
-        if (p.y < minY) minY = p.y;
-        if (p.y > maxY) maxY = p.y;
-        todos.push(p);
-      }));
-
-      if (todos.length < 4) return null;
-
-      const larg = Math.max(10, maxX - minX);
-      const alt = Math.max(24, maxY - minY);
-      const proporcao = larg / alt;
-
-      const primeiro = tracos[0][0];
-      const ultimoTraco = tracos[tracos.length - 1];
-      const ultimo = ultimoTraco[ultimoTraco.length - 1];
-
-      const distInicioFim = Math.hypot((ultimo.x - primeiro.x) / larg, (ultimo.y - primeiro.y) / alt);
-      const fechado = distInicioFim < 0.28;
-
-      let fechouEmbaixo = false;
-      if (tracos.length === 1 && todos.length > 10) {
-        const inicioNormY = (primeiro.y - minY) / alt;
-        const fimNormY = (ultimo.y - minY) / alt;
-        if (inicioNormY < 0.32 && fimNormY > 0.42 && fimNormY < 0.80) {
-          for (let i = Math.floor(todos.length * 0.30); i < Math.floor(todos.length * 0.78); i++) {
-            const d = Math.hypot((todos[i].x - ultimo.x) / larg, (todos[i].y - ultimo.y) / alt);
-            if (d < 0.26) {
-              fechouEmbaixo = true;
-              break;
-            }
-          }
-        }
-      }
-
-      // Verifica se existe segmento horizontal significativo (essencial para 2, 4, 5, 7)
-      let temSegmentoHorizontal = false;
-      tracos.forEach(t => {
-        for (let i = 1; i < t.length; i++) {
-          const dx = Math.abs(t[i].x - t[i - 1].x);
-          const dy = Math.abs(t[i].y - t[i - 1].y);
-          if (dx > larg * 0.32 && dx > dy * 2.2) {
-            temSegmentoHorizontal = true;
-          }
-        }
-      });
-
-      return {
-        proporcao,
-        fechado,
-        fechouEmbaixo,
-        temSegmentoHorizontal,
-        numTracos: tracos.length,
-        inicioY: (primeiro.y - minY) / alt,
-        fimY: (ultimo.y - minY) / alt,
-        inicioX: (primeiro.x - minX) / larg,
-        fimX: (ultimo.x - minX) / larg
-      };
-    }
-
-    function rasterizarTracosNormalizados(tracos, tamanho = 64) {
-      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-      tracos.forEach(t => t.forEach(p => {
-        if (p.x < minX) minX = p.x;
-        if (p.x > maxX) maxX = p.x;
-        if (p.y < minY) minY = p.y;
-        if (p.y > maxY) maxY = p.y;
-      }));
-
-      if (!isFinite(minX)) return null;
-
-      const larg = Math.max(12, maxX - minX);
-      const alt = Math.max(26, maxY - minY);
-      const margem = 8;
-      const areaUtil = tamanho - margem * 2;
-      const escala = areaUtil / Math.max(larg, alt);
-
-      const offsetX = (tamanho - larg * escala) / 2;
-      const offsetY = (tamanho - alt * escala) / 2;
-
-      const c = document.createElement('canvas');
-      c.width = tamanho;
-      c.height = tamanho;
-      const g = c.getContext('2d');
-      g.fillStyle = '#000';
-      g.fillRect(0, 0, tamanho, tamanho);
-
-      g.strokeStyle = '#FFF';
-      g.lineWidth = 6;
-      g.lineCap = 'round';
-      g.lineJoin = 'round';
-
-      tracos.forEach(t => {
-        if (t.length === 0) return;
-        g.beginPath();
-        t.forEach((p, i) => {
-          const nx = (p.x - minX) * escala + offsetX;
-          const ny = (p.y - minY) * escala + offsetY;
-          if (i === 0) g.moveTo(nx, ny);
-          else g.lineTo(nx, ny);
-        });
-        g.stroke();
-      });
-
-      const data = g.getImageData(0, 0, tamanho, tamanho).data;
-      const grade = new Float32Array(tamanho * tamanho);
-      for (let i = 0; i < tamanho * tamanho; i++) {
-        grade[i] = data[i * 4] > 80 ? 1 : 0;
-      }
-      return grade;
-    }
-
-    function gerarMoldeDigito(digito, variante = 0, tamanho = 64) {
-      const c = document.createElement('canvas');
-      c.width = tamanho;
-      c.height = tamanho;
-      const g = c.getContext('2d');
-      g.fillStyle = '#000';
-      g.fillRect(0, 0, tamanho, tamanho);
-
-      g.strokeStyle = '#FFF';
-      g.lineWidth = 6;
-      g.lineCap = 'round';
-      g.lineJoin = 'round';
-
+    function tracarDigitoNoContexto(g, digito, variante = 0) {
       g.beginPath();
       switch (digito) {
         case 0:
@@ -421,6 +293,148 @@ window.Fases[16] = {
           break;
       }
       g.stroke();
+    }
+
+    function desenharPontilhadoGuia(canvas, digito) {
+      if (!canvas || digito === null || digito === undefined) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      if (w <= 0 || h <= 0) return;
+
+      const escala = Math.min(w / 64, h / 64) * 0.86;
+      const offsetX = (w - 64 * escala) / 2;
+      const offsetY = (h - 64 * escala) / 2;
+
+      ctx.save();
+      ctx.translate(offsetX, offsetY);
+      ctx.scale(escala, escala);
+      ctx.strokeStyle = '#B0BEC5';
+      ctx.lineWidth = 4.2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.setLineDash([4, 6]);
+      tracarDigitoNoContexto(ctx, digito, 0);
+      ctx.restore();
+    }
+
+    /* ========================================================================
+       RECONHECEDOR DE ESCRITA MANUSCRITA (EQUILIBRADO + PONTILHADO NA 3ª)
+       ======================================================================== */
+    function extrairAssinaturaEstrutural(tracos) {
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      const todos = [];
+
+      tracos.forEach(t => t.forEach(p => {
+        if (p.x < minX) minX = p.x;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.y > maxY) maxY = p.y;
+        todos.push(p);
+      }));
+
+      if (todos.length < 4) return null;
+
+      const larg = Math.max(10, maxX - minX);
+      const alt = Math.max(24, maxY - minY);
+      const proporcao = larg / alt;
+
+      const primeiro = tracos[0][0];
+      const ultimoTraco = tracos[tracos.length - 1];
+      const ultimo = ultimoTraco[ultimoTraco.length - 1];
+
+      const distInicioFim = Math.hypot((ultimo.x - primeiro.x) / larg, (ultimo.y - primeiro.y) / alt);
+      const fechado = distInicioFim < 0.28;
+
+      let fechouEmbaixo = false;
+      if (tracos.length === 1 && todos.length > 10) {
+        const inicioNormY = (primeiro.y - minY) / alt;
+        const fimNormY = (ultimo.y - minY) / alt;
+        if (inicioNormY < 0.32 && fimNormY > 0.42 && fimNormY < 0.80) {
+          for (let i = Math.floor(todos.length * 0.30); i < Math.floor(todos.length * 0.78); i++) {
+            const d = Math.hypot((todos[i].x - ultimo.x) / larg, (todos[i].y - ultimo.y) / alt);
+            if (d < 0.26) {
+              fechouEmbaixo = true;
+              break;
+            }
+          }
+        }
+      }
+
+      return {
+        proporcao,
+        fechado,
+        fechouEmbaixo,
+        numTracos: tracos.length
+      };
+    }
+
+    function rasterizarTracosNormalizados(tracos, tamanho = 64) {
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      tracos.forEach(t => t.forEach(p => {
+        if (p.x < minX) minX = p.x;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.y > maxY) maxY = p.y;
+      }));
+
+      if (!isFinite(minX)) return null;
+
+      const larg = Math.max(12, maxX - minX);
+      const alt = Math.max(26, maxY - minY);
+      const margem = 8;
+      const areaUtil = tamanho - margem * 2;
+      const escala = areaUtil / Math.max(larg, alt);
+
+      const offsetX = (tamanho - larg * escala) / 2;
+      const offsetY = (tamanho - alt * escala) / 2;
+
+      const c = document.createElement('canvas');
+      c.width = tamanho;
+      c.height = tamanho;
+      const g = c.getContext('2d');
+      g.fillStyle = '#000';
+      g.fillRect(0, 0, tamanho, tamanho);
+
+      g.strokeStyle = '#FFF';
+      g.lineWidth = 6;
+      g.lineCap = 'round';
+      g.lineJoin = 'round';
+
+      tracos.forEach(t => {
+        if (t.length === 0) return;
+        g.beginPath();
+        t.forEach((p, i) => {
+          const nx = (p.x - minX) * escala + offsetX;
+          const ny = (p.y - minY) * escala + offsetY;
+          if (i === 0) g.moveTo(nx, ny);
+          else g.lineTo(nx, ny);
+        });
+        g.stroke();
+      });
+
+      const data = g.getImageData(0, 0, tamanho, tamanho).data;
+      const grade = new Float32Array(tamanho * tamanho);
+      for (let i = 0; i < tamanho * tamanho; i++) {
+        grade[i] = data[i * 4] > 80 ? 1 : 0;
+      }
+      return grade;
+    }
+
+    function gerarMoldeDigito(digito, variante = 0, tamanho = 64) {
+      const c = document.createElement('canvas');
+      c.width = tamanho;
+      c.height = tamanho;
+      const g = c.getContext('2d');
+      g.fillStyle = '#000';
+      g.fillRect(0, 0, tamanho, tamanho);
+
+      g.strokeStyle = '#FFF';
+      g.lineWidth = 6;
+      g.lineCap = 'round';
+      g.lineJoin = 'round';
+
+      tracarDigitoNoContexto(g, digito, variante);
 
       const data = g.getImageData(0, 0, tamanho, tamanho).data;
       const grade = new Float32Array(tamanho * tamanho);
@@ -470,8 +484,8 @@ window.Fases[16] = {
 
               if (u > 0) {
                 let bateuMolde = m > 0;
-                for (let dy = -2; dy <= 2 && !bateuMolde; dy++) {
-                  for (let dx = -2; dx <= 2; dx++) {
+                for (let dy = -3; dy <= 3 && !bateuMolde; dy++) {
+                  for (let dx = -3; dx <= 3; dx++) {
                     const ny = y + dy;
                     const nx = x + dx;
                     if (ny >= 0 && ny < 64 && nx >= 0 && nx < 64 && molde[ny * 64 + nx] > 0) {
@@ -485,8 +499,8 @@ window.Fases[16] = {
 
               if (m > 0) {
                 let bateuUsuario = u > 0;
-                for (let dy = -2; dy <= 2 && !bateuUsuario; dy++) {
-                  for (let dx = -2; dx <= 2; dx++) {
+                for (let dy = -3; dy <= 3 && !bateuUsuario; dy++) {
+                  for (let dx = -3; dx <= 3; dx++) {
                     const ny = y + dy;
                     const nx = x + dx;
                     if (ny >= 0 && ny < 64 && nx >= 0 && nx < 64 && gradeUsuario[ny * 64 + nx] > 0) {
@@ -504,7 +518,7 @@ window.Fases[16] = {
           const cobertura = somaM > 0 ? interMolde / somaM : 0;
           let score = (precisao + cobertura) > 0 ? (2 * precisao * cobertura) / (precisao + cobertura) : 0;
 
-          // Bloqueio de espelhamento horizontal
+          // Bloqueio suave de espelhamento horizontal
           let uSupDir = 0, uSupEsq = 0, uInfDir = 0, uInfEsq = 0;
           let mSupDir = 0, mSupEsq = 0, mInfDir = 0, mInfEsq = 0;
           for (let y = 0; y < 64; y++) {
@@ -526,42 +540,22 @@ window.Fases[16] = {
           const balancoMInf = (mInfDir - mInfEsq) / Math.max(1, mInfDir + mInfEsq);
 
           const erroEspelho = Math.abs(balancoUSup - balancoMSup) + Math.abs(balancoUInf - balancoMInf);
-          if (erroEspelho > 0.72) {
-            score -= 0.30;
+          if (erroEspelho > 0.85) {
+            score -= 0.24;
           }
 
-          // Regras de proporção e estrutura para evitar que '1' passe como '4', '2', '5', etc.
           if (d === 1) {
-            if (sig.proporcao < 0.38 && !sig.temSegmentoHorizontal) score += 0.16;
-            else if (sig.proporcao > 0.48) score -= 0.30;
+            if (sig.proporcao < 0.36) score += 0.14;
+            else if (sig.proporcao > 0.52) score -= 0.28;
           } else {
-            if (sig.proporcao < 0.36) score -= 0.45;
+            if (sig.proporcao < 0.30) score -= 0.36;
           }
 
-          if (d === 4) {
-            if (!sig.temSegmentoHorizontal) score -= 0.45;
-            if (sig.numTracos === 2) score += 0.12;
-          }
-
-          if (d === 0) {
-            if (sig.fechado && !sig.fechouEmbaixo && sig.numTracos === 1) score += 0.14;
-            else score -= 0.22;
-          }
-
-          if (d === 8) {
-            if (sig.fechado) score += 0.14;
-            else score -= 0.25;
-          }
-
-          if (d === 5) {
-            if (sig.fechado || sig.fechouEmbaixo) score -= 0.30;
-            if (sig.numTracos === 2) score += 0.10;
-          }
-
-          if (d === 6) {
-            if (sig.fechado) score -= 0.18;
-            if (sig.fechouEmbaixo) score += 0.16;
-          }
+          if (d === 4 && sig.numTracos === 2) score += 0.12;
+          if (d === 0 && sig.fechado && !sig.fechouEmbaixo && sig.numTracos === 1) score += 0.12;
+          if (d === 8 && sig.fechado) score += 0.12;
+          if (d === 5 && (sig.fechado || sig.fechouEmbaixo)) score -= 0.22;
+          if (d === 6 && sig.fechouEmbaixo) score += 0.14;
 
           if (score > melhorVar) melhorVar = score;
         }
@@ -586,30 +580,28 @@ window.Fases[16] = {
         }
       });
 
-      if (pontos.length < 6 || comprimentoTotal < 24) return false;
+      if (pontos.length < 6 || comprimentoTotal < 22) return false;
 
       const scores = calcularScoresAlgarismos(tracos);
       if (!scores) return false;
 
       let melhorDigito = null;
       let melhorScore = -Infinity;
-      let segundoMelhorScore = -Infinity;
 
       for (let d = 0; d <= 9; d++) {
         if (scores[d] > melhorScore) {
-          segundoMelhorScore = melhorScore;
           melhorScore = scores[d];
           melhorDigito = d;
-        } else if (scores[d] > segundoMelhorScore) {
-          segundoMelhorScore = scores[d];
         }
       }
 
-      return (
-        melhorDigito === algarismoEsperado &&
-        melhorScore >= 0.52 &&
-        (melhorScore - segundoMelhorScore) >= 0.06
-      );
+      const scoreEsperado = scores[algarismoEsperado] ?? -Infinity;
+
+      if (melhorDigito === algarismoEsperado && melhorScore >= 0.46) {
+        return true;
+      }
+
+      return scoreEsperado >= 0.50 && (melhorScore - scoreEsperado) <= 0.08;
     }
 
     /* ========================================================================
@@ -644,7 +636,19 @@ window.Fases[16] = {
       let desenhando = false;
       let tracoAtual = [];
 
-      const redesenharTracosSalvos = () => {
+      const redesenharTudo = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Se já errou 2 vezes nesta coluna (3ª tentativa em diante), exibe o pontilhado guia
+        if (
+          corrida.aguardandoEscrita &&
+          corrida.lancamentoAtual === idx &&
+          corrida.tentativasColuna[idx] >= 2 &&
+          corrida.dadoAtualValor !== null
+        ) {
+          desenharPontilhadoGuia(canvas, corrida.dadoAtualValor);
+        }
+
         const tracos = corrida.tracosPorColuna[idx] || [];
         if (tracos.length === 0) return;
 
@@ -693,11 +697,12 @@ window.Fases[16] = {
                 p.y *= escalaY;
               });
             });
-            redesenharTracosSalvos();
           }
+          redesenharTudo();
         }
       };
 
+      canvas._redesenharTudo = redesenharTudo;
       requestAnimationFrame(ajustarResolucao);
 
       const obterPos = (e) => {
@@ -760,9 +765,16 @@ window.Fases[16] = {
     function limparCanvasCorrida(idx) {
       const canvas = document.getElementById(`canvas-cdu-${idx}`);
       if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
       corrida.tracosPorColuna[idx] = [];
+      if (typeof canvas._redesenharTudo === 'function') {
+        canvas._redesenharTudo();
+      } else {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (corrida.tentativasColuna[idx] >= 2 && corrida.dadoAtualValor !== null) {
+          desenharPontilhadoGuia(canvas, corrida.dadoAtualValor);
+        }
+      }
     }
 
     function renderizarCorridaCasas() {
@@ -774,6 +786,7 @@ window.Fases[16] = {
       corrida.dadosJogador = [null, null, null];
       corrida.dadosMaquina = [cMaq, dMaq, uMaq];
       corrida.escritosJogador = [false, false, false];
+      corrida.tentativasColuna = [0, 0, 0];
       corrida.aguardandoEscrita = false;
       corrida.dadoAtualValor = null;
       corrida.tracosPorColuna = [[], [], []];
@@ -868,6 +881,7 @@ window.Fases[16] = {
         dadoFace.innerHTML = gerarFaceDadoSvg(valorSorteado);
         corrida.dadosJogador[idx] = valorSorteado;
         corrida.dadoAtualValor = valorSorteado;
+        corrida.tentativasColuna[idx] = 0;
         corrida.aguardandoEscrita = true;
 
         const containerLousas = area.querySelector('.corrida-lousa-3col');
@@ -970,9 +984,16 @@ window.Fases[16] = {
 
         if (!acertouEscrita) {
           tocarSom('erro');
+          corrida.tentativasColuna[idx] = (corrida.tentativasColuna[idx] || 0) + 1;
           limparCanvasCorrida(idx);
-          statusEl.innerHTML = `Ops! Esse traço não parece o número <strong>${esperado}</strong>. Escreva o <strong>${esperado}</strong> novamente!`;
-          falar(`Esse traço não parece o número ${esperado}. Apaguei a lousa para você tentar novamente!`);
+
+          if (corrida.tentativasColuna[idx] >= 2) {
+            statusEl.innerHTML = `Veja o pontilhado do número <strong>${esperado}</strong> na lousa! Cubra por cima e toque em ✔.`;
+            falar(`Coloquei o pontilhado do número ${esperado} para ajudar você! Cubra os pontinhos e toque no botão verde!`);
+          } else {
+            statusEl.innerHTML = `Ops! Tente escrever o número <strong>${esperado}</strong> mais uma vez!`;
+            falar(`Quase! Tente escrever o número ${esperado} novamente!`);
+          }
           return;
         }
 
