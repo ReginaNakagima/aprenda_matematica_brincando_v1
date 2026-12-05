@@ -187,7 +187,7 @@ window.Fases[16] = {
     }
 
     /* ========================================================================
-       RECONHECEDOR DE ESCRITA MANUSCRITA (MOLDES 64x64 MULTI-VARIANTE)
+       RECONHECEDOR DE ESCRITA MANUSCRITA (MOLDES 64x64 COM VARIANTES ESCOLARES)
        ======================================================================== */
     function extrairAssinaturaEstrutural(tracos) {
       let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
@@ -212,17 +212,17 @@ window.Fases[16] = {
       const ultimo = ultimoTraco[ultimoTraco.length - 1];
 
       const distInicioFim = Math.hypot((ultimo.x - primeiro.x) / larg, (ultimo.y - primeiro.y) / alt);
-      const fechado = distInicioFim < 0.30;
+      const fechado = distInicioFim < 0.28;
 
-      // Detecta se o fim do traço volta para perto do meio (barriga fechada como no 6)
+      // Verifica se o traço fecha uma barriga na metade inferior (característico do 6)
       let fechouEmbaixo = false;
       if (tracos.length === 1 && todos.length > 10) {
         const inicioNormY = (primeiro.y - minY) / alt;
         const fimNormY = (ultimo.y - minY) / alt;
-        if (inicioNormY < 0.30 && fimNormY > 0.45 && fimNormY < 0.78) {
-          for (let i = Math.floor(todos.length * 0.35); i < Math.floor(todos.length * 0.75); i++) {
+        if (inicioNormY < 0.32 && fimNormY > 0.42 && fimNormY < 0.80) {
+          for (let i = Math.floor(todos.length * 0.30); i < Math.floor(todos.length * 0.78); i++) {
             const d = Math.hypot((todos[i].x - ultimo.x) / larg, (todos[i].y - ultimo.y) / alt);
-            if (d < 0.24) {
+            if (d < 0.26) {
               fechouEmbaixo = true;
               break;
             }
@@ -270,7 +270,7 @@ window.Fases[16] = {
       g.fillRect(0, 0, tamanho, tamanho);
 
       g.strokeStyle = '#FFF';
-      g.lineWidth = 5.5;
+      g.lineWidth = 6;
       g.lineCap = 'round';
       g.lineJoin = 'round';
 
@@ -303,28 +303,44 @@ window.Fases[16] = {
       g.fillRect(0, 0, tamanho, tamanho);
 
       g.strokeStyle = '#FFF';
-      g.lineWidth = 5.5;
+      g.lineWidth = 6;
       g.lineCap = 'round';
       g.lineJoin = 'round';
 
       g.beginPath();
       switch (digito) {
         case 0:
-          g.ellipse(32, 32, 15, 23, 0, 0, Math.PI * 2);
+          g.ellipse(32, 32, 16, 23, 0, 0, Math.PI * 2);
           break;
+
         case 1:
           if (variante === 0) {
-            g.moveTo(24, 18); g.lineTo(34, 9); g.lineTo(34, 55);
+            // 1 com nariz inclinado
+            g.moveTo(23, 19); g.lineTo(34, 9); g.lineTo(34, 55);
           } else {
+            // 1 traço vertical simples
             g.moveTo(32, 9); g.lineTo(32, 55);
           }
           break;
+
         case 2:
-          g.moveTo(19, 20);
-          g.bezierCurveTo(22, 8, 45, 8, 45, 21);
-          g.bezierCurveTo(45, 33, 18, 44, 18, 55);
-          g.lineTo(46, 55);
+          if (variante === 0) {
+            // 2 tradicional com base reta
+            g.moveTo(19, 20);
+            g.bezierCurveTo(22, 8, 45, 8, 45, 21);
+            g.bezierCurveTo(45, 33, 18, 44, 18, 55);
+            g.lineTo(46, 55);
+          } else {
+            // 2 com pequena volta (laço) na base
+            g.moveTo(20, 19);
+            g.bezierCurveTo(23, 8, 44, 8, 44, 21);
+            g.bezierCurveTo(44, 33, 24, 42, 19, 51);
+            g.bezierCurveTo(16, 56, 25, 57, 28, 52);
+            g.bezierCurveTo(30, 48, 23, 47, 25, 52);
+            g.bezierCurveTo(28, 56, 40, 56, 47, 52);
+          }
           break;
+
         case 3:
           if (variante === 0) {
             g.moveTo(19, 14);
@@ -338,28 +354,44 @@ window.Fases[16] = {
             g.bezierCurveTo(35, 57, 22, 55, 18, 50);
           }
           break;
+
         case 4:
           if (variante === 0) {
-            g.moveTo(22, 10); g.lineTo(20, 36); g.lineTo(46, 36);
+            // 4 aberto (cadeirinha)
+            g.moveTo(21, 10); g.lineTo(19, 36); g.lineTo(46, 36);
             g.moveTo(40, 10); g.lineTo(40, 55);
           } else {
+            // 4 fechado (triangular)
             g.moveTo(39, 55); g.lineTo(39, 10); g.lineTo(17, 38); g.lineTo(47, 38);
           }
           break;
+
         case 5:
           g.moveTo(44, 10); g.lineTo(22, 10); g.lineTo(20, 29);
           g.bezierCurveTo(33, 25, 47, 32, 45, 45);
           g.bezierCurveTo(43, 55, 26, 57, 18, 50);
           break;
+
         case 6:
-          g.moveTo(41, 12);
-          g.bezierCurveTo(25, 10, 17, 26, 18, 42);
-          g.bezierCurveTo(19, 55, 38, 57, 44, 46);
-          g.bezierCurveTo(48, 37, 35, 30, 20, 38);
+          if (variante === 0) {
+            // 6 com haste curva no topo
+            g.moveTo(41, 11);
+            g.bezierCurveTo(24, 10, 16, 26, 17, 42);
+            g.bezierCurveTo(18, 55, 39, 57, 45, 46);
+            g.bezierCurveTo(49, 36, 35, 29, 19, 38);
+          } else {
+            // 6 escrito mais reto/vertical descendo pela esquerda e fechando embaixo
+            g.moveTo(26, 10);
+            g.bezierCurveTo(18, 22, 15, 38, 19, 49);
+            g.bezierCurveTo(24, 57, 43, 56, 46, 45);
+            g.bezierCurveTo(48, 35, 33, 30, 19, 37);
+          }
           break;
+
         case 7:
           g.moveTo(18, 11); g.lineTo(46, 11); g.lineTo(27, 55);
           break;
+
         case 8:
           g.moveTo(32, 31);
           g.bezierCurveTo(18, 28, 19, 10, 32, 10);
@@ -367,6 +399,7 @@ window.Fases[16] = {
           g.bezierCurveTo(16, 34, 16, 55, 32, 55);
           g.bezierCurveTo(48, 55, 48, 34, 32, 31);
           break;
+
         case 9:
           g.moveTo(44, 24);
           g.bezierCurveTo(44, 11, 21, 10, 20, 23);
@@ -392,11 +425,11 @@ window.Fases[16] = {
       const variantesPorDigito = {
         0: [0],
         1: [0, 1],
-        2: [0],
+        2: [0, 1],
         3: [0, 1],
         4: [0, 1],
         5: [0],
-        6: [0],
+        6: [0, 1],
         7: [0],
         8: [0],
         9: [0]
@@ -422,11 +455,10 @@ window.Fases[16] = {
               somaU += u;
               somaM += m;
 
-              // 1. Quanto do traço do usuário cai perto do molde (raio 1px)
               if (u > 0) {
                 let bateuMolde = m > 0;
-                for (let dy = -1; dy <= 1 && !bateuMolde; dy++) {
-                  for (let dx = -1; dx <= 1; dx++) {
+                for (let dy = -2; dy <= 2 && !bateuMolde; dy++) {
+                  for (let dx = -2; dx <= 2; dx++) {
                     const ny = y + dy;
                     const nx = x + dx;
                     if (ny >= 0 && ny < 64 && nx >= 0 && nx < 64 && molde[ny * 64 + nx] > 0) {
@@ -438,7 +470,6 @@ window.Fases[16] = {
                 if (bateuMolde) interUsuario += 1;
               }
 
-              // 2. Quanto do molde foi efetivamente coberto pelo usuário (raio 2px)
               if (m > 0) {
                 let bateuUsuario = u > 0;
                 for (let dy = -2; dy <= 2 && !bateuUsuario; dy++) {
@@ -458,10 +489,8 @@ window.Fases[16] = {
 
           const precisao = somaU > 0 ? interUsuario / somaU : 0;
           const cobertura = somaM > 0 ? interMolde / somaM : 0;
-          // Média harmônica (F1-score): exige precisão E cobertura altas simultaneamente
           let score = (precisao + cobertura) > 0 ? (2 * precisao * cobertura) / (precisao + cobertura) : 0;
 
-          // Regras estruturais para bloquear confusões (ex: 6 no lugar de 5, 8 no lugar de 6)
           if (d === 1) {
             if (sig.proporcao < 0.42) score += 0.24;
             else if (sig.proporcao > 0.58) score -= 0.25;
@@ -470,23 +499,23 @@ window.Fases[16] = {
           }
 
           if (d === 0) {
-            if (sig.fechado && sig.numTracos === 1) score += 0.14;
+            if (sig.fechado && !sig.fechouEmbaixo && sig.numTracos === 1) score += 0.14;
             else score -= 0.18;
           }
 
           if (d === 8) {
             if (sig.fechado) score += 0.14;
-            else score -= 0.22; // 8 precisa fechar o laço
+            else score -= 0.22;
           }
 
           if (d === 5) {
-            if (sig.fechado || sig.fechouEmbaixo) score -= 0.26; // 6 ou 8 fechados não são 5
+            if (sig.fechado || sig.fechouEmbaixo) score -= 0.26;
             if (sig.numTracos === 2) score += 0.10;
           }
 
           if (d === 6) {
-            if (sig.fechado) score -= 0.18; // 8 fechado no topo não é 6
-            if (sig.fechouEmbaixo) score += 0.12;
+            if (sig.fechado) score -= 0.16;
+            if (sig.fechouEmbaixo) score += 0.16;
           }
 
           if (d === 4 && sig.numTracos === 2) score += 0.14;
@@ -521,26 +550,20 @@ window.Fases[16] = {
 
       let melhorDigito = null;
       let melhorScore = -Infinity;
-      let segundoScore = -Infinity;
 
       for (let d = 0; d <= 9; d++) {
         if (scores[d] > melhorScore) {
-          segundoScore = melhorScore;
           melhorScore = scores[d];
           melhorDigito = d;
-        } else if (scores[d] > segundoScore) {
-          segundoScore = scores[d];
         }
       }
 
-      // Exige que o algarismo esperado seja o vencedor claro (score >= 0.50)
-      if (melhorDigito === algarismoEsperado && melhorScore >= 0.50) {
+      if (melhorDigito === algarismoEsperado && melhorScore >= 0.48) {
         return true;
       }
 
-      // Margem mínima apenas se empatar tecnicamente no topo com score alto
       const scoreEsperado = scores[algarismoEsperado] ?? -Infinity;
-      return scoreEsperado >= 0.54 && (melhorScore - scoreEsperado) <= 0.04;
+      return scoreEsperado >= 0.52 && (melhorScore - scoreEsperado) <= 0.05;
     }
 
     /* ========================================================================
