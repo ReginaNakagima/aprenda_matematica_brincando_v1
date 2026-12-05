@@ -26,7 +26,7 @@ window.Fases[16] = {
 
     const faseEstaAtiva = () => area && area.dataset.fase16Token === sessaoToken;
 
-    /* Aplica o plano de fundo img/fundo_2ano.png a partir da Fase 16 e limpa ao sair */
+    /* Aplica o plano de fundo img/fundo_2ano.png somente no cenário principal (sem duplicar dentro do frame) */
     function aplicarFundoFase16() {
       const telaFase = document.getElementById('tela-fase');
       const aplicarEstilos = (el) => {
@@ -100,7 +100,6 @@ window.Fases[16] = {
         fala.onend = concluir;
         fala.onerror = concluir;
 
-        // Tempo proporcional completo (~130ms por letra) para nunca cortar a fala antes do fim
         const tempoSeguranca = Math.min(22000, Math.max(4500, texto.length * 130));
         timerSeguranca = setTimeout(concluir, tempoSeguranca);
 
@@ -169,7 +168,7 @@ window.Fases[16] = {
       bloqueado = true;
     }
 
-    function renderizarTopoProgresso() {
+    function renderizarTopoInterno() {
       let bolinhas = '';
       for (let i = 0; i < totalEtapas; i++) {
         let cls = 'f16-bolinha';
@@ -179,7 +178,7 @@ window.Fases[16] = {
       }
 
       return `
-        <div class="f16-topo-etapa">
+        <div class="f16-topo-interno">
           <div class="f16-bolinhas" aria-label="Progresso da fase">${bolinhas}</div>
           <button type="button" class="f16-btn-repetir" id="f16-btn-ouvir">🔊 Ouvir de novo</button>
         </div>
@@ -197,7 +196,7 @@ window.Fases[16] = {
     }
 
     /* ========================================================================
-       RECONHECEDOR DE ESCRITA MANUSCRITA (MOLDES 64x64 COM VARIANTES ESCOLARES)
+       RECONHECEDOR DE ESCRITA MANUSCRITA (RIGOROSO CONTRA DÍGITOS TROCADOS)
        ======================================================================== */
     function extrairAssinaturaEstrutural(tracos) {
       let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
@@ -213,7 +212,7 @@ window.Fases[16] = {
 
       if (todos.length < 4) return null;
 
-      const larg = Math.max(12, maxX - minX);
+      const larg = Math.max(10, maxX - minX);
       const alt = Math.max(24, maxY - minY);
       const proporcao = larg / alt;
 
@@ -239,10 +238,23 @@ window.Fases[16] = {
         }
       }
 
+      // Verifica se existe segmento horizontal significativo (essencial para 2, 4, 5, 7)
+      let temSegmentoHorizontal = false;
+      tracos.forEach(t => {
+        for (let i = 1; i < t.length; i++) {
+          const dx = Math.abs(t[i].x - t[i - 1].x);
+          const dy = Math.abs(t[i].y - t[i - 1].y);
+          if (dx > larg * 0.32 && dx > dy * 2.2) {
+            temSegmentoHorizontal = true;
+          }
+        }
+      });
+
       return {
         proporcao,
         fechado,
         fechouEmbaixo,
+        temSegmentoHorizontal,
         numTracos: tracos.length,
         inicioY: (primeiro.y - minY) / alt,
         fimY: (ultimo.y - minY) / alt,
@@ -262,7 +274,7 @@ window.Fases[16] = {
 
       if (!isFinite(minX)) return null;
 
-      const larg = Math.max(14, maxX - minX);
+      const larg = Math.max(12, maxX - minX);
       const alt = Math.max(26, maxY - minY);
       const margem = 8;
       const areaUtil = tamanho - margem * 2;
@@ -492,6 +504,7 @@ window.Fases[16] = {
           const cobertura = somaM > 0 ? interMolde / somaM : 0;
           let score = (precisao + cobertura) > 0 ? (2 * precisao * cobertura) / (precisao + cobertura) : 0;
 
+          // Bloqueio de espelhamento horizontal
           let uSupDir = 0, uSupEsq = 0, uInfDir = 0, uInfEsq = 0;
           let mSupDir = 0, mSupEsq = 0, mInfDir = 0, mInfEsq = 0;
           for (let y = 0; y < 64; y++) {
@@ -514,37 +527,41 @@ window.Fases[16] = {
 
           const erroEspelho = Math.abs(balancoUSup - balancoMSup) + Math.abs(balancoUInf - balancoMInf);
           if (erroEspelho > 0.72) {
-            score -= 0.28;
+            score -= 0.30;
           }
 
+          // Regras de proporção e estrutura para evitar que '1' passe como '4', '2', '5', etc.
           if (d === 1) {
-            if (sig.proporcao < 0.42) score += 0.24;
-            else if (sig.proporcao > 0.58) score -= 0.25;
-          } else if (sig.proporcao < 0.30) {
-            score -= 0.28;
+            if (sig.proporcao < 0.38 && !sig.temSegmentoHorizontal) score += 0.16;
+            else if (sig.proporcao > 0.48) score -= 0.30;
+          } else {
+            if (sig.proporcao < 0.36) score -= 0.45;
+          }
+
+          if (d === 4) {
+            if (!sig.temSegmentoHorizontal) score -= 0.45;
+            if (sig.numTracos === 2) score += 0.12;
           }
 
           if (d === 0) {
             if (sig.fechado && !sig.fechouEmbaixo && sig.numTracos === 1) score += 0.14;
-            else score -= 0.18;
+            else score -= 0.22;
           }
 
           if (d === 8) {
             if (sig.fechado) score += 0.14;
-            else score -= 0.22;
+            else score -= 0.25;
           }
 
           if (d === 5) {
-            if (sig.fechado || sig.fechouEmbaixo) score -= 0.26;
+            if (sig.fechado || sig.fechouEmbaixo) score -= 0.30;
             if (sig.numTracos === 2) score += 0.10;
           }
 
           if (d === 6) {
-            if (sig.fechado) score -= 0.16;
+            if (sig.fechado) score -= 0.18;
             if (sig.fechouEmbaixo) score += 0.16;
           }
-
-          if (d === 4 && sig.numTracos === 2) score += 0.14;
 
           if (score > melhorVar) melhorVar = score;
         }
@@ -569,27 +586,30 @@ window.Fases[16] = {
         }
       });
 
-      if (pontos.length < 6 || comprimentoTotal < 22) return false;
+      if (pontos.length < 6 || comprimentoTotal < 24) return false;
 
       const scores = calcularScoresAlgarismos(tracos);
       if (!scores) return false;
 
       let melhorDigito = null;
       let melhorScore = -Infinity;
+      let segundoMelhorScore = -Infinity;
 
       for (let d = 0; d <= 9; d++) {
         if (scores[d] > melhorScore) {
+          segundoMelhorScore = melhorScore;
           melhorScore = scores[d];
           melhorDigito = d;
+        } else if (scores[d] > segundoMelhorScore) {
+          segundoMelhorScore = scores[d];
         }
       }
 
-      if (melhorDigito === algarismoEsperado && melhorScore >= 0.48) {
-        return true;
-      }
-
-      const scoreEsperado = scores[algarismoEsperado] ?? -Infinity;
-      return scoreEsperado >= 0.52 && (melhorScore - scoreEsperado) <= 0.05;
+      return (
+        melhorDigito === algarismoEsperado &&
+        melhorScore >= 0.52 &&
+        (melhorScore - segundoMelhorScore) >= 0.06
+      );
     }
 
     /* ========================================================================
@@ -783,8 +803,8 @@ window.Fases[16] = {
 
       area.innerHTML = `
         <div class="fase-container f16-wrapper">
-          ${renderizarTopoProgresso()}
           <div class="f16-cartao f16-cartao-corrida">
+            ${renderizarTopoInterno()}
             <div class="f16-enunciado">🎲 Corrida das Casas: Forme o maior número!</div>
 
             <div class="corrida-arena-superior">
@@ -1059,8 +1079,8 @@ window.Fases[16] = {
 
       area.innerHTML = `
         <div class="fase-container f16-wrapper">
-          ${renderizarTopoProgresso()}
           <div class="f16-cartao">
+            ${renderizarTopoInterno()}
             <div class="f16-enunciado">
               Decomponha o número <span class="f16-destaque-num">${numeroAlvo}</span> em Centenas, Dezenas e Unidades:
             </div>
@@ -1114,8 +1134,8 @@ window.Fases[16] = {
 
       area.innerHTML = `
         <div class="fase-container f16-wrapper">
-          ${renderizarTopoProgresso()}
           <div class="f16-cartao">
+            ${renderizarTopoInterno()}
             <div class="f16-enunciado">Qual número está escrito na placa?</div>
             <div class="f16-placa-extenso">${extenso}</div>
             <div class="f16-opcoes">
@@ -1157,8 +1177,8 @@ window.Fases[16] = {
 
       area.innerHTML = `
         <div class="fase-container f16-wrapper">
-          ${renderizarTopoProgresso()}
           <div class="f16-cartao">
+            ${renderizarTopoInterno()}
             <div class="f16-enunciado">🐊 Segredo dos Sinais de Comparação</div>
             <div class="f16-texto-dica">A boca do jacaré sempre abre para comer o número maior!</div>
 
@@ -1210,8 +1230,8 @@ window.Fases[16] = {
     function renderizarComparacao(desafio) {
       area.innerHTML = `
         <div class="fase-container f16-wrapper">
-          ${renderizarTopoProgresso()}
           <div class="f16-cartao">
+            ${renderizarTopoInterno()}
             <div class="f16-enunciado">Compare os dois números e toque no sinal correto:</div>
 
             <div class="f16-duelo">
@@ -1316,19 +1336,12 @@ window.Fases[16] = {
         if (typeof window.concluirFase === 'function') {
           window.concluirFase(16);
         } else {
-          area.innerHTML = `
-            <div class="fase-container f16-wrapper">
-              <div class="f16-cartao">
-                <div class="f16-enunciado">🏆 Parabéns! Você completou a Fase 16!</div>
-                <button type="button" class="f16-btn-confirmar" id="btn-jogar-novamente-f16">Jogar novamente</button>
-              </div>
-            </div>
-          `;
-          document.getElementById('btn-jogar-novamente-f16').addEventListener('click', () => {
-            aplicarFundoFase16();
-            etapaAtual = 0;
-            renderizarEtapa();
-          });
+          const btnMapa = document.querySelector('#btn-mapa, .btn-mapa, [onclick*="mapa"], [onclick*="Mapa"]');
+          if (btnMapa) {
+            btnMapa.click();
+          } else {
+            area.innerHTML = '';
+          }
         }
       }
     }
