@@ -31,6 +31,7 @@ aprenda_matematica_brincando_v1/
 │   ├── fase13.js    (Relógio)
 │   ├── fase14.js    (Sistema Monetário Brasileiro)
 │   ├── fase15.js    (Temperatura e tabelas simples)
+│   ├── fase16.js    (Sistema de Numeração Decimal até 1.000)
 │   │      :
 │   │      
 │   └── fase?.js     (Próxima fase que você criar!)

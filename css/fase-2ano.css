@@ -701,6 +701,28 @@
 }
 
 /* ==========================================================================
+   GARANTIA DE PRIORIDADE DE TOQUE (EVITA SOBREPOSIÇÃO TRANSPARENTE NO DADO)
+   ========================================================================== */
+.f16-cartao,
+.corrida-arena-superior,
+.dado-moldura-box,
+.corrida-lousa-3col,
+.corrida-btn-mini,
+.f16-btn-repetir,
+.f16-btn-confirmar,
+.f16-btn-ajuste,
+.f16-btn-opcao,
+.f16-btn-sinal {
+  position: relative;
+  z-index: 25;
+  pointer-events: auto !important;
+}
+
+.dado-moldura-box * {
+  pointer-events: none;
+}
+
+/* ==========================================================================
    RESPONSIVIDADE COMPLETA FASE 16 (ZERO ROLAGEM + DESTAQUE NA LOUSA ATIVA)
    ========================================================================== */
 @media (max-width: 920px) {

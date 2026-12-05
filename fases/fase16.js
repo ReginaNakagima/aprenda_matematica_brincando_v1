@@ -1,3 +1,7 @@
+// =========================================================================
+// FASE 16 (2º ANO): SISTEMA DE NUMERAÇÃO DECIMAL ATÉ 1.000
+// =========================================================================
+
 window.Fases = window.Fases || {};
 
 window.Fases[16] = {
@@ -840,8 +844,7 @@ window.Fases[16] = {
         desbloquearInteracao();
       };
 
-      const acionarDado = (e) => {
-        if (e && e.type === 'pointerup') e.preventDefault();
+      const acionarDado = () => {
         if (bloqueado || rolandoDado || corrida.aguardandoEscrita || corrida.lancamentoAtual > 2) return;
 
         tocarSom('dado');
@@ -871,7 +874,6 @@ window.Fases[16] = {
           }
         }, 70);
 
-        // Failsafe: garante que o dado nunca fique travado mesmo se o navegador pausar o intervalo
         setTimeout(() => {
           if (rolandoDado && corrida.lancamentoAtual === idx && !corrida.aguardandoEscrita) {
             concluirSorteioDado(idx);
@@ -879,12 +881,22 @@ window.Fases[16] = {
         }, 950);
       };
 
+      let ultimoToqueDado = 0;
+      const dispararDadoSeguro = (e) => {
+        if (e) e.preventDefault();
+        const agora = Date.now();
+        if (agora - ultimoToqueDado < 350) return;
+        ultimoToqueDado = agora;
+        acionarDado();
+      };
+
       btnDado.style.touchAction = 'manipulation';
-      btnDado.addEventListener('click', acionarDado);
+      btnDado.addEventListener('pointerup', dispararDadoSeguro);
+      btnDado.addEventListener('click', dispararDadoSeguro);
       btnDado.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          acionarDado();
+          dispararDadoSeguro();
         }
       });
 
