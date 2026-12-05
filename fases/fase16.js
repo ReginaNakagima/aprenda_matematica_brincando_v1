@@ -1,7 +1,3 @@
-// =========================================================================
-// FASE 16 (2º ANO): SISTEMA DE NUMERAÇÃO DECIMAL ATÉ 1.000
-// =========================================================================
-
 window.Fases = window.Fases || {};
 
 window.Fases[16] = {
@@ -9,144 +5,14 @@ window.Fases[16] = {
     const area = areaJogo || document.getElementById('area-jogo');
     if (!area) return;
 
-    area.classList.remove('bloqueado');
-    area.style.background = 'transparent';
+    const sessaoToken = `${Date.now()}_${Math.random()}`;
+    area.dataset.fase16Token = sessaoToken;
 
-    let tokenSessao = Date.now();
-    let timerFalaPendente = null;
     let etapaAtual = 0;
+    const totalEtapas = 6;
     let bloqueado = false;
-    let ultimaInstrucaoTexto = '';
-
-    function faseEstaAtiva() {
-      const telaFase = document.getElementById('tela-fase');
-      const estaNoMapa = telaFase && telaFase.classList.contains('oculto');
-      const mudouDeFase = typeof Jogo !== 'undefined' && Jogo.faseAtual !== 16;
-      return !estaNoMapa && !mudouDeFase;
-    }
-
-    function falar(texto, aoTerminar = null, atualizarBanner = true) {
-      ultimaInstrucaoTexto = texto;
-
-      if (timerFalaPendente) {
-        clearTimeout(timerFalaPendente);
-        timerFalaPendente = null;
-      }
-
-      if (!faseEstaAtiva()) {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-        return;
-      }
-
-      const sessaoAtual = tokenSessao;
-
-      if (atualizarBanner && typeof Jogo !== 'undefined' && typeof Jogo.definirInstrucao === 'function') {
-        Jogo.definirInstrucao(texto, false);
-      }
-
-      if (!('speechSynthesis' in window)) {
-        if (typeof aoTerminar === 'function') {
-          setTimeout(() => {
-            if (sessaoAtual === tokenSessao && faseEstaAtiva()) aoTerminar();
-          }, 900);
-        }
-        return;
-      }
-
-      try {
-        window.speechSynthesis.cancel();
-      } catch (e) {}
-
-      timerFalaPendente = setTimeout(() => {
-        timerFalaPendente = null;
-        if (sessaoAtual !== tokenSessao || !faseEstaAtiva()) return;
-
-        try {
-          window.speechSynthesis.resume();
-
-          const fala = new SpeechSynthesisUtterance(texto);
-          fala.lang = 'pt-BR';
-          fala.rate = 0.98;
-          fala.pitch = 1.15;
-
-          const mascoteFase = document.getElementById('mascote-fase');
-          let concluido = false;
-
-          const finalizar = () => {
-            if (concluido) return;
-            concluido = true;
-            clearTimeout(timerFallback);
-            if (mascoteFase) mascoteFase.classList.remove('falando');
-            if (sessaoAtual === tokenSessao && faseEstaAtiva() && typeof aoTerminar === 'function') {
-              aoTerminar();
-            }
-          };
-
-          let timerFallback = setTimeout(finalizar, Math.max(2200, texto.length * 130 + 2000));
-
-          fala.onstart = () => {
-            if (sessaoAtual !== tokenSessao || !faseEstaAtiva()) {
-              window.speechSynthesis.cancel();
-              return;
-            }
-            clearTimeout(timerFallback);
-            timerFallback = setTimeout(finalizar, Math.max(2200, texto.length * 130 + 1800));
-            if (mascoteFase) mascoteFase.classList.add('falando');
-          };
-          fala.onend = finalizar;
-          fala.onerror = finalizar;
-
-          window._falaFase16 = fala;
-          window.speechSynthesis.speak(fala);
-        } catch (e) {
-          if (typeof aoTerminar === 'function') {
-            setTimeout(() => {
-              if (sessaoAtual === tokenSessao && faseEstaAtiva()) aoTerminar();
-            }, 900);
-          }
-        }
-      }, 90);
-    }
-
-    function tocarSom(tipo) {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-
-        if (tipo === 'dado') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(640, ctx.currentTime);
-          osc.frequency.setValueAtTime(880, ctx.currentTime + 0.08);
-          gain.gain.setValueAtTime(0.14, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.18);
-          return;
-        }
-
-        osc.type = tipo === 'acerto' ? 'triangle' : 'sawtooth';
-        osc.frequency.setValueAtTime(tipo === 'acerto' ? 523.25 : 190, ctx.currentTime);
-        if (tipo === 'acerto') {
-          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
-        }
-        gain.gain.setValueAtTime(0.18, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.25);
-      } catch (e) {}
-    }
-
-    const etapas = [
-      { tipo: 'corrida-casas' },
-      { tipo: 'decomposicao', numero: 342, c: 3, d: 4, u: 2 },
-      { tipo: 'extenso', extenso: 'Quatrocentos e setenta e cinco', correto: 475, opcoes: [457, 475, 745, 405] },
-      { tipo: 'explicacao-sinais' },
-      { tipo: 'comparacao', a: 528, b: 582, sinalCorreto: '<' },
-      { tipo: 'comparacao', a: 840, b: 699, sinalCorreto: '>' }
-    ];
+    let ultimaFala = '';
+    let audioCtx = null;
 
     const corrida = {
       lancamentoAtual: 0,
@@ -158,32 +24,131 @@ window.Fases[16] = {
       tracosPorColuna: [[], [], []]
     };
 
-    function bloquearInteracao() {
-      bloqueado = true;
-      const el = area.querySelector('.fase-container');
-      if (el) el.classList.add('bloqueado');
+    const faseEstaAtiva = () => area && area.dataset.fase16Token === sessaoToken;
+
+    function falar(texto, aoTerminar) {
+      if (!faseEstaAtiva()) return;
+      ultimaFala = texto;
+
+      if (!('speechSynthesis' in window)) {
+        if (typeof aoTerminar === 'function') {
+          setTimeout(() => { if (faseEstaAtiva()) aoTerminar(); }, 1400);
+        }
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const fala = new SpeechSynthesisUtterance(texto);
+        fala.lang = 'pt-BR';
+        fala.rate = 0.96;
+        fala.pitch = 1.08;
+
+        let finalizado = false;
+        const concluir = () => {
+          if (finalizado) return;
+          finalizado = true;
+          if (typeof aoTerminar === 'function' && faseEstaAtiva()) {
+            aoTerminar();
+          }
+        };
+
+        fala.onend = concluir;
+        fala.onerror = concluir;
+
+        const tempoSeguranca = Math.min(9000, Math.max(2400, texto.length * 75));
+        setTimeout(concluir, tempoSeguranca);
+
+        window.speechSynthesis.speak(fala);
+      } catch (_) {
+        if (typeof aoTerminar === 'function') {
+          setTimeout(() => { if (faseEstaAtiva()) aoTerminar(); }, 1200);
+        }
+      }
+    }
+
+    function tocarSom(tipo) {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const agora = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const ganho = audioCtx.createGain();
+        osc.connect(ganho);
+        ganho.connect(audioCtx.destination);
+
+        if (tipo === 'acerto') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, agora);
+          osc.frequency.setValueAtTime(659.25, agora + 0.11);
+          osc.frequency.setValueAtTime(783.99, agora + 0.22);
+          ganho.gain.setValueAtTime(0.22, agora);
+          ganho.gain.exponentialRampToValueAtTime(0.01, agora + 0.42);
+          osc.start(agora);
+          osc.stop(agora + 0.42);
+        } else if (tipo === 'erro') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, agora);
+          osc.frequency.linearRampToValueAtTime(155, agora + 0.28);
+          ganho.gain.setValueAtTime(0.18, agora);
+          ganho.gain.exponentialRampToValueAtTime(0.01, agora + 0.30);
+          osc.start(agora);
+          osc.stop(agora + 0.30);
+        } else if (tipo === 'dado') {
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(340, agora);
+          osc.frequency.setValueAtTime(460, agora + 0.08);
+          ganho.gain.setValueAtTime(0.12, agora);
+          ganho.gain.exponentialRampToValueAtTime(0.01, agora + 0.18);
+          osc.start(agora);
+          osc.stop(agora + 0.18);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, agora);
+          ganho.gain.setValueAtTime(0.12, agora);
+          ganho.gain.exponentialRampToValueAtTime(0.01, agora + 0.10);
+          osc.start(agora);
+          osc.stop(agora + 0.10);
+        }
+      } catch (_) {}
     }
 
     function desbloquearInteracao() {
       bloqueado = false;
-      const el = area.querySelector('.fase-container');
-      if (el) el.classList.remove('bloqueado');
+    }
+
+    function bloquearInteracao() {
+      bloqueado = true;
     }
 
     function renderizarTopoProgresso() {
-      const pontos = etapas.map((_, idx) => {
-        let classe = 'f16-ponto';
-        if (idx < etapaAtual) classe += ' feito';
-        else if (idx === etapaAtual) classe += ' atual';
-        return `<span class="${classe}"></span>`;
-      }).join('');
+      let bolinhas = '';
+      for (let i = 0; i < totalEtapas; i++) {
+        let cls = 'f16-bolinha';
+        if (i < etapaAtual) cls += ' concluida';
+        else if (i === etapaAtual) cls += ' atual';
+        bolinhas += `<span class="${cls}"></span>`;
+      }
 
       return `
         <div class="f16-topo-etapa">
-          <div class="f16-barra-progresso" aria-label="Progresso da fase">${pontos}</div>
-          <button type="button" class="f16-btn-repetir" id="btn-f16-repetir">🔊 Ouvir de novo</button>
+          <div class="f16-bolinhas" aria-label="Progresso da fase">${bolinhas}</div>
+          <button type="button" class="f16-btn-repetir" id="f16-btn-ouvir">🔊 Ouvir de novo</button>
         </div>
       `;
+    }
+
+    function vincularBotaoOuvir() {
+      const btn = document.getElementById('f16-btn-ouvir');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          tocarSom('clique');
+          if (ultimaFala) falar(ultimaFala);
+        });
+      }
     }
 
     /* ========================================================================
@@ -315,10 +280,8 @@ window.Fases[16] = {
 
         case 1:
           if (variante === 0) {
-            // 1 com nariz inclinado
             g.moveTo(23, 19); g.lineTo(34, 9); g.lineTo(34, 55);
           } else {
-            // 1 traço vertical simples
             g.moveTo(32, 9); g.lineTo(32, 55);
           }
           break;
@@ -331,7 +294,7 @@ window.Fases[16] = {
             g.bezierCurveTo(45, 33, 18, 44, 18, 55);
             g.lineTo(46, 55);
           } else {
-            // 2 com pequena volta (laço) na base
+            // 2 com pequena volta na base
             g.moveTo(20, 19);
             g.bezierCurveTo(23, 8, 44, 8, 44, 21);
             g.bezierCurveTo(44, 33, 24, 42, 19, 51);
@@ -357,11 +320,11 @@ window.Fases[16] = {
 
         case 4:
           if (variante === 0) {
-            // 4 aberto (cadeirinha)
+            // 4 aberto
             g.moveTo(21, 10); g.lineTo(19, 36); g.lineTo(46, 36);
             g.moveTo(40, 10); g.lineTo(40, 55);
           } else {
-            // 4 fechado (triangular)
+            // 4 fechado
             g.moveTo(39, 55); g.lineTo(39, 10); g.lineTo(17, 38); g.lineTo(47, 38);
           }
           break;
@@ -374,13 +337,11 @@ window.Fases[16] = {
 
         case 6:
           if (variante === 0) {
-            // 6 com haste curva no topo
             g.moveTo(41, 11);
             g.bezierCurveTo(24, 10, 16, 26, 17, 42);
             g.bezierCurveTo(18, 55, 39, 57, 45, 46);
             g.bezierCurveTo(49, 36, 35, 29, 19, 38);
           } else {
-            // 6 escrito mais reto/vertical descendo pela esquerda e fechando embaixo
             g.moveTo(26, 10);
             g.bezierCurveTo(18, 22, 15, 38, 19, 49);
             g.bezierCurveTo(24, 57, 43, 56, 46, 45);
@@ -490,6 +451,32 @@ window.Fases[16] = {
           const precisao = somaU > 0 ? interUsuario / somaU : 0;
           const cobertura = somaM > 0 ? interMolde / somaM : 0;
           let score = (precisao + cobertura) > 0 ? (2 * precisao * cobertura) / (precisao + cobertura) : 0;
+
+          // Compara balanço horizontal (esquerda vs. direita) para bloquear dígitos espelhados (ex: 5 ao contrário)
+          let uSupDir = 0, uSupEsq = 0, uInfDir = 0, uInfEsq = 0;
+          let mSupDir = 0, mSupEsq = 0, mInfDir = 0, mInfEsq = 0;
+          for (let y = 0; y < 64; y++) {
+            for (let x = 0; x < 64; x++) {
+              const idx = y * 64 + x;
+              if (gradeUsuario[idx] > 0) {
+                if (y < 32) { x < 32 ? uSupEsq++ : uSupDir++; }
+                else { x < 32 ? uInfEsq++ : uInfDir++; }
+              }
+              if (molde[idx] > 0) {
+                if (y < 32) { x < 32 ? mSupEsq++ : mSupDir++; }
+                else { x < 32 ? mInfEsq++ : mInfDir++; }
+              }
+            }
+          }
+          const balancoUSup = (uSupDir - uSupEsq) / Math.max(1, uSupDir + uSupEsq);
+          const balancoMSup = (mSupDir - mSupEsq) / Math.max(1, mSupDir + mSupEsq);
+          const balancoUInf = (uInfDir - uInfEsq) / Math.max(1, uInfDir + uInfEsq);
+          const balancoMInf = (mInfDir - mInfEsq) / Math.max(1, mInfDir + mInfEsq);
+
+          const erroEspelho = Math.abs(balancoUSup - balancoMSup) + Math.abs(balancoUInf - balancoMInf);
+          if (erroEspelho > 0.72) {
+            score -= 0.28;
+          }
 
           if (d === 1) {
             if (sig.proporcao < 0.42) score += 0.24;
@@ -621,14 +608,12 @@ window.Fases[16] = {
       };
 
       const ajustarResolucao = () => {
-        // Nunca redimensiona o canvas enquanto o dedo está desenhando
         if (desenhando) return;
 
         const rect = canvas.getBoundingClientRect();
         const novaLargura = Math.round(rect.width);
         const novaAltura = Math.round(rect.height);
 
-        // Ignora micro-variações de 1-2px causadas pela barra do navegador
         if (
           novaLargura > 0 &&
           novaAltura > 0 &&
@@ -654,7 +639,6 @@ window.Fases[16] = {
         }
       };
 
-      // Aguarda o grid estabilizar antes de fixar o tamanho inicial
       requestAnimationFrame(ajustarResolucao);
 
       const obterPos = (e) => {
@@ -793,6 +777,7 @@ window.Fases[16] = {
         </div>
       `;
 
+      vincularBotaoOuvir();
       [0, 1, 2].forEach(idx => configurarCanvasCorrida(idx));
 
       const btnDado = document.getElementById('btn-jogar-dado');
@@ -834,6 +819,10 @@ window.Fases[16] = {
             corrida.dadosJogador[idx] = valorSorteado;
             corrida.dadoAtualValor = valorSorteado;
             corrida.aguardandoEscrita = true;
+
+            const containerLousas = area.querySelector('.corrida-lousa-3col');
+            if (containerLousas) containerLousas.classList.add('modo-escrita-ampliada');
+            setTimeout(() => window.dispatchEvent(new Event('resize')), 270);
 
             document.getElementById(`sorteado-${idx}`).textContent = valorSorteado;
 
@@ -887,6 +876,10 @@ window.Fases[16] = {
         tocarSom('acerto');
         corrida.escritosJogador[idx] = true;
         corrida.aguardandoEscrita = false;
+
+        const containerLousas = area.querySelector('.corrida-lousa-3col');
+        if (containerLousas) containerLousas.classList.remove('modo-escrita-ampliada');
+        setTimeout(() => window.dispatchEvent(new Event('resize')), 270);
 
         const colEl = document.getElementById(`corrida-col-${idx}`);
         colEl.classList.remove('ativa');
@@ -954,25 +947,28 @@ window.Fases[16] = {
     }
 
     /* ========================================================================
-       ETAPA 2: DECOMPOSIÇÃO INTERATIVA (CENTENA, DEZENA E UNIDADE)
+       ETAPA 2: DECOMPOSIÇÃO EM CENTENAS, DEZENAS E UNIDADES (QVL)
        ======================================================================== */
-    function renderizarDecomposicao(etapa) {
-      const estado = { c: 0, d: 0, u: 0 };
+    function renderizarDecomposicao() {
+      const numeroAlvo = 342;
+      const esperado = [3, 4, 2];
+      const valores = [0, 0, 0];
+      const multiplicadores = [100, 10, 1];
       const colunas = [
-        { chave: 'c', rotulo: 'Centenas (C)', mult: 100, classe: 'col-c' },
-        { chave: 'd', rotulo: 'Dezenas (D)', mult: 10, classe: 'col-d' },
-        { chave: 'u', rotulo: 'Unidades (U)', mult: 1, classe: 'col-u' }
+        { sigla: 'Centenas (C)', classe: 'col-c' },
+        { sigla: 'Dezenas (D)', classe: 'col-d' },
+        { sigla: 'Unidades (U)', classe: 'col-u' }
       ];
 
       const htmlColunas = colunas.map((col, idx) => `
         <div class="f16-qvl-col">
-          <div class="f16-qvl-sigla ${col.classe}">${col.rotulo}</div>
-          <div class="f16-qvl-visor" id="visor-${col.chave}">0</div>
+          <div class="f16-qvl-sigla ${col.classe}">${col.sigla}</div>
+          <div class="f16-qvl-visor" id="qvl-digito-${idx}">0</div>
           <div class="f16-qvl-controles">
-            <button type="button" class="f16-btn-ajuste" data-chave="${col.chave}" data-delta="-1" aria-label="Diminuir ${col.rotulo}">−</button>
-            <button type="button" class="f16-btn-ajuste" data-chave="${col.chave}" data-delta="1" aria-label="Aumentar ${col.rotulo}">+</button>
+            <button type="button" class="f16-btn-ajuste" data-idx="${idx}" data-delta="-1" aria-label="Diminuir">-</button>
+            <button type="button" class="f16-btn-ajuste" data-idx="${idx}" data-delta="1" aria-label="Aumentar">+</button>
           </div>
-          <div class="f16-qvl-valor" id="valor-${col.chave}">0</div>
+          <div class="f16-qvl-valor" id="qvl-valor-${idx}">0</div>
         </div>
         ${idx < 2 ? '<div class="f16-qvl-mais">+</div>' : ''}
       `).join('');
@@ -981,176 +977,153 @@ window.Fases[16] = {
         <div class="fase-container f16-wrapper">
           ${renderizarTopoProgresso()}
           <div class="f16-cartao">
-            <div class="f16-enunciado">Decomponha o número <span class="f16-destaque-num">${etapa.numero}</span> em Centenas, Dezenas e Unidades:</div>
+            <div class="f16-enunciado">
+              Decomponha o número <span class="f16-destaque-num">${numeroAlvo}</span> em Centenas, Dezenas e Unidades:
+            </div>
             <div class="f16-qvl">${htmlColunas}</div>
-            <button type="button" class="f16-btn-confirmar" id="btn-confirmar-decomposicao">Confirmar Decomposição ✔</button>
+            <button type="button" class="f16-btn-confirmar" id="btn-confirmar-qvl">Confirmar Decomposição ✔</button>
           </div>
         </div>
       `;
 
+      vincularBotaoOuvir();
+
       area.querySelectorAll('.f16-btn-ajuste').forEach(btn => {
         btn.addEventListener('click', () => {
           if (bloqueado) return;
-          const chave = btn.dataset.chave;
+          tocarSom('clique');
+          const idx = Number(btn.dataset.idx);
           const delta = Number(btn.dataset.delta);
-          estado[chave] = Math.max(0, Math.min(9, estado[chave] + delta));
-
-          document.getElementById(`visor-${chave}`).textContent = estado[chave];
-          const mult = chave === 'c' ? 100 : chave === 'd' ? 10 : 1;
-          document.getElementById(`valor-${chave}`).textContent = estado[chave] * mult;
+          valores[idx] = Math.max(0, Math.min(9, valores[idx] + delta));
+          document.getElementById(`qvl-digito-${idx}`).textContent = valores[idx];
+          document.getElementById(`qvl-valor-${idx}`).textContent = valores[idx] * multiplicadores[idx];
         });
       });
 
-      const btnConfirmar = document.getElementById('btn-confirmar-decomposicao');
-      btnConfirmar.addEventListener('click', () => {
+      document.getElementById('btn-confirmar-qvl').addEventListener('click', () => {
         if (bloqueado) return;
+        const acertou = valores[0] === esperado[0] && valores[1] === esperado[1] && valores[2] === esperado[2];
 
-        if (estado.c === etapa.c && estado.d === etapa.d && estado.u === etapa.u) {
-          tocarSom('acerto');
+        if (acertou) {
           bloquearInteracao();
-          falar(`Excelente! ${etapa.numero} é igual a ${etapa.c * 100} mais ${etapa.d * 10} mais ${etapa.u}!`, () => {
+          tocarSom('acerto');
+          falar('Muito bem! 342 tem 3 centenas, 4 dezenas e 2 unidades. 300 mais 40 mais 2!', () => {
             etapaAtual++;
             renderizarEtapa();
           });
         } else {
           tocarSom('erro');
-          btnConfirmar.classList.add('errado');
-          setTimeout(() => btnConfirmar.classList.remove('errado'), 450);
-          falar(`Ainda não! Observe cada algarismo do número ${etapa.numero} e ajuste as centenas, dezenas e unidades.`);
+          falar('Quase lá! Observe cada algarismo do número 342: quantas centenas, quantas dezenas e quantas unidades ele tem?');
         }
       });
 
-      falar(`Decomponha o número ${etapa.numero} usando os botões de mais e menos em cada casa!`);
+      falar('Decomponha o número 342 usando os botões de mais e menos nas casas de Centenas, Dezenas e Unidades!');
     }
 
     /* ========================================================================
-       ETAPA 3: LEITURA E ESCRITA POR EXTENSO
+       ETAPA 3: LEITURA POR EXTENSO
        ======================================================================== */
-    function renderizarExtenso(etapa) {
-      const botoes = etapa.opcoes.map(op => `
-        <button type="button" class="f16-btn-opcao" data-valor="${op}">${op}</button>
-      `).join('');
+    function renderizarExtenso() {
+      const extenso = 'Quatrocentos e setenta e cinco';
+      const correta = '475';
+      const opcoes = ['457', '475', '745', '405'];
 
       area.innerHTML = `
         <div class="fase-container f16-wrapper">
           ${renderizarTopoProgresso()}
           <div class="f16-cartao">
             <div class="f16-enunciado">Qual número está escrito na placa?</div>
-            <div class="f16-placa-extenso">${etapa.extenso}</div>
-            <div class="f16-opcoes">${botoes}</div>
+            <div class="f16-placa-extenso">${extenso}</div>
+            <div class="f16-opcoes">
+              ${opcoes.map(op => `<button type="button" class="f16-btn-opcao" data-val="${op}">${op}</button>`).join('')}
+            </div>
           </div>
         </div>
       `;
 
+      vincularBotaoOuvir();
+
       area.querySelectorAll('.f16-btn-opcao').forEach(btn => {
         btn.addEventListener('click', () => {
           if (bloqueado) return;
-          const escolhido = Number(btn.dataset.valor);
-
-          if (escolhido === etapa.correto) {
-            tocarSom('acerto');
-            btn.classList.add('correto');
+          if (btn.dataset.val === correta) {
             bloquearInteracao();
-            falar(`Muito bem! ${etapa.extenso} é o número ${etapa.correto}!`, () => {
+            btn.classList.add('correta');
+            tocarSom('acerto');
+            falar('Perfeito! Quatrocentos e setenta e cinco é o número 475!', () => {
               etapaAtual++;
               renderizarEtapa();
             });
           } else {
+            btn.classList.add('errada');
             tocarSom('erro');
-            btn.classList.add('errado');
-            setTimeout(() => btn.classList.remove('errado'), 450);
-            falar(`Quase! Leia com calma: ${etapa.extenso}. Tente outra opção!`);
+            falar('Ainda não! Ouça com atenção: quatrocentos e setenta e cinco.');
           }
         });
       });
 
-      falar(`Qual número representa: ${etapa.extenso}?`);
+      falar('Qual número está escrito na placa? Quatrocentos e setenta e cinco.');
     }
 
     /* ========================================================================
-       ETAPA 4: EXPLICAÇÃO DOS SINAIS (<, =, >)
+       ETAPA 4: EXPLICAÇÃO DOS SINAIS DE COMPARAÇÃO (<, =, >)
        ======================================================================== */
     function renderizarExplicacaoSinais() {
+      const textoExplicacao = 'Segredo dos sinais de comparação! A boca do jacaré sempre abre para comer o número maior! O sinal menor que aponta para a esquerda, como em 120 menor que 350. O sinal igual a mostra quantidades iguais, como 240 igual a 240. E o sinal maior que abre para o número maior à esquerda, como 480 maior que 210.';
+
       area.innerHTML = `
         <div class="fase-container f16-wrapper">
           ${renderizarTopoProgresso()}
           <div class="f16-cartao">
             <div class="f16-enunciado">🐊 Segredo dos Sinais de Comparação</div>
-            <p class="f16-texto-dica">A boca do jacaré sempre abre para comer o <strong>número maior</strong>!</p>
+            <div class="f16-texto-dica">A boca do jacaré sempre abre para comer o número maior!</div>
 
             <div class="f16-grade-sinais-dica">
               <div class="f16-card-dica-sinal">
-                <div class="f16-exemplo-sinal">
-                  <span class="num-pequeno">120</span>
-                  <span class="sinal-destaque">&lt;</span>
-                  <span class="num-grande">350</span>
-                </div>
-                <div class="f16-nome-sinal">Menor que (&lt;)</div>
+                <div class="f16-exemplo-num">120 <span class="f16-sinal-destaque">&lt;</span> <strong>350</strong></div>
+                <div class="f16-legenda-sinal">Menor que (&lt;)</div>
               </div>
-
               <div class="f16-card-dica-sinal">
-                <div class="f16-exemplo-sinal">
-                  <span class="num-medio">240</span>
-                  <span class="sinal-destaque">=</span>
-                  <span class="num-medio">240</span>
-                </div>
-                <div class="f16-nome-sinal">Igual a (=)</div>
+                <div class="f16-exemplo-num">240 <span class="f16-sinal-destaque">=</span> 240</div>
+                <div class="f16-legenda-sinal">Igual a (=)</div>
               </div>
-
               <div class="f16-card-dica-sinal">
-                <div class="f16-exemplo-sinal">
-                  <span class="num-grande">480</span>
-                  <span class="sinal-destaque">&gt;</span>
-                  <span class="num-pequeno">210</span>
-                </div>
-                <div class="f16-nome-sinal">Maior que (&gt;)</div>
+                <div class="f16-exemplo-num"><strong>480</strong> <span class="f16-sinal-destaque">&gt;</span> 210</div>
+                <div class="f16-legenda-sinal">Maior que (&gt;)</div>
               </div>
             </div>
 
             <div class="f16-acoes-explicacao">
-              <button type="button" class="f16-btn-duvida" id="btn-f16-duvida">🤔 Ouvir explicação</button>
-              <button type="button" class="f16-btn-entendi" id="btn-f16-entendi">Entendi! Vamos jogar ▶</button>
+              <button type="button" class="f16-btn-duvida" id="btn-ouvir-explicacao">🤔 Ouvir explicação</button>
+              <button type="button" class="f16-btn-entendi" id="btn-entendi-sinais">Entendi! Vamos jogar ▶</button>
             </div>
           </div>
         </div>
       `;
 
-      document.getElementById('btn-f16-duvida').addEventListener('click', () => {
-        falar('Lembre-se do segredo do jacaré: a boca aberta do sinal sempre aponta para o número maior! Quando os números são iguais, usamos o sinal de igual.');
+      vincularBotaoOuvir();
+
+      document.getElementById('btn-ouvir-explicacao').addEventListener('click', () => {
+        if (bloqueado) return;
+        tocarSom('clique');
+        falar(textoExplicacao);
       });
 
-      document.getElementById('btn-f16-entendi').addEventListener('click', () => {
+      document.getElementById('btn-entendi-sinais').addEventListener('click', () => {
         if (bloqueado) return;
+        bloquearInteracao();
         tocarSom('acerto');
         etapaAtual++;
         renderizarEtapa();
       });
 
-      falar('A boca aberta do sinal sempre aponta para o número maior! Toque em Entendi quando estiver pronto.');
+      falar(textoExplicacao);
     }
 
     /* ========================================================================
        ETAPAS 5 E 6: COMPARAÇÃO DE NÚMEROS ATÉ 1.000
        ======================================================================== */
-    function renderizarComparacao(etapa) {
-      const decomporTexto = (n) => {
-        const c = Math.floor(n / 100);
-        const d = Math.floor((n % 100) / 10);
-        const u = n % 10;
-        return `${c}C ${d}D ${u}U`;
-      };
-
-      const botoesSinais = [
-        { sinal: '<', legenda: 'Menor que' },
-        { sinal: '=', legenda: 'Igual a' },
-        { sinal: '>', legenda: 'Maior que' }
-      ].map(item => `
-        <button type="button" class="f16-btn-sinal" data-sinal="${item.sinal}">
-          <span class="simbolo">${item.sinal}</span>
-          <span class="legenda">${item.legenda}</span>
-        </button>
-      `).join('');
-
+    function renderizarComparacao(desafio) {
       area.innerHTML = `
         <div class="fase-container f16-wrapper">
           ${renderizarTopoProgresso()}
@@ -1159,90 +1132,118 @@ window.Fases[16] = {
 
             <div class="f16-duelo">
               <div class="f16-card-num">
-                <span class="f16-num-grande">${etapa.a}</span>
-                <span class="f16-cdu-dica">${decomporTexto(etapa.a)}</span>
+                <span class="f16-num-grande">${desafio.esq}</span>
+                <span class="f16-cdu-dica">${desafio.dicaEsq}</span>
               </div>
-
-              <div class="f16-slot-sinal" id="slot-sinal-comparacao">?</div>
-
+              <div class="f16-slot-sinal" id="slot-sinal">?</div>
               <div class="f16-card-num">
-                <span class="f16-num-grande">${etapa.b}</span>
-                <span class="f16-cdu-dica">${decomporTexto(etapa.b)}</span>
+                <span class="f16-num-grande">${desafio.dir}</span>
+                <span class="f16-cdu-dica">${desafio.dicaDir}</span>
               </div>
             </div>
 
-            <div class="f16-opcoes-sinais">${botoesSinais}</div>
+            <div class="f16-opcoes-sinais">
+              <button type="button" class="f16-btn-sinal" data-sinal="<">
+                <span class="simbolo">&lt;</span>
+                <span class="legenda">Menor que</span>
+              </button>
+              <button type="button" class="f16-btn-sinal" data-sinal="=">
+                <span class="simbolo">=</span>
+                <span class="legenda">Igual a</span>
+              </button>
+              <button type="button" class="f16-btn-sinal" data-sinal=">">
+                <span class="simbolo">&gt;</span>
+                <span class="legenda">Maior que</span>
+              </button>
+            </div>
           </div>
         </div>
       `;
 
-      const slot = document.getElementById('slot-sinal-comparacao');
+      vincularBotaoOuvir();
 
       area.querySelectorAll('.f16-btn-sinal').forEach(btn => {
         btn.addEventListener('click', () => {
           if (bloqueado) return;
-          const escolhido = btn.dataset.sinal;
+          const sinalEscolhido = btn.dataset.sinal;
 
-          if (escolhido === etapa.sinalCorreto) {
-            tocarSom('acerto');
-            btn.classList.add('correto');
-            slot.textContent = escolhido;
-            slot.classList.add('preenchido');
+          if (sinalEscolhido === desafio.correto) {
             bloquearInteracao();
+            btn.classList.add('correta');
+            const slot = document.getElementById('slot-sinal');
+            slot.textContent = sinalEscolhido;
+            slot.classList.add('preenchido');
+            tocarSom('acerto');
 
-            const relacao = escolhido === '<' ? 'é menor que' : escolhido === '>' ? 'é maior que' : 'é igual a';
-            falar(`Perfeito! ${etapa.a} ${relacao} ${etapa.b}!`, () => {
+            falar(desafio.falaAcerto, () => {
               etapaAtual++;
               renderizarEtapa();
             });
           } else {
+            btn.classList.add('errada');
             tocarSom('erro');
-            btn.classList.add('errado');
-            setTimeout(() => btn.classList.remove('errado'), 450);
-            falar(`Ops! Compare primeiro a centena e depois a dezena de ${etapa.a} e ${etapa.b}.`);
+            falar(desafio.falaErro);
           }
         });
       });
 
-      falar(`Compare ${etapa.a} e ${etapa.b} e escolha o sinal correto!`);
+      falar(desafio.falaInicial);
     }
 
     /* ========================================================================
-       CONTROLADOR DE ETAPAS DA FASE 16
+       CONTROLE DE FLUXO DAS 6 ETAPAS
        ======================================================================== */
     function renderizarEtapa() {
-      if (etapaAtual >= etapas.length) {
-        tocarSom('acerto');
-        falar('Parabéns! Você venceu a Corrida das Casas, decompôs centenas, dezenas e unidades e comparou números até mil!', () => {
-          if (typeof Jogo !== 'undefined' && typeof Jogo.concluirFase === 'function') {
-            Jogo.concluirFase(16);
-          } else if (typeof concluirFase === 'function') {
-            concluirFase(16);
-          }
-        });
-        return;
-      }
-
+      if (!faseEstaAtiva()) return;
       desbloquearInteracao();
-      const etapa = etapas[etapaAtual];
 
-      if (etapa.tipo === 'corrida-casas') {
+      if (etapaAtual === 0) {
         renderizarCorridaCasas();
-      } else if (etapa.tipo === 'decomposicao') {
-        renderizarDecomposicao(etapa);
-      } else if (etapa.tipo === 'extenso') {
-        renderizarExtenso(etapa);
-      } else if (etapa.tipo === 'explicacao-sinais') {
+      } else if (etapaAtual === 1) {
+        renderizarDecomposicao();
+      } else if (etapaAtual === 2) {
+        renderizarExtenso();
+      } else if (etapaAtual === 3) {
         renderizarExplicacaoSinais();
-      } else if (etapa.tipo === 'comparacao') {
-        renderizarComparacao(etapa);
-      }
-
-      const btnRepetir = document.getElementById('btn-f16-repetir');
-      if (btnRepetir) {
-        btnRepetir.addEventListener('click', () => {
-          if (ultimaInstrucaoTexto) falar(ultimaInstrucaoTexto);
+      } else if (etapaAtual === 4) {
+        renderizarComparacao({
+          esq: 528,
+          dir: 582,
+          dicaEsq: '5C 2D 8U',
+          dicaDir: '5C 8D 2U',
+          correto: '<',
+          falaInicial: 'Compare 528 e 582! Qual sinal devemos colocar no meio?',
+          falaAcerto: 'Isso mesmo! 528 é menor que 582, porque 2 dezenas é menor que 8 dezenas!',
+          falaErro: 'Observe as dezenas: 528 tem 2 dezenas e 582 tem 8 dezenas. A boca do jacaré abre para o maior!'
         });
+      } else if (etapaAtual === 5) {
+        renderizarComparacao({
+          esq: 760,
+          dir: 670,
+          dicaEsq: '7C 6D 0U',
+          dicaDir: '6C 7D 0U',
+          correto: '>',
+          falaInicial: 'Agora compare 760 e 670! Toque no sinal correto.',
+          falaAcerto: 'Parabéns! 760 é maior que 670, porque 7 centenas é maior que 6 centenas! Você concluiu a fase!',
+          falaErro: 'Compare primeiro as centenas: 760 tem 7 centenas e 670 tem 6 centenas.'
+        });
+      } else {
+        if (typeof window.concluirFase === 'function') {
+          window.concluirFase(16);
+        } else {
+          area.innerHTML = `
+            <div class="fase-container f16-wrapper">
+              <div class="f16-cartao">
+                <div class="f16-enunciado">🏆 Parabéns! Você completou a Fase 16!</div>
+                <button type="button" class="f16-btn-confirmar" id="btn-jogar-novamente-f16">Jogar novamente</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('btn-jogar-novamente-f16').addEventListener('click', () => {
+            etapaAtual = 0;
+            renderizarEtapa();
+          });
+        }
       }
     }
 
