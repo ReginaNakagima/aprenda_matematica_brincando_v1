@@ -566,26 +566,46 @@ window.Fases[16] = {
       let supEsq = 0;
       let infDir = 0;
       let infEsq = 0;
+      let infEsqExtremo = 0;
+      let somaXTopo = 0, qtdTopo = 0;
+      let somaXBase = 0, qtdBase = 0;
 
       todos.forEach(p => {
         const nx = (p.x - minX) / larg;
         const ny = (p.y - minY) / alt;
+
+        if (ny < 0.25) {
+          somaXTopo += p.x;
+          qtdTopo++;
+        }
+        if (ny > 0.75) {
+          somaXBase += p.x;
+          qtdBase++;
+        }
+
         if (ny < 0.45) {
           if (nx > 0.55) supDir++;
           else if (nx < 0.45) supEsq++;
         } else if (ny > 0.55) {
           if (nx > 0.55) infDir++;
           else if (nx < 0.45) infEsq++;
+          if (nx < 0.35) infEsqExtremo++;
         }
       });
 
       const total = Math.max(1, todos.length);
+      const xTopo = qtdTopo > 0 ? somaXTopo / qtdTopo : (minX + maxX) / 2;
+      const xBase = qtdBase > 0 ? somaXBase / qtdBase : (minX + maxX) / 2;
+      const inclinacaoTotal = Math.abs(xTopo - xBase) / alt;
+
       return {
         proporcao,
+        inclinacaoTotal,
         taxaSupDir: supDir / total,
         taxaSupEsq: supEsq / total,
         taxaInfDir: infDir / total,
-        taxaInfEsq: infEsq / total
+        taxaInfEsq: infEsq / total,
+        taxaInfEsqExtremo: infEsqExtremo / total
       };
     }
 
@@ -606,9 +626,12 @@ window.Fases[16] = {
       const esperadoStr = String(algarismoEsperado);
       const scoreEsperado = resultado.allScores[esperadoStr] || 0;
 
-      // Regras estruturais para evitar falsos positivos (ex.: letra "B" no lugar do "6")
+      // Regras estruturais para evitar falsos positivos
       if (algarismoEsperado === 1) {
-        if (geo.proporcao > 0.55) return false;
+        // Bloqueia formas largas, traços diagonais e o formato "^" (que desce no canto inferior esquerdo)
+        if (geo.proporcao > 0.48) return false;
+        if (geo.inclinacaoTotal > 0.34) return false;
+        if (geo.taxaInfEsqExtremo > 0.06) return false;
       } else {
         if (geo.proporcao < 0.28) return false;
       }
