@@ -1047,26 +1047,66 @@ body.f16-fundo-2ano,
   }
 }
 
-/* Celular DEITADO (Paisagem): Dado/Placar à esquerda + Lousas à direita */
+/* Celular DEITADO (Paisagem): Tudo cabe sem cortar o botão inferior */
 @media (orientation: landscape) and (max-height: 540px) {
   .f16-wrapper {
-    height: calc(100dvh - 54px) !important;
-    max-height: calc(100dvh - 54px) !important;
+    height: calc(100dvh - 46px) !important;
+    max-height: calc(100dvh - 46px) !important;
     padding: 2px 8px 4px !important;
+    justify-content: flex-end !important;
   }
 
   .f16-cartao {
-    height: 100% !important;
-    padding: 4px 10px !important;
-    gap: 3px !important;
+    height: auto !important;
+    max-height: 100% !important;
+    padding: 5px 10px 6px !important;
+    gap: 4px !important;
+    margin: 0 !important;
   }
 
   .f16-topo-interno {
     padding-bottom: 3px !important;
-    margin-bottom: 2px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .f16-enunciado {
+    font-size: 0.84rem !important;
+  }
+
+  .f16-qvl {
+    margin: 2px 0 !important;
+    gap: 6px !important;
+  }
+
+  .f16-qvl-col {
+    padding: 4px 6px !important;
+    gap: 3px !important;
+  }
+
+  .f16-qvl-visor {
+    width: 38px !important;
+    height: 30px !important;
+    font-size: 1.15rem !important;
+  }
+
+  .f16-btn-ajuste {
+    width: 30px !important;
+    height: 24px !important;
+    font-size: 1rem !important;
+  }
+
+  .f16-qvl-valor {
+    font-size: 0.78rem !important;
+  }
+
+  .f16-btn-confirmar {
+    padding: 6px 16px !important;
+    font-size: 0.86rem !important;
+    margin: 0 auto !important;
   }
 
   .f16-cartao.f16-cartao-corrida {
+    height: 100% !important;
     display: grid !important;
     grid-template-columns: 185px 1fr !important;
     grid-template-rows: auto auto minmax(0, 1fr) auto !important;

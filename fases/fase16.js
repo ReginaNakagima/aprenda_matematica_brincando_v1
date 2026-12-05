@@ -277,7 +277,7 @@ window.Fases[16] = {
     }
 
     /* ========================================================================
-       RECONHECEDOR DE DÍGITOS PARA LOUSA INFANTIL (MULTI-TRAÇO + SEM ROTAÇÃO)
+       RECONHECEDOR DE DÍGITOS PARA LOUSA INFANTIL (MULTI-TRAÇO + REGRAS DE FORMA)
        ======================================================================== */
     const NumPoints = 64;
     const SquareSize = 250;
@@ -311,7 +311,7 @@ window.Fases[16] = {
         const totalRawPoints = validStrokes.reduce((acc, s) => acc + s.length, 0);
 
         if (totalRawPoints < 5) {
-          return { name: null, score: 0, allScores: {} };
+          return { name: null, score: 0, allScores: {}, normPoints: [] };
         }
 
         const points = normalizeStrokes(validStrokes);
@@ -340,7 +340,8 @@ window.Fases[16] = {
         return {
           name: bestName,
           score: bestScore,
-          allScores: bestByDigit
+          allScores: bestByDigit,
+          normPoints: points
         };
       }
     }
@@ -545,6 +546,49 @@ window.Fases[16] = {
       new Point(50, 46), new Point(72, 32), new Point(68, 90)
     ]]);
 
+    function analisarGeometriaTracos(tracos) {
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      const todos = [];
+
+      tracos.forEach(t => t.forEach(p => {
+        if (p.x < minX) minX = p.x;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.y > maxY) maxY = p.y;
+        todos.push(p);
+      }));
+
+      const larg = Math.max(10, maxX - minX);
+      const alt = Math.max(24, maxY - minY);
+      const proporcao = larg / alt;
+
+      let supDir = 0;
+      let supEsq = 0;
+      let infDir = 0;
+      let infEsq = 0;
+
+      todos.forEach(p => {
+        const nx = (p.x - minX) / larg;
+        const ny = (p.y - minY) / alt;
+        if (ny < 0.45) {
+          if (nx > 0.55) supDir++;
+          else if (nx < 0.45) supEsq++;
+        } else if (ny > 0.55) {
+          if (nx > 0.55) infDir++;
+          else if (nx < 0.45) infEsq++;
+        }
+      });
+
+      const total = Math.max(1, todos.length);
+      return {
+        proporcao,
+        taxaSupDir: supDir / total,
+        taxaSupEsq: supEsq / total,
+        taxaInfDir: infDir / total,
+        taxaInfEsq: infEsq / total
+      };
+    }
+
     function validarAlgarismoDesenhado(idx, algarismoEsperado) {
       const tracos = corrida.tracosPorColuna[idx] || [];
       let comprimentoTotal = 0;
@@ -555,15 +599,41 @@ window.Fases[16] = {
         }
       });
 
-      if (comprimentoTotal < 20) return false;
+      if (comprimentoTotal < 22) return false;
 
+      const geo = analisarGeometriaTracos(tracos);
       const resultado = recognizer.recognize(tracos);
       const esperadoStr = String(algarismoEsperado);
       const scoreEsperado = resultado.allScores[esperadoStr] || 0;
 
+      // Regras estruturais para evitar falsos positivos (ex.: letra "B" no lugar do "6")
+      if (algarismoEsperado === 1) {
+        if (geo.proporcao > 0.55) return false;
+      } else {
+        if (geo.proporcao < 0.28) return false;
+      }
+
+      if (algarismoEsperado === 6) {
+        // O 6 não tem barriga fechada no lado superior direito (como B, 8, 9 ou 0)
+        if (geo.taxaSupDir > 0.14) return false;
+        const scoreOito = resultado.allScores['8'] || 0;
+        const scoreZero = resultado.allScores['0'] || 0;
+        if (scoreOito > scoreEsperado + 0.02 || scoreZero > scoreEsperado + 0.02) return false;
+      }
+
+      if (algarismoEsperado === 3) {
+        // O 3 fica aberto do lado esquerdo
+        if (geo.taxaSupEsq > 0.24 && geo.taxaInfEsq > 0.24) return false;
+      }
+
+      if (algarismoEsperado === 5) {
+        // O 5 não fecha barriga fechada no quadrante superior direito
+        if (geo.taxaSupDir > 0.24) return false;
+      }
+
       return (
-        (resultado.name === esperadoStr && resultado.score >= 0.56) ||
-        (scoreEsperado >= 0.60 && (resultado.score - scoreEsperado) <= 0.06)
+        (resultado.name === esperadoStr && resultado.score >= 0.61) ||
+        (scoreEsperado >= 0.64 && (resultado.score - scoreEsperado) <= 0.04)
       );
     }
 
