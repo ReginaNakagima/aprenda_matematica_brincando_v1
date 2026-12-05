@@ -501,6 +501,8 @@ window.Fases[16] = {
 
       canvas.style.touchAction = 'none';
       const ctx = canvas.getContext('2d');
+      let desenhando = false;
+      let tracoAtual = [];
 
       const redesenharTracosSalvos = () => {
         const tracos = corrida.tracosPorColuna[idx] || [];
@@ -525,11 +527,19 @@ window.Fases[16] = {
       };
 
       const ajustarResolucao = () => {
+        // Nunca redimensiona o canvas enquanto o dedo está desenhando
+        if (desenhando) return;
+
         const rect = canvas.getBoundingClientRect();
         const novaLargura = Math.round(rect.width);
         const novaAltura = Math.round(rect.height);
 
-        if (novaLargura > 0 && novaAltura > 0 && (canvas.width !== novaLargura || canvas.height !== novaAltura)) {
+        // Ignora micro-variações de 1-2px causadas pela barra do navegador
+        if (
+          novaLargura > 0 &&
+          novaAltura > 0 &&
+          (Math.abs(canvas.width - novaLargura) > 4 || Math.abs(canvas.height - novaAltura) > 4)
+        ) {
           const larguraAntiga = canvas.width;
           const alturaAntiga = canvas.height;
 
@@ -549,18 +559,18 @@ window.Fases[16] = {
           }
         }
       };
-      ajustarResolucao();
 
-      let desenhando = false;
-      let tracoAtual = [];
+      // Aguarda o grid estabilizar antes de fixar o tamanho inicial
+      requestAnimationFrame(ajustarResolucao);
 
       const obterPos = (e) => {
-        ajustarResolucao();
         const rect = canvas.getBoundingClientRect();
         const ponto = e.touches ? e.touches[0] : e;
+        const escalaX = rect.width > 0 ? canvas.width / rect.width : 1;
+        const escalaY = rect.height > 0 ? canvas.height / rect.height : 1;
         return {
-          x: ponto.clientX - rect.left,
-          y: ponto.clientY - rect.top
+          x: (ponto.clientX - rect.left) * escalaX,
+          y: (ponto.clientY - rect.top) * escalaY
         };
       };
 
@@ -568,6 +578,8 @@ window.Fases[16] = {
         if (bloqueado) return;
         if (!corrida.aguardandoEscrita || corrida.lancamentoAtual !== idx) return;
         e.preventDefault();
+        ajustarResolucao();
+
         if (e.pointerId !== undefined && canvas.setPointerCapture) {
           try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
         }

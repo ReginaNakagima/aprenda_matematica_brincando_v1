@@ -970,3 +970,184 @@
     padding-right: 4px;
   }
 }
+
+/* ==========================================================================
+   CORREÇÃO DE LAYOUT PAISAGEM (CELULAR DEITADO) - FASE 16
+   Dado + Placar à esquerda | Lousas C, D, U à direita (sem rolagem)
+   ========================================================================== */
+@media (orientation: landscape) and (max-height: 540px) {
+  .f16-wrapper {
+    padding: 4px 8px !important;
+    max-width: 100% !important;
+    height: calc(100dvh - 46px) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+  }
+
+  .f16-topo-etapa {
+    margin-bottom: 4px !important;
+    min-height: 28px !important;
+  }
+
+  .f16-btn-repetir {
+    padding: 4px 10px !important;
+    font-size: 0.78rem !important;
+  }
+
+  .f16-cartao.f16-cartao-corrida {
+    display: grid !important;
+    grid-template-columns: 215px 1fr !important;
+    grid-template-rows: auto 1fr auto !important;
+    grid-template-areas:
+      "titulo titulo"
+      "esquerda direita"
+      "status status" !important;
+    gap: 6px 10px !important;
+    padding: 6px 10px !important;
+    height: 100% !important;
+    max-height: calc(100dvh - 82px) !important;
+    align-items: stretch !important;
+    overflow: hidden !important;
+  }
+
+  .f16-cartao-corrida .f16-enunciado {
+    grid-area: titulo !important;
+    font-size: 0.9rem !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.15 !important;
+  }
+
+  /* Coluna Esquerda: Dado + Placar empilhados */
+  .f16-cartao-corrida .corrida-arena-superior {
+    grid-area: esquerda !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    height: 100% !important;
+  }
+
+  .f16-cartao-corrida .dado-moldura-box {
+    width: 100% !important;
+    padding: 6px 8px !important;
+    margin: 0 !important;
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+
+  .f16-cartao-corrida .dado-placa-topo {
+    font-size: 0.74rem !important;
+    padding: 2px 6px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .f16-cartao-corrida .dado-palco-interno {
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 4px !important;
+  }
+
+  .f16-cartao-corrida .dado-chamada {
+    font-size: 0.78rem !important;
+  }
+
+  .f16-cartao-corrida .dado-cubo-3d,
+  .f16-cartao-corrida .svg-dado-face {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .f16-cartao-corrida .dado-base-verde {
+    display: none !important;
+  }
+
+  .f16-cartao-corrida .corrida-placar-vs {
+    width: 100% !important;
+    padding: 4px 8px !important;
+    margin: 0 !important;
+  }
+
+  .f16-cartao-corrida .placar-lado strong {
+    font-size: 1rem !important;
+  }
+
+  /* Coluna Direita: As 3 lousas C, D, U */
+  .f16-cartao-corrida .corrida-lousa-3col {
+    grid-area: direita !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+
+  .f16-cartao-corrida .corrida-col-lousa {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    padding: 5px !important;
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+
+  .f16-cartao-corrida .corrida-cabecalho {
+    font-size: 0.74rem !important;
+    padding: 2px 4px !important;
+    margin-bottom: 3px !important;
+  }
+
+  .f16-cartao-corrida .corrida-sorteado {
+    width: 28px !important;
+    height: 24px !important;
+    font-size: 0.85rem !important;
+    margin: 0 auto 3px !important;
+  }
+
+  .f16-cartao-corrida .corrida-canvas-box {
+    flex: 1 !important;
+    height: auto !important;
+    min-height: 75px !important;
+    max-height: 135px !important;
+    width: 100% !important;
+    margin-bottom: 4px !important;
+    overflow: hidden !important;
+  }
+
+  .f16-cartao-corrida .corrida-canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    touch-action: none !important;
+  }
+
+  .f16-cartao-corrida .corrida-acoes-col {
+    display: flex !important;
+    gap: 6px !important;
+    height: 30px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .f16-cartao-corrida .corrida-btn-mini {
+    height: 30px !important;
+    min-height: 30px !important;
+    padding: 0 !important;
+    font-size: 0.9rem !important;
+  }
+
+  .f16-cartao-corrida .corrida-barra-status {
+    grid-area: status !important;
+    font-size: 0.78rem !important;
+    padding: 3px 8px !important;
+    margin: 0 !important;
+    line-height: 1.15 !important;
+  }
+}
