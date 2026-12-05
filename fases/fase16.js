@@ -27,7 +27,7 @@ window.Fases[16] = {
 
     const faseEstaAtiva = () => area && area.dataset.fase16Token === sessaoToken;
 
-    /* Aplica o plano de fundo img/fundo_2ano.png com enquadramento mostrando "2º Ano" */
+    /* Aplica o plano de fundo img/fundo_2ano.png mostrando a placa "2º Ano" */
     function aplicarFundoFase16() {
       const telaFase = document.getElementById('tela-fase');
       const aplicarEstilos = (el) => {
@@ -197,104 +197,8 @@ window.Fases[16] = {
     }
 
     /* ========================================================================
-       DESENHO DO MOLDE E PONTILHADO CINZA DE APOIO NA 3ª TENTATIVA
+       DESENHO DO PONTILHADO CINZA DE APOIO NA 3ª TENTATIVA
        ======================================================================== */
-    function tracarDigitoNoContexto(g, digito, variante = 0) {
-      g.beginPath();
-      switch (digito) {
-        case 0:
-          g.ellipse(32, 32, 16, 23, 0, 0, Math.PI * 2);
-          break;
-
-        case 1:
-          if (variante === 0) {
-            g.moveTo(23, 19); g.lineTo(34, 9); g.lineTo(34, 55);
-          } else {
-            g.moveTo(32, 9); g.lineTo(32, 55);
-          }
-          break;
-
-        case 2:
-          if (variante === 0) {
-            g.moveTo(19, 20);
-            g.bezierCurveTo(22, 8, 45, 8, 45, 21);
-            g.bezierCurveTo(45, 33, 18, 44, 18, 55);
-            g.lineTo(46, 55);
-          } else {
-            g.moveTo(20, 19);
-            g.bezierCurveTo(23, 8, 44, 8, 44, 21);
-            g.bezierCurveTo(44, 33, 24, 42, 19, 51);
-            g.bezierCurveTo(16, 56, 25, 57, 28, 52);
-            g.bezierCurveTo(30, 48, 23, 47, 25, 52);
-            g.bezierCurveTo(28, 56, 40, 56, 47, 52);
-          }
-          break;
-
-        case 3:
-          if (variante === 0) {
-            g.moveTo(19, 14);
-            g.bezierCurveTo(34, 8, 46, 15, 42, 26);
-            g.bezierCurveTo(39, 31, 30, 32, 27, 32);
-            g.bezierCurveTo(40, 32, 47, 40, 44, 49);
-            g.bezierCurveTo(40, 56, 24, 56, 18, 50);
-          } else {
-            g.moveTo(20, 12); g.lineTo(44, 12); g.lineTo(30, 30);
-            g.bezierCurveTo(44, 30, 47, 44, 41, 52);
-            g.bezierCurveTo(35, 57, 22, 55, 18, 50);
-          }
-          break;
-
-        case 4:
-          if (variante === 0) {
-            g.moveTo(21, 10); g.lineTo(19, 36); g.lineTo(46, 36);
-            g.moveTo(40, 10); g.lineTo(40, 55);
-          } else {
-            g.moveTo(39, 55); g.lineTo(39, 10); g.lineTo(17, 38); g.lineTo(47, 38);
-          }
-          break;
-
-        case 5:
-          g.moveTo(44, 10); g.lineTo(22, 10); g.lineTo(20, 29);
-          g.bezierCurveTo(33, 25, 47, 32, 45, 45);
-          g.bezierCurveTo(43, 55, 26, 57, 18, 50);
-          break;
-
-        case 6:
-          if (variante === 0) {
-            g.moveTo(41, 11);
-            g.bezierCurveTo(24, 10, 16, 26, 17, 42);
-            g.bezierCurveTo(18, 55, 39, 57, 45, 46);
-            g.bezierCurveTo(49, 36, 35, 29, 19, 38);
-          } else {
-            g.moveTo(26, 10);
-            g.bezierCurveTo(18, 22, 15, 38, 19, 49);
-            g.bezierCurveTo(24, 57, 43, 56, 46, 45);
-            g.bezierCurveTo(48, 35, 33, 30, 19, 37);
-          }
-          break;
-
-        case 7:
-          g.moveTo(18, 11); g.lineTo(46, 11); g.lineTo(27, 55);
-          break;
-
-        case 8:
-          g.moveTo(32, 31);
-          g.bezierCurveTo(18, 28, 19, 10, 32, 10);
-          g.bezierCurveTo(45, 10, 46, 28, 32, 31);
-          g.bezierCurveTo(16, 34, 16, 55, 32, 55);
-          g.bezierCurveTo(48, 55, 48, 34, 32, 31);
-          break;
-
-        case 9:
-          g.moveTo(44, 24);
-          g.bezierCurveTo(44, 11, 21, 10, 20, 23);
-          g.bezierCurveTo(19, 34, 37, 35, 44, 25);
-          g.lineTo(42, 55);
-          break;
-      }
-      g.stroke();
-    }
-
     function desenharPontilhadoGuia(canvas, digito) {
       if (!canvas || digito === null || digito === undefined) return;
       const ctx = canvas.getContext('2d');
@@ -314,294 +218,353 @@ window.Fases[16] = {
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ctx.setLineDash([4, 6]);
-      tracarDigitoNoContexto(ctx, digito, 0);
+
+      ctx.beginPath();
+      switch (digito) {
+        case 0:
+          ctx.ellipse(32, 32, 16, 23, 0, 0, Math.PI * 2);
+          break;
+        case 1:
+          ctx.moveTo(23, 19); ctx.lineTo(34, 9); ctx.lineTo(34, 55);
+          break;
+        case 2:
+          ctx.moveTo(19, 20);
+          ctx.bezierCurveTo(22, 8, 45, 8, 45, 21);
+          ctx.bezierCurveTo(45, 33, 18, 44, 18, 55);
+          ctx.lineTo(46, 55);
+          break;
+        case 3:
+          ctx.moveTo(19, 14);
+          ctx.bezierCurveTo(34, 8, 46, 15, 42, 26);
+          ctx.bezierCurveTo(39, 31, 30, 32, 27, 32);
+          ctx.bezierCurveTo(40, 32, 47, 40, 44, 49);
+          ctx.bezierCurveTo(40, 56, 24, 56, 18, 50);
+          break;
+        case 4:
+          ctx.moveTo(21, 10); ctx.lineTo(19, 36); ctx.lineTo(46, 36);
+          ctx.moveTo(40, 10); ctx.lineTo(40, 55);
+          break;
+        case 5:
+          ctx.moveTo(44, 10); ctx.lineTo(22, 10); ctx.lineTo(20, 29);
+          ctx.bezierCurveTo(33, 25, 47, 32, 45, 45);
+          ctx.bezierCurveTo(43, 55, 26, 57, 18, 50);
+          break;
+        case 6:
+          ctx.moveTo(41, 11);
+          ctx.bezierCurveTo(24, 10, 16, 26, 17, 42);
+          ctx.bezierCurveTo(18, 55, 39, 57, 45, 46);
+          ctx.bezierCurveTo(49, 36, 35, 29, 19, 38);
+          break;
+        case 7:
+          ctx.moveTo(18, 11); ctx.lineTo(46, 11); ctx.lineTo(27, 55);
+          break;
+        case 8:
+          ctx.moveTo(32, 31);
+          ctx.bezierCurveTo(18, 28, 19, 10, 32, 10);
+          ctx.bezierCurveTo(45, 10, 46, 28, 32, 31);
+          ctx.bezierCurveTo(16, 34, 16, 55, 32, 55);
+          ctx.bezierCurveTo(48, 55, 48, 34, 32, 31);
+          break;
+        case 9:
+          ctx.moveTo(44, 24);
+          ctx.bezierCurveTo(44, 11, 21, 10, 20, 23);
+          ctx.bezierCurveTo(19, 34, 37, 35, 44, 25);
+          ctx.lineTo(42, 55);
+          break;
+      }
+      ctx.stroke();
       ctx.restore();
     }
 
     /* ========================================================================
-       RECONHECEDOR DE ESCRITA MANUSCRITA (EQUILIBRADO + PONTILHADO NA 3ª)
+       RECONHECEDOR DE DÍGITOS PARA LOUSA INFANTIL (MULTI-TRAÇO + SEM ROTAÇÃO)
        ======================================================================== */
-    function extrairAssinaturaEstrutural(tracos) {
-      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-      const todos = [];
+    const NumPoints = 64;
+    const SquareSize = 250;
 
-      tracos.forEach(t => t.forEach(p => {
-        if (p.x < minX) minX = p.x;
-        if (p.x > maxX) maxX = p.x;
-        if (p.y < minY) minY = p.y;
-        if (p.y > maxY) maxY = p.y;
-        todos.push(p);
-      }));
-
-      if (todos.length < 4) return null;
-
-      const larg = Math.max(10, maxX - minX);
-      const alt = Math.max(24, maxY - minY);
-      const proporcao = larg / alt;
-
-      const primeiro = tracos[0][0];
-      const ultimoTraco = tracos[tracos.length - 1];
-      const ultimo = ultimoTraco[ultimoTraco.length - 1];
-
-      const distInicioFim = Math.hypot((ultimo.x - primeiro.x) / larg, (ultimo.y - primeiro.y) / alt);
-      const fechado = distInicioFim < 0.28;
-
-      let fechouEmbaixo = false;
-      if (tracos.length === 1 && todos.length > 10) {
-        const inicioNormY = (primeiro.y - minY) / alt;
-        const fimNormY = (ultimo.y - minY) / alt;
-        if (inicioNormY < 0.32 && fimNormY > 0.42 && fimNormY < 0.80) {
-          for (let i = Math.floor(todos.length * 0.30); i < Math.floor(todos.length * 0.78); i++) {
-            const d = Math.hypot((todos[i].x - ultimo.x) / larg, (todos[i].y - ultimo.y) / alt);
-            if (d < 0.26) {
-              fechouEmbaixo = true;
-              break;
-            }
-          }
-        }
+    class Point {
+      constructor(x, y, strokeId = 0) {
+        this.x = x;
+        this.y = y;
+        this.strokeId = strokeId;
       }
-
-      return {
-        proporcao,
-        fechado,
-        fechouEmbaixo,
-        numTracos: tracos.length
-      };
     }
 
-    function rasterizarTracosNormalizados(tracos, tamanho = 64) {
-      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-      tracos.forEach(t => t.forEach(p => {
-        if (p.x < minX) minX = p.x;
-        if (p.x > maxX) maxX = p.x;
-        if (p.y < minY) minY = p.y;
-        if (p.y > maxY) maxY = p.y;
-      }));
+    class Template {
+      constructor(name, strokes) {
+        this.name = name;
+        this.points = normalizeStrokes(strokes);
+      }
+    }
 
-      if (!isFinite(minX)) return null;
+    class DigitRecognizer {
+      constructor() {
+        this.templates = [];
+      }
 
-      const larg = Math.max(12, maxX - minX);
-      const alt = Math.max(26, maxY - minY);
-      const margem = 8;
-      const areaUtil = tamanho - margem * 2;
-      const escala = areaUtil / Math.max(larg, alt);
+      addTemplate(name, strokes) {
+        this.templates.push(new Template(name, strokes));
+      }
 
-      const offsetX = (tamanho - larg * escala) / 2;
-      const offsetY = (tamanho - alt * escala) / 2;
+      recognize(strokes) {
+        const validStrokes = (strokes || []).filter(s => s && s.length > 0);
+        const totalRawPoints = validStrokes.reduce((acc, s) => acc + s.length, 0);
 
-      const c = document.createElement('canvas');
-      c.width = tamanho;
-      c.height = tamanho;
-      const g = c.getContext('2d');
-      g.fillStyle = '#000';
-      g.fillRect(0, 0, tamanho, tamanho);
+        if (totalRawPoints < 5) {
+          return { name: null, score: 0, allScores: {} };
+        }
 
-      g.strokeStyle = '#FFF';
-      g.lineWidth = 6;
-      g.lineCap = 'round';
-      g.lineJoin = 'round';
+        const points = normalizeStrokes(validStrokes);
+        const bestByDigit = {};
+        const halfDiagonal = 0.5 * Math.sqrt(SquareSize * SquareSize + SquareSize * SquareSize);
 
-      tracos.forEach(t => {
-        if (t.length === 0) return;
-        g.beginPath();
-        t.forEach((p, i) => {
-          const nx = (p.x - minX) * escala + offsetX;
-          const ny = (p.y - minY) * escala + offsetY;
-          if (i === 0) g.moveTo(nx, ny);
-          else g.lineTo(nx, ny);
-        });
-        g.stroke();
+        for (const template of this.templates) {
+          const d = cloudDistance(points, template.points);
+          const score = Math.max(0, 1 - (d / halfDiagonal));
+
+          if (bestByDigit[template.name] === undefined || score > bestByDigit[template.name]) {
+            bestByDigit[template.name] = score;
+          }
+        }
+
+        let bestName = null;
+        let bestScore = 0;
+
+        for (const [name, score] of Object.entries(bestByDigit)) {
+          if (score > bestScore) {
+            bestScore = score;
+            bestName = name;
+          }
+        }
+
+        return {
+          name: bestName,
+          score: bestScore,
+          allScores: bestByDigit
+        };
+      }
+    }
+
+    function normalizeStrokes(strokes) {
+      let pts = resampleStrokes(strokes, NumPoints);
+      pts = scaleProportional(pts);
+      pts = translateToOrigin(pts);
+      return pts;
+    }
+
+    function resampleStrokes(strokes, n) {
+      let totalLen = 0;
+      for (const stroke of strokes) {
+        totalLen += pathLength(stroke);
+      }
+
+      if (totalLen === 0) {
+        const p0 = strokes[0][0];
+        return Array.from({ length: n }, () => new Point(p0.x, p0.y, 0));
+      }
+
+      const I = totalLen / (n - 1);
+      const newPoints = [];
+
+      strokes.forEach((stroke, strokeIdx) => {
+        const pts = stroke.map(p => new Point(p.x, p.y, strokeIdx));
+        newPoints.push(new Point(pts[0].x, pts[0].y, strokeIdx));
+        let D = 0;
+
+        for (let i = 1; i < pts.length; i++) {
+          const d = distance(pts[i - 1], pts[i]);
+          if (d === 0) continue;
+
+          if ((D + d) >= I) {
+            const qx = pts[i - 1].x + ((I - D) / d) * (pts[i].x - pts[i - 1].x);
+            const qy = pts[i - 1].y + ((I - D) / d) * (pts[i].y - pts[i - 1].y);
+            const q = new Point(qx, qy, strokeIdx);
+            newPoints.push(q);
+            pts.splice(i, 0, q);
+            D = 0;
+          } else {
+            D += d;
+          }
+        }
       });
 
-      const data = g.getImageData(0, 0, tamanho, tamanho).data;
-      const grade = new Float32Array(tamanho * tamanho);
-      for (let i = 0; i < tamanho * tamanho; i++) {
-        grade[i] = data[i * 4] > 80 ? 1 : 0;
+      while (newPoints.length < n) {
+        const last = newPoints[newPoints.length - 1];
+        newPoints.push(new Point(last.x, last.y, last.strokeId));
       }
-      return grade;
+
+      return newPoints.slice(0, n);
     }
 
-    function gerarMoldeDigito(digito, variante = 0, tamanho = 64) {
-      const c = document.createElement('canvas');
-      c.width = tamanho;
-      c.height = tamanho;
-      const g = c.getContext('2d');
-      g.fillStyle = '#000';
-      g.fillRect(0, 0, tamanho, tamanho);
-
-      g.strokeStyle = '#FFF';
-      g.lineWidth = 6;
-      g.lineCap = 'round';
-      g.lineJoin = 'round';
-
-      tracarDigitoNoContexto(g, digito, variante);
-
-      const data = g.getImageData(0, 0, tamanho, tamanho).data;
-      const grade = new Float32Array(tamanho * tamanho);
-      for (let i = 0; i < tamanho * tamanho; i++) {
-        grade[i] = data[i * 4] > 80 ? 1 : 0;
+    function scaleProportional(points) {
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (const p of points) {
+        if (p.x < minX) minX = p.x;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.y > maxY) maxY = p.y;
       }
-      return grade;
+
+      const maxSide = Math.max(maxX - minX, maxY - minY, 1);
+
+      return points.map(p => new Point(
+        (p.x - minX) * (SquareSize / maxSide),
+        (p.y - minY) * (SquareSize / maxSide),
+        p.strokeId
+      ));
     }
 
-    function calcularScoresAlgarismos(tracos) {
-      const gradeUsuario = rasterizarTracosNormalizados(tracos, 64);
-      const sig = extrairAssinaturaEstrutural(tracos);
-      if (!gradeUsuario || !sig) return null;
+    function translateToOrigin(points) {
+      let x = 0, y = 0;
+      for (const p of points) {
+        x += p.x;
+        y += p.y;
+      }
+      const cx = x / points.length;
+      const cy = y / points.length;
+      return points.map(p => new Point(p.x - cx, p.y - cy, p.strokeId));
+    }
 
-      const variantesPorDigito = {
-        0: [0],
-        1: [0, 1],
-        2: [0, 1],
-        3: [0, 1],
-        4: [0, 1],
-        5: [0],
-        6: [0, 1],
-        7: [0],
-        8: [0],
-        9: [0]
-      };
+    function pathLength(points) {
+      let d = 0;
+      for (let i = 1; i < points.length; i++) {
+        d += distance(points[i - 1], points[i]);
+      }
+      return d;
+    }
 
-      const scores = {};
+    function distance(a, b) {
+      return Math.hypot(a.x - b.x, a.y - b.y);
+    }
 
-      for (let d = 0; d <= 9; d++) {
-        let melhorVar = -Infinity;
+    function cloudDistance(ptsA, ptsB) {
+      const dir1 = directedCloudDistance(ptsA, ptsB);
+      const dir2 = directedCloudDistance(ptsB, ptsA);
+      return Math.max(dir1, dir2);
+    }
 
-        for (const v of variantesPorDigito[d]) {
-          const molde = gerarMoldeDigito(d, v, 64);
-          let interUsuario = 0;
-          let interMolde = 0;
-          let somaU = 0;
-          let somaM = 0;
+    function directedCloudDistance(src, dst) {
+      const used = new Array(dst.length).fill(false);
+      let sum = 0;
 
-          for (let y = 0; y < 64; y++) {
-            for (let x = 0; x < 64; x++) {
-              const idx = y * 64 + x;
-              const u = gradeUsuario[idx];
-              const m = molde[idx];
-              somaU += u;
-              somaM += m;
+      for (let i = 0; i < src.length; i++) {
+        let minDist = Infinity;
+        let bestIdx = -1;
 
-              if (u > 0) {
-                let bateuMolde = m > 0;
-                for (let dy = -3; dy <= 3 && !bateuMolde; dy++) {
-                  for (let dx = -3; dx <= 3; dx++) {
-                    const ny = y + dy;
-                    const nx = x + dx;
-                    if (ny >= 0 && ny < 64 && nx >= 0 && nx < 64 && molde[ny * 64 + nx] > 0) {
-                      bateuMolde = true;
-                      break;
-                    }
-                  }
-                }
-                if (bateuMolde) interUsuario += 1;
-              }
-
-              if (m > 0) {
-                let bateuUsuario = u > 0;
-                for (let dy = -3; dy <= 3 && !bateuUsuario; dy++) {
-                  for (let dx = -3; dx <= 3; dx++) {
-                    const ny = y + dy;
-                    const nx = x + dx;
-                    if (ny >= 0 && ny < 64 && nx >= 0 && nx < 64 && gradeUsuario[ny * 64 + nx] > 0) {
-                      bateuUsuario = true;
-                      break;
-                    }
-                  }
-                }
-                if (bateuUsuario) interMolde += 1;
-              }
-            }
+        for (let j = 0; j < dst.length; j++) {
+          if (used[j]) continue;
+          const d = distance(src[i], dst[j]);
+          if (d < minDist) {
+            minDist = d;
+            bestIdx = j;
           }
-
-          const precisao = somaU > 0 ? interUsuario / somaU : 0;
-          const cobertura = somaM > 0 ? interMolde / somaM : 0;
-          let score = (precisao + cobertura) > 0 ? (2 * precisao * cobertura) / (precisao + cobertura) : 0;
-
-          // Bloqueio suave de espelhamento horizontal
-          let uSupDir = 0, uSupEsq = 0, uInfDir = 0, uInfEsq = 0;
-          let mSupDir = 0, mSupEsq = 0, mInfDir = 0, mInfEsq = 0;
-          for (let y = 0; y < 64; y++) {
-            for (let x = 0; x < 64; x++) {
-              const idx = y * 64 + x;
-              if (gradeUsuario[idx] > 0) {
-                if (y < 32) { x < 32 ? uSupEsq++ : uSupDir++; }
-                else { x < 32 ? uInfEsq++ : uInfDir++; }
-              }
-              if (molde[idx] > 0) {
-                if (y < 32) { x < 32 ? mSupEsq++ : mSupDir++; }
-                else { x < 32 ? mInfEsq++ : mInfDir++; }
-              }
-            }
-          }
-          const balancoUSup = (uSupDir - uSupEsq) / Math.max(1, uSupDir + uSupEsq);
-          const balancoMSup = (mSupDir - mSupEsq) / Math.max(1, mSupDir + mSupEsq);
-          const balancoUInf = (uInfDir - uInfEsq) / Math.max(1, uInfDir + uInfEsq);
-          const balancoMInf = (mInfDir - mInfEsq) / Math.max(1, mInfDir + mInfEsq);
-
-          const erroEspelho = Math.abs(balancoUSup - balancoMSup) + Math.abs(balancoUInf - balancoMInf);
-          if (erroEspelho > 0.85) {
-            score -= 0.24;
-          }
-
-          if (d === 1) {
-            if (sig.proporcao < 0.36) score += 0.14;
-            else if (sig.proporcao > 0.52) score -= 0.28;
-          } else {
-            if (sig.proporcao < 0.30) score -= 0.36;
-          }
-
-          if (d === 4 && sig.numTracos === 2) score += 0.12;
-          if (d === 0 && sig.fechado && !sig.fechouEmbaixo && sig.numTracos === 1) score += 0.12;
-          if (d === 8 && sig.fechado) score += 0.12;
-          if (d === 5 && (sig.fechado || sig.fechouEmbaixo)) score -= 0.22;
-          if (d === 6 && sig.fechouEmbaixo) score += 0.14;
-
-          if (score > melhorVar) melhorVar = score;
         }
 
-        scores[d] = melhorVar;
+        if (bestIdx !== -1) {
+          used[bestIdx] = true;
+          sum += minDist;
+        }
       }
 
-      return scores;
+      return sum / src.length;
     }
+
+    const recognizer = new DigitRecognizer();
+
+    // 0
+    recognizer.addTemplate('0', [[
+      new Point(50, 10), new Point(25, 25), new Point(20, 50), new Point(25, 75),
+      new Point(50, 90), new Point(75, 75), new Point(80, 50), new Point(75, 25), new Point(50, 10)
+    ]]);
+
+    // 1 simples e 1 com nariz
+    recognizer.addTemplate('1', [[new Point(50, 10), new Point(50, 50), new Point(50, 90)]]);
+    recognizer.addTemplate('1', [[new Point(35, 25), new Point(50, 10), new Point(50, 50), new Point(50, 90)]]);
+
+    // 2 sem laço e 2 cursivo com laço
+    recognizer.addTemplate('2', [[
+      new Point(25, 25), new Point(50, 10), new Point(75, 25),
+      new Point(65, 55), new Point(25, 90), new Point(80, 90)
+    ]]);
+    recognizer.addTemplate('2', [[
+      new Point(25, 25), new Point(50, 10), new Point(75, 25),
+      new Point(60, 60), new Point(35, 85), new Point(25, 80),
+      new Point(40, 70), new Point(70, 88), new Point(85, 80)
+    ]]);
+
+    // 3
+    recognizer.addTemplate('3', [[
+      new Point(25, 20), new Point(55, 10), new Point(75, 25),
+      new Point(50, 48), new Point(78, 70), new Point(55, 90), new Point(25, 80)
+    ]]);
+
+    // 4 fechado (1 traço e 2 traços) + 4 aberto (2 traços)
+    recognizer.addTemplate('4', [[
+      new Point(65, 10), new Point(20, 62), new Point(82, 62),
+      new Point(65, 62), new Point(65, 10), new Point(65, 92)
+    ]]);
+    recognizer.addTemplate('4', [
+      [new Point(65, 10), new Point(20, 62), new Point(82, 62)],
+      [new Point(65, 10), new Point(65, 50), new Point(65, 92)]
+    ]);
+    recognizer.addTemplate('4', [
+      [new Point(28, 12), new Point(28, 62), new Point(82, 62)],
+      [new Point(65, 12), new Point(65, 52), new Point(65, 92)]
+    ]);
+
+    // 5 em 1 traço e em 2 traços
+    recognizer.addTemplate('5', [[
+      new Point(75, 10), new Point(30, 10), new Point(28, 45),
+      new Point(60, 42), new Point(78, 65), new Point(55, 90), new Point(25, 80)
+    ]]);
+    recognizer.addTemplate('5', [
+      [new Point(30, 12), new Point(28, 45), new Point(62, 42), new Point(78, 68), new Point(52, 90), new Point(25, 80)],
+      [new Point(30, 12), new Point(78, 12)]
+    ]);
+
+    // 6
+    recognizer.addTemplate('6', [[
+      new Point(70, 15), new Point(35, 45), new Point(28, 75),
+      new Point(55, 90), new Point(78, 70), new Point(55, 50), new Point(30, 65)
+    ]]);
+
+    // 7
+    recognizer.addTemplate('7', [[
+      new Point(22, 12), new Point(78, 12), new Point(42, 90)
+    ]]);
+
+    // 8
+    recognizer.addTemplate('8', [[
+      new Point(50, 48), new Point(28, 30), new Point(50, 10), new Point(72, 30),
+      new Point(50, 48), new Point(24, 70), new Point(50, 90), new Point(76, 70), new Point(50, 48)
+    ]]);
+
+    // 9
+    recognizer.addTemplate('9', [[
+      new Point(72, 32), new Point(50, 10), new Point(26, 28),
+      new Point(50, 46), new Point(72, 32), new Point(68, 90)
+    ]]);
 
     function validarAlgarismoDesenhado(idx, algarismoEsperado) {
       const tracos = corrida.tracosPorColuna[idx] || [];
-      const pontos = [];
       let comprimentoTotal = 0;
 
       tracos.forEach(traco => {
-        for (let i = 0; i < traco.length; i++) {
-          pontos.push(traco[i]);
-          if (i > 0) {
-            comprimentoTotal += Math.hypot(traco[i].x - traco[i - 1].x, traco[i].y - traco[i - 1].y);
-          }
+        for (let i = 1; i < traco.length; i++) {
+          comprimentoTotal += Math.hypot(traco[i].x - traco[i - 1].x, traco[i].y - traco[i - 1].y);
         }
       });
 
-      if (pontos.length < 6 || comprimentoTotal < 22) return false;
+      if (comprimentoTotal < 20) return false;
 
-      const scores = calcularScoresAlgarismos(tracos);
-      if (!scores) return false;
+      const resultado = recognizer.recognize(tracos);
+      const esperadoStr = String(algarismoEsperado);
+      const scoreEsperado = resultado.allScores[esperadoStr] || 0;
 
-      let melhorDigito = null;
-      let melhorScore = -Infinity;
-
-      for (let d = 0; d <= 9; d++) {
-        if (scores[d] > melhorScore) {
-          melhorScore = scores[d];
-          melhorDigito = d;
-        }
-      }
-
-      const scoreEsperado = scores[algarismoEsperado] ?? -Infinity;
-
-      if (melhorDigito === algarismoEsperado && melhorScore >= 0.46) {
-        return true;
-      }
-
-      return scoreEsperado >= 0.50 && (melhorScore - scoreEsperado) <= 0.08;
+      return (
+        (resultado.name === esperadoStr && resultado.score >= 0.56) ||
+        (scoreEsperado >= 0.60 && (resultado.score - scoreEsperado) <= 0.06)
+      );
     }
 
     /* ========================================================================
@@ -639,7 +602,7 @@ window.Fases[16] = {
       const redesenharTudo = () => {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        // Se já errou 2 vezes nesta coluna (3ª tentativa em diante), exibe o pontilhado guia
+        // Na 3ª tentativa em diante (após 2 erros), mostra o pontilhado cinza guia
         if (
           corrida.aguardandoEscrita &&
           corrida.lancamentoAtual === idx &&
