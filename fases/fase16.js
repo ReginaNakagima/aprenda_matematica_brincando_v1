@@ -212,12 +212,33 @@ window.Fases[16] = {
       const ultimo = ultimoTraco[ultimoTraco.length - 1];
 
       const distInicioFim = Math.hypot((ultimo.x - primeiro.x) / larg, (ultimo.y - primeiro.y) / alt);
-      const fechado = distInicioFim < 0.34;
+      const fechado = distInicioFim < 0.30;
+
+      // Detecta se o fim do traço volta para perto do meio (barriga fechada como no 6)
+      let fechouEmbaixo = false;
+      if (tracos.length === 1 && todos.length > 10) {
+        const inicioNormY = (primeiro.y - minY) / alt;
+        const fimNormY = (ultimo.y - minY) / alt;
+        if (inicioNormY < 0.30 && fimNormY > 0.45 && fimNormY < 0.78) {
+          for (let i = Math.floor(todos.length * 0.35); i < Math.floor(todos.length * 0.75); i++) {
+            const d = Math.hypot((todos[i].x - ultimo.x) / larg, (todos[i].y - ultimo.y) / alt);
+            if (d < 0.24) {
+              fechouEmbaixo = true;
+              break;
+            }
+          }
+        }
+      }
 
       return {
         proporcao,
         fechado,
-        numTracos: tracos.length
+        fechouEmbaixo,
+        numTracos: tracos.length,
+        inicioY: (primeiro.y - minY) / alt,
+        fimY: (ultimo.y - minY) / alt,
+        inicioX: (primeiro.x - minX) / larg,
+        fimX: (ultimo.x - minX) / larg
       };
     }
 
@@ -388,7 +409,8 @@ window.Fases[16] = {
 
         for (const v of variantesPorDigito[d]) {
           const molde = gerarMoldeDigito(d, v, 64);
-          let inter = 0;
+          let interUsuario = 0;
+          let interMolde = 0;
           let somaU = 0;
           let somaM = 0;
 
@@ -400,34 +422,74 @@ window.Fases[16] = {
               somaU += u;
               somaM += m;
 
+              // 1. Quanto do traço do usuário cai perto do molde (raio 1px)
               if (u > 0) {
-                let bateu = m > 0;
-                if (!bateu) {
-                  for (let dy = -2; dy <= 2 && !bateu; dy++) {
-                    for (let dx = -2; dx <= 2; dx++) {
-                      const ny = y + dy;
-                      const nx = x + dx;
-                      if (ny >= 0 && ny < 64 && nx >= 0 && nx < 64 && molde[ny * 64 + nx] > 0) {
-                        bateu = true;
-                        break;
-                      }
+                let bateuMolde = m > 0;
+                for (let dy = -1; dy <= 1 && !bateuMolde; dy++) {
+                  for (let dx = -1; dx <= 1; dx++) {
+                    const ny = y + dy;
+                    const nx = x + dx;
+                    if (ny >= 0 && ny < 64 && nx >= 0 && nx < 64 && molde[ny * 64 + nx] > 0) {
+                      bateuMolde = true;
+                      break;
                     }
                   }
                 }
-                if (bateu) inter += 1;
+                if (bateuMolde) interUsuario += 1;
+              }
+
+              // 2. Quanto do molde foi efetivamente coberto pelo usuário (raio 2px)
+              if (m > 0) {
+                let bateuUsuario = u > 0;
+                for (let dy = -2; dy <= 2 && !bateuUsuario; dy++) {
+                  for (let dx = -2; dx <= 2; dx++) {
+                    const ny = y + dy;
+                    const nx = x + dx;
+                    if (ny >= 0 && ny < 64 && nx >= 0 && nx < 64 && gradeUsuario[ny * 64 + nx] > 0) {
+                      bateuUsuario = true;
+                      break;
+                    }
+                  }
+                }
+                if (bateuUsuario) interMolde += 1;
               }
             }
           }
 
-          const precisao = somaU > 0 ? inter / somaU : 0;
-          const cobertura = somaM > 0 ? inter / somaM : 0;
-          let score = (precisao * 0.58) + (cobertura * 0.42);
+          const precisao = somaU > 0 ? interUsuario / somaU : 0;
+          const cobertura = somaM > 0 ? interMolde / somaM : 0;
+          // Média harmônica (F1-score): exige precisão E cobertura altas simultaneamente
+          let score = (precisao + cobertura) > 0 ? (2 * precisao * cobertura) / (precisao + cobertura) : 0;
 
-          if (d === 1 && sig.proporcao < 0.42) score += 0.22;
-          if (d !== 1 && sig.proporcao < 0.30) score -= 0.22;
-          if (d === 0 && sig.fechado && sig.numTracos === 1) score += 0.12;
+          // Regras estruturais para bloquear confusões (ex: 6 no lugar de 5, 8 no lugar de 6)
+          if (d === 1) {
+            if (sig.proporcao < 0.42) score += 0.24;
+            else if (sig.proporcao > 0.58) score -= 0.25;
+          } else if (sig.proporcao < 0.30) {
+            score -= 0.28;
+          }
+
+          if (d === 0) {
+            if (sig.fechado && sig.numTracos === 1) score += 0.14;
+            else score -= 0.18;
+          }
+
+          if (d === 8) {
+            if (sig.fechado) score += 0.14;
+            else score -= 0.22; // 8 precisa fechar o laço
+          }
+
+          if (d === 5) {
+            if (sig.fechado || sig.fechouEmbaixo) score -= 0.26; // 6 ou 8 fechados não são 5
+            if (sig.numTracos === 2) score += 0.10;
+          }
+
+          if (d === 6) {
+            if (sig.fechado) score -= 0.18; // 8 fechado no topo não é 6
+            if (sig.fechouEmbaixo) score += 0.12;
+          }
+
           if (d === 4 && sig.numTracos === 2) score += 0.14;
-          if (d === 5 && sig.numTracos === 2) score += 0.08;
 
           if (score > melhorVar) melhorVar = score;
         }
@@ -459,17 +521,26 @@ window.Fases[16] = {
 
       let melhorDigito = null;
       let melhorScore = -Infinity;
+      let segundoScore = -Infinity;
+
       for (let d = 0; d <= 9; d++) {
         if (scores[d] > melhorScore) {
+          segundoScore = melhorScore;
           melhorScore = scores[d];
           melhorDigito = d;
+        } else if (scores[d] > segundoScore) {
+          segundoScore = scores[d];
         }
       }
 
-      if (melhorScore >= 0.38 && melhorDigito === algarismoEsperado) return true;
+      // Exige que o algarismo esperado seja o vencedor claro (score >= 0.50)
+      if (melhorDigito === algarismoEsperado && melhorScore >= 0.50) {
+        return true;
+      }
 
+      // Margem mínima apenas se empatar tecnicamente no topo com score alto
       const scoreEsperado = scores[algarismoEsperado] ?? -Infinity;
-      return scoreEsperado >= 0.42 && (melhorScore - scoreEsperado) <= 0.14;
+      return scoreEsperado >= 0.54 && (melhorScore - scoreEsperado) <= 0.04;
     }
 
     /* ========================================================================

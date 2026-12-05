@@ -1150,4 +1150,340 @@
     margin: 0 !important;
     line-height: 1.15 !important;
   }
+
+  /* ==========================================================================
+   RESPONSIVIDADE COMPLETA FASE 16 (SEM BARRA DE ROLAGEM NO CELULAR)
+   ========================================================================== */
+    @media (max-width: 920px) {
+    .f16-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: calc(100dvh - 10px) !important;
+        max-height: calc(100dvh - 10px) !important;
+        padding: 6px 10px !important;
+        margin: 0 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Evita colisão do botão "Ouvir de novo" com os botões fixos do canto superior direito */
+    .f16-topo-etapa {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 10px !important;
+        padding-right: 118px !important;
+        margin-bottom: 6px !important;
+        min-height: 34px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .f16-btn-repetir {
+        padding: 5px 10px !important;
+        font-size: 0.78rem !important;
+        white-space: nowrap !important;
+    }
+
+    .f16-cartao {
+        width: 100% !important;
+        max-height: calc(100dvh - 58px) !important;
+        padding: 10px 12px !important;
+        margin: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    .f16-enunciado {
+        font-size: 1rem !important;
+        margin-bottom: 6px !important;
+        line-height: 1.2 !important;
+    }
+
+    /* Etapa 2 (Decomposição) compacta */
+    .f16-qvl {
+        gap: 6px !important;
+        margin: 4px 0 !important;
+        flex-wrap: nowrap !important;
+    }
+
+    .f16-qvl-col {
+        padding: 6px !important;
+        flex: 1 !important;
+        min-width: 0 !important;
+    }
+
+    .f16-qvl-visor {
+        width: 48px !important;
+        height: 44px !important;
+        font-size: 1.4rem !important;
+        margin: 4px auto !important;
+    }
+
+    .f16-btn-ajuste {
+        width: 38px !important;
+        height: 36px !important;
+        font-size: 1.2rem !important;
+    }
+
+    .f16-btn-confirmar {
+        padding: 9px 18px !important;
+        font-size: 0.95rem !important;
+        margin-top: 6px !important;
+    }
+
+    /* Etapas 5 e 6 (Comparação) compactas */
+    .f16-duelo {
+        gap: 10px !important;
+        margin: 4px 0 !important;
+    }
+
+    .f16-card-num {
+        padding: 8px 14px !important;
+    }
+
+    .f16-num-grande {
+        font-size: 1.7rem !important;
+    }
+
+    .f16-slot-sinal {
+        width: 54px !important;
+        height: 54px !important;
+        font-size: 1.7rem !important;
+    }
+
+    .f16-opcoes-sinais {
+        gap: 8px !important;
+        margin-top: 4px !important;
+    }
+
+    .f16-btn-sinal {
+        padding: 6px 12px !important;
+    }
+
+    .f16-btn-sinal .simbolo {
+        font-size: 1.4rem !important;
+    }
+    }
+
+    /* Celular DEITADO (Paisagem): Dado/Placar à esquerda e Lousas C-D-U à direita */
+    @media (orientation: landscape) and (max-height: 540px) {
+    .f16-wrapper {
+        padding: 4px 8px !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+    }
+
+    .f16-topo-etapa {
+        margin-bottom: 4px !important;
+        min-height: 30px !important;
+    }
+
+    .f16-cartao {
+        max-height: calc(100dvh - 46px) !important;
+        padding: 6px 10px !important;
+    }
+
+    .f16-cartao.f16-cartao-corrida {
+        display: grid !important;
+        grid-template-columns: 205px 1fr !important;
+        grid-template-rows: auto minmax(0, 1fr) auto !important;
+        grid-template-areas:
+        "titulo titulo"
+        "esquerda direita"
+        "status status" !important;
+        gap: 4px 8px !important;
+        align-items: stretch !important;
+    }
+
+    .f16-cartao-corrida .f16-enunciado {
+        grid-area: titulo !important;
+        font-size: 0.88rem !important;
+        margin: 0 !important;
+    }
+
+    .f16-cartao-corrida .corrida-arena-superior {
+        grid-area: esquerda !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        gap: 4px !important;
+        margin: 0 !important;
+        min-height: 0 !important;
+    }
+
+    .f16-cartao-corrida .dado-moldura-box {
+        width: 100% !important;
+        padding: 4px 6px !important;
+        margin: 0 !important;
+        flex: 1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+    }
+
+    .f16-cartao-corrida .dado-placa-topo {
+        font-size: 0.72rem !important;
+        padding: 2px 5px !important;
+        margin-bottom: 2px !important;
+    }
+
+    .f16-cartao-corrida .dado-palco-interno {
+        flex-direction: row !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 8px !important;
+        padding: 2px !important;
+    }
+
+    .f16-cartao-corrida .dado-chamada {
+        font-size: 0.75rem !important;
+    }
+
+    .f16-cartao-corrida .dado-cubo-3d,
+    .f16-cartao-corrida .svg-dado-face {
+        width: 40px !important;
+        height: 40px !important;
+    }
+
+    .f16-cartao-corrida .dado-base-verde {
+        display: none !important;
+    }
+
+    .f16-cartao-corrida .corrida-placar-vs {
+        width: 100% !important;
+        padding: 3px 6px !important;
+        margin: 0 !important;
+    }
+
+    .f16-cartao-corrida .placar-lado strong {
+        font-size: 0.95rem !important;
+    }
+
+    .f16-cartao-corrida .corrida-lousa-3col {
+        grid-area: direita !important;
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 6px !important;
+        margin: 0 !important;
+        height: 100% !important;
+        min-height: 0 !important;
+    }
+
+    .f16-cartao-corrida .corrida-col-lousa {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        padding: 4px !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    .f16-cartao-corrida .corrida-cabecalho {
+        font-size: 0.72rem !important;
+        padding: 2px 4px !important;
+        margin-bottom: 2px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .f16-cartao-corrida .corrida-sorteado {
+        width: 26px !important;
+        height: 22px !important;
+        font-size: 0.82rem !important;
+        margin: 0 auto 2px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .f16-cartao-corrida .corrida-canvas-box {
+        flex: 1 1 auto !important;
+        height: 0 !important;
+        min-height: 58px !important;
+        width: 100% !important;
+        margin-bottom: 4px !important;
+        overflow: hidden !important;
+    }
+
+    .f16-cartao-corrida .corrida-canvas {
+        width: 100% !important;
+        height: 100% !important;
+        display: block !important;
+        touch-action: none !important;
+    }
+
+    .f16-cartao-corrida .corrida-acoes-col {
+        display: flex !important;
+        gap: 5px !important;
+        height: 28px !important;
+        min-height: 28px !important;
+        flex-shrink: 0 !important;
+        position: relative !important;
+        z-index: 3 !important;
+    }
+
+    .f16-cartao-corrida .corrida-btn-mini {
+        height: 28px !important;
+        min-height: 28px !important;
+        padding: 0 !important;
+        font-size: 0.85rem !important;
+    }
+
+    .f16-cartao-corrida .corrida-barra-status {
+        grid-area: status !important;
+        font-size: 0.75rem !important;
+        padding: 3px 8px !important;
+        margin: 0 !important;
+        line-height: 1.1 !important;
+    }
+    }
+
+    /* Celular EM PÉ (Retrato) */
+    @media (orientation: portrait) and (max-width: 600px) {
+    .f16-topo-etapa {
+        padding-right: 112px !important;
+    }
+
+    .f16-cartao-corrida .corrida-arena-superior {
+        flex-direction: row !important;
+        gap: 6px !important;
+    }
+
+    .f16-cartao-corrida .corrida-lousa-3col {
+        gap: 5px !important;
+        flex: 1 !important;
+        min-height: 0 !important;
+    }
+
+    .f16-cartao-corrida .corrida-col-lousa {
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 4px !important;
+    }
+
+    .f16-cartao-corrida .corrida-canvas-box {
+        flex: 1 !important;
+        height: 0 !important;
+        min-height: 90px !important;
+    }
+
+    /* Etapa 2 (Decomposição) em 3 colunas lado a lado também no retrato para caber sem rolar */
+    .f16-qvl {
+        flex-direction: row !important;
+        gap: 4px !important;
+    }
+
+    .f16-qvl-sigla {
+        font-size: 0.72rem !important;
+        padding: 3px 4px !important;
+    }
+
+    .f16-qvl-mais {
+        font-size: 1rem !important;
+    }
+  }
 }
