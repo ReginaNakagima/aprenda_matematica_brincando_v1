@@ -938,3 +938,35 @@
     padding: 4px 8px !important;
   }
 }
+
+/* =========================================================================
+   DESBLOQUEIO DOS BOTÕES DA CASA DAS UNIDADES NO CELULAR
+   ========================================================================= */
+.corrida-acoes-col {
+  position: relative;
+  z-index: 25;
+}
+
+.corrida-btn-mini {
+  position: relative;
+  z-index: 26;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Margem inferior extra no celular para os botões da Unidade não ficarem 
+   embaixo do botão flutuante do canto inferior direito */
+@media (max-width: 900px) {
+  .f16-wrapper {
+    padding-bottom: 110px !important;
+  }
+
+  .f16-cartao-corrida {
+    margin-bottom: 24px !important;
+  }
+
+  /* Garante que a 3ª coluna (Unidade) não encoste na borda direita onde fica o botão flutuante */
+  .corrida-lousa-3col {
+    padding-right: 4px;
+  }
+}
