@@ -719,6 +719,9 @@ window.Fases[16] = {
       corrida.dadoAtualValor = null;
       corrida.tracosPorColuna = [[], [], []];
 
+      let rolandoDado = false;
+      let timerAnimDado = null;
+
       const colunas = [
         { sigla: 'Centena (C)', classe: 'col-c' },
         { sigla: 'Dezena (D)', classe: 'col-d' },
@@ -788,62 +791,95 @@ window.Fases[16] = {
       const nomesCasas = ['Centena', 'Dezena', 'Unidade'];
       const ordensTexto = ['1º', '2º', '3º'];
 
-      const acionarDado = () => {
-        if (bloqueado || corrida.aguardandoEscrita || corrida.lancamentoAtual > 2) return;
-        if (btnDado.dataset.rolando === '1') return;
+      const concluirSorteioDado = (idx) => {
+        if (timerAnimDado) {
+          clearInterval(timerAnimDado);
+          timerAnimDado = null;
+        }
+        rolandoDado = false;
+        dadoFace.classList.remove('girando');
+
+        if (!faseEstaAtiva() || corrida.aguardandoEscrita || corrida.lancamentoAtual !== idx) return;
+
+        let valorSorteado = Math.floor(Math.random() * 6) + 1;
+        if (idx === 0 && valorSorteado < corrida.dadosMaquina[0]) {
+          valorSorteado = Math.min(6, corrida.dadosMaquina[0] + 1);
+        }
+
+        dadoFace.innerHTML = gerarFaceDadoSvg(valorSorteado);
+        corrida.dadosJogador[idx] = valorSorteado;
+        corrida.dadoAtualValor = valorSorteado;
+        corrida.aguardandoEscrita = true;
+
+        const containerLousas = area.querySelector('.corrida-lousa-3col');
+        if (containerLousas) containerLousas.classList.add('modo-escrita-ampliada');
+        setTimeout(() => window.dispatchEvent(new Event('resize')), 270);
+
+        const sorteadoEl = document.getElementById(`sorteado-${idx}`);
+        if (sorteadoEl) sorteadoEl.textContent = valorSorteado;
+
+        const colEl = document.getElementById(`corrida-col-${idx}`);
+        if (colEl) {
+          const btnLimpar = colEl.querySelector('.limpar');
+          const btnOk = colEl.querySelector('.ok');
+          if (btnLimpar) {
+            btnLimpar.disabled = false;
+            btnLimpar.removeAttribute('disabled');
+          }
+          if (btnOk) {
+            btnOk.disabled = false;
+            btnOk.removeAttribute('disabled');
+          }
+        }
+
+        dadoTexto.textContent = `Saiu ${valorSorteado}! (${nomesCasas[idx]})`;
+        if (dadoChamada) dadoChamada.textContent = `Número ${valorSorteado}`;
+        statusEl.innerHTML = `Saiu <strong>${valorSorteado}</strong>! Escreva o número <strong>${valorSorteado}</strong> na lousa da <strong>${nomesCasas[idx]}</strong> e toque em ✔.`;
+
+        falar(`Saiu ${valorSorteado}! Escreva o número ${valorSorteado} na lousa da ${nomesCasas[idx]} e toque no botão verde!`);
+        desbloquearInteracao();
+      };
+
+      const acionarDado = (e) => {
+        if (e && e.type === 'pointerup') e.preventDefault();
+        if (bloqueado || rolandoDado || corrida.aguardandoEscrita || corrida.lancamentoAtual > 2) return;
 
         tocarSom('dado');
         const idx = corrida.lancamentoAtual;
-        btnDado.dataset.rolando = '1';
+        rolandoDado = true;
         btnDado.classList.add('desativado');
         dadoFace.classList.add('girando');
         if (dadoChamada) dadoChamada.textContent = 'Sorteando...';
 
         let giros = 0;
-        const animDado = setInterval(() => {
+        if (timerAnimDado) clearInterval(timerAnimDado);
+
+        timerAnimDado = setInterval(() => {
+          if (!faseEstaAtiva()) {
+            clearInterval(timerAnimDado);
+            timerAnimDado = null;
+            rolandoDado = false;
+            return;
+          }
+
           const temp = Math.floor(Math.random() * 6) + 1;
           dadoFace.innerHTML = gerarFaceDadoSvg(temp);
           giros++;
 
-          if (giros >= 9) {
-            clearInterval(animDado);
-            dadoFace.classList.remove('girando');
-            btnDado.dataset.rolando = '0';
-
-            let valorSorteado = Math.floor(Math.random() * 6) + 1;
-            if (idx === 0 && valorSorteado < corrida.dadosMaquina[0]) {
-              valorSorteado = Math.min(6, corrida.dadosMaquina[0] + 1);
-            }
-
-            dadoFace.innerHTML = gerarFaceDadoSvg(valorSorteado);
-            corrida.dadosJogador[idx] = valorSorteado;
-            corrida.dadoAtualValor = valorSorteado;
-            corrida.aguardandoEscrita = true;
-
-            const containerLousas = area.querySelector('.corrida-lousa-3col');
-            if (containerLousas) containerLousas.classList.add('modo-escrita-ampliada');
-            setTimeout(() => window.dispatchEvent(new Event('resize')), 270);
-
-            document.getElementById(`sorteado-${idx}`).textContent = valorSorteado;
-
-            const colEl = document.getElementById(`corrida-col-${idx}`);
-            const btnLimpar = colEl.querySelector('.limpar');
-            const btnOk = colEl.querySelector('.ok');
-            btnLimpar.disabled = false;
-            btnLimpar.removeAttribute('disabled');
-            btnOk.disabled = false;
-            btnOk.removeAttribute('disabled');
-
-            dadoTexto.textContent = `Saiu ${valorSorteado}! (${nomesCasas[idx]})`;
-            if (dadoChamada) dadoChamada.textContent = `Número ${valorSorteado}`;
-            statusEl.innerHTML = `Saiu <strong>${valorSorteado}</strong>! Escreva o número <strong>${valorSorteado}</strong> na lousa da <strong>${nomesCasas[idx]}</strong> e toque em ✔.`;
-
-            falar(`Saiu ${valorSorteado}! Escreva o número ${valorSorteado} na lousa da ${nomesCasas[idx]} e toque no botão verde!`);
-            desbloquearInteracao();
+          if (giros >= 8) {
+            concluirSorteioDado(idx);
           }
-        }, 75);
+        }, 70);
+
+        // Failsafe: garante que o dado nunca fique travado mesmo se o navegador pausar o intervalo
+        setTimeout(() => {
+          if (rolandoDado && corrida.lancamentoAtual === idx && !corrida.aguardandoEscrita) {
+            concluirSorteioDado(idx);
+          }
+        }, 950);
       };
 
+      btnDado.style.touchAction = 'manipulation';
       btnDado.addEventListener('click', acionarDado);
       btnDado.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -876,6 +912,7 @@ window.Fases[16] = {
         tocarSom('acerto');
         corrida.escritosJogador[idx] = true;
         corrida.aguardandoEscrita = false;
+        rolandoDado = false;
 
         const containerLousas = area.querySelector('.corrida-lousa-3col');
         if (containerLousas) containerLousas.classList.remove('modo-escrita-ampliada');
