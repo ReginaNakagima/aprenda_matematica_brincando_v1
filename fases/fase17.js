@@ -319,8 +319,126 @@ window.Fases[17] = {
     }
 
     /* ========================================================================
-       ETAPA 2: JOGO 1 - MONSTRO COMILÃO 👾
+       ETAPA 2: JOGO 1 - MONSTRO COMILÃO 👾 (COM OS MONSTRINHOS ILLUSTRADOS)
        ======================================================================== */
+    function criarSvgMonstroComilao(tipo) {
+      if (tipo === 'par') {
+        return `
+          <svg class="f17-svg-monstro" viewBox="0 0 240 230" aria-hidden="true">
+            <!-- Pés -->
+            <ellipse cx="82" cy="204" rx="28" ry="15" fill="#26C6DA" stroke="#00695C" stroke-width="5"/>
+            <ellipse cx="75" cy="200" rx="11" ry="5" fill="#80DEEA" opacity="0.75"/>
+            <ellipse cx="158" cy="204" rx="28" ry="15" fill="#26C6DA" stroke="#00695C" stroke-width="5"/>
+            <ellipse cx="151" cy="200" rx="11" ry="5" fill="#80DEEA" opacity="0.75"/>
+
+            <!-- Braços -->
+            <g class="f17-monstro-bracos">
+              <path d="M46 118 C24 102, 12 114, 24 126 C10 130, 10 144, 26 144 C14 152, 22 164, 46 152 Z"
+                    fill="#26C6DA" stroke="#00695C" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M194 118 C216 102, 228 114, 216 126 C230 130, 230 144, 214 144 C226 152, 218 164, 194 152 Z"
+                    fill="#26C6DA" stroke="#00695C" stroke-width="5" stroke-linejoin="round"/>
+            </g>
+
+            <!-- Orelhas caídas -->
+            <path d="M74 46 C38 46, 20 72, 28 92 C35 106, 56 96, 68 74 Z"
+                  fill="#26C6DA" stroke="#00695C" stroke-width="5" stroke-linejoin="round"/>
+            <ellipse cx="44" cy="74" rx="14" ry="7" transform="rotate(-35 44 74)" fill="#FFEE58"/>
+
+            <path d="M166 46 C202 46, 220 72, 212 92 C205 106, 184 96, 172 74 Z"
+                  fill="#26C6DA" stroke="#00695C" stroke-width="5" stroke-linejoin="round"/>
+            <ellipse cx="196" cy="74" rx="14" ry="7" transform="rotate(35 196 74)" fill="#FFEE58"/>
+
+            <!-- Corpo -->
+            <ellipse cx="120" cy="122" rx="78" ry="82" fill="#26C6DA" stroke="#00695C" stroke-width="5.5"/>
+
+            <!-- Manchas amarelas -->
+            <ellipse cx="76" cy="72" rx="12" ry="7" transform="rotate(-22 76 72)" fill="#FFEE58"/>
+            <ellipse cx="164" cy="72" rx="12" ry="7" transform="rotate(22 164 72)" fill="#FFEE58"/>
+            <ellipse cx="62" cy="148" rx="11" ry="15" transform="rotate(-18 62 148)" fill="#FFEE58"/>
+            <ellipse cx="178" cy="148" rx="11" ry="15" transform="rotate(18 178 148)" fill="#FFEE58"/>
+            <circle cx="78" cy="176" r="8" fill="#FFEE58"/>
+            <circle cx="162" cy="176" r="8" fill="#FFEE58"/>
+            <path d="M84 192 C88 164, 152 164, 156 192 C136 202, 104 202, 84 192 Z" fill="#FFEE58"/>
+
+            <!-- Boca grande que mastiga -->
+            <g class="f17-monstro-boca-grupo">
+              <ellipse cx="120" cy="120" rx="64" ry="42" fill="#80DEEA"/>
+              <ellipse class="f17-boca-cavidade" cx="120" cy="120" rx="55" ry="34" fill="#072A2E"/>
+            </g>
+
+            <!-- Olhos olhando para cima -->
+            <g class="f17-monstro-olhos">
+              <path d="M86 44 Q97 38 107 44" fill="none" stroke="#102027" stroke-width="4" stroke-linecap="round"/>
+              <path d="M133 44 Q143 38 154 44" fill="none" stroke="#102027" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="97" cy="61" r="14" fill="#FFFFFF" stroke="#00695C" stroke-width="3.5"/>
+              <circle cx="143" cy="61" r="14" fill="#FFFFFF" stroke="#00695C" stroke-width="3.5"/>
+              <circle cx="99" cy="54" r="6.5" fill="#102027"/>
+              <circle cx="141" cy="54" r="6.5" fill="#102027"/>
+              <circle cx="101" cy="51" r="2.2" fill="#FFFFFF"/>
+              <circle cx="143" cy="51" r="2.2" fill="#FFFFFF"/>
+            </g>
+          </svg>
+        `;
+      }
+
+      return `
+        <svg class="f17-svg-monstro" viewBox="0 0 240 230" aria-hidden="true">
+          <!-- Antenas azuis -->
+          <line x1="90" y1="52" x2="78" y2="26" stroke="#1976D2" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="75" cy="22" r="16" fill="#42A5F5" stroke="#1565C0" stroke-width="4.5"/>
+          <ellipse cx="70" cy="16" rx="6" ry="3.5" fill="#BBDEFB"/>
+
+          <line x1="150" y1="52" x2="162" y2="26" stroke="#1976D2" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="165" cy="22" r="16" fill="#42A5F5" stroke="#1565C0" stroke-width="4.5"/>
+          <ellipse cx="160" cy="16" rx="6" ry="3.5" fill="#BBDEFB"/>
+
+          <!-- Pés -->
+          <ellipse cx="82" cy="204" rx="28" ry="15" fill="#42A5F5" stroke="#1565C0" stroke-width="5"/>
+          <ellipse cx="75" cy="200" rx="11" ry="5" fill="#90CAF9" opacity="0.75"/>
+          <ellipse cx="158" cy="204" rx="28" ry="15" fill="#42A5F5" stroke="#1565C0" stroke-width="5"/>
+          <ellipse cx="151" cy="200" rx="11" ry="5" fill="#90CAF9" opacity="0.75"/>
+
+          <!-- Braços -->
+          <g class="f17-monstro-bracos">
+            <path d="M46 118 C24 102, 12 114, 24 126 C10 130, 10 144, 26 144 C14 152, 22 164, 46 152 Z"
+                  fill="#FF5252" stroke="#B71C1C" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M194 118 C216 102, 228 114, 216 126 C230 130, 230 144, 214 144 C226 152, 218 164, 194 152 Z"
+                  fill="#FF5252" stroke="#B71C1C" stroke-width="5" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Corpo -->
+          <ellipse cx="120" cy="122" rx="78" ry="82" fill="#FF5252" stroke="#B71C1C" stroke-width="5.5"/>
+
+          <!-- Manchas azuis -->
+          <ellipse cx="74" cy="74" rx="12" ry="7" transform="rotate(-22 74 74)" fill="#4FC3F7"/>
+          <ellipse cx="166" cy="74" rx="12" ry="7" transform="rotate(22 166 74)" fill="#4FC3F7"/>
+          <ellipse cx="62" cy="148" rx="11" ry="15" transform="rotate(-18 62 148)" fill="#4FC3F7"/>
+          <ellipse cx="178" cy="148" rx="11" ry="15" transform="rotate(18 178 148)" fill="#4FC3F7"/>
+          <circle cx="78" cy="176" r="8" fill="#4FC3F7"/>
+          <circle cx="162" cy="176" r="8" fill="#4FC3F7"/>
+          <path d="M84 192 C88 164, 152 164, 156 192 C136 202, 104 202, 84 192 Z" fill="#4FC3F7"/>
+
+          <!-- Boca grande que mastiga -->
+          <g class="f17-monstro-boca-grupo">
+            <ellipse cx="120" cy="120" rx="64" ry="42" fill="#FFCDD2"/>
+            <ellipse class="f17-boca-cavidade" cx="120" cy="120" rx="55" ry="34" fill="#3B080C"/>
+          </g>
+
+          <!-- Olhos olhando para cima -->
+          <g class="f17-monstro-olhos">
+            <path d="M86 44 Q97 38 107 44" fill="none" stroke="#102027" stroke-width="4" stroke-linecap="round"/>
+            <path d="M133 44 Q143 38 154 44" fill="none" stroke="#102027" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="97" cy="61" r="14" fill="#FFFFFF" stroke="#B71C1C" stroke-width="3.5"/>
+            <circle cx="143" cy="61" r="14" fill="#FFFFFF" stroke="#B71C1C" stroke-width="3.5"/>
+            <circle cx="99" cy="54" r="6.5" fill="#102027"/>
+            <circle cx="141" cy="54" r="6.5" fill="#102027"/>
+            <circle cx="101" cy="51" r="2.2" fill="#FFFFFF"/>
+            <circle cx="143" cy="51" r="2.2" fill="#FFFFFF"/>
+          </g>
+        </svg>
+      `;
+    }
+
     function renderizarMonstroComilao() {
       prepararNovaEtapa();
 
@@ -337,7 +455,7 @@ window.Fases[17] = {
         <div class="fase-container f16-wrapper f17-wrapper">
           <div class="f16-cartao f17-cartao f17-cartao-monstro">
             ${renderizarTopoInterno()}
-            <div class="f16-enunciado">👾 Monstro Comilão: Alimente o monstro certo!</div>
+            <div class="f16-enunciado">👾 Monstro Comilão: Leve cada número até a boca do monstro certo!</div>
 
             <div class="f17-hud-monstro">
               <span class="f17-badge-hud">Número: <strong id="f17-monstro-prog">1 / ${filaNumeros.length}</strong></span>
@@ -348,22 +466,20 @@ window.Fases[17] = {
               <div class="f17-numero-caindo" id="f17-numero-caindo" role="button" tabindex="0">24</div>
 
               <div class="f17-linha-monstros">
-                <button type="button" class="f17-monstro-box par" id="f17-monstro-par" data-tipo="par">
-                  <div class="f17-monstro-emoji">👾</div>
-                  <div class="f17-monstro-nome">🟦 Monstro Par</div>
-                  <div class="f17-monstro-dica">Termina em 0, 2, 4, 6, 8</div>
+                <button type="button" class="f17-monstro-personagem par" id="f17-monstro-par" data-tipo="par">
+                  ${criarSvgMonstroComilao('par')}
+                  <span class="f17-monstro-etiqueta par">PAR (0, 2, 4, 6, 8)</span>
                 </button>
 
-                <button type="button" class="f17-monstro-box impar" id="f17-monstro-impar" data-tipo="impar">
-                  <div class="f17-monstro-emoji">👹</div>
-                  <div class="f17-monstro-nome">🟥 Monstro Ímpar</div>
-                  <div class="f17-monstro-dica">Termina em 1, 3, 5, 7, 9</div>
+                <button type="button" class="f17-monstro-personagem impar" id="f17-monstro-impar" data-tipo="impar">
+                  ${criarSvgMonstroComilao('impar')}
+                  <span class="f17-monstro-etiqueta impar">ÍMPAR (1, 3, 5, 7, 9)</span>
                 </button>
               </div>
             </div>
 
             <div class="corrida-barra-status" id="f17-monstro-status">
-              Arraste o número que está caindo ou toque no monstro correto!
+              Arraste o bloquinho até a boca do monstrinho ou toque nele!
             </div>
           </div>
         </div>
@@ -387,7 +503,8 @@ window.Fases[17] = {
       };
 
       function resetarPosicaoNumero() {
-        posY = 6;
+        posY = 4;
+        numEl.classList.remove('engolido');
         numEl.style.left = '50%';
         numEl.style.top = `${posY}%`;
         numEl.style.transform = 'translateX(-50%)';
@@ -399,8 +516,9 @@ window.Fases[17] = {
         if (indiceAtual >= filaNumeros.length) {
           if (timerQueda) clearInterval(timerQueda);
           bloquearInteracao();
-          statusEl.innerHTML = `🎉 Os monstros estão satisfeitos! Você fez <strong>${pontos} pontos</strong>!`;
-          falar(`Incrível! Você alimentou os monstros direitinho e fez ${pontos} pontos!`, () => {
+          numEl.style.display = 'none';
+          statusEl.innerHTML = `🎉 Barriguinhas cheias! Você fez <strong>${pontos} pontos</strong>!`;
+          falar(`Incrível! Os monstrinhos comeram todos os números certos e você fez ${pontos} pontos!`, () => {
             setTimeout(() => {
               if (!faseEstaAtiva()) return;
               etapaAtual++;
@@ -424,11 +542,11 @@ window.Fases[17] = {
           }
           if (arrastando || bloqueado) return;
 
-          posY += 0.85;
+          posY += 0.75;
           numEl.style.top = `${posY}%`;
 
-          if (posY >= 52) {
-            posY = 10;
+          if (posY >= 46) {
+            posY = 6;
             numEl.style.top = `${posY}%`;
           }
         }, 55);
@@ -447,31 +565,46 @@ window.Fases[17] = {
           if (timerQueda) clearInterval(timerQueda);
           tocarSom('mordida');
 
-          const bonusVelocidade = Math.max(10, Math.round((55 - posY) * 0.6));
+          const bonusVelocidade = Math.max(10, Math.round((50 - posY) * 0.65));
           pontos += bonusVelocidade;
           pontosEl.textContent = pontos;
 
-          monstroAlvo.classList.add('comendo');
-          setTimeout(() => monstroAlvo.classList.remove('comendo'), 420);
+          // Anima o bloquinho entrando na boca do monstro escolhido
+          const rectArena = arenaEl.getBoundingClientRect();
+          const rectBoca = monstroAlvo.querySelector('.f17-boca-cavidade').getBoundingClientRect();
+          const alvoX = rectBoca.left + rectBoca.width / 2 - rectArena.left;
+          const alvoY = rectBoca.top + rectBoca.height / 2 - rectArena.top - numEl.offsetHeight / 2;
+
+          numEl.style.left = `${alvoX}px`;
+          numEl.style.top = `${alvoY}px`;
+          numEl.classList.add('engolido');
+
+          // Dispara a animação de mastigação da boca e braços do monstrinho
+          monstroAlvo.classList.remove('mastigando');
+          void monstroAlvo.offsetWidth;
+          monstroAlvo.classList.add('mastigando');
 
           const nomeGrupo = correto === 'par' ? 'Par' : 'Ímpar';
-          statusEl.innerHTML = `😋 Nhac! <strong>${numero}</strong> termina em <strong>${ultimoDigito}</strong>, então é <strong>${nomeGrupo}</strong> (+${bonusVelocidade} pts)!`;
+          statusEl.innerHTML = `😋 Nhac-nhac! <strong>${numero}</strong> termina em <strong>${ultimoDigito}</strong> (${nomeGrupo}) (+${bonusVelocidade} pts)!`;
 
           indiceAtual++;
           setTimeout(() => {
+            monstroAlvo.classList.remove('mastigando');
             iniciarProximoNumero();
-          }, 620);
+          }, 680);
         } else {
           tocarSom('erro');
+          monstroAlvo.classList.remove('recusando');
+          void monstroAlvo.offsetWidth;
           monstroAlvo.classList.add('recusando');
-          setTimeout(() => monstroAlvo.classList.remove('recusando'), 450);
+          setTimeout(() => monstroAlvo.classList.remove('recusando'), 500);
           resetarPosicaoNumero();
 
           const dica = ehPar(numero)
-            ? `O número ${numero} termina em ${ultimoDigito}, então ele vai para o Monstro Par!`
-            : `O número ${numero} termina em ${ultimoDigito}, então ele vai para o Monstro Ímpar!`;
+            ? `O número ${numero} termina em ${ultimoDigito}, então ele vai para a boca do monstrinho azul Par!`
+            : `O número ${numero} termina em ${ultimoDigito}, então ele vai para a boca do monstrinho vermelho Ímpar!`;
 
-          statusEl.innerHTML = `🤢 Opa! Olhe o último algarismo de <strong>${numero}</strong> (<strong>${ultimoDigito}</strong>)!`;
+          statusEl.innerHTML = `🤢 Blegh! Olhe a unidade de <strong>${numero}</strong> (<strong>${ultimoDigito}</strong>)!`;
           falar(dica);
         }
       }
@@ -497,14 +630,35 @@ window.Fases[17] = {
         const novoLeft = ponto.clientX - rectArena.left - offsetX + numEl.offsetWidth / 2;
         const novoTop = ponto.clientY - rectArena.top - offsetY;
 
-        numEl.style.left = `${Math.max(45, Math.min(rectArena.width - 45, novoLeft))}px`;
-        numEl.style.top = `${Math.max(8, Math.min(rectArena.height - 60, novoTop))}px`;
+        numEl.style.left = `${Math.max(42, Math.min(rectArena.width - 42, novoLeft))}px`;
+        numEl.style.top = `${Math.max(6, Math.min(rectArena.height - 52, novoTop))}px`;
+
+        // Destaca a boca quando o bloquinho passa perto dela
+        const rectNum = numEl.getBoundingClientRect();
+        const cx = rectNum.left + rectNum.width / 2;
+        const cy = rectNum.top + rectNum.height / 2;
+
+        const bocaPar = monstroParEl.querySelector('.f17-boca-cavidade').getBoundingClientRect();
+        const bocaImpar = monstroImparEl.querySelector('.f17-boca-cavidade').getBoundingClientRect();
+
+        const pertoPar =
+          cx >= bocaPar.left - 24 && cx <= bocaPar.right + 24 &&
+          cy >= bocaPar.top - 24 && cy <= bocaPar.bottom + 24;
+
+        const pertoImpar =
+          cx >= bocaImpar.left - 24 && cx <= bocaImpar.right + 24 &&
+          cy >= bocaImpar.top - 24 && cy <= bocaImpar.bottom + 24;
+
+        monstroParEl.classList.toggle('boca-pronta', pertoPar);
+        monstroImparEl.classList.toggle('boca-pronta', pertoImpar);
       }
 
       function finalizarArrasto() {
         if (!arrastando) return;
         arrastando = false;
         numEl.classList.remove('arrastando');
+        monstroParEl.classList.remove('boca-pronta');
+        monstroImparEl.classList.remove('boca-pronta');
 
         const rectNum = numEl.getBoundingClientRect();
         const centroX = rectNum.left + rectNum.width / 2;
@@ -513,21 +667,17 @@ window.Fases[17] = {
         const rectPar = monstroParEl.getBoundingClientRect();
         const rectImpar = monstroImparEl.getBoundingClientRect();
 
-        const dentroPar =
-          centroX >= rectPar.left &&
-          centroX <= rectPar.right &&
-          centroY >= rectPar.top &&
-          centroY <= rectPar.bottom;
+        const tocouPar =
+          centroX >= rectPar.left && centroX <= rectPar.right &&
+          centroY >= rectPar.top && centroY <= rectPar.bottom;
 
-        const dentroImpar =
-          centroX >= rectImpar.left &&
-          centroX <= rectImpar.right &&
-          centroY >= rectImpar.top &&
-          centroY <= rectImpar.bottom;
+        const tocouImpar =
+          centroX >= rectImpar.left && centroX <= rectImpar.right &&
+          centroY >= rectImpar.top && centroY <= rectImpar.bottom;
 
-        if (dentroPar) {
+        if (tocouPar) {
           avaliarEscolhaMonstro('par');
-        } else if (dentroImpar) {
+        } else if (tocouImpar) {
           avaliarEscolhaMonstro('impar');
         } else {
           resetarPosicaoNumero();
@@ -551,7 +701,7 @@ window.Fases[17] = {
       };
 
       iniciarProximoNumero();
-      falar('Monstro Comilão! Arraste cada número para o Monstro Par ou para o Monstro Ímpar, ou toque direto no monstro certo!');
+      falar('Monstro Comilão! Arraste cada bloquinho até a boca do monstrinho Par ou Ímpar, ou toque no monstrinho certo!');
     }
 
     /* ========================================================================

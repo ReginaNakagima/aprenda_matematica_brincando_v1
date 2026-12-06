@@ -1665,92 +1665,149 @@ body.f17-fundo-2ano {
 
 .f17-arena-monstros {
   position: relative;
-  height: 250px;
-  background: linear-gradient(180deg, #E8F5E9 0%, #F1F8E9 65%, #DCEDC8 100%);
+  height: 290px;
+  background: linear-gradient(180deg, #E8F5E9 0%, #F1F8E9 72%, #C5E1A5 100%);
   border: 3px solid #81C784;
   border-radius: 18px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 10px;
+  padding: 8px 12px 10px;
   margin-bottom: 10px;
   user-select: none;
 }
 
 .f17-numero-caindo {
   position: absolute;
-  top: 6%;
+  top: 4%;
   left: 50%;
   transform: translateX(-50%);
-  background: #FFCA28;
+  background: linear-gradient(180deg, #FFF176 0%, #FFCA28 100%);
   color: #1A237E;
   border: 4px solid #F57F17;
-  border-radius: 18px;
-  padding: 8px 22px;
-  font-size: clamp(1.5rem, 4vw, 2rem);
+  border-radius: 16px;
+  padding: 7px 20px;
+  font-size: clamp(1.45rem, 3.8vw, 1.95rem);
   font-weight: 900;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 6px 0 #E65100, 0 8px 16px rgba(0, 0, 0, 0.22);
   cursor: grab;
   touch-action: none;
-  z-index: 5;
+  z-index: 6;
+  transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
 .f17-numero-caindo.arrastando {
   cursor: grabbing;
-  transform: translateX(-50%) scale(1.08);
+  transform: translateX(-50%) scale(1.1);
+  transition: none;
+}
+
+.f17-numero-caindo.engolido {
+  transform: translateX(-50%) scale(0.15) rotate(25deg);
+  opacity: 0;
+  transition: left 0.22s ease-in, top 0.22s ease-in, transform 0.26s ease-in, opacity 0.26s ease-in;
 }
 
 .f17-linha-monstros {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  z-index: 2;
+  gap: 14px;
+  align-items: end;
+  z-index: 3;
 }
 
-.f17-monstro-box {
-  border-radius: 16px;
-  padding: 10px 8px;
-  border: 3px solid;
+.f17-monstro-personagem {
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
   cursor: pointer;
-  text-align: center;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  transition: transform 0.18s ease;
 }
 
-.f17-monstro-box.par {
-  background: #BBDEFB;
-  border-color: #1565C0;
-  color: #0D47A1;
+.f17-svg-monstro {
+  width: clamp(132px, 24vw, 178px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.18));
+  transition: transform 0.18s ease;
 }
 
-.f17-monstro-box.impar {
-  background: #FFCDD2;
-  border-color: #C62828;
-  color: #B71C1C;
-}
-
-.f17-monstro-box:active,
-.f17-monstro-box.comendo {
-  transform: scale(1.06);
-}
-
-.f17-monstro-box.recusando {
-  animation: f17Tremer 0.35s ease;
-}
-
-.f17-monstro-emoji {
-  font-size: 2rem;
-  line-height: 1.1;
-}
-
-.f17-monstro-nome {
+.f17-monstro-etiqueta {
+  margin-top: -4px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
   font-weight: 900;
-  font-size: 1rem;
+  color: #FFFFFF;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
 }
 
-.f17-monstro-dica {
-  font-size: 0.78rem;
-  opacity: 0.9;
+.f17-monstro-etiqueta.par {
+  background: #00838F;
+  border: 2px solid #80DEEA;
+}
+
+.f17-monstro-etiqueta.impar {
+  background: #C62828;
+  border: 2px solid #FFCDD2;
+}
+
+/* Boca abre mais quando o bloquinho chega perto */
+.f17-monstro-personagem.boca-pronta .f17-svg-monstro {
+  transform: scale(1.07);
+}
+
+.f17-monstro-personagem.boca-pronta .f17-monstro-boca-grupo {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(1.12, 1.18);
+}
+
+/* Animação de mastigar ao engolir o bloquinho */
+.f17-monstro-personagem.mastigando .f17-svg-monstro {
+  animation: f17PuloFeliz 0.62s ease;
+}
+
+.f17-monstro-personagem.mastigando .f17-monstro-boca-grupo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: f17MastigarBoca 0.62s ease;
+}
+
+.f17-monstro-personagem.mastigando .f17-monstro-bracos {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: f17AbanarBracos 0.62s ease;
+}
+
+/* Animação de recusar quando erra */
+.f17-monstro-personagem.recusando .f17-svg-monstro {
+  animation: f17Tremer 0.4s ease;
+}
+
+@keyframes f17MastigarBoca {
+  0%   { transform: scale(1, 1); }
+  22%  { transform: scale(1.15, 0.25); }
+  45%  { transform: scale(0.95, 1.05); }
+  68%  { transform: scale(1.12, 0.32); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes f17PuloFeliz {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30%      { transform: translateY(-10px) scale(1.06, 0.95); }
+  65%      { transform: translateY(2px) scale(0.97, 1.04); }
+}
+
+@keyframes f17AbanarBracos {
+  0%, 100% { transform: rotate(0deg); }
+  25%      { transform: rotate(-6deg) translateY(-4px); }
+  65%      { transform: rotate(6deg) translateY(-4px); }
 }
 
 /* --- JOGO 2: CAÇA-PARIDADE --- */

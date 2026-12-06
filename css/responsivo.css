@@ -510,8 +510,17 @@
   }
 
   .f17-arena-monstros {
-    height: 215px !important;
-    padding: 8px !important;
+    height: 245px !important;
+    padding: 6px 8px 8px !important;
+  }
+
+  .f17-svg-monstro {
+    width: 128px !important;
+  }
+
+  .f17-monstro-etiqueta {
+    font-size: 0.74rem !important;
+    padding: 3px 8px !important;
   }
 
   .f17-numero-caindo {
@@ -909,9 +918,18 @@
   }
 
   .f17-arena-monstros {
-    height: 148px !important;
-    padding: 6px !important;
+    height: 175px !important;
+    padding: 4px 10px 6px !important;
     margin-bottom: 4px !important;
+  }
+
+  .f17-svg-monstro {
+    width: 96px !important;
+  }
+
+  .f17-monstro-etiqueta {
+    font-size: 0.7rem !important;
+    padding: 2px 8px !important;
   }
 
   .f17-numero-caindo {
