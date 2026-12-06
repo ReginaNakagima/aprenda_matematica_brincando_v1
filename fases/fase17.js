@@ -875,13 +875,13 @@ window.Fases[17] = {
 
       function atualizarPosicaoRobos() {
         const totalAvancado = passosPar + passosImpar;
-        const pctPar = Math.min(84, 4 + (passosPar / Math.max(1, metaPassos * 0.6)) * 78);
-        const pctImpar = Math.min(84, 4 + (passosImpar / Math.max(1, metaPassos * 0.6)) * 78);
+        const pctPar = Math.max(4, Math.min(84, 4 + (passosPar / Math.max(1, metaPassos * 0.6)) * 78));
+        const pctImpar = Math.max(4, Math.min(84, 4 + (passosImpar / Math.max(1, metaPassos * 0.6)) * 78));
 
         corredorParEl.style.left = `${pctPar}%`;
         corredorImparEl.style.left = `${pctImpar}%`;
 
-        if (totalAvancado >= metaPassos) {
+        if (totalAvancado >= metaPassos && indice >= listaNumeros.length) {
           corredorParEl.style.left = '84%';
           corredorImparEl.style.left = '84%';
         }
@@ -898,16 +898,18 @@ window.Fases[17] = {
           tocarSom('turbo');
           if (tipo === 'par') {
             passosPar++;
+            corredorParEl.classList.remove('recuando');
             corredorParEl.classList.add('turbinado');
             setTimeout(() => corredorParEl.classList.remove('turbinado'), 350);
           } else {
             passosImpar++;
+            corredorImparEl.classList.remove('recuando');
             corredorImparEl.classList.add('turbinado');
             setTimeout(() => corredorImparEl.classList.remove('turbinado'), 350);
           }
 
-          atualizarPosicaoRobos();
           indice++;
+          atualizarPosicaoRobos();
 
           if (indice < listaNumeros.length) {
             visorNumeroEl.textContent = listaNumeros[indice];
@@ -927,9 +929,25 @@ window.Fases[17] = {
           }
         } else {
           tocarSom('erro');
+
+          // O robô escolhido errado dá marcha à ré na pista
+          const roboErradoEl = tipo === 'par' ? corredorParEl : corredorImparEl;
+          if (tipo === 'par') {
+            passosPar = Math.max(0, passosPar - 0.6);
+          } else {
+            passosImpar = Math.max(0, passosImpar - 0.6);
+          }
+
+          roboErradoEl.classList.remove('recuando');
+          void roboErradoEl.offsetWidth;
+          roboErradoEl.classList.add('recuando');
+          setTimeout(() => roboErradoEl.classList.remove('recuando'), 420);
+
+          atualizarPosicaoRobos();
+
           visorNumeroEl.innerHTML = formatarNumeroDestaqueUnidade(numeroAtual);
-          statusEl.innerHTML = `🛑 Olhe a unidade de <strong>${numeroAtual}</strong> (<strong>${ultimoDigito}</strong>)! Escolha o robô <strong>${correto === 'par' ? 'Par' : 'Ímpar'}</strong>!`;
-          falar(`Atenção! ${numeroAtual} termina em ${ultimoDigito}, então toque no Robô ${correto === 'par' ? 'Par' : 'Ímpar'}!`);
+          statusEl.innerHTML = `⏪ Ops, o robô deu ré! Olhe a unidade de <strong>${numeroAtual}</strong> (<strong>${ultimoDigito}</strong>) e toque no Robô <strong>${correto === 'par' ? 'Par' : 'Ímpar'}</strong>!`;
+          falar(`Ops, o robô voltou um pouquinho! ${numeroAtual} termina em ${ultimoDigito}, então toque no Robô ${correto === 'par' ? 'Par' : 'Ímpar'}!`);
         }
       }
 

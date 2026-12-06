@@ -1958,6 +1958,11 @@ body.f17-fundo-2ano {
   transform: translateY(-50%) scale(1.22);
 }
 
+.f17-robo-corredor.recuando {
+  filter: hue-rotate(-35deg) brightness(0.95);
+  animation: f17Tremer 0.38s ease;
+}
+
 .f17-bandeira-chegada {
   position: absolute;
   right: 8px;
