@@ -762,7 +762,7 @@ body.f16-fundo-2ano {
     margin: 0 auto !important;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: center !important;
+    justify-content: flex-start !important;
     overflow: hidden !important;
     box-sizing: border-box !important;
   }
