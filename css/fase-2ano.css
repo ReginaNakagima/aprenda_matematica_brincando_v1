@@ -16,6 +16,41 @@ body.f16-fundo-2ano {
   }
 }
 
+/* ===== POSICIONA A CORUJA LOGO ABAIXO DA PLACA "2º ANO" ===== */
+body.fundo-2ano #tela-fase {
+  padding-top: clamp(92px, 16vh, 145px) !important;
+  justify-content: flex-start !important;
+}
+
+body.fundo-2ano #mascote-fase {
+  margin-top: 0 !important;
+  margin-bottom: 4px !important;
+  position: relative !important;
+  z-index: 30 !important;
+}
+
+@media (orientation: portrait) and (max-width: 768px) {
+  body.fundo-2ano #tela-fase {
+    padding-top: clamp(82px, 14dvh, 125px) !important;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  body.fundo-2ano #tela-fase {
+    padding-top: 46px !important;
+  }
+
+  body.fundo-2ano #mascote-fase {
+    font-size: 2rem !important;
+    margin-bottom: 2px !important;
+  }
+
+  body.fundo-2ano .f16-wrapper {
+    height: calc(100dvh - 94px) !important;
+    max-height: calc(100dvh - 94px) !important;
+  }
+}
+
 /* ==========================================================================
    ESTILOS COMPARTILHADOS - 2º ANO (FASE 15 E FASE 16)
    Sistema de Numeração Decimal até 1.000
