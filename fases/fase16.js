@@ -50,77 +50,86 @@ window.Fases[16] = {
 
     let idFalaAtual = 0;
 
-function falar(texto, aoTerminar) {
-  if (!faseEstaAtiva()) return;
-  ultimaFala = texto;
-  const meuId = ++idFalaAtual;
-
-  const mascoteFase = document.getElementById('mascote-fase');
-  const textoFalado = ajustarConcordanciaFala(texto);
-
-  if (!('speechSynthesis' in window)) {
-    if (mascoteFase) mascoteFase.classList.add('falando');
-    if (typeof aoTerminar === 'function') {
-      setTimeout(() => {
-        if (meuId !== idFalaAtual) return;
-        if (mascoteFase) mascoteFase.classList.remove('falando');
-        if (faseEstaAtiva()) aoTerminar();
-      }, 1800);
+    function ajustarConcordanciaFala(texto) {
+        return String(texto)
+            .replace(/\b1\s+(centena|dezena|unidade)\b/gi, 'uma $1')
+            .replace(/\b2\s+(centenas|dezenas|unidades)\b/gi, 'duas $1');
     }
-    return;
-  }
 
-  try {
-    window.speechSynthesis.cancel();
-    if (mascoteFase) mascoteFase.classList.remove('falando');
+    function falar(texto, aoTerminar) {
+        if (!faseEstaAtiva()) return;
+        ultimaFala = texto;
+        const meuId = ++idFalaAtual;
 
-    let finalizado = false;
-    let timerSeguranca = null;
+        const mascoteFase = document.getElementById('mascote-fase');
+        const textoFalado = ajustarConcordanciaFala(texto);
 
-    const concluir = () => {
-      if (finalizado || meuId !== idFalaAtual) return;
-      finalizado = true;
+        if (!('speechSynthesis' in window)) {
+            if (mascoteFase) mascoteFase.classList.add('falando');
+            if (typeof aoTerminar === 'function') {
+            setTimeout(() => {
+                if (meuId !== idFalaAtual) return;
+                if (mascoteFase) mascoteFase.classList.remove('falando');
+                if (faseEstaAtiva()) aoTerminar();
+            }, 1800);
+            }
+            return;
+    }
 
-      if (timerSeguranca) clearTimeout(timerSeguranca);
-      if (mascoteFase) mascoteFase.classList.remove('falando');
+    try {
+        window.speechSynthesis.cancel();
+        if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        }
+        if (mascoteFase) mascoteFase.classList.remove('falando');
 
-      if (typeof aoTerminar === 'function' && faseEstaAtiva()) {
-        aoTerminar();
-      }
+        let finalizado = false;
+        let timerSeguranca = null;
+
+        const concluir = () => {
+        if (finalizado || meuId !== idFalaAtual) return;
+        finalizado = true;
+
+        if (timerSeguranca) clearTimeout(timerSeguranca);
+        if (mascoteFase) mascoteFase.classList.remove('falando');
+
+        if (typeof aoTerminar === 'function' && faseEstaAtiva()) {
+            aoTerminar();
+        }
     };
 
     const tempoSeguranca = Math.min(22000, Math.max(4500, textoFalado.length * 130));
     timerSeguranca = setTimeout(concluir, tempoSeguranca);
 
-    // Pequeno atraso evita que o cancel() descarte a nova fala no Chrome Android
     setTimeout(() => {
-      if (meuId !== idFalaAtual || !faseEstaAtiva()) return;
+        if (meuId !== idFalaAtual || !faseEstaAtiva()) return;
 
-      const fala = new SpeechSynthesisUtterance(textoFalado);
-      fala.lang = 'pt-BR';
-      fala.rate = 0.96;
-      fala.pitch = 1.08;
+        const fala = new SpeechSynthesisUtterance(textoFalado);
+        fala.lang = 'pt-BR';
+        fala.rate = 0.96;
+        fala.pitch = 1.08;
 
-      fala.onstart = () => {
-        if (meuId === idFalaAtual && mascoteFase && faseEstaAtiva()) {
-          mascoteFase.classList.add('falando');
-        }
-      };
+        fala.onstart = () => {
+            if (meuId === idFalaAtual && mascoteFase && faseEstaAtiva()) {
+            mascoteFase.classList.add('falando');
+            }
+        };
 
-      fala.onend = concluir;
-      fala.onerror = concluir;
+        fala.onend = concluir;
+        fala.onerror = concluir;
 
-      window.speechSynthesis.speak(fala);
-    }, 45);
-  } catch (_) {
-    if (mascoteFase) mascoteFase.classList.remove('falando');
-    if (typeof aoTerminar === 'function' && meuId === idFalaAtual) {
-      setTimeout(() => {
-        if (faseEstaAtiva()) aoTerminar();
-      }, 2500);
+        window.speechSynthesis.speak(fala);
+        }, 50);
+    } catch (erro) {
+        console.warn('Erro na síntese de voz:', erro);
+        if (mascoteFase) mascoteFase.classList.remove('falando');
+        if (typeof aoTerminar === 'function' && meuId === idFalaAtual) {
+        setTimeout(() => {
+            if (faseEstaAtiva()) aoTerminar();
+        }, 1800);
+      }
     }
   }
-}
 
     function tocarSom(tipo) {
       try {
