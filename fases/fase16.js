@@ -69,6 +69,13 @@ window.Fases[16] = {
         window.speechSynthesis.cancel();
         if (mascoteFase) mascoteFase.classList.remove('falando');
 
+        function ajustarConcordanciaFala(texto) {
+         return String(texto)
+         // Converte "1" e "2" no feminino antes de "centena(s)", "dezena(s)" e "unidade(s)"
+         .replace(/\b1\s+(centena|dezena|unidade)\b/gi, 'uma $1')
+         .replace(/\b2\s+(centenas|dezenas|unidades)\b/gi, 'duas $1');
+        }
+   
         const fala = new SpeechSynthesisUtterance(texto);
         fala.lang = 'pt-BR';
         fala.rate = 0.96;
