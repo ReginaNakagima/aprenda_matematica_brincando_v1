@@ -815,11 +815,11 @@ window.Fases[17] = {
     function renderizarCorridaRobos(config) {
       prepararNovaEtapa();
 
-      const listaNumeros = embaralhar(config.numeros);
+      let filaNumeros = embaralhar(config.numeros);
       let indice = 0;
       let passosPar = 0;
       let passosImpar = 0;
-      const metaPassos = listaNumeros.length;
+      const passosParaVencer = 4; // Quantidade de acertos para um robô cruzar a linha de chegada
 
       area.innerHTML = `
         <div class="fase-container f16-wrapper f17-wrapper">
@@ -829,7 +829,7 @@ window.Fases[17] = {
 
             <div class="f17-visor-robo-box">
               <span class="f17-visor-rotulo">Qual robô deve avançar com este número?</span>
-              <div class="f17-visor-numero" id="f17-robo-numero">${listaNumeros[0]}</div>
+              <div class="f17-visor-numero" id="f17-robo-numero">${filaNumeros[0]}</div>
             </div>
 
             <div class="f17-pistas-robos">
@@ -860,7 +860,7 @@ window.Fases[17] = {
             </div>
 
             <div class="corrida-barra-status" id="f17-robo-status">
-              Toque rapidamente no robô certo para fazê-lo correr até a bandeira!
+              Toque rapidamente no robô certo até um deles cruzar a linha de chegada!
             </div>
           </div>
         </div>
@@ -873,24 +873,33 @@ window.Fases[17] = {
       const corredorImparEl = document.getElementById('f17-corredor-impar');
       const statusEl = document.getElementById('f17-robo-status');
 
+      function obterProximoNumero() {
+        indice++;
+        // Se os números iniciais acabarem (por causa de recuos), gera mais uma rodada embaralhada
+        if (indice >= filaNumeros.length) {
+          const extras = embaralhar(config.numeros).map((n) => {
+            const variacao = Math.floor(Math.random() * 9) * 10;
+            return Math.min(999, n + variacao);
+          });
+          filaNumeros = filaNumeros.concat(extras);
+        }
+        return filaNumeros[indice];
+      }
+
       function atualizarPosicaoRobos() {
-        const totalAvancado = passosPar + passosImpar;
-        const pctPar = Math.max(4, Math.min(84, 4 + (passosPar / Math.max(1, metaPassos * 0.6)) * 78));
-        const pctImpar = Math.max(4, Math.min(84, 4 + (passosImpar / Math.max(1, metaPassos * 0.6)) * 78));
+        const pctPar = Math.max(4, Math.min(84, 4 + (passosPar / passosParaVencer) * 80));
+        const pctImpar = Math.max(4, Math.min(84, 4 + (passosImpar / passosParaVencer) * 80));
 
         corredorParEl.style.left = `${pctPar}%`;
         corredorImparEl.style.left = `${pctImpar}%`;
 
-        if (totalAvancado >= metaPassos && indice >= listaNumeros.length) {
-          corredorParEl.style.left = '84%';
-          corredorImparEl.style.left = '84%';
-        }
+        return { pctPar, pctImpar };
       }
 
       function escolherRobo(tipo) {
-        if (bloqueado || indice >= listaNumeros.length) return;
+        if (bloqueado) return;
 
-        const numeroAtual = listaNumeros[indice];
+        const numeroAtual = filaNumeros[indice];
         const correto = ehPar(numeroAtual) ? 'par' : 'impar';
         const ultimoDigito = String(numeroAtual).slice(-1);
 
@@ -908,29 +917,36 @@ window.Fases[17] = {
             setTimeout(() => corredorImparEl.classList.remove('turbinado'), 350);
           }
 
-          indice++;
-          atualizarPosicaoRobos();
+          const { pctPar, pctImpar } = atualizarPosicaoRobos();
+          const venceuPar = pctPar >= 84;
+          const venceuImpar = pctImpar >= 84;
 
-          if (indice < listaNumeros.length) {
-            visorNumeroEl.textContent = listaNumeros[indice];
-            statusEl.innerHTML = `⚡ Turbo! <strong>${numeroAtual}</strong> termina em <strong>${ultimoDigito}</strong> (${correto === 'par' ? 'Par' : 'Ímpar'}). Próximo!`;
-          } else {
+          if (venceuPar || venceuImpar) {
             bloquearInteracao();
-            visorNumeroEl.innerHTML = '🏆';
-            statusEl.innerHTML = `🏁 Linha de chegada! Os robôs completaram a corrida!`;
+            tocarSom('acerto');
 
-            falar(config.falaVitoria, () => {
+            const nomeVencedor = venceuPar ? 'Robô Par' : 'Robô Ímpar';
+            const emojiVencedor = venceuPar ? '🔵' : '🔴';
+
+            visorNumeroEl.innerHTML = '🏆';
+            statusEl.innerHTML = `🏁 <strong>O ${nomeVencedor} ${emojiVencedor} ganhou a corrida!</strong>`;
+
+            const falaComVencedor = `O ${nomeVencedor} ganhou! ${config.falaVitoria}`;
+            falar(falaComVencedor, () => {
               setTimeout(() => {
                 if (!faseEstaAtiva()) return;
                 etapaAtual++;
                 renderizarEtapa();
               }, 850);
             });
+          } else {
+            const proximo = obterProximoNumero();
+            visorNumeroEl.textContent = proximo;
+            statusEl.innerHTML = `⚡ Turbo! <strong>${numeroAtual}</strong> termina em <strong>${ultimoDigito}</strong> (${correto === 'par' ? 'Par' : 'Ímpar'}). Próximo!`;
           }
         } else {
           tocarSom('erro');
 
-          // O robô escolhido errado dá marcha à ré na pista
           const roboErradoEl = tipo === 'par' ? corredorParEl : corredorImparEl;
           if (tipo === 'par') {
             passosPar = Math.max(0, passosPar - 0.6);
