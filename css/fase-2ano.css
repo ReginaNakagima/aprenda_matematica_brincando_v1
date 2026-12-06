@@ -3,11 +3,10 @@ body.fundo-2ano,
 body.fundo-2ano #tela-fase,
 body.f16-fundo-2ano,
 body.f16-fundo-2ano #tela-fase {
-  background-color: #7ed957 !important;
-  background-image: url('../img/fundo_2ano.png?v=5') !important;
-  background-size: 100% 100% !important;
-  background-position: center center !important;
-  background-repeat: no-repeat !important;
+  background:
+    url('../img/fundo_2ano.png?v=6')
+    center top / cover
+    no-repeat !important;
 }
 
 @media (orientation: portrait) {
@@ -15,18 +14,17 @@ body.f16-fundo-2ano #tela-fase {
   body.fundo-2ano #tela-fase,
   body.f16-fundo-2ano,
   body.f16-fundo-2ano #tela-fase {
-    background-size: cover !important;
-    background-position: center 22% !important;
+    background-position: center 20% !important;
   }
 }
 
-body.fundo-2ano #area-jogo,
+/*body.fundo-2ano #area-jogo,
 body.f16-fundo-2ano #area-jogo,
 .f16-wrapper {
   background: transparent !important;
   background-image: none !important;
   backdrop-filter: none !important;
-}
+}*/
 
 /* ==========================================================================
    ESTILOS COMPARTILHADOS - 2º ANO (FASE 15 E FASE 16)
