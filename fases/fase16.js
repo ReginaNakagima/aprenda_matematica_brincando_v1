@@ -48,85 +48,79 @@ window.Fases[16] = {
 
     observadorSaida.observe(area, { childList: true });
 
-    function falar(texto, aoTerminar) {
-    if (!faseEstaAtiva()) return;
-    ultimaFala = texto;
+    let idFalaAtual = 0;
 
-    const mascoteFase = document.getElementById('mascote-fase');
+function falar(texto, aoTerminar) {
+  if (!faseEstaAtiva()) return;
+  ultimaFala = texto;
+  const meuId = ++idFalaAtual;
 
-    if (!('speechSynthesis' in window)) {
-        if (mascoteFase) mascoteFase.classList.add('falando');
-        if (typeof aoTerminar === 'function') {
-        setTimeout(() => {
-            if (mascoteFase) mascoteFase.classList.remove('falando');
-            if (faseEstaAtiva()) aoTerminar();
-        }, 1800);
-        }
-        return;
-    }
+  const mascoteFase = document.getElementById('mascote-fase');
+  const textoFalado = ajustarConcordanciaFala(texto);
 
-    try {
-        window.speechSynthesis.cancel();
+  if (!('speechSynthesis' in window)) {
+    if (mascoteFase) mascoteFase.classList.add('falando');
+    if (typeof aoTerminar === 'function') {
+      setTimeout(() => {
+        if (meuId !== idFalaAtual) return;
         if (mascoteFase) mascoteFase.classList.remove('falando');
-
-        function ajustarConcordanciaFala(texto) {
-         return String(texto)
-         // Converte "1" e "2" no feminino antes de "centena(s)", "dezena(s)" e "unidade(s)"
-         .replace(/\b1\s+(centena|dezena|unidade)\b/gi, 'uma $1')
-         .replace(/\b2\s+(centenas|dezenas|unidades)\b/gi, 'duas $1');
-        }
-   
-        const fala = new SpeechSynthesisUtterance(texto);
-        fala.lang = 'pt-BR';
-        fala.rate = 0.96;
-        fala.pitch = 1.08;
-
-        let finalizado = false;
-        let timerSeguranca = null;
-
-        const concluir = () => {
-        if (finalizado) return;
-        finalizado = true;
-
-        if (timerSeguranca) {
-            clearTimeout(timerSeguranca);
-        }
-
-        if (mascoteFase) {
-            mascoteFase.classList.remove('falando');
-        }
-
-        if (typeof aoTerminar === 'function' && faseEstaAtiva()) {
-            aoTerminar();
-        }
-        };
-
-        fala.onstart = () => {
-        if (mascoteFase && faseEstaAtiva()) {
-            mascoteFase.classList.add('falando');
-        }
-        };
-
-        fala.onend = concluir;
-        fala.onerror = concluir;
-
-        const tempoSeguranca = Math.min(
-        22000,
-        Math.max(4500, texto.length * 130)
-        );
-
-        timerSeguranca = setTimeout(concluir, tempoSeguranca);
-
-        window.speechSynthesis.speak(fala);
-    } catch (_) {
-        if (mascoteFase) mascoteFase.classList.remove('falando');
-        if (typeof aoTerminar === 'function') {
-        setTimeout(() => {
-            if (faseEstaAtiva()) aoTerminar();
-        }, 2500);
-        }
+        if (faseEstaAtiva()) aoTerminar();
+      }, 1800);
     }
+    return;
+  }
+
+  try {
+    window.speechSynthesis.cancel();
+    if (mascoteFase) mascoteFase.classList.remove('falando');
+
+    let finalizado = false;
+    let timerSeguranca = null;
+
+    const concluir = () => {
+      if (finalizado || meuId !== idFalaAtual) return;
+      finalizado = true;
+
+      if (timerSeguranca) clearTimeout(timerSeguranca);
+      if (mascoteFase) mascoteFase.classList.remove('falando');
+
+      if (typeof aoTerminar === 'function' && faseEstaAtiva()) {
+        aoTerminar();
+      }
+    };
+
+    const tempoSeguranca = Math.min(22000, Math.max(4500, textoFalado.length * 130));
+    timerSeguranca = setTimeout(concluir, tempoSeguranca);
+
+    // Pequeno atraso evita que o cancel() descarte a nova fala no Chrome Android
+    setTimeout(() => {
+      if (meuId !== idFalaAtual || !faseEstaAtiva()) return;
+
+      const fala = new SpeechSynthesisUtterance(textoFalado);
+      fala.lang = 'pt-BR';
+      fala.rate = 0.96;
+      fala.pitch = 1.08;
+
+      fala.onstart = () => {
+        if (meuId === idFalaAtual && mascoteFase && faseEstaAtiva()) {
+          mascoteFase.classList.add('falando');
+        }
+      };
+
+      fala.onend = concluir;
+      fala.onerror = concluir;
+
+      window.speechSynthesis.speak(fala);
+    }, 45);
+  } catch (_) {
+    if (mascoteFase) mascoteFase.classList.remove('falando');
+    if (typeof aoTerminar === 'function' && meuId === idFalaAtual) {
+      setTimeout(() => {
+        if (faseEstaAtiva()) aoTerminar();
+      }, 2500);
     }
+  }
+}
 
     function tocarSom(tipo) {
       try {
