@@ -789,71 +789,157 @@ body.fundo-2ano #mascote-fase {
 }
 
 /* ==========================================================================
-   RESPONSIVIDADE COMPLETA FASE 16 (PROPORCIONAL EM PÉ + LOUSA FLUTUANTE FIXA)
+   RESPONSIVIDADE COMPLETA FASE 16 (CELULAR EM PÉ E DEITADO SEM CORTES)
    ========================================================================== */
-@media (max-width: 920px) {
-  html,
-  body,
-  #tela-fase,
-  #area-jogo {
+
+/* 1. Celular EM PÉ (Retrato) */
+@media (orientation: portrait) and (max-width: 920px) {
+  body.fundo-2ano #tela-fase {
+    padding-top: clamp(78px, 13.5dvh, 118px) !important;
+    padding-bottom: 6px !important;
+    justify-content: flex-start !important;
     overflow: hidden !important;
-    max-height: 100dvh !important;
   }
 
-  .f16-wrapper {
+  body.fundo-2ano #mascote-fase {
+    font-size: 2.3rem !important;
+    margin: 0 0 2px 0 !important;
+    line-height: 1 !important;
+  }
+
+  body.fundo-2ano .f16-wrapper {
     width: 100% !important;
     max-width: 100% !important;
-    height: calc(100dvh - 88px) !important;
-    max-height: calc(100dvh - 88px) !important;
-    padding: 4px 8px 6px !important;
+    height: auto !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    padding: 2px 8px 6px !important;
     margin: 0 auto !important;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: flex-start !important;
+    justify-content: center !important;
     overflow: hidden !important;
-    box-sizing: border-box !important;
   }
 
-  .f16-cartao {
+  body.fundo-2ano .f16-cartao {
     width: 100% !important;
-    height: auto !important;
-    flex: none !important;
     max-height: 100% !important;
-    padding: 10px 12px 12px !important;
-    margin: auto 0 !important;
+    padding: 8px 10px 9px !important;
+    margin: 0 !important;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: flex-start !important;
-    gap: 10px !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
     overflow: hidden !important;
-    box-sizing: border-box !important;
   }
 
   .f16-topo-interno {
-    padding-bottom: 6px !important;
+    padding-bottom: 4px !important;
     margin-bottom: 0 !important;
-    flex-shrink: 0 !important;
   }
 
   .f16-btn-repetir {
     padding: 4px 10px !important;
     font-size: 0.76rem !important;
-    white-space: nowrap !important;
   }
 
   .f16-enunciado {
-    font-size: 0.94rem !important;
+    font-size: 0.92rem !important;
     margin: 0 !important;
-    line-height: 1.2 !important;
-    flex-shrink: 0 !important;
+    line-height: 1.18 !important;
   }
 
   .f16-destaque-num {
-    padding: 1px 8px !important;
-    font-size: 1rem !important;
+    padding: 1px 7px !important;
+    font-size: 0.98rem !important;
   }
 
-  /* Destaque da lousa ativa à frente do quadro principal com largura e altura FIXAS */
+  /* Etapa 1 em pé: cabe inteira com a barra azul inferior visível */
+  .f16-cartao-corrida .corrida-arena-superior {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    margin: 0 !important;
+  }
+
+  .f16-cartao-corrida .dado-moldura-box {
+    min-width: 0 !important;
+    flex: 1.15 !important;
+    padding: 4px 6px !important;
+  }
+
+  .f16-cartao-corrida .dado-placa-topo {
+    font-size: 0.72rem !important;
+    padding: 2px 6px !important;
+    margin-bottom: 2px !important;
+  }
+
+  .f16-cartao-corrida .dado-chamada {
+    font-size: 0.8rem !important;
+  }
+
+  .f16-cartao-corrida .dado-cubo-3d,
+  .f16-cartao-corrida .svg-dado-face {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .f16-cartao-corrida .dado-base-verde {
+    display: none !important;
+  }
+
+  .f16-cartao-corrida .corrida-placar-vs {
+    flex: 1 !important;
+    padding: 6px 8px !important;
+    gap: 6px !important;
+    justify-content: center !important;
+  }
+
+  .f16-cartao-corrida .placar-lado strong {
+    font-size: 1.05rem !important;
+  }
+
+  .f16-cartao-corrida .corrida-lousa-3col {
+    gap: 5px !important;
+    margin: 0 !important;
+  }
+
+  .f16-cartao-corrida .corrida-col-lousa {
+    padding: 5px 4px !important;
+  }
+
+  .f16-cartao-corrida .corrida-cabecalho {
+    font-size: 0.76rem !important;
+    padding: 3px 4px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .f16-cartao-corrida .corrida-sorteado {
+    width: 28px !important;
+    height: 22px !important;
+    font-size: 0.88rem !important;
+    margin-bottom: 4px !important;
+  }
+
+  .f16-cartao-corrida .corrida-canvas-box {
+    height: 76px !important;
+    min-height: 76px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .f16-cartao-corrida .corrida-btn-mini {
+    height: 28px !important;
+    font-size: 0.88rem !important;
+  }
+
+  .f16-cartao-corrida .corrida-barra-status {
+    font-size: 0.74rem !important;
+    padding: 4px 8px !important;
+    line-height: 1.15 !important;
+  }
+
+  /* Lousa flutuante ampliada ao escrever */
   .corrida-lousa-3col.modo-escrita-ampliada::before {
     content: "";
     position: fixed;
@@ -869,11 +955,7 @@ body.fundo-2ano #mascote-fase {
     left: 50% !important;
     transform: translate(-50%, -50%) !important;
     width: 230px !important;
-    min-width: 230px !important;
-    max-width: 230px !important;
-    height: 250px !important;
-    min-height: 250px !important;
-    max-height: 250px !important;
+    height: 245px !important;
     z-index: 1000 !important;
     background: #FFFFFF !important;
     border: 4px solid #8E24AA !important;
@@ -883,153 +965,78 @@ body.fundo-2ano #mascote-fase {
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
-    box-sizing: border-box !important;
-    transition: none !important;
-  }
-
-  .corrida-lousa-3col.modo-escrita-ampliada .corrida-col-lousa.ativa .corrida-cabecalho {
-    font-size: 0.92rem !important;
-    padding: 4px 8px !important;
-    margin-bottom: 4px !important;
-    flex-shrink: 0 !important;
-  }
-
-  .corrida-lousa-3col.modo-escrita-ampliada .corrida-col-lousa.ativa .corrida-sorteado {
-    width: 38px !important;
-    height: 30px !important;
-    font-size: 1.15rem !important;
-    margin: 0 auto 4px !important;
-    flex-shrink: 0 !important;
   }
 
   .corrida-lousa-3col.modo-escrita-ampliada .corrida-col-lousa.ativa .corrida-canvas-box {
     width: 196px !important;
-    height: 122px !important;
-    min-height: 122px !important;
-    max-height: 122px !important;
+    height: 120px !important;
+    min-height: 120px !important;
     margin: 0 auto 6px !important;
-    flex: none !important;
-    border: 2.5px dashed #8E24AA !important;
   }
 
-  .corrida-lousa-3col.modo-escrita-ampliada .corrida-col-lousa.ativa .corrida-acoes-col {
-    height: 36px !important;
-    min-height: 36px !important;
-    gap: 12px !important;
-    flex-shrink: 0 !important;
-  }
-
-  .corrida-lousa-3col.modo-escrita-ampliada .corrida-col-lousa.ativa .corrida-btn-mini {
-    height: 36px !important;
-    min-height: 36px !important;
-    max-width: 82px !important;
-    font-size: 1.1rem !important;
-  }
-
-  /* Etapa 2: Decomposição sempre lado a lado, compacta e sem esticar */
+  /* Etapas 2 a 6 em pé */
   .f16-qvl {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    justify-content: space-between !important;
     gap: 4px !important;
-    margin: 4px 0 !important;
-    width: 100% !important;
-    flex: none !important;
+    margin: 2px 0 !important;
   }
 
   .f16-qvl-col {
     padding: 8px 4px !important;
-    flex: 1 1 0 !important;
     min-width: 0 !important;
-    height: auto !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: 6px !important;
-  }
-
-  .f16-qvl-mais {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    font-size: 1.05rem !important;
-    padding: 0 1px !important;
-    flex-shrink: 0 !important;
+    flex: 1 1 0 !important;
+    gap: 5px !important;
   }
 
   .f16-qvl-sigla {
     font-size: 0.7rem !important;
     padding: 3px 4px !important;
     margin: 0 !important;
-    width: 100% !important;
-    text-align: center !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
   }
 
   .f16-qvl-visor {
     width: 44px !important;
-    height: 38px !important;
-    font-size: 1.3rem !important;
+    height: 36px !important;
+    font-size: 1.25rem !important;
     margin: 0 auto !important;
   }
 
   .f16-qvl-controles {
-    display: flex !important;
     gap: 6px !important;
     margin: 0 !important;
   }
 
   .f16-btn-ajuste {
     width: 34px !important;
-    height: 30px !important;
-    font-size: 1.1rem !important;
-    padding: 0 !important;
+    height: 28px !important;
+    font-size: 1.05rem !important;
   }
 
   .f16-qvl-valor {
-    font-size: 0.85rem !important;
-    margin: 0 !important;
+    font-size: 0.84rem !important;
   }
 
   .f16-btn-confirmar {
-    padding: 9px 18px !important;
-    font-size: 0.94rem !important;
-    margin: 2px auto 0 !important;
-    flex-shrink: 0 !important;
+    padding: 8px 18px !important;
+    font-size: 0.92rem !important;
   }
 
-  /* Etapa 3: Leitura por Extenso */
   .f16-placa-extenso {
     padding: 10px 12px !important;
-    font-size: 1.08rem !important;
+    font-size: 1.06rem !important;
     margin: 0 !important;
-    flex-shrink: 0 !important;
   }
 
   .f16-opcoes {
-    display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
     gap: 8px !important;
-    margin: 0 !important;
-    flex: none !important;
   }
 
   .f16-btn-opcao {
-    padding: 12px 8px !important;
-    font-size: 1.25rem !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+    padding: 11px 8px !important;
+    font-size: 1.22rem !important;
   }
 
-  /* Etapa 4: Explicação dos Sinais */
   .f16-texto-dica {
-    font-size: 0.86rem !important;
+    font-size: 0.85rem !important;
     margin: 0 !important;
   }
 
@@ -1042,21 +1049,15 @@ body.fundo-2ano #mascote-fase {
     padding: 8px 4px !important;
   }
 
-  .f16-acoes-explicacao {
-    margin: 0 !important;
-    gap: 8px !important;
-  }
-
   .f16-btn-duvida,
   .f16-btn-entendi {
     padding: 8px 14px !important;
-    font-size: 0.88rem !important;
+    font-size: 0.86rem !important;
   }
 
-  /* Etapas 5 e 6: Comparação */
   .f16-duelo {
     gap: 8px !important;
-    margin: 4px 0 !important;
+    margin: 2px 0 !important;
   }
 
   .f16-card-num {
@@ -1064,52 +1065,67 @@ body.fundo-2ano #mascote-fase {
   }
 
   .f16-num-grande {
-    font-size: 1.6rem !important;
-  }
-
-  .f16-cdu-dica {
-    font-size: 0.75rem !important;
+    font-size: 1.55rem !important;
   }
 
   .f16-slot-sinal {
     width: 48px !important;
     height: 48px !important;
-    font-size: 1.5rem !important;
+    font-size: 1.45rem !important;
   }
 
   .f16-opcoes-sinais {
     gap: 8px !important;
-    margin: 0 !important;
   }
 
   .f16-btn-sinal {
     padding: 8px 12px !important;
   }
-
-  .f16-btn-sinal .simbolo {
-    font-size: 1.35rem !important;
-  }
-
-  .f16-btn-sinal .legenda {
-    font-size: 0.74rem !important;
-  }
 }
 
-/* Celular DEITADO (Paisagem): Tudo cabe sem cortar o botão inferior */
+/* 2. Celular DEITADO (Paisagem - nenhuma etapa corta botões) */
 @media (orientation: landscape) and (max-height: 540px) {
-  .f16-wrapper {
-    height: calc(100dvh - 46px) !important;
-    max-height: calc(100dvh - 46px) !important;
-    padding: 2px 8px 4px !important;
-    justify-content: flex-end !important;
+  body.fundo-2ano #tela-fase {
+    padding-top: 38px !important;
+    padding-bottom: 4px !important;
+    justify-content: flex-start !important;
+    overflow: hidden !important;
   }
 
-  .f16-cartao {
+  body.fundo-2ano #mascote-fase {
+    font-size: 1.75rem !important;
+    margin: 0 0 2px 0 !important;
+    line-height: 1 !important;
+  }
+
+  body.fundo-2ano .f16-wrapper {
+    width: 100% !important;
+    max-width: 96vw !important;
+    height: auto !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    padding: 0 6px 2px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+
+  body.fundo-2ano .f16-cartao {
+    width: 100% !important;
+    max-width: 860px !important;
     height: auto !important;
     max-height: 100% !important;
-    padding: 5px 10px 6px !important;
+    padding: 5px 12px 6px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
     gap: 4px !important;
-    margin: 0 !important;
+    overflow: hidden !important;
+    border-radius: 18px !important;
+    border-width: 3px !important;
   }
 
   .f16-topo-interno {
@@ -1117,46 +1133,38 @@ body.fundo-2ano #mascote-fase {
     margin-bottom: 0 !important;
   }
 
+  .f16-bolinha {
+    width: 10px !important;
+    height: 10px !important;
+  }
+
+  .f16-bolinha.atual {
+    width: 12px !important;
+    height: 12px !important;
+  }
+
+  .f16-btn-repetir {
+    padding: 3px 10px !important;
+    font-size: 0.72rem !important;
+  }
+
   .f16-enunciado {
-    font-size: 0.84rem !important;
+    font-size: 0.82rem !important;
+    margin: 0 !important;
+    line-height: 1.15 !important;
   }
 
-  .f16-qvl {
-    margin: 2px 0 !important;
-    gap: 6px !important;
+  .f16-destaque-num {
+    padding: 0 6px !important;
+    font-size: 0.88rem !important;
+    border-width: 2px !important;
   }
 
-  .f16-qvl-col {
-    padding: 4px 6px !important;
-    gap: 3px !important;
-  }
-
-  .f16-qvl-visor {
-    width: 38px !important;
-    height: 30px !important;
-    font-size: 1.15rem !important;
-  }
-
-  .f16-btn-ajuste {
-    width: 30px !important;
-    height: 24px !important;
-    font-size: 1rem !important;
-  }
-
-  .f16-qvl-valor {
-    font-size: 0.78rem !important;
-  }
-
-  .f16-btn-confirmar {
-    padding: 6px 16px !important;
-    font-size: 0.86rem !important;
-    margin: 0 auto !important;
-  }
-
+  /* ETAPA 1 DEITADA: Dado + Placar visível à esquerda e C, D, U à direita */
   .f16-cartao.f16-cartao-corrida {
     height: 100% !important;
     display: grid !important;
-    grid-template-columns: 185px 1fr !important;
+    grid-template-columns: 205px 1fr !important;
     grid-template-rows: auto auto minmax(0, 1fr) auto !important;
     grid-template-areas:
       "topo topo"
@@ -1167,15 +1175,8 @@ body.fundo-2ano #mascote-fase {
     align-items: stretch !important;
   }
 
-  .f16-cartao-corrida .f16-topo-interno {
-    grid-area: topo !important;
-  }
-
-  .f16-cartao-corrida .f16-enunciado {
-    grid-area: titulo !important;
-    font-size: 0.8rem !important;
-    margin: 0 !important;
-  }
+  .f16-cartao-corrida .f16-topo-interno { grid-area: topo !important; }
+  .f16-cartao-corrida .f16-enunciado { grid-area: titulo !important; }
 
   .f16-cartao-corrida .corrida-arena-superior {
     grid-area: esquerda !important;
@@ -1196,10 +1197,12 @@ body.fundo-2ano #mascote-fase {
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
+    border-width: 2.5px !important;
+    border-radius: 12px !important;
   }
 
   .f16-cartao-corrida .dado-placa-topo {
-    font-size: 0.66rem !important;
+    font-size: 0.64rem !important;
     padding: 1px 4px !important;
     margin-bottom: 2px !important;
   }
@@ -1209,7 +1212,6 @@ body.fundo-2ano #mascote-fase {
     justify-content: center !important;
     align-items: center !important;
     gap: 6px !important;
-    padding: 1px !important;
   }
 
   .f16-cartao-corrida .dado-chamada {
@@ -1218,8 +1220,8 @@ body.fundo-2ano #mascote-fase {
 
   .f16-cartao-corrida .dado-cubo-3d,
   .f16-cartao-corrida .svg-dado-face {
-    width: 34px !important;
-    height: 34px !important;
+    width: 30px !important;
+    height: 30px !important;
   }
 
   .f16-cartao-corrida .dado-base-verde {
@@ -1230,11 +1232,23 @@ body.fundo-2ano #mascote-fase {
     width: 100% !important;
     padding: 2px 6px !important;
     margin: 0 !important;
+    gap: 8px !important;
+    justify-content: center !important;
+    border-width: 2px !important;
+    border-radius: 10px !important;
     box-sizing: border-box !important;
   }
 
+  .f16-cartao-corrida .placar-rotulo {
+    font-size: 0.64rem !important;
+  }
+
   .f16-cartao-corrida .placar-lado strong {
-    font-size: 0.88rem !important;
+    font-size: 0.85rem !important;
+  }
+
+  .f16-cartao-corrida .placar-x {
+    font-size: 0.72rem !important;
   }
 
   .f16-cartao-corrida .corrida-lousa-3col {
@@ -1254,26 +1268,24 @@ body.fundo-2ano #mascote-fase {
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
-    padding: 4px !important;
+    padding: 3px 4px !important;
     height: 100% !important;
     min-height: 0 !important;
-    box-sizing: border-box !important;
+    border-width: 2px !important;
+    border-radius: 12px !important;
   }
 
   .f16-cartao-corrida .corrida-cabecalho {
-    font-size: 0.68rem !important;
+    font-size: 0.66rem !important;
     padding: 2px 3px !important;
     margin-bottom: 2px !important;
     flex-shrink: 0 !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
   }
 
   .f16-cartao-corrida .corrida-sorteado {
     width: 22px !important;
-    height: 18px !important;
-    font-size: 0.76rem !important;
+    height: 16px !important;
+    font-size: 0.74rem !important;
     margin: 0 auto 2px !important;
     flex-shrink: 0 !important;
   }
@@ -1281,86 +1293,198 @@ body.fundo-2ano #mascote-fase {
   .f16-cartao-corrida .corrida-canvas-box {
     flex: 1 1 auto !important;
     height: 0 !important;
-    min-height: 40px !important;
+    min-height: 36px !important;
     width: 100% !important;
-    margin-bottom: 3px !important;
-    overflow: hidden !important;
-  }
-
-  .f16-cartao-corrida .corrida-canvas {
-    width: 100% !important;
-    height: 100% !important;
-    display: block !important;
-    touch-action: none !important;
+    margin-bottom: 2px !important;
   }
 
   .f16-cartao-corrida .corrida-acoes-col {
-    display: flex !important;
     gap: 5px !important;
-    height: 24px !important;
-    min-height: 24px !important;
+    height: 22px !important;
+    min-height: 22px !important;
     flex-shrink: 0 !important;
   }
 
   .f16-cartao-corrida .corrida-btn-mini {
-    height: 24px !important;
-    min-height: 24px !important;
+    height: 22px !important;
+    min-height: 22px !important;
     padding: 0 !important;
-    font-size: 0.8rem !important;
+    font-size: 0.76rem !important;
+    border-radius: 7px !important;
   }
 
   .f16-cartao-corrida .corrida-barra-status {
     grid-area: status !important;
-    font-size: 0.7rem !important;
+    font-size: 0.68rem !important;
     padding: 2px 8px !important;
     margin: 0 !important;
     line-height: 1.1 !important;
   }
-}
 
-/* Celular EM PÉ (Retrato) */
-@media (orientation: portrait) and (max-width: 600px) {
-  .f16-cartao-corrida .corrida-arena-superior {
-    flex-direction: row !important;
+  /* ETAPA 2 DEITADA: Decomposição com botão Confirmar visível */
+  .f16-qvl {
+    margin: 0 !important;
     gap: 6px !important;
-    margin-bottom: 2px !important;
   }
 
-  .f16-cartao-corrida .dado-moldura-box {
-    min-width: 0 !important;
-    flex: 1 !important;
+  .f16-qvl-col {
     padding: 4px 6px !important;
+    gap: 2px !important;
+    min-width: 0 !important;
+    flex: 1 1 0 !important;
+    border-width: 2px !important;
+    border-radius: 12px !important;
   }
 
-  .f16-cartao-corrida .dado-cubo-3d,
-  .f16-cartao-corrida .svg-dado-face {
-    width: 40px !important;
-    height: 40px !important;
+  .f16-qvl-sigla {
+    font-size: 0.68rem !important;
+    padding: 2px 4px !important;
+    margin-bottom: 1px !important;
   }
 
-  .f16-cartao-corrida .dado-base-verde {
-    display: none !important;
+  .f16-qvl-visor {
+    width: 36px !important;
+    height: 26px !important;
+    font-size: 1.05rem !important;
+    margin-bottom: 1px !important;
+    border-radius: 8px !important;
   }
 
-  .f16-cartao-corrida .corrida-lousa-3col {
-    gap: 5px !important;
-    margin-bottom: 2px !important;
+  .f16-qvl-controles {
+    gap: 6px !important;
+    margin-bottom: 1px !important;
   }
 
-  .f16-cartao-corrida .corrida-col-lousa {
-    display: flex !important;
-    flex-direction: column !important;
-    padding: 5px 4px !important;
+  .f16-btn-ajuste {
+    width: 28px !important;
+    height: 22px !important;
+    font-size: 0.95rem !important;
+    border-radius: 8px !important;
   }
 
-  .f16-cartao-corrida .corrida-canvas-box {
-    height: 92px !important;
-    min-height: 92px !important;
-    margin-bottom: 4px !important;
+  .f16-qvl-valor {
+    font-size: 0.72rem !important;
   }
 
-  .f16-cartao-corrida .corrida-barra-status {
+  .f16-btn-confirmar {
+    padding: 5px 16px !important;
+    font-size: 0.8rem !important;
+    margin: 0 auto !important;
+  }
+
+  /* ETAPA 3 DEITADA: Leitura por Extenso sem cortar opções */
+  .f16-placa-extenso {
+    padding: 5px 12px !important;
+    font-size: 0.96rem !important;
+    margin: 0 !important;
+    border-radius: 12px !important;
+    border-width: 2.5px !important;
+  }
+
+  .f16-opcoes {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 8px !important;
+    margin: 0 !important;
+  }
+
+  .f16-btn-opcao {
+    padding: 8px 6px !important;
+    font-size: 1.1rem !important;
+    border-radius: 12px !important;
+    border-width: 2.5px !important;
+  }
+
+  /* ETAPA 4 DEITADA: Explicação dos Sinais com botões visíveis */
+  .f16-texto-dica {
     font-size: 0.76rem !important;
-    padding: 4px 8px !important;
+    margin: 0 !important;
+    line-height: 1.1 !important;
+  }
+
+  .f16-grade-sinais-dica {
+    gap: 8px !important;
+    margin: 0 !important;
+  }
+
+  .f16-card-dica-sinal {
+    padding: 4px 6px !important;
+    gap: 2px !important;
+    border-radius: 12px !important;
+    border-width: 2px !important;
+  }
+
+  .f16-exemplo-num {
+    font-size: 0.85rem !important;
+  }
+
+  .f16-exemplo-num strong {
+    font-size: 0.98rem !important;
+  }
+
+  .f16-sinal-destaque {
+    font-size: 1.1rem !important;
+  }
+
+  .f16-legenda-sinal {
+    font-size: 0.72rem !important;
+  }
+
+  .f16-acoes-explicacao {
+    gap: 10px !important;
+    margin: 0 !important;
+  }
+
+  .f16-btn-duvida,
+  .f16-btn-entendi {
+    padding: 5px 14px !important;
+    font-size: 0.78rem !important;
+  }
+
+  /* ETAPAS 5 E 6 DEITADAS: Comparação com legenda completa visível */
+  .f16-duelo {
+    gap: 12px !important;
+    margin: 0 !important;
+  }
+
+  .f16-card-num {
+    padding: 4px 16px !important;
+    border-radius: 14px !important;
+    border-width: 2.5px !important;
+  }
+
+  .f16-num-grande {
+    font-size: 1.35rem !important;
+    line-height: 1.1 !important;
+  }
+
+  .f16-cdu-dica {
+    font-size: 0.7rem !important;
+  }
+
+  .f16-slot-sinal {
+    width: 42px !important;
+    height: 42px !important;
+    font-size: 1.35rem !important;
+    border-radius: 12px !important;
+  }
+
+  .f16-opcoes-sinais {
+    gap: 10px !important;
+    margin: 0 !important;
+  }
+
+  .f16-btn-sinal {
+    padding: 4px 14px !important;
+    border-radius: 12px !important;
+    border-width: 2.5px !important;
+  }
+
+  .f16-btn-sinal .simbolo {
+    font-size: 1.15rem !important;
+    line-height: 1.05 !important;
+  }
+
+  .f16-btn-sinal .legenda {
+    font-size: 0.68rem !important;
   }
 }
