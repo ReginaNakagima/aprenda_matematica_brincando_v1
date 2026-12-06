@@ -1,25 +1,31 @@
-/* ===== FORÇAR FUNDO INTEIRO DO 2º ANO (1536x1024) ===== */
-html body.f16-fundo-2ano,
-html body.f16-fundo-2ano #tela-fase,
-html #tela-fase.f16-fundo-2ano {
+/* ===== PLANO DE FUNDO RESPONSIVO DO 2º ANO (FASES 16 A 30 - IGUAL AO 1º ANO) ===== */
+body.fundo-2ano,
+body.fundo-2ano #tela-fase,
+body.f16-fundo-2ano,
+body.f16-fundo-2ano #tela-fase {
   background-color: #7ed957 !important;
   background-image: url('../img/fundo_2ano.png?v=5') !important;
   background-size: 100% 100% !important;
   background-position: center center !important;
   background-repeat: no-repeat !important;
-  height: 100dvh !important;
-  min-height: 100dvh !important;
-  max-height: 100dvh !important;
-  overflow: hidden !important;
 }
 
 @media (orientation: portrait) {
-  html body.f16-fundo-2ano,
-  html body.f16-fundo-2ano #tela-fase,
-  html #tela-fase.f16-fundo-2ano {
+  body.fundo-2ano,
+  body.fundo-2ano #tela-fase,
+  body.f16-fundo-2ano,
+  body.f16-fundo-2ano #tela-fase {
     background-size: cover !important;
     background-position: center 22% !important;
   }
+}
+
+body.fundo-2ano #area-jogo,
+body.f16-fundo-2ano #area-jogo,
+.f16-wrapper {
+  background: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
 }
 
 /* ==========================================================================
