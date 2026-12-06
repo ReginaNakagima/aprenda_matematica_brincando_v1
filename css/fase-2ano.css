@@ -50,6 +50,10 @@ body.fundo-2ano #mascote-fase {
     height: calc(100dvh - 94px) !important;
     max-height: calc(100dvh - 94px) !important;
   }
+
+  body.fundo-2ano #mascote-fase.falando {
+  animation: pularMascote 0.45s ease-in-out infinite alternate !important;
+  }
 }
 
 /* ==========================================================================

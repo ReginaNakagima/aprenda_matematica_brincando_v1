@@ -52,9 +52,13 @@ window.Fases[16] = {
     if (!faseEstaAtiva()) return;
     ultimaFala = texto;
 
+    const mascoteFase = document.getElementById('mascote-fase');
+
     if (!('speechSynthesis' in window)) {
+        if (mascoteFase) mascoteFase.classList.add('falando');
         if (typeof aoTerminar === 'function') {
         setTimeout(() => {
+            if (mascoteFase) mascoteFase.classList.remove('falando');
             if (faseEstaAtiva()) aoTerminar();
         }, 1800);
         }
@@ -63,6 +67,7 @@ window.Fases[16] = {
 
     try {
         window.speechSynthesis.cancel();
+        if (mascoteFase) mascoteFase.classList.remove('falando');
 
         const fala = new SpeechSynthesisUtterance(texto);
         fala.lang = 'pt-BR';
@@ -74,15 +79,24 @@ window.Fases[16] = {
 
         const concluir = () => {
         if (finalizado) return;
-
         finalizado = true;
 
         if (timerSeguranca) {
             clearTimeout(timerSeguranca);
         }
 
+        if (mascoteFase) {
+            mascoteFase.classList.remove('falando');
+        }
+
         if (typeof aoTerminar === 'function' && faseEstaAtiva()) {
             aoTerminar();
+        }
+        };
+
+        fala.onstart = () => {
+        if (mascoteFase && faseEstaAtiva()) {
+            mascoteFase.classList.add('falando');
         }
         };
 
@@ -97,8 +111,8 @@ window.Fases[16] = {
         timerSeguranca = setTimeout(concluir, tempoSeguranca);
 
         window.speechSynthesis.speak(fala);
-
     } catch (_) {
+        if (mascoteFase) mascoteFase.classList.remove('falando');
         if (typeof aoTerminar === 'function') {
         setTimeout(() => {
             if (faseEstaAtiva()) aoTerminar();
