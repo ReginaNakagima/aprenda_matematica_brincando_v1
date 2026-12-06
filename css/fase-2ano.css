@@ -1,26 +1,33 @@
-/* ==========================================================================
-   PLANO DE FUNDO A PARTIR DA FASE 16 (SOMENTE NO CENÁRIO PRINCIPAL)
-   ========================================================================== */
-body.f16-fundo-2ano,
-body.f16-fundo-2ano #tela-fase,
-#tela-fase.f16-fundo-2ano {
+/* ===== PLANO DE FUNDO RESPONSIVO A PARTIR DA FASE 16 ===== */
+html:has(body.f16-fundo-2ano),
+html body.f16-fundo-2ano,
+html body.f16-fundo-2ano #tela-fase {
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  max-height: 100dvh !important;
+  overflow: hidden !important;
+}
+
+html body.f16-fundo-2ano,
+html body.f16-fundo-2ano #tela-fase,
+html #tela-fase.f16-fundo-2ano {
   background-color: #7ed957 !important;
-  background-image: url('../img/fundo_2ano.png?v=2') !important;
+  background-image: url('../img/fundo_2ano.png?v=3') !important;
   background-size: 100% 100% !important;
   background-position: center center !important;
   background-repeat: no-repeat !important;
 }
 
 @media (orientation: portrait) {
-  body.f16-fundo-2ano,
-  body.f16-fundo-2ano #tela-fase,
-  #tela-fase.f16-fundo-2ano {
+  html body.f16-fundo-2ano,
+  html body.f16-fundo-2ano #tela-fase,
+  html #tela-fase.f16-fundo-2ano {
     background-size: cover !important;
     background-position: center 22% !important;
   }
 }
 
-body.f16-fundo-2ano #area-jogo,
+html body.f16-fundo-2ano #area-jogo,
 .f16-wrapper {
   background: transparent !important;
   background-image: none !important;
