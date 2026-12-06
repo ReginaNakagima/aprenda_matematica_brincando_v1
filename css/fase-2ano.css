@@ -1518,3 +1518,430 @@ body.fundo-2ano #mascote-fase.falando {
     font-size: 0.68rem !important;
   }
 }
+
+/* ==========================================================================
+   FASE 17: NÚMEROS PARES E ÍMPARES (MONSTRO, CAÇA-PARIDADE E ROBÔS)
+   ========================================================================== */
+
+body.f17-fundo-2ano {
+  background-image: url('../assets/fundo_2ano.png');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+.f17-digito-unidade {
+  display: inline-block;
+  padding: 0 6px;
+  margin-left: 2px;
+  border-radius: 8px;
+  background: #FFF59D;
+  color: #D84315;
+  border: 2px solid #FFB300;
+  font-weight: 900;
+}
+
+.f17-subtitulo-explicacao {
+  text-align: center;
+  font-size: clamp(0.95rem, 2.2vw, 1.12rem);
+  color: #263238;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.f17-destaque-u {
+  color: #D84315;
+  background: #FFF8E1;
+  padding: 2px 8px;
+  border-radius: 8px;
+  border: 1px solid #FFCA28;
+}
+
+.f17-grade-explicacao {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.f17-card-regra {
+  border-radius: 16px;
+  padding: 12px;
+  text-align: center;
+  border: 3px solid;
+}
+
+.f17-card-regra.par {
+  background: #E3F2FD;
+  border-color: #1E88E5;
+}
+
+.f17-card-regra.impar {
+  background: #FFEBEE;
+  border-color: #E53935;
+}
+
+.f17-regra-titulo {
+  font-size: 1.1rem;
+  font-weight: 900;
+  margin-bottom: 4px;
+  color: #1A237E;
+}
+
+.f17-card-regra.impar .f17-regra-titulo {
+  color: #B71C1C;
+}
+
+.f17-regra-sub {
+  font-size: 0.88rem;
+  color: #37474F;
+  margin-bottom: 8px;
+}
+
+.f17-bolinhas-finais {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.f17-bolinhas-finais span {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.05rem;
+  color: #FFFFFF;
+}
+
+.f17-card-regra.par .f17-bolinhas-finais span {
+  background: #1E88E5;
+}
+
+.f17-card-regra.impar .f17-bolinhas-finais span {
+  background: #E53935;
+}
+
+.f17-exemplo-regra {
+  font-size: 0.96rem;
+  color: #1C313A;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 10px;
+  padding: 5px 8px;
+}
+
+.f17-exemplo-regra strong {
+  color: #D84315;
+  text-decoration: underline;
+}
+
+/* --- JOGO 1: MONSTRO COMILÃO --- */
+.f17-hud-monstro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.f17-badge-hud {
+  background: #ECEFF1;
+  border: 2px solid #B0BEC5;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.92rem;
+  color: #263238;
+}
+
+.f17-badge-hud.pontos {
+  background: #FFF8E1;
+  border-color: #FFB300;
+  color: #E65100;
+}
+
+.f17-arena-monstros {
+  position: relative;
+  height: 250px;
+  background: linear-gradient(180deg, #E8F5E9 0%, #F1F8E9 65%, #DCEDC8 100%);
+  border: 3px solid #81C784;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 10px;
+  margin-bottom: 10px;
+  user-select: none;
+}
+
+.f17-numero-caindo {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #FFCA28;
+  color: #1A237E;
+  border: 4px solid #F57F17;
+  border-radius: 18px;
+  padding: 8px 22px;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 900;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+  cursor: grab;
+  touch-action: none;
+  z-index: 5;
+}
+
+.f17-numero-caindo.arrastando {
+  cursor: grabbing;
+  transform: translateX(-50%) scale(1.08);
+}
+
+.f17-linha-monstros {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  z-index: 2;
+}
+
+.f17-monstro-box {
+  border-radius: 16px;
+  padding: 10px 8px;
+  border: 3px solid;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.f17-monstro-box.par {
+  background: #BBDEFB;
+  border-color: #1565C0;
+  color: #0D47A1;
+}
+
+.f17-monstro-box.impar {
+  background: #FFCDD2;
+  border-color: #C62828;
+  color: #B71C1C;
+}
+
+.f17-monstro-box:active,
+.f17-monstro-box.comendo {
+  transform: scale(1.06);
+}
+
+.f17-monstro-box.recusando {
+  animation: f17Tremer 0.35s ease;
+}
+
+.f17-monstro-emoji {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.f17-monstro-nome {
+  font-weight: 900;
+  font-size: 1rem;
+}
+
+.f17-monstro-dica {
+  font-size: 0.78rem;
+  opacity: 0.9;
+}
+
+/* --- JOGO 2: CAÇA-PARIDADE --- */
+.f17-pill-missao {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: #FFFFFF;
+}
+
+.f17-pill-missao.par {
+  background: #1E88E5;
+}
+
+.f17-pill-missao.impar {
+  background: #E53935;
+}
+
+.f17-progresso-caca {
+  text-align: center;
+  font-size: 0.96rem;
+  color: #37474F;
+  margin-bottom: 10px;
+}
+
+.f17-grade-caca {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.f17-bolha-caca {
+  background: #FFFFFF;
+  border: 3px solid #90CAF9;
+  border-radius: 16px;
+  padding: 12px 6px;
+  min-height: 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #BBDEFB;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.f17-bolha-caca:active {
+  transform: translateY(2px);
+}
+
+.f17-bolha-valor {
+  font-size: clamp(1.25rem, 3.2vw, 1.65rem);
+  font-weight: 900;
+  color: #1A237E;
+}
+
+.f17-bolha-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.f17-bolha-caca.encontrado.par {
+  background: #E3F2FD;
+  border-color: #1E88E5;
+  box-shadow: 0 4px 0 #1E88E5;
+}
+
+.f17-bolha-caca.encontrado.impar {
+  background: #FFEBEE;
+  border-color: #E53935;
+  box-shadow: 0 4px 0 #E53935;
+}
+
+.f17-bolha-caca.errado {
+  background: #FFF3E0;
+  border-color: #FB8C00;
+  animation: f17Tremer 0.35s ease;
+}
+
+/* --- JOGO 3: CORRIDA DOS ROBÔS --- */
+.f17-visor-robo-box {
+  text-align: center;
+  background: #263238;
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border: 3px solid #546E7A;
+}
+
+.f17-visor-rotulo {
+  display: block;
+  font-size: 0.85rem;
+  color: #B0BEC5;
+  margin-bottom: 2px;
+}
+
+.f17-visor-numero {
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  font-weight: 900;
+  color: #FFEA00;
+  letter-spacing: 2px;
+}
+
+.f17-pistas-robos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.f17-pista-linha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.f17-pista-label {
+  width: 76px;
+  font-weight: 900;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.f17-trilho {
+  position: relative;
+  flex: 1;
+  height: 44px;
+  background: #ECEFF1;
+  border: 2px dashed #90A4AE;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.f17-robo-corredor {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.75rem;
+  transition: left 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+}
+
+.f17-robo-corredor.turbinado {
+  transform: translateY(-50%) scale(1.22);
+}
+
+.f17-bandeira-chegada {
+  position: absolute;
+  right: 8px;
+  font-size: 1.35rem;
+}
+
+.f17-botoes-robos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.f17-btn-robo {
+  padding: 14px 10px;
+  border-radius: 16px;
+  border: none;
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.f17-btn-robo.par {
+  background: #1E88E5;
+  box-shadow: 0 5px 0 #1565C0;
+}
+
+.f17-btn-robo.impar {
+  background: #E53935;
+  box-shadow: 0 5px 0 #B71C1C;
+}
+
+.f17-btn-robo:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+@keyframes f17Tremer {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
