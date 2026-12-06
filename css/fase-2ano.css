@@ -1,30 +1,20 @@
 /* ===== PLANO DE FUNDO RESPONSIVO DO 2º ANO (FASES 16 A 30 - IGUAL AO 1º ANO) ===== */
 body.fundo-2ano,
-body.fundo-2ano #tela-fase,
-body.f16-fundo-2ano,
-body.f16-fundo-2ano #tela-fase {
-  background:
-    url('../img/fundo_2ano.png?v=6')
-    center top / cover
-    no-repeat !important;
+body.f16-fundo-2ano {
+  background-color: #7ed957 !important;
+  background-image: url('../img/fundo_2ano.png?v=6') !important;
+  background-size: 100% 100% !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
 }
 
 @media (orientation: portrait) {
   body.fundo-2ano,
-  body.fundo-2ano #tela-fase,
-  body.f16-fundo-2ano,
-  body.f16-fundo-2ano #tela-fase {
-    background-position: center 20% !important;
+  body.f16-fundo-2ano {
+    background-size: cover !important;
+    background-position: center 22% !important;
   }
 }
-
-/*body.fundo-2ano #area-jogo,
-body.f16-fundo-2ano #area-jogo,
-.f16-wrapper {
-  background: transparent !important;
-  background-image: none !important;
-  backdrop-filter: none !important;
-}*/
 
 /* ==========================================================================
    ESTILOS COMPARTILHADOS - 2º ANO (FASE 15 E FASE 16)
@@ -35,7 +25,7 @@ body.f16-fundo-2ano #area-jogo,
   width: 100%;
   max-width: 960px;
   margin: 0 auto;
-  padding: 54px 16px 16px;
+  padding: 8px 16px 16px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;

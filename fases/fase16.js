@@ -27,60 +27,43 @@ window.Fases[16] = {
 
     const faseEstaAtiva = () => area && area.dataset.fase16Token === sessaoToken;
 
-    /* Aplica o plano de fundo img/fundo_2ano.png mostrando a placa "2º Ano" */
+    /* Aplica o plano de fundo do 2º Ano */
     function aplicarFundoFase16() {
-      const telaFase = document.getElementById('tela-fase');
-      const aplicarEstilos = (el) => {
-        if (!el) return;
-        el.classList.add('f16-fundo-2ano');
-        el.style.setProperty('background-image', "url('img/fundo_2ano.png')", 'important');
-        el.style.setProperty('background-size', 'cover', 'important');
-        el.style.setProperty('background-position', 'center top', 'important');
-        el.style.setProperty('background-repeat', 'no-repeat', 'important');
-      };
-
-      aplicarEstilos(document.body);
-      aplicarEstilos(telaFase);
+    document.body.classList.add('f16-fundo-2ano');
     }
 
+    /* Remove o plano de fundo específico da Fase 16 */
     function removerFundoFase16() {
-      const telaFase = document.getElementById('tela-fase');
-      const limparEstilos = (el) => {
-        if (!el) return;
-        el.classList.remove('f16-fundo-2ano');
-        el.style.removeProperty('background-image');
-        el.style.removeProperty('background-size');
-        el.style.removeProperty('background-position');
-        el.style.removeProperty('background-repeat');
-      };
-
-      limparEstilos(document.body);
-      limparEstilos(telaFase);
+    document.body.classList.remove('f16-fundo-2ano');
     }
 
     aplicarFundoFase16();
 
     const observadorSaida = new MutationObserver(() => {
-      if (!faseEstaAtiva() || !area.querySelector('.f16-wrapper')) {
+    if (!faseEstaAtiva() || !area.querySelector('.f16-wrapper')) {
         removerFundoFase16();
         observadorSaida.disconnect();
-      }
+    }
     });
+
     observadorSaida.observe(area, { childList: true });
 
     function falar(texto, aoTerminar) {
-      if (!faseEstaAtiva()) return;
-      ultimaFala = texto;
+    if (!faseEstaAtiva()) return;
+    ultimaFala = texto;
 
-      if (!('speechSynthesis' in window)) {
+    if (!('speechSynthesis' in window)) {
         if (typeof aoTerminar === 'function') {
-          setTimeout(() => { if (faseEstaAtiva()) aoTerminar(); }, 1800);
+        setTimeout(() => {
+            if (faseEstaAtiva()) aoTerminar();
+        }, 1800);
         }
         return;
-      }
+    }
 
-      try {
+    try {
         window.speechSynthesis.cancel();
+
         const fala = new SpeechSynthesisUtterance(texto);
         fala.lang = 'pt-BR';
         fala.rate = 0.96;
@@ -90,26 +73,38 @@ window.Fases[16] = {
         let timerSeguranca = null;
 
         const concluir = () => {
-          if (finalizado) return;
-          finalizado = true;
-          if (timerSeguranca) clearTimeout(timerSeguranca);
-          if (typeof aoTerminar === 'function' && faseEstaAtiva()) {
+        if (finalizado) return;
+
+        finalizado = true;
+
+        if (timerSeguranca) {
+            clearTimeout(timerSeguranca);
+        }
+
+        if (typeof aoTerminar === 'function' && faseEstaAtiva()) {
             aoTerminar();
-          }
+        }
         };
 
         fala.onend = concluir;
         fala.onerror = concluir;
 
-        const tempoSeguranca = Math.min(22000, Math.max(4500, texto.length * 130));
+        const tempoSeguranca = Math.min(
+        22000,
+        Math.max(4500, texto.length * 130)
+        );
+
         timerSeguranca = setTimeout(concluir, tempoSeguranca);
 
         window.speechSynthesis.speak(fala);
-      } catch (_) {
+
+    } catch (_) {
         if (typeof aoTerminar === 'function') {
-          setTimeout(() => { if (faseEstaAtiva()) aoTerminar(); }, 2500);
+        setTimeout(() => {
+            if (faseEstaAtiva()) aoTerminar();
+        }, 2500);
         }
-      }
+    }
     }
 
     function tocarSom(tipo) {
