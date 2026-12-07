@@ -2003,3 +2003,507 @@ body.f17-fundo-2ano {
   25% { transform: translateX(-6px); }
   75% { transform: translateX(6px); }
 }
+
+/* ==========================================================================
+   FASE 18: ADIÇÃO E SUBTRAÇÃO COM REAGRUPAMENTO (VAI UM E EMPRÉSTIMO)
+   ========================================================================== */
+body.f18-fundo-2ano {
+  background-image: url('../img/fundo_2ano.png') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+
+.f18-palco-explicacao {
+  display: grid;
+  grid-template-columns: 185px 1fr;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.f18-conta-armada-demo,
+.f18-conta-armada-jogo {
+  background: #FFFDE7;
+  border: 3px solid #FBC02D;
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-family: monospace;
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: #1A237E;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.f18-linha-cabecalho,
+.f18-linha-reserva,
+.f18-linha-parcela,
+.f18-linha-resultado {
+  display: grid;
+  grid-template-columns: 24px repeat(2, 1fr);
+  text-align: center;
+  align-items: center;
+  gap: 4px;
+}
+
+.f18-conta-armada-jogo.cofre .f18-linha-cabecalho:has(.f18-tag-col.c),
+.f18-conta-armada-jogo.cofre .f18-linha-reserva:has(+ .f18-linha-parcela),
+.f18-conta-armada-jogo.cofre .f18-linha-parcela,
+.f18-conta-armada-jogo.cofre .f18-linha-resultado {
+  grid-template-columns: 24px repeat(auto-fit, minmax(28px, 1fr));
+}
+
+.f18-tag-col {
+  font-size: 0.85rem;
+  border-radius: 6px;
+  padding: 2px 4px;
+  color: #FFF;
+}
+.f18-tag-col.c { background: #6A1B9A; }
+.f18-tag-col.d { background: #1565C0; }
+.f18-tag-col.u { background: #2E7D32; }
+
+.f18-traco-conta {
+  height: 4px;
+  background: #1A237E;
+  border-radius: 2px;
+  margin: 4px 0;
+}
+
+.f18-bolha-vai-um {
+  display: inline-block;
+  background: #FF6F00;
+  color: #FFF;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  padding: 1px 6px;
+  opacity: 0;
+  transform: translateY(25px) scale(0.4);
+  transition: all 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.f18-bolha-vai-um.ativo {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.f18-novo-topo-d,
+.f18-novo-topo-u {
+  font-size: 1rem;
+  background: #E53935;
+  color: #FFF;
+  border-radius: 8px;
+  padding: 1px 5px;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.4s ease;
+}
+
+.f18-novo-topo-d.visivel,
+.f18-novo-topo-u.visivel {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.riscado {
+  text-decoration: line-through;
+  color: #B71C1C;
+  opacity: 0.55;
+}
+
+.f18-visual-material-demo {
+  background: #E8F5E9;
+  border: 2px solid #81C784;
+  border-radius: 16px;
+  padding: 12px;
+  text-align: center;
+}
+
+.f18-demo-passo-texto {
+  font-size: 1rem;
+  color: #1B5E20;
+  margin-bottom: 10px;
+}
+
+.f18-cubinhos-demo-grupo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.f18-grupo-dez {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+  padding: 6px;
+  border-radius: 10px;
+  background: #FFF9C4;
+  border: 2px dashed #FBC02D;
+  transition: all 0.5s ease;
+}
+
+.f18-grupo-dez.virou-barra {
+  background: #66BB6A;
+  border-style: solid;
+  border-color: #2E7D32;
+  transform: scale(0.92);
+}
+
+.f18-troca-emprestimo-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-weight: 800;
+}
+
+.f18-barra-emprestada,
+.f18-dez-cubos-ganhos {
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #FFF;
+  border: 2px solid #66BB6A;
+  transition: transform 0.4s ease, background 0.4s ease;
+}
+
+.f18-barra-emprestada.enviada {
+  opacity: 0.45;
+  transform: translateX(12px) scale(0.9);
+}
+
+.f18-dez-cubos-ganhos.recebida {
+  background: #FFF59D;
+  border-color: #F57F17;
+  transform: scale(1.1);
+}
+
+.f18-btn-animar-demo {
+  background: #0288D1;
+  color: #FFF;
+  border: none;
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Jogo 1: Fábrica de Trocas */
+.f18-fabrica-arena {
+  display: grid;
+  grid-template-columns: 1fr 190px;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.f18-esteira-box {
+  background: #ECEFF1;
+  border: 3px solid #78909C;
+  border-radius: 16px;
+  padding: 12px;
+  text-align: center;
+}
+
+.f18-visor-soma-u {
+  font-size: 1rem;
+  color: #263238;
+  margin-bottom: 8px;
+}
+
+.f18-cubos-esteira {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  margin-bottom: 10px;
+  font-size: 1.25rem;
+}
+
+.f18-barra-gerada {
+  background: #43A047;
+  color: #FFF;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+
+.f18-btn-alavanca {
+  width: 100%;
+  background: linear-gradient(180deg, #FF9800 0%, #EF6C00 100%);
+  color: #FFF;
+  border: 3px solid #E65100;
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 0.96rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.f18-btn-alavanca.puxada {
+  background: #43A047;
+  border-color: #1B5E20;
+}
+
+.f18-slot-vai-um {
+  background: #CFD8DC;
+  border: 2px dashed #607D8B;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 900;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+
+.f18-slot-vai-um.pronto {
+  background: #FFCA28;
+  border: 2px solid #E65100;
+  color: #1A237E;
+  animation: pulsarNumero 0.7s infinite alternate;
+}
+
+.f18-slot-vai-um.confirmado {
+  background: #43A047;
+  border-color: #1B5E20;
+  color: #FFF;
+}
+
+.preenchido {
+  color: #2E7D32;
+}
+
+/* Jogo 2: Construtores de Números */
+.f18-legenda-pecas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  background: #E3F2FD;
+  border-radius: 12px;
+  padding: 6px 10px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #0D47A1;
+  margin-bottom: 10px;
+}
+
+.f18-mesa-construtor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.f18-zona-pecas {
+  background: #FAFAFA;
+  border: 3px solid #90CAF9;
+  border-radius: 16px;
+  padding: 10px;
+  text-align: center;
+}
+
+.f18-zona-titulo {
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: #1565C0;
+  margin-bottom: 8px;
+}
+
+.f18-lista-barras,
+.f18-grade-cubinhos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  min-height: 54px;
+}
+
+.f18-peca-barra {
+  font-size: 1.55rem;
+}
+
+.f18-peca-barra.vai-um-chegou {
+  animation: surgirMaca 0.5s ease;
+}
+
+.f18-cubinho-btn {
+  background: #FFF9C4;
+  border: 2px solid #FBC02D;
+  border-radius: 8px;
+  padding: 4px 6px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.f18-cubinho-btn.selecionado {
+  background: #A5D6A7;
+  border-color: #2E7D32;
+  transform: scale(0.9);
+}
+
+.f18-contador-grupo {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: #37474F;
+}
+
+.f18-opcoes-resultado {
+  background: #FFF8E1;
+  border: 2px solid #FFB300;
+  border-radius: 14px;
+  padding: 10px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.f18-opcoes-resultado.oculto,
+.f18-cofre-senha.oculto {
+  display: none;
+}
+
+.f18-botoes-res {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.f18-btn-opcao {
+  background: #1976D2;
+  color: #FFF;
+  border: 3px solid #0D47A1;
+  border-radius: 12px;
+  padding: 8px 18px;
+  font-size: 1.15rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.f18-btn-opcao.correto {
+  background: #2E7D32;
+  border-color: #1B5E20;
+}
+
+.f18-btn-opcao.errado {
+  background: #C62828;
+  animation: tremer 0.3s;
+}
+
+/* Jogo 4: Detetive do Empréstimo */
+.f18-detetive-lupa-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  background: #EDE7F6;
+  border: 3px solid #7E57C2;
+  border-radius: 18px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.f18-detetive-conta {
+  font-family: monospace;
+  font-size: 1.7rem;
+  font-weight: 900;
+  text-align: right;
+  color: #311B92;
+}
+
+.f18-det-linha {
+  height: 4px;
+  background: #311B92;
+  margin-top: 2px;
+}
+
+.f18-detetive-dica-u {
+  background: #FFF;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 1rem;
+  color: #4527A0;
+}
+
+.f18-detetive-pergunta {
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #1A237E;
+  margin-bottom: 10px;
+}
+
+.f18-detetive-botoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.f18-btn-det {
+  border-radius: 16px;
+  padding: 14px 10px;
+  font-size: 1.1rem;
+  font-weight: 900;
+  border: 3px solid;
+  cursor: pointer;
+}
+
+.f18-btn-det.sim {
+  background: #C8E6C9;
+  border-color: #2E7D32;
+  color: #1B5E20;
+}
+
+.f18-btn-det.nao {
+  background: #FFCDD2;
+  border-color: #C62828;
+  color: #B71C1C;
+}
+
+/* Jogo 3: Cofre dos Números */
+.f18-baus-progresso {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.f18-cofre-painel {
+  display: grid;
+  grid-template-columns: 195px 1fr;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.f18-cofre-controles {
+  text-align: center;
+}
+
+.f18-btn-emprestar-cofre {
+  width: 100%;
+  background: linear-gradient(180deg, #AB47BC 0%, #7B1FA2 100%);
+  color: #FFF;
+  border: 3px solid #4A148C;
+  border-radius: 14px;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.f18-btn-emprestar-cofre:disabled {
+  background: #43A047;
+  border-color: #1B5E20;
+}
+
+.f18-senha-titulo {
+  font-weight: 800;
+  color: #1A237E;
+}

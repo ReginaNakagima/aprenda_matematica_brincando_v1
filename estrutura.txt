@@ -33,6 +33,7 @@ aprenda_matematica_brincando_v1/
 │   ├── fase15.js    (Temperatura e tabelas simples)
 │   ├── fase16.js    (Sistema de Numeração Decimal até 1.000)
 │   ├── fase17.js    (Números pares e ímpares)
+│   ├── fase18.js    (Adição e Subtração com Reagrupamento)
 │   │      :
 │   │      
 │   └── fase?.js     (Próxima fase que você criar!)
