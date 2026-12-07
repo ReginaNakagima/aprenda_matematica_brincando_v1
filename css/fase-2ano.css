@@ -2326,6 +2326,18 @@ body.f18-fundo-2ano {
   color: #FFF;
 }
 
+.f18-um-laranja-fixo {
+  color: #FF6F00;
+  font-weight: 900;
+}
+
+.f18-slot-vai-um.laranja-branco {
+  background: #FF6F00 !important;
+  border: 2px solid #E65100 !important;
+  color: #FFFFFF !important;
+  font-weight: 900;
+}
+
 .preenchido {
   color: #2E7D32;
 }

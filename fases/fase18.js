@@ -121,10 +121,10 @@ window.Fases[18] = {
       }
     }
 
-    function falar(texto, aoTerminar) {
+    function falar(texto, aoTerminar, textoCompletoOuvirDeNovo = null) {
       if (!faseEstaAtiva()) return;
-      ultimaFala = texto;
-      if (typeof Jogo !== 'undefined') Jogo.instrucaoAtual = texto;
+      ultimaFala = textoCompletoOuvirDeNovo || texto;
+      if (typeof Jogo !== 'undefined') Jogo.instrucaoAtual = ultimaFala;
 
       const meuId = ++idFalaAtual;
       const mascoteFase = document.getElementById('mascote-fase');
@@ -161,7 +161,7 @@ window.Fases[18] = {
           }
         };
 
-        const tempoSeguranca = Math.min(26000, Math.max(4500, textoFalado.length * 130));
+        const tempoSeguranca = Math.min(26000, Math.max(4000, textoFalado.length * 130));
         timerSeguranca = setTimeout(concluir, tempoSeguranca);
 
         setTimeout(() => {
@@ -220,6 +220,7 @@ window.Fases[18] = {
 
     function prepararNovaEtapa() {
       limparTimers();
+      pararFala();
       if (typeof limpezaEtapaAtual === 'function') {
         limpezaEtapaAtual();
         limpezaEtapaAtual = null;
@@ -246,11 +247,15 @@ window.Fases[18] = {
       `;
     }
 
-    function vincularBotaoOuvir() {
+    function vincularBotaoOuvir(acaoPersonalizada = null) {
       const btn = document.getElementById('btn-ouvir-novamente');
       if (btn) {
         btn.onclick = () => {
-          if (ultimaFala) falar(ultimaFala);
+          if (typeof acaoPersonalizada === 'function') {
+            acaoPersonalizada();
+          } else if (ultimaFala) {
+            falar(ultimaFala);
+          }
         };
       }
     }
@@ -294,17 +299,14 @@ window.Fases[18] = {
       return `
         <button type="button" class="f18-btn-alavanca-svg" id="f18-btn-alavanca" aria-label="Puxar alavanca de troca">
           <svg viewBox="0 0 220 140" class="f18-svg-alavanca">
-            <!-- Haste e esfera que giram ao puxar -->
             <g class="f18-alavanca-haste" id="f18-alavanca-haste">
               <line x1="110" y1="95" x2="156" y2="34" stroke="#B0BEC5" stroke-width="14" stroke-linecap="round"/>
               <line x1="110" y1="95" x2="156" y2="34" stroke="#455A64" stroke-width="4" stroke-linecap="round"/>
               <circle cx="158" cy="30" r="22" fill="#EF5350" stroke="#B71C1C" stroke-width="4"/>
               <ellipse cx="151" cy="22" rx="7" ry="4" transform="rotate(-25 151 22)" fill="#FFCDD2" opacity="0.85"/>
             </g>
-            <!-- Domo laranja -->
             <path d="M54 106 C54 64, 166 64, 166 106 Z" fill="#EF6C00" stroke="#BF360C" stroke-width="4"/>
             <circle cx="110" cy="95" r="11" fill="#CFD8DC" stroke="#455A64" stroke-width="3.5"/>
-            <!-- Base -->
             <rect x="34" y="104" width="152" height="22" rx="11" fill="#FFA726" stroke="#E65100" stroke-width="4"/>
           </svg>
           <span class="f18-alavanca-rotulo" id="f18-alavanca-rotulo">
@@ -318,20 +320,16 @@ window.Fases[18] = {
       return `
         <div class="f18-bau-palco" id="f18-bau-palco">
           <svg viewBox="0 0 240 200" class="f18-svg-bau">
-            <!-- Brilho interno quando abre -->
             <ellipse class="f18-bau-brilho" cx="120" cy="108" rx="76" ry="30" fill="#FFF59D" opacity="0"/>
-            <!-- Corpo inferior do baú -->
             <rect x="34" y="96" width="172" height="84" rx="14" fill="#26A69A" stroke="#004D40" stroke-width="5"/>
             <rect x="34" y="96" width="22" height="84" rx="6" fill="#FFCA28" stroke="#E65100" stroke-width="4"/>
             <rect x="184" y="96" width="22" height="84" rx="6" fill="#FFCA28" stroke="#E65100" stroke-width="4"/>
-            <!-- Tampa superior do baú (abre para cima) -->
             <g class="f18-bau-tampa">
               <path d="M30 98 C30 46, 210 46, 210 98 Z" fill="#5C6BC0" stroke="#1A237E" stroke-width="5"/>
               <path d="M34 96 L206 96" stroke="#FFCA28" stroke-width="10"/>
               <rect x="34" y="64" width="20" height="34" rx="5" fill="#FFCA28" stroke="#E65100" stroke-width="4"/>
               <rect x="186" y="64" width="20" height="34" rx="5" fill="#FFCA28" stroke="#E65100" stroke-width="4"/>
             </g>
-            <!-- Fechadura central -->
             <g class="f18-bau-cadeado">
               <rect x="102" y="82" width="36" height="44" rx="10" fill="#FFD54F" stroke="#E65100" stroke-width="4"/>
               <circle cx="120" cy="100" r="5.5" fill="#263238"/>
@@ -343,7 +341,7 @@ window.Fases[18] = {
     }
 
     /* ========================================================================
-       ETAPA 1: EXPLICAÇÃO ANIMADA DO "VAI UM" (CONTA ARMADA CENTRALIZADA)
+       ETAPA 1: EXPLICAÇÃO ANIMADA DO "VAI UM" (SINCRONIZADA COM A FALA)
        ======================================================================== */
     function renderizarExplicacaoVaiUm() {
       prepararNovaEtapa();
@@ -368,12 +366,12 @@ window.Fases[18] = {
                 </div>
                 <div class="f18-linha-parcela">
                   <span></span>
-                  <span>2</span>
+                  <span id="f18-vu-d1">2</span>
                   <span class="destaque-u" id="f18-vu-u1">7</span>
                 </div>
                 <div class="f18-linha-parcela">
                   <span class="sinal">+</span>
-                  <span>1</span>
+                  <span id="f18-vu-d2">1</span>
                   <span class="destaque-u" id="f18-vu-u2">5</span>
                 </div>
                 <div class="f18-traco-conta"></div>
@@ -385,7 +383,7 @@ window.Fases[18] = {
               </div>
 
               <div class="f18-legenda-conta-unica" id="f18-demo-vaium-legenda">
-                1º) Somamos as Unidades: <strong>7 + 5 = 12</strong>
+                Na adição: <strong>27 + 15</strong>. Começamos pelas Unidades!
               </div>
 
               <button type="button" class="f18-btn-animar-demo" id="f18-btn-ver-vai-um">
@@ -405,54 +403,97 @@ window.Fases[18] = {
         </div>
       `;
 
-      vincularBotaoOuvir();
-
       const bolhaVaiUm = document.getElementById('f18-demo-vai-um');
       const resU = document.getElementById('f18-demo-res-u');
       const resD = document.getElementById('f18-demo-res-d');
       const u1 = document.getElementById('f18-vu-u1');
       const u2 = document.getElementById('f18-vu-u2');
+      const d1 = document.getElementById('f18-vu-d1');
+      const d2 = document.getElementById('f18-vu-d2');
       const legenda = document.getElementById('f18-demo-vaium-legenda');
 
-      function rodarAnimacaoVaiUm() {
+      const textoCompleto =
+        'Na adição: 27 mais 15. Começamos pelas Unidades: 7 mais 5 é igual a 12! Como não podemos colocar 12 no resultado da Unidade, o 1 sobe lá para o topo das Dezenas: é o vai um! E fica apenas o 2 na Unidade. Depois somamos 1 mais 2 mais 1, dando 42!';
+
+      function executarExplicacaoVaiUmSincronizada() {
         limparTimers();
         bolhaVaiUm.classList.remove('ativo');
-        u1.classList.add('f18-pulso-numero');
-        u2.classList.add('f18-pulso-numero');
-        resU.innerHTML = '<span class="f18-doze-cheio">12</span>';
+        u1.classList.remove('f18-pulso-numero');
+        u2.classList.remove('f18-pulso-numero');
+        d1.classList.remove('f18-pulso-numero');
+        d2.classList.remove('f18-pulso-numero');
+        resU.textContent = '?';
         resD.textContent = '?';
-        legenda.innerHTML = '1º) Somamos as Unidades: <strong>7 + 5 = 12</strong> — mas não cabe 12 na Unidade!';
+        legenda.innerHTML = 'Na adição: <strong>27 + 15</strong>. Começamos pelas Unidades!';
+
+        // Destaca 7 quando fala "sete", depois 5 quando fala "5", e mostra 12 com o 1 em laranja
+        agendar(() => {
+          u1.classList.add('f18-pulso-numero');
+        }, 2400);
 
         agendar(() => {
-          tocarSom('alavanca');
-          u1.classList.remove('f18-pulso-numero');
-          u2.classList.remove('f18-pulso-numero');
-          // O "1" do 12 sobe animado para o topo das Dezenas e fica apenas o "2"
-          resU.innerHTML = '<span class="f18-um-subindo">1</span>2';
-          bolhaVaiUm.classList.add('ativo');
-          legenda.innerHTML = '2º) O <strong>1</strong> sobe para o topo das Dezenas (<strong>+1</strong>) e fica o <strong>2</strong> na Unidade!';
-        }, 1600);
-
-        agendar(() => {
-          resU.textContent = '2';
-        }, 2350);
-
-        agendar(() => {
-          tocarSom('acerto');
-          resD.textContent = '4';
-          legenda.innerHTML = '3º) Somamos as Dezenas: <strong>1 + 2 + 1 = 4</strong>. Resultado: <strong>42</strong>!';
+          u2.classList.add('f18-pulso-numero');
         }, 3100);
+
+        agendar(() => {
+          tocarSom('bloco');
+          resU.innerHTML = '<span class="f18-um-laranja-fixo">1</span>2';
+          legenda.innerHTML = '7 + 5 = <strong><span class="f18-um-laranja-fixo">1</span>2</strong>';
+        }, 4100);
+
+        // Parte 1 da fala
+        falar(
+          'Na adição: 27 mais 15. Começamos pelas Unidades: 7 mais 5 é igual a 12!',
+          () => {
+            if (!faseEstaAtiva()) return;
+
+            // Parte 2: Sincroniza o "1" subindo para o topo das Dezenas
+            u1.classList.remove('f18-pulso-numero');
+            u2.classList.remove('f18-pulso-numero');
+            tocarSom('alavanca');
+            resU.innerHTML = '<span class="f18-um-subindo">1</span>2';
+            bolhaVaiUm.classList.add('ativo');
+            legenda.innerHTML = 'O <strong>1</strong> sobe para o topo das Dezenas: é o <strong>vai um</strong>!';
+
+            agendar(() => {
+              resU.textContent = '2';
+            }, 750);
+
+            falar(
+              'Como não podemos colocar 12 no resultado da Unidade, o 1 sobe lá para o topo das Dezenas: é o vai um!',
+              () => {
+                if (!faseEstaAtiva()) return;
+
+                // Parte 3: Fica apenas o 2 na Unidade e soma 1 + 2 + 1 = 42
+                resU.textContent = '2';
+                d1.classList.add('f18-pulso-numero');
+                d2.classList.add('f18-pulso-numero');
+                legenda.innerHTML = 'Fica o <strong>2</strong> na Unidade e somamos <strong>1 + 2 + 1 = 4</strong>!';
+
+                agendar(() => {
+                  tocarSom('acerto');
+                  d1.classList.remove('f18-pulso-numero');
+                  d2.classList.remove('f18-pulso-numero');
+                  resD.textContent = '4';
+                  legenda.innerHTML = 'Resultado: <strong>42</strong>!';
+                }, 2200);
+
+                falar(
+                  'E fica apenas o 2 na Unidade. Depois somamos 1 mais 2 mais 1, dando 42!',
+                  null,
+                  textoCompleto
+                );
+              },
+              textoCompleto
+            );
+          },
+          textoCompleto
+        );
       }
 
-      document.getElementById('f18-btn-ver-vai-um').onclick = rodarAnimacaoVaiUm;
-
-      const textoFala =
-        'Olhe a conta armada: 27 mais 15. Começamos pelas Unidades: 7 mais 5 é igual a 12! Como não podemos colocar 12 no resultado da Unidade, o 1 sobe lá para o topo das Dezenas: é o vai um! E fica apenas o 2 na Unidade. Depois somamos 1 mais 2 mais 1, dando 42!';
-
-      document.getElementById('f18-btn-ouvir-vaium').onclick = () => {
-        rodarAnimacaoVaiUm();
-        falar(textoFala);
-      };
+      vincularBotaoOuvir(executarExplicacaoVaiUmSincronizada);
+      document.getElementById('f18-btn-ver-vai-um').onclick = executarExplicacaoVaiUmSincronizada;
+      document.getElementById('f18-btn-ouvir-vaium').onclick = executarExplicacaoVaiUmSincronizada;
 
       document.getElementById('f18-btn-ir-fabrica').onclick = () => {
         if (bloqueado) return;
@@ -462,8 +503,7 @@ window.Fases[18] = {
         renderizarEtapa();
       };
 
-      rodarAnimacaoVaiUm();
-      falar(textoFala);
+      executarExplicacaoVaiUmSincronizada();
     }
 
     /* ========================================================================
@@ -481,7 +521,7 @@ window.Fases[18] = {
           somaU: 14,
           sobraU: 4,
           dezenaFinal: 1,
-          fala: 'Fábrica de Trocas! Caíram 6 unidades verdes e depois mais 8 unidades verdes na esteira, formando 14! Como na Unidade só podem ficar de 0 a 9, 10 caixas ficaram azuis para trocar! Toque na alavanca para trocar 10 unidades por uma dezena!'
+          fala: 'Fábrica de Trocas! Caíram 6 unidades verdes e depois mais 8 unidades verdes na esteira, formando 14! Como na Unidade só podem ficar de 0 a 9, toque na alavanca para trocar 10 unidades por uma dezena!'
         },
         {
           modo: 'avancada',
@@ -589,7 +629,7 @@ window.Fases[18] = {
 
         btnAlavanca.disabled = true;
 
-        // Animação: caem primeiro aUnidade caixas verdes, depois bUnidade caixas verdes
+        // Caem primeiro aUnidade caixas verdes, depois bUnidade caixas verdes
         for (let i = 0; i < d.somaU; i++) {
           const atraso = i < aUnidade ? i * 110 : aUnidade * 110 + 350 + (i - aUnidade) * 110;
           agendar(() => {
@@ -603,7 +643,6 @@ window.Fases[18] = {
 
         const tempoTotalQueda = aUnidade * 110 + 350 + bUnidade * 110 + 250;
 
-        // Depois que todas caem: 10 viram AZUIS (para trocar por 1 dezena) e sobram apenas 4 (ou 5) VERDES
         agendar(() => {
           const todasCaixas = caixasContainer.querySelectorAll('.f18-caixa-esteira');
           todasCaixas.forEach((cx, idx) => {
@@ -626,14 +665,12 @@ window.Fases[18] = {
           alavancaPuxada = true;
           tocarSom('alavanca');
 
-          // Muda a posição da alavanca
           hasteAlavanca.classList.add('puxada');
           btnAlavanca.classList.remove('pronta');
           btnAlavanca.classList.add('puxada');
           btnAlavanca.disabled = true;
           rotuloAlavanca.textContent = `✅ Trocado! 1 Dezena + ${d.sobraU} Unidades`;
 
-          // As 10 caixas azuis se fundem em 1 barra azul e ficam as caixas verdes na esteira
           caixasContainer.innerHTML = `
             <span class="f18-barra-azul-esteira">🟦 1 Dezena</span>
             ${Array.from({ length: d.sobraU })
@@ -645,7 +682,11 @@ window.Fases[18] = {
           resU.classList.add('preenchido');
 
           if (d.modo === 'simples') {
+            // Muda a interrogação cinza do topo para fundo laranja com número 1 em branco e depois mostra o resultado 14
             bloquearInteracao();
+            slotVaiUm.classList.add('laranja-branco');
+            slotVaiUm.textContent = '1';
+
             agendar(() => {
               tocarSom('acerto');
               resD.textContent = d.dezenaFinal;
@@ -674,8 +715,8 @@ window.Fases[18] = {
           tocarSom('acerto');
 
           slotVaiUm.classList.remove('pronto');
-          slotVaiUm.classList.add('confirmado');
-          slotVaiUm.textContent = '+1';
+          slotVaiUm.classList.add('laranja-branco');
+          slotVaiUm.textContent = '1';
 
           agendar(() => {
             resD.textContent = d.dezenaFinal;
@@ -721,7 +762,6 @@ window.Fases[18] = {
             </div>
 
             <div class="f18-mesa-construtor">
-              <!-- Lado Esquerdo: Dezenas -->
               <div class="f18-zona-pecas dezenas">
                 <div class="f18-zona-titulo">Barras (Dezenas): <strong id="f18-qtd-barras">7</strong></div>
                 <div class="f18-lista-barras-verticais" id="f18-lista-barras">
@@ -731,7 +771,6 @@ window.Fases[18] = {
                 </div>
               </div>
 
-              <!-- Lado Direito: Cubinhos caindo até formar 1 barra de 10 + pilha de 4 -->
               <div class="f18-zona-pecas unidades">
                 <div class="f18-zona-titulo">Cubinhos (6 + 8 = 14): <strong id="f18-qtd-cubinhos">0</strong></div>
 
@@ -777,7 +816,6 @@ window.Fases[18] = {
       const opcoesBox = document.getElementById('f18-opcoes-construtor');
       const statusEl = document.getElementById('f18-construtor-status');
 
-      // Anima os 14 blocos caindo: 10 na primeira coluna (formando 1 barra) + 4 na segunda pilha
       for (let i = 0; i < 14; i++) {
         agendar(() => {
           tocarSom('bloco');
@@ -812,7 +850,6 @@ window.Fases[18] = {
         pilhaDezBtn.disabled = true;
         qtdCubinhosEl.textContent = '4';
 
-        // Adiciona a 8ª barra verde de 10 gomos no lado esquerdo
         const wrapperNovaBarra = document.createElement('div');
         wrapperNovaBarra.innerHTML = criarBarraDezHtml('vai-um-chegou');
         listaBarrasEl.appendChild(wrapperNovaBarra.firstElementChild);
@@ -852,7 +889,7 @@ window.Fases[18] = {
     }
 
     /* ========================================================================
-       ETAPA 4: EXPLICAÇÃO ANIMADA DO "PEDIR EMPRESTADO" (ESTILO CADERNO)
+       ETAPA 4: EXPLICAÇÃO ANIMADA DO "PEDIR EMPRESTADO" (SINCRONIZADA)
        ======================================================================== */
     function renderizarExplicacaoEmprestimo() {
       prepararNovaEtapa();
@@ -871,7 +908,6 @@ window.Fases[18] = {
                   <span class="f18-tag-col u">U</span>
                 </div>
 
-                <!-- Linha acima do 4 para mostrar o 3 quando empresta -->
                 <div class="f18-linha-reserva">
                   <span></span>
                   <span class="f18-novo-topo-d" id="f18-emp-novo-d">3</span>
@@ -888,7 +924,7 @@ window.Fases[18] = {
 
                 <div class="f18-linha-parcela">
                   <span class="sinal">-</span>
-                  <span>1</span>
+                  <span id="f18-emp-sub-d">1</span>
                   <span id="f18-emp-sub-u">7</span>
                 </div>
 
@@ -902,7 +938,7 @@ window.Fases[18] = {
               </div>
 
               <div class="f18-legenda-conta-unica" id="f18-demo-emp-legenda">
-                De <strong>2</strong> unidades não dá para tirar <strong>7</strong>!
+                Agora, vamos subtrair: <strong>42 - 17</strong>!
               </div>
 
               <button type="button" class="f18-btn-animar-demo" id="f18-btn-ver-emprestimo">
@@ -922,10 +958,9 @@ window.Fases[18] = {
         </div>
       `;
 
-      vincularBotaoOuvir();
-
       const oldD = document.getElementById('f18-emp-old-d');
       const oldU = document.getElementById('f18-emp-old-u');
+      const subD = document.getElementById('f18-emp-sub-d');
       const subU = document.getElementById('f18-emp-sub-u');
       const novoD = document.getElementById('f18-emp-novo-d');
       const umNaFrente = document.getElementById('f18-emp-um-na-frente');
@@ -933,46 +968,81 @@ window.Fases[18] = {
       const resU = document.getElementById('f18-emp-res-u');
       const legenda = document.getElementById('f18-demo-emp-legenda');
 
-      function rodarAnimacaoEmprestimo() {
+      const textoCompleto =
+        'Agora, vamos subtrair, 42 menos 17, veja os números das unidades. Não dá para tirar 7 de 2. Então pegamos 1 dezena emprestada do 4, que vira 3, e colocamos o 1 na frente do 2, formando 12! Aí fazemos 12 menos 7 igual a 5, e 3 menos 1 igual a 2!';
+
+      function executarExplicacaoEmprestimoSincronizada() {
         limparTimers();
         oldD.classList.remove('riscado');
         novoD.classList.remove('visivel');
         umNaFrente.classList.remove('visivel');
-        oldU.classList.add('f18-pulso-numero');
-        subU.classList.add('f18-pulso-numero');
+        oldU.classList.remove('f18-pulso-numero');
+        subU.classList.remove('f18-pulso-numero');
+        subD.classList.remove('f18-pulso-numero');
         resU.textContent = '?';
         resD.textContent = '?';
-        legenda.innerHTML = '1º) Olhe a Unidade: não dá para tirar <strong>7</strong> de <strong>2</strong>!';
+        legenda.innerHTML = 'Agora, vamos subtrair: <strong>42 - 17</strong>!';
 
+        // Destaca 2 e 7 quando fala "veja os números das unidades"
         agendar(() => {
-          tocarSom('alavanca');
-          oldU.classList.remove('f18-pulso-numero');
-          subU.classList.remove('f18-pulso-numero');
+          oldU.classList.add('f18-pulso-numero');
+          subU.classList.add('f18-pulso-numero');
+          legenda.innerHTML = 'Veja os números das Unidades: <strong>2</strong> e <strong>7</strong>!';
+        }, 2600);
 
-          // Igual no caderno: risca o 4 que vira 3 e coloca o 1 menor e colorido na frente do 2 (12)
-          oldD.classList.add('riscado');
-          novoD.classList.add('visivel');
-          umNaFrente.classList.add('visivel');
-          legenda.innerHTML = '2º) Pedimos 1 emprestado: o <strong>4</strong> vira <strong>3</strong> e o <strong>1</strong> vai na frente do <strong>2</strong>, formando <strong>12</strong>!';
-        }, 1800);
+        // Frase 1
+        falar(
+          'Agora, vamos subtrair, 42 menos 17, veja os números das unidades.',
+          () => {
+            if (!faseEstaAtiva()) return;
 
-        agendar(() => {
-          tocarSom('acerto');
-          resU.textContent = '5';
-          resD.textContent = '2';
-          legenda.innerHTML = '3º) Agora fazemos <strong>12 - 7 = 5</strong> e <strong>3 - 1 = 2</strong>. Resultado: <strong>25</strong>!';
-        }, 3400);
+            oldU.classList.remove('f18-pulso-numero');
+            subU.classList.remove('f18-pulso-numero');
+            legenda.innerHTML = 'Não dá para tirar <strong>7</strong> de <strong>2</strong>!';
+
+            // Quando fala "pegamos 1 dezena emprestada do 4, que vira 3, e colocamos o 1 na frente do 2, formando 12"
+            agendar(() => {
+              tocarSom('alavanca');
+              oldD.classList.add('riscado');
+              novoD.classList.add('visivel');
+              umNaFrente.classList.add('visivel');
+              legenda.innerHTML = 'O <strong>4</strong> vira <strong>3</strong> e o <strong>1</strong> vai na frente do <strong>2</strong>, formando <strong>12</strong>!';
+            }, 1900);
+
+            falar(
+              'Não dá para tirar 7 de 2. Então pegamos 1 dezena emprestada do 4, que vira 3, e colocamos o 1 na frente do 2, formando 12!',
+              () => {
+                if (!faseEstaAtiva()) return;
+
+                // Frase 3: Resolve 12 - 7 = 5 e 3 - 1 = 2
+                agendar(() => {
+                  tocarSom('bloco');
+                  resU.textContent = '5';
+                  legenda.innerHTML = '<strong>12 - 7 = 5</strong> na Unidade!';
+                }, 950);
+
+                agendar(() => {
+                  tocarSom('acerto');
+                  resD.textContent = '2';
+                  legenda.innerHTML = '<strong>3 - 1 = 2</strong> na Dezena! Resultado: <strong>25</strong>!';
+                }, 2600);
+
+                falar(
+                  'Aí fazemos 12 menos 7 igual a 5, e 3 menos 1 igual a 2!',
+                  null,
+                  textoCompleto
+                );
+              },
+              textoCompleto
+            );
+          },
+          textoCompleto
+        );
       }
 
-      document.getElementById('f18-btn-ver-emprestimo').onclick = rodarAnimacaoEmprestimo;
-
-      const textoFala =
-        'Na subtração, se o número de cima da Unidade for menor que o de baixo, precisamos pedir emprestado! Em 42 menos 17, não dá para tirar 7 de 2. Então pegamos 1 dezena emprestada do 4, que vira 3, e colocamos o 1 na frente do 2, formando 12! Aí fazemos 12 menos 7 igual a 5, e 3 menos 1 igual a 2!';
-
-      document.getElementById('f18-btn-ouvir-emp').onclick = () => {
-        rodarAnimacaoEmprestimo();
-        falar(textoFala);
-      };
+      vincularBotaoOuvir(executarExplicacaoEmprestimoSincronizada);
+      document.getElementById('f18-btn-ver-emprestimo').onclick = executarExplicacaoEmprestimoSincronizada;
+      document.getElementById('f18-btn-ouvir-emp').onclick = executarExplicacaoEmprestimoSincronizada;
 
       document.getElementById('f18-btn-ir-detetive').onclick = () => {
         if (bloqueado) return;
@@ -982,12 +1052,11 @@ window.Fases[18] = {
         renderizarEtapa();
       };
 
-      rodarAnimacaoEmprestimo();
-      falar(textoFala);
+      executarExplicacaoEmprestimoSincronizada();
     }
 
     /* ========================================================================
-       ETAPA 5: JOGO 4 - DETETIVE DO EMPRÉSTIMO 🕵️ (ANALISA + EMPRESTA + RESOLVE)
+       ETAPA 5: JOGO 4 - DETETIVE DO EMPRÉSTIMO 🕵️
        ======================================================================== */
     function renderizarDetetiveEmprestimo() {
       prepararNovaEtapa();
@@ -998,21 +1067,21 @@ window.Fases[18] = {
           b: 27,
           precisa: true,
           opcoes: [27, 33, 37],
-          explicacao: 'Como 4 é menor que 7, emprestamos 1 do 5 (que vira 4) e o 4 vira 14!'
+          explicacao: 'Isso mesmo! Como 4 é menor que 7, pegamos 1 dezena emprestada do 5, que vira 4, e colocamos o 1 na frente do 4, formando 14!'
         },
         {
           a: 87,
           b: 23,
           precisa: false,
           opcoes: [64, 54, 65],
-          explicacao: 'Como 7 é maior que 3, não precisa pedir emprestado!'
+          explicacao: 'Isso mesmo! Como 7 é maior que 3, dá para tirar direto sem pedir emprestado!'
         },
         {
           a: 62,
           b: 38,
           precisa: true,
           opcoes: [24, 34, 36],
-          explicacao: 'Como 2 é menor que 8, emprestamos 1 do 6 (que vira 5) e o 2 vira 12!'
+          explicacao: 'Isso mesmo! Como 2 é menor que 8, pegamos 1 dezena emprestada do 6, que vira 5, e colocamos o 1 na frente do 2, formando 12!'
         }
       ];
 
@@ -1074,7 +1143,7 @@ window.Fases[18] = {
 
                   <div id="f18-det-etapa-pergunta">
                     <div class="f18-detetive-pergunta">
-                      Precisamos pedir emprestado?
+                      Olhando para as unidades, precisamos pedir emprestado?
                     </div>
                     <div class="f18-detetive-botoes">
                       <button type="button" class="f18-btn-det sim" id="f18-det-sim">
@@ -1087,7 +1156,7 @@ window.Fases[18] = {
                   </div>
 
                   <div class="f18-opcoes-resultado oculto" id="f18-det-etapa-resultado">
-                    <span>Agora, qual é o resultado de <strong>${c.a} - ${c.b}</strong>?</span>
+                    <span>Qual é o resultado da conta <strong>${c.a} - ${c.b}</strong>?</span>
                     <div class="f18-botoes-res">
                       ${c.opcoes
                         .map((op) => `<button type="button" class="f18-btn-opcao" data-val="${op}">${op}</button>`)
@@ -1098,7 +1167,7 @@ window.Fases[18] = {
               </div>
 
               <div class="corrida-barra-status" id="f18-detetive-status">
-                Compare o número de cima com o de baixo na Unidade!
+                Olhando para as unidades, precisamos pedir emprestado?
               </div>
             </div>
           </div>
@@ -1116,6 +1185,7 @@ window.Fases[18] = {
 
           if (acertou) {
             tocarSom('alavanca');
+            etapaPerguntaBox.classList.add('oculto');
 
             if (c.precisa) {
               document.getElementById('f18-det-old-d').classList.add('riscado');
@@ -1123,14 +1193,19 @@ window.Fases[18] = {
               document.getElementById('f18-det-um').classList.add('visivel');
             }
 
-            etapaPerguntaBox.classList.add('oculto');
-            etapaResultadoBox.classList.remove('oculto');
-            statusEl.innerHTML = `🎯 ${c.explicacao} Agora escolha o resultado!`;
-            falar(`Isso mesmo! ${c.explicacao} Qual é o resultado da conta?`);
+            statusEl.innerHTML = `🎯 ${c.explicacao}`;
+
+            // Explica o empréstimo (se houver) e depois pergunta o resultado da conta
+            falar(c.explicacao, () => {
+              if (!faseEstaAtiva()) return;
+              etapaResultadoBox.classList.remove('oculto');
+              statusEl.innerHTML = `Agora responda: <strong>Qual é o resultado da conta ${c.a} - ${c.b}?</strong>`;
+              falar('Qual é o resultado da conta?');
+            });
           } else {
             tocarSom('erro');
             statusEl.innerHTML = `🕵️ Atenção na lupa! Compare <strong>${uTop}</strong> com <strong>${uBot}</strong>.`;
-            falar(`Olhe a unidade: ${uTop} e ${uBot}. ${uTop < uBot ? 'Como o de cima é menor, precisa pedir emprestado!' : 'Como o de cima é maior, não precisa pedir emprestado!'}`);
+            falar(`Olhe para as unidades: ${uTop} e ${uBot}. ${uTop < uBot ? 'Como o de cima é menor, precisamos pedir emprestado!' : 'Como o de cima é maior, não precisamos pedir emprestado!'}`);
           }
         }
 
@@ -1171,7 +1246,12 @@ window.Fases[18] = {
           });
         });
 
-        falar(`Detetive do Empréstimo! Na conta ${c.a} menos ${c.b}, precisamos pedir emprestado?`);
+        const falaAbertura =
+          idxCaso === 0
+            ? `Olhando para as unidades, precisamos pedir emprestado?`
+            : `Na conta ${c.a} menos ${c.b}: olhando para as unidades, precisamos pedir emprestado?`;
+
+        falar(falaAbertura);
       }
 
       mostrarCaso();
@@ -1210,7 +1290,6 @@ window.Fases[18] = {
         const resDCorreto = Math.floor((resultadoCorreto % 100) / 10);
         const resCCorreto = Math.floor(resultadoCorreto / 100);
 
-        // Passos: 'emprestar' -> 'U' -> 'D' -> ('C' se >=100) -> 'final'
         let passoAtual = 'emprestar';
 
         area.innerHTML = `
@@ -1226,7 +1305,6 @@ window.Fases[18] = {
               </div>
 
               <div class="f18-cofre-painel">
-                <!-- Conta Armada à Esquerda -->
                 <div class="f18-conta-armada-jogo cofre ${temCentena ? 'com-centena' : ''}">
                   <div class="f18-linha-cabecalho">
                     <span></span>
@@ -1268,7 +1346,6 @@ window.Fases[18] = {
                   </div>
                 </div>
 
-                <!-- Baú Ilustrado + Controles Passo a Passo à Direita -->
                 <div class="f18-cofre-lado-bau">
                   ${criarBauTesouroSvgHtml()}
 
