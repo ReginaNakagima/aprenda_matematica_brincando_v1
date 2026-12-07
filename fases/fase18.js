@@ -1358,114 +1358,138 @@ window.Fases[18] = {
 
         vincularBotaoOuvir();
 
-        const etapaPerguntaBox = document.getElementById('f18-det-etapa-pergunta');
-        const etapaUnidadeBox = document.getElementById('f18-det-etapa-unidade');
-        const botoesUnidadeEl = document.getElementById('f18-det-botoes-unidade');
-        const etapaResultadoBox = document.getElementById('f18-det-etapa-resultado');
-        const statusEl = document.getElementById('f18-detetive-status');
+        const status = document.getElementById('f18-detetive-status');
+        const boxPergunta = document.getElementById('f18-det-etapa-pergunta');
+        const boxUnidade = document.getElementById('f18-det-etapa-unidade');
+        const boxResultado = document.getElementById('f18-det-etapa-resultado');
+        const botoesUnidade = document.getElementById('f18-det-botoes-unidade');
 
-        function abrirPerguntaUnidade() {
-          etapaUnidadeBox.classList.remove('oculto');
-          const opcoesU = gerarOpcoesDigito(resUCorreto);
-          botoesUnidadeEl.innerHTML = opcoesU
-            .map((v) => `<button type="button" class="f18-btn-opcao" data-val="${v}">${v}</button>`)
-            .join('');
+        const erradaU1 = resUCorreto === 9 ? 7 : resUCorreto + 1;
+        const erradaU2 = resUCorreto <= 1 ? resUCorreto + 2 : resUCorreto - 1;
+        const opcoesU = [resUCorreto, erradaU1, erradaU2].sort(() => Math.random() - 0.5);
 
-          statusEl.innerHTML = `Agora responda: <strong>Qual o resultado da unidade (${unidadeEfetivaTop} - ${uBot})?</strong>`;
-          falar(`Qual o resultado da unidade? Quanto é ${unidadeEfetivaTop} menos ${uBot}?`);
+        botoesUnidade.innerHTML = opcoesU
+          .map((op) => `<button type="button" class="f18-btn-opcao" data-u="${op}">${op}</button>`)
+          .join('');
 
-          botoesUnidadeEl.querySelectorAll('.f18-btn-opcao').forEach((btn) => {
-            btn.onclick = () => {
-              if (bloqueado) return;
-              const val = Number(btn.dataset.val);
+        falar(
+          `Olhando para as unidades: ${uTop} menos ${uBot}. Precisamos pedir emprestado?`
+        );
 
-              if (val === resUCorreto) {
-                tocarSom('acerto');
-                document.getElementById('f18-det-res-u').textContent = resUCorreto;
-                etapaUnidadeBox.classList.add('oculto');
-                etapaResultadoBox.classList.remove('oculto');
-                statusEl.innerHTML = `Muito bem! Agora responda: <strong>Qual é o resultado da conta ${c.a} - ${c.b}?</strong>`;
-                falar(`Isso! Na unidade deu ${resUCorreto}. Agora, qual é o resultado da conta?`);
-              } else {
-                tocarSom('erro');
-                btn.classList.add('errado');
-                agendar(() => btn.classList.remove('errado'), 450);
-                falar(`Tente de novo! Quanto é ${unidadeEfetivaTop} menos ${uBot} na unidade?`);
-              }
-            };
-          });
-        }
-
-        function responderDetetive(respostaSim) {
+        function responderDetetive(escolhaSim) {
           if (bloqueado) return;
-          const acertou = respostaSim === c.precisa;
 
-          if (acertou) {
-            tocarSom('alavanca');
-            etapaPerguntaBox.classList.add('oculto');
-
-            if (c.precisa) {
-              document.getElementById('f18-det-old-d').classList.add('riscado');
-              document.getElementById('f18-det-novo-d').classList.add('visivel');
-              document.getElementById('f18-det-um').classList.add('visivel');
-            }
-
-            statusEl.innerHTML = `🎯 ${c.explicacao}`;
-
-            falar(c.explicacao, () => {
-              if (!faseEstaAtiva()) return;
-              abrirPerguntaUnidade();
-            });
-          } else {
+          if (escolhaSim !== c.precisa) {
             tocarSom('erro');
-            statusEl.innerHTML = `🕵️ Atenção na lupa! Compare <strong>${uTop}</strong> com <strong>${uBot}</strong>.`;
-            falar(`Olhe para as unidades: ${uTop} e ${uBot}. ${uTop < uBot ? 'Como o de cima é menor, precisamos pedir emprestado!' : 'Como o de cima é maior, não precisamos pedir emprestado!'}`);
+            const dica = c.precisa
+              ? `Ops! ${uTop} é menor que ${uBot}, então não dá para tirar sem pedir emprestado!`
+              : `Ops! ${uTop} é maior que ${uBot}, então dá para subtrair direto sem pedir emprestado!`;
+            status.textContent = dica;
+            falar(dica);
+            return;
           }
+
+          bloquearInteracao();
+          tocarSom('acerto');
+
+          if (c.precisa) {
+            document.getElementById('f18-det-old-d').classList.add('riscado');
+            document.getElementById('f18-det-novo-d').classList.add('visivel');
+            document.getElementById('f18-det-um').classList.add('visivel');
+          }
+
+          boxPergunta.classList.add('oculto');
+          boxUnidade.classList.remove('oculto');
+
+          const falaPerguntaUnidade = `${c.explicacao} Agora, quanto é ${unidadeEfetivaTop} menos ${uBot} na unidade?`;
+          status.textContent = `1º) Quanto é ${unidadeEfetivaTop} - ${uBot} na Unidade?`;
+
+          falar(
+            falaPerguntaUnidade,
+            () => {
+              desbloquearInteracao();
+            },
+            falaPerguntaUnidade
+          );
         }
 
         document.getElementById('f18-det-sim').onclick = () => responderDetetive(true);
         document.getElementById('f18-det-nao').onclick = () => responderDetetive(false);
 
-        etapaResultadoBox.querySelectorAll('.f18-btn-opcao').forEach((btn) => {
-          btn.addEventListener('click', () => {
+        botoesUnidade.querySelectorAll('.f18-btn-opcao').forEach((btn) => {
+          btn.onclick = () => {
+            if (bloqueado) return;
+            const valU = Number(btn.dataset.u);
+
+            if (valU !== resUCorreto) {
+              tocarSom('erro');
+              btn.classList.add('errada');
+              const dica = `Quase! Conte quanto falta de ${uBot} para chegar em ${unidadeEfetivaTop}.`;
+              status.textContent = dica;
+              falar(dica);
+              return;
+            }
+
+            bloquearInteracao();
+            tocarSom('acerto');
+            btn.classList.add('correta');
+            document.getElementById('f18-det-res-u').textContent = resUCorreto;
+
+            boxUnidade.classList.add('oculto');
+            boxResultado.classList.remove('oculto');
+
+            const dRestante = c.precisa ? dTop - 1 : dTop;
+            const falaFinal = `Isso! ${unidadeEfetivaTop} menos ${uBot} dá ${resUCorreto}. E nas dezenas, ${dRestante} menos ${dBot} dá ${dRestante - dBot}. Qual é o resultado final de ${c.a} menos ${c.b}?`;
+            status.textContent = `2º) Qual é o resultado final de ${c.a} - ${c.b}?`;
+
+            falar(
+              falaFinal,
+              () => {
+                desbloquearInteracao();
+              },
+              falaFinal
+            );
+          };
+        });
+
+        document.querySelectorAll('#f18-det-botoes-final .f18-btn-opcao').forEach((btn) => {
+          btn.onclick = () => {
             if (bloqueado) return;
             const val = Number(btn.dataset.val);
 
-            if (val === resultadoCorreto) {
-              bloquearInteracao();
-              tocarSom('acerto');
-              btn.classList.add('correto');
-
-              document.getElementById('f18-det-res-d').textContent = Math.floor(resultadoCorreto / 10);
-              document.getElementById('f18-det-res-u').textContent = resultadoCorreto % 10;
-
-              statusEl.innerHTML = `🎉 Acertou! <strong>${c.a} - ${c.b} = ${resultadoCorreto}</strong>!`;
-              falar(`Muito bem! ${c.a} menos ${c.b} é igual a ${resultadoCorreto}!`, () => {
-                agendar(() => {
-                  idxCaso++;
-                  if (idxCaso < casos.length) {
-                    mostrarCaso();
-                  } else {
-                    etapaAtual++;
-                    renderizarEtapa();
-                  }
-                }, 750);
-              });
-            } else {
+            if (val !== resultadoCorreto) {
               tocarSom('erro');
-              btn.classList.add('errado');
-              agendar(() => btn.classList.remove('errado'), 450);
-              falar('Quase! Calcule agora a coluna das Dezenas para completar o resultado.');
+              btn.classList.add('errada');
+              const dica = `Quase! Olhe para a conta armada e tente novamente.`;
+              status.textContent = dica;
+              falar(dica);
+              return;
             }
-          });
+
+            bloquearInteracao();
+            tocarSom('acerto');
+            btn.classList.add('correta');
+            document.getElementById('f18-det-res-d').textContent = Math.floor(resultadoCorreto / 10);
+
+            const falaFimCaso = `Perfeito! ${c.a} menos ${c.b} é igual a ${resultadoCorreto}!`;
+            status.textContent = `🎉 ${falaFimCaso}`;
+
+            falar(
+              falaFimCaso,
+              () => {
+                if (!faseEstaAtiva()) return;
+                idxCaso++;
+                if (idxCaso < casos.length) {
+                  mostrarCaso();
+                } else {
+                  etapaAtual++;
+                  renderizarEtapa();
+                }
+              },
+              falaFimCaso
+            );
+          };
         });
-
-        const falaAbertura =
-          idxCaso === 0
-            ? `Olhando para as unidades, precisamos pedir emprestado?`
-            : `Na conta ${c.a} menos ${c.b}: olhando para as unidades, precisamos pedir emprestado?`;
-
-        falar(falaAbertura);
       }
 
       mostrarCaso();
