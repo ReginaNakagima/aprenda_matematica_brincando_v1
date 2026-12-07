@@ -421,22 +421,23 @@ window.Fases[18] = {
                 </div>
               </div>
 
-              <div class="f18-legenda-conta-unica" id="f18-demo-vaium-legenda">
-                Na adição: <strong>27 + 15</strong>. Começamos pelas Unidades!
+              <div class="f18-explicacao-coluna-direita">
+                <div class="f18-legenda-conta-unica" id="f18-demo-vaium-legenda">
+                  Na adição: <strong>27 + 15</strong>. Começamos pelas Unidades!
+                </div>
+
+                <div class="f16-acoes-explicacao f18-acoes-explicacao-grid">
+                  <button type="button" class="f18-btn-animar-demo" id="f18-btn-ver-vai-um">
+                    ✨ Ver animação novamente
+                  </button>
+                  <button type="button" class="f16-btn-duvida" id="f18-btn-ouvir-vaium">
+                    🤔 Ouvir explicação novamente
+                  </button>
+                  <button type="button" class="f16-btn-entendi" id="f18-btn-ir-fabrica">
+                    Entendi tudo! ▶
+                  </button>
+                </div>
               </div>
-
-              <button type="button" class="f18-btn-animar-demo" id="f18-btn-ver-vai-um">
-                ✨ Ver animação novamente
-              </button>
-            </div>
-
-            <div class="f16-acoes-explicacao">
-              <button type="button" class="f16-btn-duvida" id="f18-btn-ouvir-vaium">
-                🤔 Ouvir explicação novamente
-              </button>
-              <button type="button" class="f16-btn-entendi" id="f18-btn-ir-fabrica">
-                Entendi tudo! ▶
-              </button>
             </div>
           </div>
         </div>
@@ -1062,7 +1063,7 @@ window.Fases[18] = {
       iniciarSequenciaConstrutor();
     }
 
-    /* ========================================================================
+   /* ========================================================================
        ETAPA 4: EXPLICAÇÃO ANIMADA DO "PEDIR EMPRESTADO" (SINCRONIZADA)
        ======================================================================== */
     function renderizarExplicacaoEmprestimo() {
@@ -1111,22 +1112,23 @@ window.Fases[18] = {
                 </div>
               </div>
 
-              <div class="f18-legenda-conta-unica" id="f18-demo-emp-legenda">
-                Agora, vamos subtrair: <strong>42 - 17</strong>!
+              <div class="f18-explicacao-coluna-direita">
+                <div class="f18-legenda-conta-unica" id="f18-demo-emp-legenda">
+                  Agora, vamos subtrair: <strong>42 - 17</strong>!
+                </div>
+
+                <div class="f16-acoes-explicacao f18-acoes-explicacao-grid">
+                  <button type="button" class="f18-btn-animar-demo" id="f18-btn-ver-emprestimo">
+                    ✨ Ver animação novamente
+                  </button>
+                  <button type="button" class="f16-btn-duvida" id="f18-btn-ouvir-emp">
+                    🤔 Ouvir explicação novamente
+                  </button>
+                  <button type="button" class="f16-btn-entendi" id="f18-btn-ir-detetive">
+                    Entendi tudo! ▶
+                  </button>
+                </div>
               </div>
-
-              <button type="button" class="f18-btn-animar-demo" id="f18-btn-ver-emprestimo">
-                ✨ Ver animação novamente
-              </button>
-            </div>
-
-            <div class="f16-acoes-explicacao">
-              <button type="button" class="f16-btn-duvida" id="f18-btn-ouvir-emp">
-                🤔 Ouvir explicação novamente
-              </button>
-              <button type="button" class="f16-btn-entendi" id="f18-btn-ir-detetive">
-                Entendi tudo! ▶
-              </button>
             </div>
           </div>
         </div>
