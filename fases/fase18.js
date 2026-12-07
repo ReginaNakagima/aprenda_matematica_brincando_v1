@@ -185,29 +185,51 @@ window.Fases[18] = {
       }
 
       try {
-        window.speechSynthesis.cancel();
-        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        // Só cancela se realmente houver algo falando ou na fila
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
         if (mascoteFase) mascoteFase.classList.remove('falando');
 
         let finalizado = false;
         let timerSeguranca = null;
+        let iniciouFala = false;
+        const inicioChamada = Date.now();
 
-        const concluir = () => {
+        // Garante um tempo mínimo proporcional ao texto caso o Android dispare onend antes da hora
+        const duracaoMinimaMs = Math.min(12000, Math.max(1100, textoFalado.length * 60));
+
+        const concluir = (ignorarTempoMinimo = false) => {
           if (finalizado || meuId !== idFalaAtual) return;
           finalizado = true;
           if (timerSeguranca) clearTimeout(timerSeguranca);
+
           const mascoteAtual = document.getElementById('mascote-fase');
           if (mascoteAtual) mascoteAtual.classList.remove('falando');
+
           if (typeof aoTerminar === 'function' && faseEstaAtiva()) {
-            aoTerminar();
+            const decorrido = Date.now() - inicioChamada;
+            // Dá pelo menos 420ms de respiro após o áudio terminar para não cortar as sílabas finais
+            const atraso = ignorarTempoMinimo
+              ? 420
+              : Math.max(420, duracaoMinimaMs - decorrido + 420);
+
+            setTimeout(() => {
+              if (meuId !== idFalaAtual || !faseEstaAtiva()) return;
+              aoTerminar();
+            }, atraso);
           }
         };
 
-        const tempoSeguranca = Math.min(26000, Math.max(4000, textoFalado.length * 130));
-        timerSeguranca = setTimeout(concluir, tempoSeguranca);
+        const tempoSeguranca = Math.min(28000, Math.max(4500, textoFalado.length * 145));
+        timerSeguranca = setTimeout(() => concluir(true), tempoSeguranca);
 
         setTimeout(() => {
           if (meuId !== idFalaAtual || !faseEstaAtiva()) return;
+
           const fala = new SpeechSynthesisUtterance(textoFalado);
           fala.lang = 'pt-BR';
           fala.rate = 0.96;
@@ -215,17 +237,27 @@ window.Fases[18] = {
           window._utteranceAtiva = fala;
 
           fala.onstart = () => {
+            iniciouFala = true;
             if (meuId === idFalaAtual && faseEstaAtiva()) {
               const mascoteAtual = document.getElementById('mascote-fase');
               if (mascoteAtual) mascoteAtual.classList.add('falando');
             }
           };
 
-          fala.onend = concluir;
-          fala.onerror = concluir;
+          fala.onend = () => {
+            concluir(false);
+          };
+
+          fala.onerror = (evento) => {
+            // Ignora erro de interrupção gerado pelo próprio cancel() anterior
+            if (evento && (evento.error === 'interrupted' || evento.error === 'canceled')) {
+              return;
+            }
+            concluir(!iniciouFala);
+          };
 
           window.speechSynthesis.speak(fala);
-        }, 50);
+        }, 90);
       } catch (_) {
         const mascoteAtual = document.getElementById('mascote-fase');
         if (mascoteAtual) mascoteAtual.classList.remove('falando');
