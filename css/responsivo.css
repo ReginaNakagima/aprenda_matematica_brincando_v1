@@ -557,11 +557,15 @@
   }
 
   /* Fase 18 (Adição e Subtração com Reagrupamento) em pé */
-  .f18-palco-explicacao,
-  .f18-fabrica-arena,
+  .f18-fabrica-layout,
   .f18-mesa-construtor,
+  .f18-detetive-lupa-box,
   .f18-cofre-painel {
     grid-template-columns: 1fr !important;
+  }
+
+  .f18-svg-bau {
+    width: 120px !important;
   }
 }
 
@@ -1038,15 +1042,19 @@
   }
   
   /* Fase 18 (Adição e Subtração com Reagrupamento) deitado*/
-  .f18-conta-armada-demo,
+  .f18-conta-armada-destaque,
   .f18-conta-armada-jogo {
-    padding: 6px 10px !important;
-    font-size: 1.25rem !important;
+    padding: 6px 12px !important;
+    font-size: 1.3rem !important;
+    min-width: 165px !important;
   }
 
-  .f18-btn-det {
-    padding: 10px 8px !important;
-    font-size: 1rem !important;
+  .f18-svg-alavanca {
+    width: 82px !important;
+  }
+
+  .f18-svg-bau {
+    width: 105px !important;
   }
 }
 
