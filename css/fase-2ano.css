@@ -30,10 +30,6 @@ body.fundo-2ano #mascote-fase {
   z-index: 30 !important;
 }
 
-body.fundo-2ano #mascote-fase.falando {
-  animation: pularMascote 0.45s ease-in-out infinite alternate !important;
-}
-
 /* ==========================================================================
    ESTILOS COMPARTILHADOS - 2º ANO (FASE 15 E FASE 16)
    Sistema de Numeração Decimal até 1.000
