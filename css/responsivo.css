@@ -557,16 +557,64 @@
   }
 
   /* Fase 18 (Adição e Subtração com Reagrupamento) em pé */
+  .f16-cartao.f18-cartao {
+    max-height: calc(100dvh - 88px) !important;
+    overflow-y: auto !important;
+    padding: 10px 10px !important;
+  }
+
   .f18-fabrica-layout,
   .f18-mesa-construtor,
   .f18-detetive-lupa-box,
   .f18-cofre-painel {
     grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+
+  .f18-conta-armada-destaque,
+  .f18-conta-armada-jogo {
+    margin: 0 auto !important;
+    padding: 8px 14px !important;
+    font-size: 1.4rem !important;
+    min-width: 170px !important;
+  }
+
+  .f18-caixa-esteira {
+    width: 16px !important;
+    height: 16px !important;
+  }
+
+  .f18-svg-alavanca {
+    width: 82px !important;
+  }
+
+  .f18-gomo-barra {
+    height: 9px !important;
+  }
+
+  .f18-lista-barras-verticais,
+  .f18-palco-pilhas-unidades {
+    min-height: 108px !important;
+  }
+
+  .f18-coluna-cubos {
+    min-height: 92px !important;
+  }
+
+  .f18-cubo-empilhado {
+    width: 18px !important;
+    height: 7px !important;
   }
 
   .f18-svg-bau {
-    width: 120px !important;
+    width: 105px !important;
   }
+
+  .f18-btn-opcao {
+    padding: 6px 14px !important;
+    font-size: 1.05rem !important;
+  }
+
 }
 
 @media (orientation: landscape) and (max-height: 680px), (orientation: landscape) and (pointer: coarse) {
@@ -1042,19 +1090,100 @@
   }
   
   /* Fase 18 (Adição e Subtração com Reagrupamento) deitado*/
+  .f16-cartao.f18-cartao {
+    max-height: calc(100dvh - 58px) !important;
+    overflow-y: auto !important;
+    padding: 6px 10px !important;
+  }
+
+  .f18-wrapper .f16-enunciado {
+    font-size: 0.98rem !important;
+    margin-bottom: 4px !important;
+  }
+
+  .f18-palco-conta-unica {
+    gap: 5px !important;
+    margin-bottom: 6px !important;
+  }
+
   .f18-conta-armada-destaque,
   .f18-conta-armada-jogo {
-    padding: 6px 12px !important;
-    font-size: 1.3rem !important;
-    min-width: 165px !important;
+    padding: 5px 10px !important;
+    font-size: 1.2rem !important;
+    min-width: 155px !important;
+  }
+
+  .f18-legenda-conta-unica {
+    padding: 4px 10px !important;
+    font-size: 0.85rem !important;
+  }
+
+  .f18-btn-animar-demo {
+    padding: 5px 12px !important;
+    font-size: 0.85rem !important;
+  }
+
+  .f18-fabrica-layout,
+  .f18-mesa-construtor,
+  .f18-detetive-lupa-box,
+  .f18-cofre-painel {
+    gap: 8px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .f18-esteira-coluna,
+  .f18-zona-pecas,
+  .f18-detetive-lupa-box {
+    padding: 6px 8px !important;
+  }
+
+  .f18-esteira-visual-wrap {
+    padding-top: 22px !important;
+  }
+
+  .f18-caixas-na-esteira {
+    height: 22px !important;
+  }
+
+  .f18-caixa-esteira {
+    width: 15px !important;
+    height: 15px !important;
+  }
+
+  .f18-svg-esteira {
+    max-width: 310px !important;
   }
 
   .f18-svg-alavanca {
-    width: 82px !important;
+    width: 68px !important;
+  }
+
+  .f18-gomo-barra {
+    height: 8px !important;
+  }
+
+  .f18-lista-barras-verticais,
+  .f18-palco-pilhas-unidades {
+    min-height: 92px !important;
+  }
+
+  .f18-coluna-cubos {
+    min-height: 82px !important;
+  }
+
+  .f18-cubo-empilhado {
+    width: 18px !important;
+    height: 6.5px !important;
   }
 
   .f18-svg-bau {
-    width: 105px !important;
+    width: 88px !important;
   }
+
+  .f18-btn-opcao {
+    padding: 5px 12px !important;
+    font-size: 0.98rem !important;
+  }
+
 }
 

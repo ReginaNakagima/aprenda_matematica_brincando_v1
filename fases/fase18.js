@@ -28,14 +28,67 @@ window.Fases[18] = {
 
     aplicarFundoFase18();
 
+    const timersAtivos = [];
+    function agendar(fn, ms) {
+      const id = setTimeout(() => {
+        if (faseEstaAtiva()) fn();
+      }, ms);
+      timersAtivos.push(id);
+      return id;
+    }
+
+    function limparTimers() {
+      while (timersAtivos.length > 0) {
+        clearTimeout(timersAtivos.pop());
+      }
+    }
+
+    function pararFala() {
+      idFalaAtual++;
+      const mascoteFase = document.getElementById('mascote-fase');
+      if (mascoteFase) mascoteFase.classList.remove('falando');
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (_) {}
+      }
+    }
+
+    function encerrarTudoAoSair() {
+      if (area) delete area.dataset.fase18Token;
+      limparTimers();
+      pararFala();
+      if (typeof limpezaEtapaAtual === 'function') {
+        limpezaEtapaAtual();
+        limpezaEtapaAtual = null;
+      }
+      removerFundoFase18();
+      document.removeEventListener('click', aoClicarSairMapa, true);
+      document.removeEventListener('visibilitychange', aoOcultarPagina);
+    }
+
+    function aoClicarSairMapa(e) {
+      const alvo = e.target && e.target.closest
+        ? e.target.closest('#btn-mapa, .btn-mapa, [data-acao="mapa"], #btn-voltar-mapa')
+        : null;
+      if (alvo) {
+        encerrarTudoAoSair();
+      }
+    }
+
+    function aoOcultarPagina() {
+      if (document.hidden) {
+        limparTimers();
+        pararFala();
+      }
+    }
+
+    document.addEventListener('click', aoClicarSairMapa, true);
+    document.addEventListener('visibilitychange', aoOcultarPagina);
+
     const observadorSaida = new MutationObserver(() => {
       if (!faseEstaAtiva() || !area.querySelector('.f18-wrapper')) {
-        if (typeof limpezaEtapaAtual === 'function') {
-          limpezaEtapaAtual();
-          limpezaEtapaAtual = null;
-        }
-        pararFala();
-        removerFundoFase18();
+        encerrarTudoAoSair();
         observadorSaida.disconnect();
       }
     });
@@ -110,17 +163,6 @@ window.Fases[18] = {
         .replace(/\b2\s+(centenas|dezenas|unidades|barras|placas|caixas)\b/gi, 'duas $1');
     }
 
-    function pararFala() {
-      idFalaAtual++;
-      const mascoteFase = document.getElementById('mascote-fase');
-      if (mascoteFase) mascoteFase.classList.remove('falando');
-      if ('speechSynthesis' in window) {
-        try {
-          window.speechSynthesis.cancel();
-        } catch (_) {}
-      }
-    }
-
     function falar(texto, aoTerminar, textoCompletoOuvirDeNovo = null) {
       if (!faseEstaAtiva()) return;
       ultimaFala = textoCompletoOuvirDeNovo || texto;
@@ -134,9 +176,9 @@ window.Fases[18] = {
         if (mascoteFase) mascoteFase.classList.add('falando');
         if (typeof aoTerminar === 'function') {
           setTimeout(() => {
-            if (meuId !== idFalaAtual) return;
+            if (meuId !== idFalaAtual || !faseEstaAtiva()) return;
             if (mascoteFase) mascoteFase.classList.remove('falando');
-            if (faseEstaAtiva()) aoTerminar();
+            aoTerminar();
           }, 1800);
         }
         return;
@@ -201,21 +243,6 @@ window.Fases[18] = {
 
     function desbloquearInteracao() {
       bloqueado = false;
-    }
-
-    const timersAtivos = [];
-    function agendar(fn, ms) {
-      const id = setTimeout(() => {
-        if (faseEstaAtiva()) fn();
-      }, ms);
-      timersAtivos.push(id);
-      return id;
-    }
-
-    function limparTimers() {
-      while (timersAtivos.length > 0) {
-        clearTimeout(timersAtivos.pop());
-      }
     }
 
     function prepararNovaEtapa() {
@@ -646,14 +673,13 @@ window.Fases[18] = {
 
         btnAlavanca.disabled = true;
 
-        // Caem primeiro aUnidade caixas verdes, depois bUnidade caixas verdes
         for (let i = 0; i < d.somaU; i++) {
           const atraso = i < aUnidade ? i * 110 : aUnidade * 110 + 350 + (i - aUnidade) * 110;
           agendar(() => {
             tocarSom('bloco');
             const caixa = document.createElement('span');
             caixa.className = 'f18-caixa-esteira verde caindo';
-            if (i === 9) caixa.style.marginRight = '10px';
+            if (i === 9) caixa.style.marginRight = '8px';
             caixasContainer.appendChild(caixa);
           }, atraso);
         }
@@ -792,7 +818,6 @@ window.Fases[18] = {
               .join('')}
           `;
 
-          // Muda a interrogação cinza do topo para fundo laranja com número 1 em branco e coloca a sobra na unidade
           slotVaiUm.classList.add('laranja-branco');
           slotVaiUm.textContent = '1';
           resU.textContent = d.sobraU;
@@ -904,7 +929,7 @@ window.Fases[18] = {
         pilhaDezBtn.classList.remove('formou-barra', 'enviada');
         etiquetaPilhaDez.textContent = 'Aguardando...';
 
-        // 1º: Fala sobre as dezenas e caem as 7 barras verdes uma por uma
+        // 1º: Caem as 7 barras verdes uma por uma
         for (let b = 0; b < 7; b++) {
           agendar(() => {
             tocarSom('bloco');
@@ -912,7 +937,7 @@ window.Fases[18] = {
             wrap.innerHTML = criarBarraDezHtml('caindo');
             listaBarrasEl.appendChild(wrap.firstElementChild);
             qtdBarrasEl.textContent = String(b + 1);
-          }, 1200 + b * 240);
+          }, 900 + b * 220);
         }
 
         falar(
@@ -920,22 +945,34 @@ window.Fases[18] = {
           () => {
             if (!faseEstaAtiva()) return;
 
+            // Garante exatamente 7 barras ao terminar a primeira fala
+            limparTimers();
+            while (listaBarrasEl.children.length < 7) {
+              const wrap = document.createElement('div');
+              wrap.innerHTML = criarBarraDezHtml();
+              listaBarrasEl.appendChild(wrap.firstElementChild);
+            }
+            qtdBarrasEl.textContent = '7';
+
             statusEl.innerHTML = 'Agora observe as unidades: <strong>6 + 8</strong>...';
 
-            // 2º: Fala "Se somarmos as unidades, 6 mais 8" e caem primeiro 6 cubinhos e depois mais 8
+            // 2º: Caem primeiro 6 cubinhos e depois mais 8 cubinhos (total exato: 10 + 4)
             for (let u = 0; u < 14; u++) {
-              const atraso = u < 6 ? 700 + u * 160 : 700 + 6 * 160 + 450 + (u - 6) * 160;
+              const atraso = u < 6 ? 400 + u * 130 : 400 + 6 * 130 + 350 + (u - 6) * 130;
               agendar(() => {
                 tocarSom('bloco');
-                qtdCubinhosEl.textContent = String(u + 1);
-                const cubo = document.createElement('span');
-                cubo.className = 'f18-cubo-empilhado caindo';
-
-                if (u < 10) {
+                if (u < 10 && colunaDezEl.children.length < 10) {
+                  const cubo = document.createElement('span');
+                  cubo.className = 'f18-cubo-empilhado caindo';
                   colunaDezEl.appendChild(cubo);
-                } else {
+                } else if (u >= 10 && colunaQuatroEl.children.length < 4) {
+                  const cubo = document.createElement('span');
+                  cubo.className = 'f18-cubo-empilhado caindo';
                   colunaQuatroEl.appendChild(cubo);
                 }
+                qtdCubinhosEl.textContent = String(
+                  colunaDezEl.children.length + colunaQuatroEl.children.length
+                );
               }, atraso);
             }
 
@@ -944,7 +981,9 @@ window.Fases[18] = {
               () => {
                 if (!faseEstaAtiva()) return;
 
-                // Garante que todos os 14 cubinhos estejam visíveis ao terminar a fala
+                // Limpa os timers pendentes para NUNCA empilhar blocos extras depois
+                limparTimers();
+
                 while (colunaDezEl.children.length < 10) {
                   const cubo = document.createElement('span');
                   cubo.className = 'f18-cubo-empilhado';
@@ -963,7 +1002,6 @@ window.Fases[18] = {
                 etiquetaPilhaDez.textContent = '10 = 1 Barra! (Toque)';
                 statusEl.innerHTML = `Como não podemos deixar <strong>14</strong> na casa da unidade, toque na barra para enviarmos para a casa das dezenas!`;
 
-                // 3º: Fala instruindo a tocar na barra
                 falar(
                   'Como não podemos deixar 14 na casa da unidade, toque na barra para enviarmos para a casa das dezenas.',
                   null,
@@ -1700,8 +1738,7 @@ window.Fases[18] = {
       } else if (etapaAtual === 5) {
         renderizarCofreNumeros();
       } else {
-        prepararNovaEtapa();
-        removerFundoFase18();
+        encerrarTudoAoSair();
         if (typeof Jogo !== 'undefined' && typeof Jogo.concluirFase === 'function') {
           Jogo.concluirFase();
         } else {
