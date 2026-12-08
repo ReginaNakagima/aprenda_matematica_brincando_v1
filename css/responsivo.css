@@ -1809,54 +1809,96 @@
    ========================================================================== */
 @media (orientation: portrait) {
   .f19-wrapper {
-    padding-top: 66px !important;
+    padding-top: 64px !important;
     padding-bottom: 6px !important;
     align-items: flex-start !important;
   }
 
   .f19-cartao {
-    width: 95vw !important;
-    max-height: calc(100dvh - 72px) !important;
+    width: 96vw !important;
+    max-height: calc(100dvh - 70px) !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch !important;
-    padding: 8px 10px 10px 10px !important;
-    gap: 6px !important;
+    padding: 7px 8px 8px 8px !important;
+    gap: 5px !important;
   }
 
   .f19-enunciado {
-    font-size: 0.94rem !important;
+    font-size: 0.9rem !important;
   }
 
   .f19-subhistoria,
   .f19-dica-coruja {
-    font-size: 0.78rem !important;
-    padding: 4px 8px !important;
+    font-size: 0.76rem !important;
+    padding: 3px 6px !important;
   }
 
-  .f19-grupo-card {
-    padding: 4px 8px !important;
+  .f19-palco {
+    padding: 6px 6px !important;
+    gap: 5px !important;
   }
 
-  .f19-grupo-itens {
-    font-size: 1.15rem !important;
+  /* Coelhos lado a lado no celular em pé para caber junto com a bandeja */
+  .f19-coelhos-grid {
+    gap: 5px !important;
+  }
+
+  .f19-coelho-box {
+    padding: 4px 5px 5px 5px !important;
+    border-radius: 12px !important;
+    gap: 3px !important;
+  }
+
+  .f19-coelho-svg {
+    width: 38px !important;
+    height: 36px !important;
+  }
+
+  .f19-coelho-slots {
+    gap: 3px !important;
+  }
+
+  .f19-slot-cenoura {
+    width: 30px !important;
+    height: 28px !important;
+    font-size: 1.05rem !important;
+    border-radius: 7px !important;
+    border-width: 2px !important;
+  }
+
+  .f19-bandeja-cenouras {
+    gap: 5px !important;
+    padding: 5px 6px !important;
+  }
+
+  .f19-item-cenoura {
+    width: 34px !important;
+    height: 32px !important;
+    font-size: 1.2rem !important;
+    border-radius: 8px !important;
   }
 
   .f19-btn-opcao {
-    min-width: 64px !important;
-    padding: 7px 14px !important;
-    font-size: 1rem !important;
+    min-width: 60px !important;
+    padding: 6px 14px !important;
+    font-size: 0.96rem !important;
+  }
+
+  .f19-status {
+    font-size: 0.74rem !important;
+    padding: 3px 6px !important;
   }
 }
 
 @media (orientation: landscape) and (max-height: 680px), (orientation: landscape) and (pointer: coarse) {
   #area-jogo:has(.f19-wrapper) {
-    max-height: calc(100dvh - 44px) !important;
+    max-height: calc(100dvh - 42px) !important;
     overflow-y: auto !important;
     align-items: flex-start !important;
   }
 
   .f19-wrapper {
-    padding-top: 40px !important;
+    padding-top: 38px !important;
     padding-bottom: 4px !important;
     align-items: flex-start !important;
   }
@@ -1864,20 +1906,20 @@
   .f19-cartao {
     width: 96vw !important;
     max-width: 880px !important;
-    max-height: calc(100dvh - 44px) !important;
+    max-height: calc(100dvh - 42px) !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch !important;
-    padding: 4px 10px 6px 10px !important;
-    gap: 4px !important;
+    padding: 4px 8px 5px 8px !important;
+    gap: 3px !important;
     border-radius: 14px !important;
   }
 
   .f19-topo {
-    padding-bottom: 3px !important;
+    padding-bottom: 2px !important;
   }
 
   .f19-badge-parte {
-    font-size: 0.7rem !important;
+    font-size: 0.68rem !important;
     padding: 1px 7px !important;
   }
 
@@ -1889,51 +1931,78 @@
   .f19-btn-ouvir,
   .f19-btn-reiniciar-cp {
     padding: 2px 8px !important;
-    font-size: 0.72rem !important;
+    font-size: 0.7rem !important;
   }
 
   .f19-enunciado {
-    font-size: 0.86rem !important;
+    font-size: 0.84rem !important;
     line-height: 1.1 !important;
   }
 
   .f19-subhistoria,
   .f19-dica-coruja {
-    font-size: 0.74rem !important;
-    padding: 3px 8px !important;
+    font-size: 0.72rem !important;
+    padding: 2px 6px !important;
   }
 
   .f19-palco {
-    padding: 6px 8px !important;
+    padding: 4px 6px !important;
+    gap: 4px !important;
+  }
+
+  .f19-coelhos-grid {
     gap: 5px !important;
   }
 
-  .f19-grupos-grid {
-    gap: 6px !important;
+  .f19-coelho-box {
+    padding: 3px 5px 4px 5px !important;
+    border-radius: 10px !important;
+    gap: 2px !important;
   }
 
-  .f19-grupo-card {
-    padding: 3px 7px !important;
+  .f19-coelho-svg {
+    width: 30px !important;
+    height: 28px !important;
   }
 
-  .f19-grupo-itens {
+  .f19-coelho-slots {
+    gap: 3px !important;
+  }
+
+  .f19-slot-cenoura {
+    width: 26px !important;
+    height: 24px !important;
+    font-size: 0.95rem !important;
+    border-radius: 6px !important;
+    border-width: 1.5px !important;
+  }
+
+  .f19-bandeja-cenouras {
+    gap: 5px !important;
+    padding: 4px 6px !important;
+  }
+
+  .f19-item-cenoura {
+    width: 30px !important;
+    height: 28px !important;
     font-size: 1.05rem !important;
+    border-radius: 7px !important;
   }
 
   .f19-cadeira-btn {
-    width: 34px !important;
-    height: 30px !important;
-    font-size: 1rem !important;
+    width: 32px !important;
+    height: 28px !important;
+    font-size: 0.95rem !important;
   }
 
   .f19-btn-opcao {
-    min-width: 58px !important;
-    padding: 5px 12px !important;
-    font-size: 0.92rem !important;
+    min-width: 56px !important;
+    padding: 4px 12px !important;
+    font-size: 0.88rem !important;
   }
 
   .f19-status {
-    padding: 3px 8px !important;
-    font-size: 0.74rem !important;
+    padding: 2px 6px !important;
+    font-size: 0.7rem !important;
   }
 }

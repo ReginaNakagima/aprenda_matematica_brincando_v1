@@ -143,6 +143,61 @@ window.Fases[19] = {
     });
 
     /* ========================================================================
+       SVG DOS 5 COELHINHOS PADRÃO (BRANCO, CREME, CINZA, CARAMELO, MALHADO)
+       ======================================================================== */
+    function renderizarCoelhoSVG(indice) {
+      const estilos = [
+        { pelo: '#ffffff', orelhaInt: '#fbcfe8', mancha: null }, // 0: Branco
+        { pelo: '#fde68a', orelhaInt: '#fda4af', mancha: null }, // 1: Creme
+        { pelo: '#e2e8f0', orelhaInt: '#f9a8d4', mancha: null }, // 2: Cinza
+        { pelo: '#d97706', orelhaInt: '#fdba74', mancha: '#fef3c7' }, // 3: Caramelo
+        { pelo: '#ffffff', orelhaInt: '#fbcfe8', mancha: '#92400e' } // 4: Malhado
+      ];
+      const e = estilos[indice % estilos.length];
+      const focinhoCor = indice === 3 ? '#fef3c7' : 'none';
+
+      return `
+        <svg class="f19-coelho-svg" viewBox="0 0 100 96" aria-hidden="true">
+          <!-- Orelha esquerda -->
+          <ellipse cx="34" cy="24" rx="10" ry="21" transform="rotate(-10 34 24)" fill="${e.pelo}" stroke="#334155" stroke-width="3.2"/>
+          <ellipse cx="34" cy="24" rx="5.2" ry="14" transform="rotate(-10 34 24)" fill="${e.orelhaInt}"/>
+          <!-- Orelha direita -->
+          <ellipse cx="66" cy="24" rx="10" ry="21" transform="rotate(10 66 24)" fill="${indice === 4 ? '#92400e' : e.pelo}" stroke="#334155" stroke-width="3.2"/>
+          <ellipse cx="66" cy="24" rx="5.2" ry="14" transform="rotate(10 66 24)" fill="${e.orelhaInt}"/>
+          <!-- Cabeça -->
+          <ellipse cx="50" cy="56" rx="28" ry="23" fill="${e.pelo}" stroke="#334155" stroke-width="3.2"/>
+          ${
+            indice === 4
+              ? '<circle cx="66" cy="52" r="10" fill="#92400e" opacity="0.9"/>'
+              : ''
+          }
+          ${
+            focinhoCor !== 'none'
+              ? `<ellipse cx="50" cy="64" rx="15" ry="11" fill="${focinhoCor}"/>`
+              : ''
+          }
+          <!-- Olhos -->
+          <circle cx="39" cy="53" r="4.2" fill="#1e293b"/>
+          <circle cx="37.6" cy="51.6" r="1.4" fill="#ffffff"/>
+          <circle cx="61" cy="53" r="4.2" fill="#1e293b"/>
+          <circle cx="59.6" cy="51.6" r="1.4" fill="#ffffff"/>
+          <!-- Bochechas -->
+          <ellipse cx="31" cy="60" rx="4.2" ry="2.6" fill="#fda4af" opacity="0.75"/>
+          <ellipse cx="69" cy="60" rx="4.2" ry="2.6" fill="#fda4af" opacity="0.75"/>
+          <!-- Nariz e boca -->
+          <ellipse cx="50" cy="60" rx="3.4" ry="2.4" fill="#fb7185"/>
+          <path d="M44 65 Q50 71 56 65" fill="none" stroke="#334155" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M46 66 Q50 73 54 66 Z" fill="#f43f5e"/>
+          <!-- Patinhas -->
+          <ellipse cx="36" cy="83" rx="10" ry="7" fill="${e.pelo}" stroke="#334155" stroke-width="3"/>
+          <path d="M33 84 v4 M39 84 v4" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="64" cy="83" rx="10" ry="7" fill="${e.pelo}" stroke="#334155" stroke-width="3"/>
+          <path d="M61 84 v4 M67 84 v4" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    /* ========================================================================
        EFEITOS SONOROS SINTÉTICOS
        ======================================================================== */
     function tocarSom(tipo) {
@@ -197,10 +252,16 @@ window.Fases[19] = {
     }
 
     /* ========================================================================
-       NARRAÇÃO SINCRONIZADA (SEM CORTES NO CHROME ANDROID)
+       NARRAÇÃO SINCRONIZADA (COM CONCORDÂNCIA "DUAS CENOURAS")
        ======================================================================== */
     function ajustarTextoFala(texto) {
       return String(texto || '')
+        .replace(/\b2 cenouras\b/gi, 'duas cenouras')
+        .replace(/\b1 cenoura\b/gi, 'uma cenoura')
+        .replace(/\b2 filas\b/gi, 'duas filas')
+        .replace(/\b2 cadeiras\b/gi, 'duas cadeiras')
+        .replace(/\b2 mãos\b/gi, 'duas mãos')
+        .replace(/\b2 moedas\b/gi, 'duas moedas')
         .replace(/×/g, ' vezes ')
         .replace(/→/g, ' vira ')
         .replace(/=/g, ' é igual a ')
@@ -348,9 +409,6 @@ window.Fases[19] = {
       `;
     }
 
-    /* ========================================================================
-       DELEGAÇÃO GLOBAL DE CLIQUE NO TOPO (GARANTE FUNCIONAMENTO 100%)
-       ======================================================================== */
     function tratarCliqueGlobalTopo(e) {
       const btnOuvir = e.target.closest('[data-acao="ouvir-de-novo"]');
       if (btnOuvir) {
@@ -402,7 +460,7 @@ window.Fases[19] = {
 
               <div class="f19-palco">
                 ${renderVisual(q)}
-                <div style="font-weight:800; font-size:0.98rem; text-align:center; color:#0f172a;">
+                <div class="f19-pergunta-texto">
                   ${q.pergunta}
                 </div>
                 <div class="f19-opcoes-grid">
@@ -513,7 +571,6 @@ window.Fases[19] = {
         }
       ];
 
-      const avataresCoelhos = ['🐰', '🐇', '🐰', '🐇', '🐰'];
       let idx = 0;
 
       function mostrarRodadaCoelho() {
@@ -522,11 +579,11 @@ window.Fases[19] = {
 
         const r = rodadasCoelhos[idx];
         const totalCenouras = r.coelhos * r.porCoelho;
+        const qtdPorCoelhoTexto = r.porCoelho === 2 ? 'duas' : String(r.porCoelho);
         const slotsPreenchidos = Array.from({ length: r.coelhos }, () =>
           Array(r.porCoelho).fill(false)
         );
         const cenourasUsadas = Array(totalCenouras).fill(false);
-        let cenouraSelecionada = null;
         let cenouraArrastada = null;
         let distribuicaoConcluida = false;
 
@@ -539,12 +596,11 @@ window.Fases[19] = {
                 Arraste ou toque nas <strong>${totalCenouras} cenouras</strong>. Cada coelho deve receber <strong>${r.porCoelho}</strong>.
               </div>
 
-              <div class="f19-palco">
-                <!-- Cartões dos Coelhos com Espaços Tracejados -->
-                <div class="f19-coelhos-grid" id="f19-coelhos-grid">
+              <div class="f19-palco f19-palco-coelhos">
+                <div class="f19-coelhos-grid f19-coelhos-qtd-${r.coelhos} f19-slots-qtd-${r.porCoelho}" id="f19-coelhos-grid">
                   ${Array.from({ length: r.coelhos }, (_, cIdx) => `
                     <div class="f19-coelho-box">
-                      <div class="f19-coelho-avatar">${avataresCoelhos[cIdx % avataresCoelhos.length]}</div>
+                      ${renderizarCoelhoSVG(cIdx)}
                       <div class="f19-coelho-slots">
                         ${Array.from({ length: r.porCoelho }, (_, sIdx) => `
                           <button
@@ -560,7 +616,6 @@ window.Fases[19] = {
                   `).join('')}
                 </div>
 
-                <!-- Bandeja de Cenouras -->
                 <div class="f19-bandeja-cenouras" id="f19-bandeja-cenouras">
                   ${Array.from({ length: totalCenouras }, (_, i) => `
                     <button
@@ -573,13 +628,12 @@ window.Fases[19] = {
                   `).join('')}
                 </div>
 
-                <!-- Pergunta liberada após distribuir todas as cenouras -->
-                <div id="f19-coelho-pergunta-box" style="display:none; flex-direction:column; align-items:center; gap:8px; width:100%;">
+                <div id="f19-coelho-pergunta-box" style="display:none; flex-direction:column; align-items:center; gap:6px; width:100%;">
                   <div class="f19-equacao-box">
                     <span>Soma: <strong>${r.somaTexto}</strong></span>
                     <span class="f19-tag-mult">${r.multTexto} = ?</span>
                   </div>
-                  <div style="font-weight:800; font-size:0.98rem; text-align:center; color:#0f172a;">
+                  <div class="f19-pergunta-texto">
                     Quantas cenouras existem ao todo? (${r.multTexto})
                   </div>
                   <div class="f19-opcoes-grid">
@@ -604,7 +658,7 @@ window.Fases[19] = {
         const boxPergunta = document.getElementById('f19-coelho-pergunta-box');
         const bandeja = document.getElementById('f19-bandeja-cenouras');
 
-        const falaInicial = `Alimentando os Coelhos! Distribua as ${totalCenouras} cenouras: cada coelho deve receber ${r.porCoelho} cenouras. Você pode arrastar ou tocar nas cenouras!`;
+        const falaInicial = `Alimentando os Coelhos! Distribua as ${totalCenouras} cenouras: cada coelho deve receber ${qtdPorCoelhoTexto} cenouras. Você pode arrastar ou tocar nas cenouras!`;
         falar(falaInicial, null, falaInicial);
 
         function contarPreenchidos() {
@@ -629,12 +683,10 @@ window.Fases[19] = {
           tocarSom('clique');
           cenourasUsadas[idxUsar] = true;
           slotsPreenchidos[cIdx][sIdx] = true;
-          cenouraSelecionada = null;
 
           const btnCenoura = area.querySelector(`.f19-item-cenoura[data-cenoura-idx="${idxUsar}"]`);
           if (btnCenoura) {
             btnCenoura.classList.add('usada');
-            btnCenoura.classList.remove('selecionada');
             btnCenoura.disabled = true;
           }
 
@@ -655,7 +707,7 @@ window.Fases[19] = {
             distribuicaoConcluida = true;
             if (bandeja) bandeja.style.display = 'none';
             if (boxPergunta) boxPergunta.style.display = 'flex';
-            const falaPergunta = `Muito bem! Cada um dos ${r.coelhos} coelhos recebeu ${r.porCoelho} cenouras: ${r.somaTexto}. Quantas cenouras existem ao todo?`;
+            const falaPergunta = `Muito bem! Cada um dos ${r.coelhos} coelhos recebeu ${qtdPorCoelhoTexto} cenouras: ${r.somaTexto}. Quantas cenouras existem ao todo?`;
             if (status) {
               status.textContent = `Agora responda: ${r.somaTexto} (${r.multTexto}) = ?`;
             }
@@ -674,7 +726,6 @@ window.Fases[19] = {
           }
         }
 
-        // Suporte a Drag-and-Drop (Desktop)
         area.querySelectorAll('.f19-item-cenoura').forEach((item) => {
           item.ondragstart = (ev) => {
             cenouraArrastada = Number(item.dataset.cenouraIdx);
@@ -702,12 +753,10 @@ window.Fases[19] = {
           };
         });
 
-        // Delegação de toque/clique (Mobile e Desktop)
         area.onclick = (e) => {
           if (tratarCliqueGlobalTopo(e)) return;
           if (bloqueado) return;
 
-          // 1) Clique na cenoura da bandeja -> envia direto para o próximo espaço vazio
           const btnCenoura = e.target.closest('.f19-item-cenoura');
           if (btnCenoura && !btnCenoura.classList.contains('usada')) {
             const cOrigem = Number(btnCenoura.dataset.cenouraIdx);
@@ -715,16 +764,14 @@ window.Fases[19] = {
             return;
           }
 
-          // 2) Clique direto no espaço tracejado do coelho -> preenche com a próxima cenoura disponível
           const btnSlot = e.target.closest('.f19-slot-cenoura');
           if (btnSlot && !btnSlot.classList.contains('preenchido')) {
             const cIdx = Number(btnSlot.dataset.coelho);
             const sIdx = Number(btnSlot.dataset.slot);
-            colocarCenouraNoSlot(cIdx, sIdx, cenouraSelecionada);
+            colocarCenouraNoSlot(cIdx, sIdx, null);
             return;
           }
 
-          // 3) Clique nas opções da pergunta final da rodada
           const btnOpcao = e.target.closest('.f19-btn-opcao');
           if (btnOpcao && distribuicaoConcluida) {
             const escolha = Number(btnOpcao.dataset.val);
@@ -799,7 +846,7 @@ window.Fases[19] = {
               </div>
 
               <div class="f19-palco">
-                <div style="font-size:0.86rem; font-weight:700; color:#475569; text-align:center;">
+                <div style="font-size:0.84rem; font-weight:700; color:#475569; text-align:center;">
                   Toque nos espaços vazios (ou no botão) para colocar as cadeiras nas ${m.filas} filas:
                 </div>
 
@@ -825,7 +872,7 @@ window.Fases[19] = {
                   🪑 Completar todas as cadeiras
                 </button>
 
-                <div id="f19-teatro-pergunta-box" style="display:none; flex-direction:column; align-items:center; gap:8px; width:100%;">
+                <div id="f19-teatro-pergunta-box" style="display:none; flex-direction:column; align-items:center; gap:6px; width:100%;">
                   <div class="f19-equacao-box">
                     <span>${m.filas} filas × ${m.cols} cadeiras = ?</span>
                   </div>
