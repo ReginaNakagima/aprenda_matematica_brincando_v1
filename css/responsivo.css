@@ -1809,38 +1809,38 @@
    ========================================================================== */
 @media (orientation: portrait) {
   .f19-wrapper {
-    padding-top: 64px !important;
+    padding-top: 62px !important;
     padding-bottom: 6px !important;
     align-items: flex-start !important;
   }
 
   .f19-cartao {
     width: 96vw !important;
-    max-height: calc(100dvh - 70px) !important;
+    max-height: calc(100dvh - 68px) !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch !important;
-    padding: 7px 8px 8px 8px !important;
-    gap: 5px !important;
+    padding: 6px 8px 8px 8px !important;
+    gap: 4px !important;
   }
 
   .f19-enunciado {
-    font-size: 0.9rem !important;
+    font-size: 0.88rem !important;
   }
 
   .f19-subhistoria,
   .f19-dica-coruja {
-    font-size: 0.76rem !important;
+    font-size: 0.74rem !important;
     padding: 3px 6px !important;
   }
 
   .f19-palco {
-    padding: 6px 6px !important;
+    padding: 5px 6px !important;
     gap: 5px !important;
   }
 
   /* Coelhos lado a lado no celular em pé para caber junto com a bandeja */
   .f19-coelhos-grid {
-    gap: 5px !important;
+    gap: 4px !important;
   }
 
   .f19-coelho-box {
@@ -1850,8 +1850,8 @@
   }
 
   .f19-coelho-svg {
-    width: 38px !important;
-    height: 36px !important;
+    width: 36px !important;
+    height: 34px !important;
   }
 
   .f19-coelho-slots {
@@ -1859,59 +1859,99 @@
   }
 
   .f19-slot-cenoura {
-    width: 30px !important;
-    height: 28px !important;
-    font-size: 1.05rem !important;
+    width: 28px !important;
+    height: 26px !important;
+    font-size: 1rem !important;
     border-radius: 7px !important;
     border-width: 2px !important;
   }
 
   .f19-bandeja-cenouras {
     gap: 5px !important;
-    padding: 5px 6px !important;
+    padding: 4px 6px !important;
   }
 
   .f19-item-cenoura {
-    width: 34px !important;
-    height: 32px !important;
-    font-size: 1.2rem !important;
+    width: 32px !important;
+    height: 30px !important;
+    font-size: 1.15rem !important;
     border-radius: 8px !important;
   }
 
+  /* Grupos de foguetes, robôs e mãos */
+  .f19-grupos-grid {
+    gap: 5px !important;
+  }
+
+  .f19-grupo-card {
+    padding: 3px 7px !important;
+    border-radius: 10px !important;
+  }
+
+  .f19-grupo-itens {
+    font-size: 1.05rem !important;
+    letter-spacing: 1px !important;
+  }
+
+  .f19-grupo-label {
+    font-size: 0.66rem !important;
+  }
+
+  .f19-equacao-box {
+    padding: 3px 10px !important;
+    font-size: 0.84rem !important;
+  }
+
+  .f19-pergunta-texto {
+    font-size: 0.82rem !important;
+    line-height: 1.15 !important;
+  }
+
   .f19-btn-opcao {
-    min-width: 60px !important;
-    padding: 6px 14px !important;
-    font-size: 0.96rem !important;
+    min-width: 58px !important;
+    padding: 5px 14px !important;
+    font-size: 0.94rem !important;
   }
 
   .f19-status {
-    font-size: 0.74rem !important;
+    font-size: 0.72rem !important;
     padding: 3px 6px !important;
   }
 }
 
 @media (orientation: landscape) and (max-height: 680px), (orientation: landscape) and (pointer: coarse) {
+  body.f19-fundo-2ano #cabecalho-jogo,
+  body.f19-fundo-2ano .placa-ano,
+  body.f19-fundo-2ano .titulo-ano,
+  body.f19-fundo-2ano #mascote-fase {
+    transform: scale(0.68) !important;
+    transform-origin: top center !important;
+    margin-top: -12px !important;
+    pointer-events: none !important;
+  }
+
   #area-jogo:has(.f19-wrapper) {
-    max-height: calc(100dvh - 42px) !important;
+    max-height: 100dvh !important;
     overflow-y: auto !important;
     align-items: flex-start !important;
   }
 
   .f19-wrapper {
-    padding-top: 38px !important;
+    padding-top: 34px !important;
     padding-bottom: 4px !important;
     align-items: flex-start !important;
   }
 
   .f19-cartao {
-    width: 96vw !important;
-    max-width: 880px !important;
-    max-height: calc(100dvh - 42px) !important;
+    width: 95vw !important;
+    max-width: 900px !important;
+    max-height: calc(100dvh - 38px) !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch !important;
-    padding: 4px 8px 5px 8px !important;
+    padding: 4px 10px 5px 10px !important;
     gap: 3px !important;
     border-radius: 14px !important;
+    border-width: 3px !important;
   }
 
   .f19-topo {
@@ -1920,7 +1960,7 @@
 
   .f19-badge-parte {
     font-size: 0.68rem !important;
-    padding: 1px 7px !important;
+    padding: 1px 8px !important;
   }
 
   .f19-bolinha {
@@ -1930,8 +1970,8 @@
 
   .f19-btn-ouvir,
   .f19-btn-reiniciar-cp {
-    padding: 2px 8px !important;
-    font-size: 0.7rem !important;
+    padding: 2px 9px !important;
+    font-size: 0.72rem !important;
   }
 
   .f19-enunciado {
@@ -1942,20 +1982,22 @@
   .f19-subhistoria,
   .f19-dica-coruja {
     font-size: 0.72rem !important;
-    padding: 2px 6px !important;
+    padding: 2px 8px !important;
+    border-width: 1.5px !important;
   }
 
   .f19-palco {
-    padding: 4px 6px !important;
+    padding: 4px 8px !important;
     gap: 4px !important;
   }
 
+  /* Etapa 1: Coelhos */
   .f19-coelhos-grid {
     gap: 5px !important;
   }
 
   .f19-coelho-box {
-    padding: 3px 5px 4px 5px !important;
+    padding: 3px 6px 4px 6px !important;
     border-radius: 10px !important;
     gap: 2px !important;
   }
@@ -1972,47 +2014,120 @@
   .f19-slot-cenoura {
     width: 26px !important;
     height: 24px !important;
-    font-size: 0.95rem !important;
+    font-size: 0.92rem !important;
     border-radius: 6px !important;
     border-width: 1.5px !important;
   }
 
   .f19-bandeja-cenouras {
     gap: 5px !important;
-    padding: 4px 6px !important;
+    padding: 3px 6px !important;
   }
 
   .f19-item-cenoura {
-    width: 30px !important;
-    height: 28px !important;
-    font-size: 1.05rem !important;
+    width: 28px !important;
+    height: 26px !important;
+    font-size: 1rem !important;
     border-radius: 7px !important;
   }
 
-  .f19-cadeira-btn {
-    width: 32px !important;
-    height: 28px !important;
-    font-size: 0.95rem !important;
-  }
-
-  .f19-btn-opcao {
-    min-width: 56px !important;
-    padding: 4px 12px !important;
-    font-size: 0.88rem !important;
-  }
-
-  .f19-status {
-    padding: 2px 6px !important;
-    font-size: 0.7rem !important;
-  }
-
+  /* Etapa 2: Teatro das Cadeiras */
   .f19-palco-svg {
     width: 140px !important;
+  }
+
+  .f19-teatro-grade {
+    display: grid !important;
+    grid-template-columns: repeat(2, auto) !important;
+    gap: 4px 12px !important;
+    padding: 4px 8px !important;
+  }
+
+  .f19-teatro-fila {
+    gap: 4px !important;
+  }
+
+  .f19-fila-tag {
+    font-size: 0.68rem !important;
+    min-width: 42px !important;
+  }
+
+  .f19-cadeira-btn {
+    width: 28px !important;
+    height: 24px !important;
+    font-size: 0.85rem !important;
+    border-radius: 6px !important;
   }
 
   .f19-poltrona-svg {
     width: 22px !important;
     height: 20px !important;
+  }
+
+  .f19-btn-acao-primaria {
+    padding: 4px 12px !important;
+    font-size: 0.78rem !important;
+  }
+
+  /* Etapa 3 e 8: Máquina do Dobro e Garagem */
+  .f19-bloco-btn {
+    height: 17px !important;
+  }
+
+  .f19-visor-maq {
+    padding: 3px 10px !important;
+  }
+
+  .f19-visor-maq strong {
+    font-size: 1.05rem !important;
+  }
+
+  .f19-engrenagem-maq {
+    padding: 4px 10px !important;
+    font-size: 0.76rem !important;
+  }
+
+  /* Etapa 4 e 10: Gramado de pulos com plaquinhas por cor e trilhas */
+  .f19-gramado-pulos {
+    padding: 5px 8px 4px 6px !important;
+  }
+
+  .f19-coelho-corredor .f19-coelho-svg {
+    width: 32px !important;
+    height: 30px !important;
+  }
+
+  .f19-par-pulo {
+    min-width: 40px !important;
+    padding-bottom: 9px !important;
+  }
+
+  .f19-arco-pulo {
+    height: 16px !important;
+    border-top-width: 2.5px !important;
+  }
+
+  .f19-marco-cor {
+    min-width: 20px !important;
+    height: 20px !important;
+    font-size: 0.72rem !important;
+    border-width: 2px !important;
+  }
+
+  .f19-pulo-item {
+    min-width: 26px !important;
+    padding: 2px 4px !important;
+    font-size: 0.74rem !important;
+  }
+
+  /* Etapas 5, 6, 7, 9, 11: Foguetes, Ônibus Espaciais, Robôs e Mãos */
+  .f19-grupos-grid {
+    gap: 4px !important;
+  }
+
+  .f19-grupo-card {
+    padding: 2px 6px !important;
+    border-radius: 8px !important;
   }
 
   .f19-foguete-aliens-svg {
@@ -2025,21 +2140,38 @@
     height: 36px !important;
   }
 
-  .f19-bloco-btn {
-    height: 17px !important;
+  .f19-grupo-itens {
+    font-size: 0.95rem !important;
+    letter-spacing: 1px !important;
   }
 
-  .f19-gramado-pulos {
-    padding: 3px 6px !important;
+  .f19-grupo-label {
+    font-size: 0.62rem !important;
   }
 
-  .f19-coelho-corredor .f19-coelho-svg {
-    width: 32px !important;
-    height: 30px !important;
+  /* Equação, pergunta e botões */
+  .f19-equacao-box {
+    padding: 2px 10px !important;
+    font-size: 0.8rem !important;
   }
 
-  .f19-arco-pulo {
-    height: 16px !important;
-    border-top-width: 2.5px !important;
+  .f19-pergunta-texto {
+    font-size: 0.78rem !important;
+    line-height: 1.1 !important;
+  }
+
+  .f19-opcoes-grid {
+    gap: 8px !important;
+  }
+
+  .f19-btn-opcao {
+    min-width: 54px !important;
+    padding: 4px 14px !important;
+    font-size: 0.88rem !important;
+    border-radius: 10px !important;
+  }
+
+  .f19-status {
+    display: none !important;
   }
 }

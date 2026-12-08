@@ -1288,10 +1288,9 @@ window.Fases[19] = {
     }
 
     /* ========================================================================
-       ETAPA 4: TABUADA DO 2 LÚDICA (COELHO PULANDO EM ARCOS COLORIDOS)
+       ETAPA 4: TABUADA DO 2 LÚDICA (NÚMEROS NO FINAL DE CADA PAR DE COR)
        ======================================================================== */
     function renderizarEtapa4Tabuada2() {
-      const seq2 = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20];
       const coresArcos = ['#ef4444', '#3b82f6', '#22c55e', '#a855f7', '#f59e0b'];
 
       const questoes = [
@@ -1303,48 +1302,54 @@ window.Fases[19] = {
       ].map((item) => ({
         ...item,
         pergunta: `O coelho deu ${item.mult} pulos de 2 em 2. Quanto é ${item.mult} × 2?`,
-        falaInicial: `Corrida dos Coelhos! O coelho pula de 2 em 2. Se ele der ${item.mult} pulos, onde ele chega? Quanto é ${item.mult} vezes 2?`,
+        falaInicial: `Corrida dos Coelhos! O coelho pula de 2 em 2. Cada cor mostra 2 pulos. Se ele der ${item.mult} pulos, onde ele chega? Quanto é ${item.mult} vezes 2?`,
         falaAcerto: `Isso! ${item.mult} pulos de 2 chegam no ${item.correto}! E veja: ${item.correto} é um número par!`,
-        falaErro: `Conte ${item.mult} pulos de 2 em 2 nos arcos coloridos!`
+        falaErro: `Conte os pulos de 2 em 2 observando cada par colorido!`
       }));
 
       renderizarRodadasQuiz({
         tituloEtapa: '🐇 Etapa 4: Tabuada do 2 (Pulos de 2 em 2)',
-        dicaCoruja: 'Dica da Coruja: Todo resultado da tabuada do 2 é PAR!',
+        dicaCoruja: 'Dica da Coruja: Cada cor junta 2 pulos! Todo resultado da tabuada do 2 é PAR!',
         questoes,
-        renderVisual: (q) => `
-          <div class="f19-cenario-pulos">
-            <!-- Caixinhas numéricas no topo -->
-            <div class="f19-trilha-pulos">
-              ${seq2
-                .map((num, idx) => {
-                  const nPulo = idx + 1;
-                  const cls =
-                    nPulo === q.mult ? 'alvo' : nPulo < q.mult ? 'ativo' : '';
-                  return `<div class="f19-pulo-item ${cls}">${
-                    nPulo === q.mult ? `👆 <span class="f19-incognita">?</span>` : num
-                  }</div>`;
-                })
-                .join('')}
-            </div>
+        renderVisual: (q) => {
+          const totalPares = Math.ceil(q.mult / 2);
 
-            <!-- Coelho e Arcos de Pulo no Gramado -->
-            <div class="f19-gramado-pulos">
-              <div class="f19-coelho-corredor">${renderizarCoelhoSVG(0)}</div>
-              <div class="f19-arcos-lista">
-                ${Array.from({ length: q.mult }, (_, i) => {
-                  const cor = coresArcos[Math.floor(i / 2) % coresArcos.length];
-                  return `<span class="f19-arco-pulo" style="border-color:${cor};"></span>`;
-                }).join('')}
+          const paresHTML = Array.from({ length: totalPares }, (_, parIdx) => {
+            const cor = coresArcos[parIdx % coresArcos.length];
+            const pulosNestePar = Math.min(2, q.mult - parIdx * 2);
+            const valorNoFimDaCor = (parIdx + 1) * 2;
+            const ehUltimo = parIdx === totalPares - 1;
+
+            return `
+              <div class="f19-par-pulo">
+                <div class="f19-par-arcos">
+                  ${Array.from({ length: pulosNestePar }, () => `
+                    <span class="f19-arco-pulo" style="border-color:${cor};"></span>
+                  `).join('')}
+                </div>
+                <div class="f19-marco-cor ${ehUltimo ? 'alvo' : ''}" style="border-color:${cor};">
+                  ${ehUltimo ? `<span class="f19-incognita">?</span>` : valorNoFimDaCor}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="f19-cenario-pulos">
+              <div class="f19-gramado-pulos">
+                <div class="f19-coelho-corredor">${renderizarCoelhoSVG(0)}</div>
+                <div class="f19-pares-container">
+                  ${paresHTML}
+                </div>
+              </div>
+
+              <div class="f19-equacao-box">
+                <span>${q.mult} pulos de 2</span>
+                <span class="f19-tag-mult">${q.mult} × 2 = <span class="f19-incognita">?</span></span>
               </div>
             </div>
-
-            <div class="f19-equacao-box">
-              <span>${q.mult} pulos de 2</span>
-              <span class="f19-tag-mult">${q.mult} × 2 = <span class="f19-incognita">?</span></span>
-            </div>
-          </div>
-        `,
+          `;
+        },
         aoConcluirEtapa: () => {
           etapaAtual++;
           renderizarEtapa();

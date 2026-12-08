@@ -3374,53 +3374,93 @@ body.f18-fundo-2ano {
   letter-spacing: 2px;
 }
 
-/* Etapa 4: Cenário Lúdico da Tabuada do 2 */
+/* Etapa 4: Cenário Lúdico com Plaquinha Numérica no Final de Cada Cor */
 .f19-cenario-pulos {
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .f19-gramado-pulos {
   width: 100%;
-  background: linear-gradient(180deg, #fefce8 0%, #dcfce7 72%, #86efac 100%);
-  border: 2px solid #4ade80;
-  border-radius: 14px;
-  padding: 6px 10px;
+  background: linear-gradient(180deg, #fefce8 0%, #dcfce7 74%, #86efac 100%);
+  border: 2.5px solid #4ade80;
+  border-radius: 16px;
+  padding: 10px 12px 8px 10px;
   box-sizing: border-box;
   display: flex;
   align-items: flex-end;
-  gap: 6px;
+  gap: 8px;
   overflow-x: auto;
 }
 
 .f19-coelho-corredor {
   flex-shrink: 0;
+  margin-bottom: 2px;
 }
 
 .f19-coelho-corredor .f19-coelho-svg {
-  width: 48px;
-  height: 46px;
+  width: 52px;
+  height: 50px;
 }
 
-.f19-arcos-lista {
+.f19-pares-container {
   display: flex;
   align-items: flex-end;
-  gap: 3px;
+  gap: 4px;
   flex: 1;
 }
 
+.f19-par-pulo {
+  position: relative;
+  flex: 1 1 56px;
+  min-width: 52px;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 12px;
+}
+
+.f19-par-arcos {
+  display: flex;
+  width: 100%;
+  gap: 2px;
+}
+
 .f19-arco-pulo {
-  flex: 1 1 24px;
-  min-width: 20px;
-  max-width: 48px;
-  height: 24px;
+  flex: 1;
+  height: 28px;
   border-top: 3.5px dashed #ef4444;
-  border-left: 2px dashed transparent;
-  border-right: 2px dashed transparent;
+  border-left: 2.5px dashed transparent;
+  border-right: 2.5px dashed transparent;
   border-radius: 50% 50% 0 0;
+}
+
+.f19-marco-cor {
+  position: absolute;
+  right: -6px;
+  bottom: -2px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 2.5px solid #3b82f6;
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.14);
+  z-index: 2;
+}
+
+.f19-marco-cor.alvo {
+  background: #fef08a;
+  color: #854d0e;
+  transform: scale(1.12);
 }
 
 /* Etapas 5 e 6: Foguetes Espaciais e Ônibus Espaciais */
