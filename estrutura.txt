@@ -34,6 +34,7 @@ aprenda_matematica_brincando_v1/
 │   ├── fase16.js    (Sistema de Numeração Decimal até 1.000)
 │   ├── fase17.js    (Números pares e ímpares)
 │   ├── fase18.js    (Adição e Subtração com Reagrupamento)
+│   ├── fase19.js    (Introdução à Multiplicação (Cidade dos Agrupamentos)) A partir desta fase será criado um checkpoit para salvar o progresso no meio do jogo.
 │   │      :
 │   │      
 │   └── fase?.js     (Próxima fase que você criar!)

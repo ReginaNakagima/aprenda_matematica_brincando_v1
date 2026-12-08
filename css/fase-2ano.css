@@ -2662,3 +2662,444 @@ body.f18-fundo-2ano {
   font-weight: 800;
   color: #1A237E;
 }
+
+/* ==========================================================================
+   FASE 19 — INTRODUÇÃO À MULTIPLICAÇÃO (CIDADE DOS AGRUPAMENTOS)
+   ========================================================================== */
+.f19-wrapper {
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 78px 14px 16px 14px;
+  box-sizing: border-box;
+}
+
+.f19-cartao {
+  width: min(94vw, 840px);
+  background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
+  border: 4px solid #3b82f6;
+  border-radius: 22px;
+  box-shadow: 0 10px 25px rgba(30, 58, 138, 0.22);
+  padding: 12px 16px 14px 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  color: #1e293b;
+  animation: f19EntrarCartao 0.25s ease-out;
+}
+
+@keyframes f19EntrarCartao {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Topo e Progresso (Parte 1/2 e Parte 2/2 com Checkpoint) */
+.f19-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 2px dashed #cbd5e1;
+  padding-bottom: 6px;
+}
+
+.f19-progresso-grupo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.f19-badge-parte {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border: 2px solid #93c5fd;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.f19-badge-parte.cp {
+  background: #fef3c7;
+  color: #b45309;
+  border-color: #fcd34d;
+}
+
+.f19-bolinhas {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.f19-bolinha {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  border: 2px solid #94a3b8;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.f19-bolinha.concluida {
+  background: #22c55e;
+  border-color: #15803d;
+}
+
+.f19-bolinha.ativa {
+  background: #f59e0b;
+  border-color: #b45309;
+  transform: scale(1.22);
+}
+
+.f19-acoes-topo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.f19-btn-reiniciar-cp {
+  background: #f1f5f9;
+  color: #475569;
+  border: 2px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.f19-btn-reiniciar-cp:hover {
+  background: #e2e8f0;
+}
+
+.f19-btn-ouvir {
+  background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+  color: #ffffff;
+  border: 2px solid #d97706;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #b45309;
+  transition: transform 0.12s ease;
+}
+
+.f19-btn-ouvir:active {
+  transform: translateY(2px);
+}
+
+/* Cabeçalhos, História e Dicas da Coruja */
+.f19-enunciado {
+  text-align: center;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #1e3a8a;
+  line-height: 1.25;
+}
+
+.f19-subhistoria {
+  background: #eff6ff;
+  border: 2px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-size: 0.88rem;
+  text-align: center;
+  color: #1e40af;
+}
+
+.f19-dica-coruja {
+  background: linear-gradient(90deg, #fef9c3 0%, #fef08a 100%);
+  border: 2px solid #eab308;
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #854d0e;
+  text-align: center;
+}
+
+/* Palco Principal e Agrupamentos */
+.f19-palco {
+  background: #f8fafc;
+  border: 2.5px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.f19-grupos-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.f19-grupo-card {
+  background: #ffffff;
+  border: 2.5px solid #60a5fa;
+  border-radius: 14px;
+  padding: 6px 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  box-shadow: 0 3px 0 #bfdbfe;
+}
+
+.f19-grupo-itens {
+  font-size: 1.35rem;
+  letter-spacing: 2px;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.f19-grupo-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.f19-equacao-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  background: #eef2ff;
+  border: 2px solid #a5b4fc;
+  border-radius: 12px;
+  padding: 6px 14px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #312e81;
+}
+
+.f19-tag-mult {
+  background: #4f46e5;
+  color: #ffffff;
+  padding: 2px 10px;
+  border-radius: 8px;
+}
+
+/* Botões de Resposta */
+.f19-opcoes-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.f19-btn-opcao {
+  min-width: 74px;
+  padding: 9px 18px;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+  border: 2.5px solid #1d4ed8;
+  border-radius: 14px;
+  box-shadow: 0 4px 0 #1e40af;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.f19-btn-opcao:hover {
+  filter: brightness(1.05);
+}
+
+.f19-btn-opcao:active {
+  transform: translateY(2px);
+}
+
+.f19-btn-opcao.correta {
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+  border-color: #15803d;
+  box-shadow: 0 4px 0 #166534;
+}
+
+.f19-btn-opcao.errada {
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+  border-color: #b91c1c;
+  box-shadow: 0 4px 0 #991b1b;
+}
+
+/* Etapa 2: Teatro das Cadeiras (Linhas e Colunas) */
+.f19-teatro-grade {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #fff7ed;
+  border: 2.5px solid #fb923c;
+  border-radius: 14px;
+  padding: 8px 12px;
+}
+
+.f19-teatro-fila {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.f19-fila-tag {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #9a3412;
+  min-width: 58px;
+}
+
+.f19-cadeira-btn {
+  width: 42px;
+  height: 38px;
+  border-radius: 10px;
+  border: 2px dashed #fdba74;
+  background: #ffedd5;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.f19-cadeira-btn.preenchida {
+  border-style: solid;
+  border-color: #ea580c;
+  background: #fed7aa;
+  transform: scale(1.04);
+}
+
+.f19-btn-acao-primaria {
+  padding: 8px 18px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+  border: 2.5px solid #047857;
+  border-radius: 14px;
+  box-shadow: 0 3px 0 #065f46;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.f19-btn-acao-primaria:active {
+  transform: translateY(2px);
+}
+
+/* Etapas 3 e 8: Máquina do Dobro e Dobro do Dobro */
+.f19-maquina-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.f19-visor-maq {
+  background: #1e293b;
+  color: #38bdf8;
+  border: 3px solid #0284c7;
+  border-radius: 14px;
+  padding: 8px 16px;
+  text-align: center;
+  min-width: 86px;
+}
+
+.f19-visor-maq small {
+  display: block;
+  font-size: 0.68rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.f19-visor-maq strong {
+  font-size: 1.45rem;
+}
+
+.f19-engrenagem-maq {
+  background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%);
+  color: #ffffff;
+  border: 3px solid #6b21a8;
+  border-radius: 16px;
+  padding: 8px 14px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-align: center;
+  box-shadow: 0 4px 0 #581c87;
+}
+
+/* Etapas 4 e 10: Trilhas Numéricas (Tabuadas do 2 e do 5) */
+.f19-trilha-pulos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+}
+
+.f19-pulo-item {
+  min-width: 34px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #64748b;
+}
+
+.f19-pulo-item.ativo {
+  background: #dcfce7;
+  border-color: #22c55e;
+  color: #15803d;
+}
+
+.f19-pulo-item.alvo {
+  background: #fef08a;
+  border-color: #eab308;
+  color: #854d0e;
+  transform: scale(1.12);
+}
+
+/* Tela de Checkpoint (Metade da Fase) */
+.f19-checkpoint-box {
+  background: linear-gradient(180deg, #fefce8 0%, #fef08a 100%);
+  border: 3px solid #eab308;
+  border-radius: 18px;
+  padding: 14px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Rodapé de Status */
+.f19-status {
+  background: #e0f2fe;
+  border: 2px solid #7dd3fc;
+  border-radius: 12px;
+  padding: 6px 12px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0369a1;
+}
