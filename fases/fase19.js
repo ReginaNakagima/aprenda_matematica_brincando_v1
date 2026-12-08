@@ -1288,10 +1288,21 @@ window.Fases[19] = {
     }
 
     /* ========================================================================
-       ETAPA 4: TABUADA DO 2 LÚDICA (NÚMEROS NO FINAL DE CADA PAR DE COR)
+       ETAPA 4: TABUADA DO 2 LÚDICA (N × 2 PULOS AGRUPADOS DE 2 EM 2 POR COR)
        ======================================================================== */
     function renderizarEtapa4Tabuada2() {
-      const coresArcos = ['#ef4444', '#3b82f6', '#22c55e', '#a855f7', '#f59e0b'];
+      const coresArcos = [
+        '#ef4444', // 2
+        '#3b82f6', // 4
+        '#22c55e', // 6
+        '#a855f7', // 8
+        '#f59e0b', // 10
+        '#ec4899', // 12
+        '#06b6d4', // 14
+        '#84cc16', // 16
+        '#f97316', // 18
+        '#6366f1'  // 20
+      ];
 
       const questoes = [
         { mult: 4, correto: 8, opcoes: [6, 8, 10] },
@@ -1301,31 +1312,28 @@ window.Fases[19] = {
         { mult: 10, correto: 20, opcoes: [18, 20, 22] }
       ].map((item) => ({
         ...item,
-        pergunta: `O coelho deu ${item.mult} pulos de 2 em 2. Quanto é ${item.mult} × 2?`,
-        falaInicial: `Corrida dos Coelhos! O coelho pula de 2 em 2. Cada cor mostra 2 pulos. Se ele der ${item.mult} pulos, onde ele chega? Quanto é ${item.mult} vezes 2?`,
-        falaAcerto: `Isso! ${item.mult} pulos de 2 chegam no ${item.correto}! E veja: ${item.correto} é um número par!`,
-        falaErro: `Conte os pulos de 2 em 2 observando cada par colorido!`
+        pergunta: `O coelho deu ${item.mult} saltos de 2 em 2 (${item.mult} grupos de 2 pulos). Quanto é ${item.mult} × 2?`,
+        falaInicial: `Corrida dos Coelhos! Cada cor mostra 2 pulos. Temos ${item.mult} grupos de 2 pulos. Onde o coelho chegou? Quanto é ${item.mult} vezes 2?`,
+        falaAcerto: `Isso! ${item.mult} grupos de 2 pulos chegam no ${item.correto}! E veja: ${item.correto} é um número par!`,
+        falaErro: `Conte de 2 em 2 em cada par colorido até chegar no ponto de interrogação!`
       }));
 
       renderizarRodadasQuiz({
         tituloEtapa: '🐇 Etapa 4: Tabuada do 2 (Pulos de 2 em 2)',
-        dicaCoruja: 'Dica da Coruja: Cada cor junta 2 pulos! Todo resultado da tabuada do 2 é PAR!',
+        dicaCoruja: 'Dica da Coruja: Cada cor tem 2 pulos! Todo resultado da tabuada do 2 é PAR!',
         questoes,
         renderVisual: (q) => {
-          const totalPares = Math.ceil(q.mult / 2);
-
-          const paresHTML = Array.from({ length: totalPares }, (_, parIdx) => {
+          // Agora desenha q.mult pares de 2 pulos = total de (q.mult * 2) arcos!
+          const paresHTML = Array.from({ length: q.mult }, (_, parIdx) => {
             const cor = coresArcos[parIdx % coresArcos.length];
-            const pulosNestePar = Math.min(2, q.mult - parIdx * 2);
             const valorNoFimDaCor = (parIdx + 1) * 2;
-            const ehUltimo = parIdx === totalPares - 1;
+            const ehUltimo = parIdx === q.mult - 1;
 
             return `
               <div class="f19-par-pulo">
                 <div class="f19-par-arcos">
-                  ${Array.from({ length: pulosNestePar }, () => `
-                    <span class="f19-arco-pulo" style="border-color:${cor};"></span>
-                  `).join('')}
+                  <span class="f19-arco-pulo" style="border-color:${cor};"></span>
+                  <span class="f19-arco-pulo" style="border-color:${cor};"></span>
                 </div>
                 <div class="f19-marco-cor ${ehUltimo ? 'alvo' : ''}" style="border-color:${cor};">
                   ${ehUltimo ? `<span class="f19-incognita">?</span>` : valorNoFimDaCor}
@@ -1344,7 +1352,7 @@ window.Fases[19] = {
               </div>
 
               <div class="f19-equacao-box">
-                <span>${q.mult} pulos de 2</span>
+                <span>${q.mult} grupos de 2 pulos</span>
                 <span class="f19-tag-mult">${q.mult} × 2 = <span class="f19-incognita">?</span></span>
               </div>
             </div>
