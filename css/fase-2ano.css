@@ -3149,3 +3149,296 @@ body.f18-fundo-2ano {
   font-weight: 700;
   color: #0369a1;
 }
+
+/* Destaque quando "?" vira o resultado correto */
+.f19-incognita.resolvida {
+  display: inline-block;
+  background: #22c55e;
+  color: #ffffff;
+  padding: 0 7px;
+  border-radius: 7px;
+  font-weight: 900;
+  animation: f19PopResultado 0.25s ease-out;
+}
+
+@keyframes f19PopResultado {
+  0% { transform: scale(0.7); }
+  70% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+/* Etapa 2: Palco e Poltronas Vermelhas */
+.f19-palco-svg {
+  width: min(230px, 65vw);
+  height: auto;
+  display: block;
+  margin-bottom: -4px;
+}
+
+.f19-poltrona-svg {
+  width: 32px;
+  height: 28px;
+  display: block;
+}
+
+.f19-fila-tag {
+  background: #ffedd5;
+  border: 1.5px solid #fdba74;
+  border-radius: 999px;
+  padding: 2px 8px;
+  text-align: center;
+}
+
+/* Etapa 3: Máquina do Dobro com 20 Bloquinhos */
+.f19-bandeja-blocos-wrap {
+  width: 100%;
+  background: #ffffff;
+  border: 2px solid #93c5fd;
+  border-radius: 12px;
+  padding: 5px 8px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.f19-bandeja-blocos-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: #1e3a8a;
+}
+
+.f19-btn-mini {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.f19-btn-mini.sec {
+  background: #64748b;
+}
+
+.f19-btn-mini:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.f19-bandeja-20-blocos {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+}
+
+.f19-bloco-btn {
+  height: 22px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+  border: 2px solid #b45309;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+
+.f19-bloco-btn.usado {
+  opacity: 0.22;
+}
+
+.f19-maquina-lúdica {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.f19-esteira-lado {
+  flex: 1 1 130px;
+  max-width: 210px;
+  background: #e2e8f0;
+  border: 2.5px solid #475569;
+  border-radius: 12px;
+  padding: 5px 6px 4px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.f19-esteira-tag {
+  background: #1e3a8a;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 1px 10px;
+  border-radius: 999px;
+}
+
+.f19-esteira-blocos-grid {
+  min-height: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+}
+
+.f19-bloco-amarelo {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+  border: 1.5px solid #92400e;
+  display: inline-block;
+}
+
+.f19-bloco-amarelo.saida {
+  background: linear-gradient(180deg, #86efac 0%, #22c55e 100%);
+  border-color: #15803d;
+}
+
+.f19-maq-interrogacao {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #7e22ce;
+}
+
+.f19-maq-aguardando {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.f19-esteira-rolos {
+  width: 100%;
+  background: #64748b;
+  border-radius: 999px;
+  padding: 2px 8px;
+  display: flex;
+  justify-content: space-around;
+}
+
+.f19-esteira-rolos span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  border: 1.5px solid #1e293b;
+}
+
+.f19-corpo-maquina {
+  background: linear-gradient(180deg, #c084fc 0%, #9333ea 100%);
+  border: 3px solid #581c87;
+  border-radius: 16px;
+  padding: 5px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: #ffffff;
+  box-shadow: 0 4px 0 #581c87;
+}
+
+.f19-sirene-maquina {
+  width: 22px;
+  height: 11px;
+  background: #fde047;
+  border: 2px solid #92400e;
+  border-radius: 10px 10px 2px 2px;
+}
+
+.f19-visor-corpo {
+  background: #fef9c3;
+  color: #1e293b;
+  border: 2px solid #eab308;
+  border-radius: 10px;
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.f19-engrenagens-linha {
+  font-size: 0.82rem;
+  letter-spacing: 2px;
+}
+
+/* Etapa 4: Cenário Lúdico da Tabuada do 2 */
+.f19-cenario-pulos {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.f19-gramado-pulos {
+  width: 100%;
+  background: linear-gradient(180deg, #fefce8 0%, #dcfce7 72%, #86efac 100%);
+  border: 2px solid #4ade80;
+  border-radius: 14px;
+  padding: 6px 10px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  overflow-x: auto;
+}
+
+.f19-coelho-corredor {
+  flex-shrink: 0;
+}
+
+.f19-coelho-corredor .f19-coelho-svg {
+  width: 48px;
+  height: 46px;
+}
+
+.f19-arcos-lista {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  flex: 1;
+}
+
+.f19-arco-pulo {
+  flex: 1 1 24px;
+  min-width: 20px;
+  max-width: 48px;
+  height: 24px;
+  border-top: 3.5px dashed #ef4444;
+  border-left: 2px dashed transparent;
+  border-right: 2px dashed transparent;
+  border-radius: 50% 50% 0 0;
+}
+
+/* Etapas 5 e 6: Foguetes Espaciais e Ônibus Espaciais */
+.f19-foguete-aliens-svg {
+  width: 96px;
+  height: 68px;
+  display: block;
+}
+
+.f19-onibus-trio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.f19-onibus-svg {
+  width: 42px;
+  height: 54px;
+  display: block;
+}

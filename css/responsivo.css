@@ -2005,4 +2005,41 @@
     padding: 2px 6px !important;
     font-size: 0.7rem !important;
   }
+
+  .f19-palco-svg {
+    width: 140px !important;
+  }
+
+  .f19-poltrona-svg {
+    width: 22px !important;
+    height: 20px !important;
+  }
+
+  .f19-foguete-aliens-svg {
+    width: 64px !important;
+    height: 46px !important;
+  }
+
+  .f19-onibus-svg {
+    width: 28px !important;
+    height: 36px !important;
+  }
+
+  .f19-bloco-btn {
+    height: 17px !important;
+  }
+
+  .f19-gramado-pulos {
+    padding: 3px 6px !important;
+  }
+
+  .f19-coelho-corredor .f19-coelho-svg {
+    width: 32px !important;
+    height: 30px !important;
+  }
+
+  .f19-arco-pulo {
+    height: 16px !important;
+    border-top-width: 2.5px !important;
+  }
 }
