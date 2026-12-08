@@ -1436,8 +1436,8 @@ window.Fases[16] = {
         });
       } else {
         removerFundoFase16();
-        if (typeof window.concluirFase === 'function') {
-          window.concluirFase(16);
+        if (typeof Jogo !== 'undefined' && typeof Jogo.concluirFase === 'function') {
+          Jogo.concluirFase();
         } else {
           const btnMapa = document.querySelector('#btn-mapa, .btn-mapa, [onclick*="mapa"], [onclick*="Mapa"]');
           if (btnMapa) {
