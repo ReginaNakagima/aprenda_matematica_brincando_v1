@@ -1,7 +1,12 @@
-window.Fase19 = {
-  iniciar: function () {
-    const area = document.getElementById('area-jogo');
+window.Fases = window.Fases || {};
+
+window.Fases[19] = {
+  iniciar(areaJogo) {
+    const area = areaJogo || document.getElementById('area-jogo');
     if (!area) return;
+
+    const sessaoToken = `${Date.now()}_${Math.random()}`;
+    area.dataset.fase19Token = sessaoToken;
 
     const CHAVE_CHECKPOINT = 'progresso_fase_19';
     const TOTAL_ETAPAS = 12;
@@ -12,6 +17,19 @@ window.Fase19 = {
     let ultimaFala = '';
     let timersAtivos = [];
     let audioCtx = null;
+    let limpezaEtapaAtual = null;
+
+    const faseEstaAtiva = () => area && area.dataset.fase19Token === sessaoToken;
+
+    function aplicarFundoFase19() {
+      document.body.classList.add('fundo-2ano', 'f19-fundo-2ano');
+    }
+
+    function removerFundoFase19() {
+      document.body.classList.remove('f19-fundo-2ano');
+    }
+
+    aplicarFundoFase19();
 
     /* ========================================================================
        HELPERS DE CHECKPOINT E CICLO DE VIDA
@@ -38,19 +56,15 @@ window.Fase19 = {
       } catch (_) {}
     }
 
-    function faseEstaAtiva() {
-      return !!document.querySelector('.f19-wrapper');
-    }
-
     function limparTimers() {
-      timersAtivos.forEach((t) => clearTimeout(t));
-      timersAtivos = [];
+      while (timersAtivos.length > 0) {
+        clearTimeout(timersAtivos.pop());
+      }
     }
 
     function agendarTimer(fn, ms) {
       const id = setTimeout(() => {
-        if (!faseEstaAtiva()) return;
-        fn();
+        if (faseEstaAtiva()) fn();
       }, ms);
       timersAtivos.push(id);
       return id;
@@ -64,9 +78,10 @@ window.Fase19 = {
       bloqueado = false;
     }
 
-    function prepararNovaEtapa() {
-      limparTimers();
-      desbloquearInteracao();
+    function pararFala() {
+      idFalaAtual++;
+      const mascoteFase = document.getElementById('mascote-fase');
+      if (mascoteFase) mascoteFase.classList.remove('falando');
       if ('speechSynthesis' in window) {
         try {
           window.speechSynthesis.cancel();
@@ -74,11 +89,54 @@ window.Fase19 = {
       }
     }
 
-    function encerrarTudoAoSair() {
-      prepararNovaEtapa();
-      const fundo = document.getElementById('f19-fundo-cidade');
-      if (fundo) fundo.remove();
+    function prepararNovaEtapa() {
+      limparTimers();
+      pararFala();
+      desbloquearInteracao();
+      if (typeof limpezaEtapaAtual === 'function') {
+        limpezaEtapaAtual();
+        limpezaEtapaAtual = null;
+      }
     }
+
+    function encerrarTudoAoSair() {
+      if (area) delete area.dataset.fase19Token;
+      limparTimers();
+      pararFala();
+      if (typeof limpezaEtapaAtual === 'function') {
+        limpezaEtapaAtual();
+        limpezaEtapaAtual = null;
+      }
+      removerFundoFase19();
+      document.removeEventListener('click', aoClicarSairMapa, true);
+      document.removeEventListener('visibilitychange', aoOcultarPagina);
+    }
+
+    function aoClicarSairMapa(e) {
+      const alvo = e.target && e.target.closest
+        ? e.target.closest('#btn-mapa, .btn-mapa, [data-acao="mapa"], #btn-voltar-mapa')
+        : null;
+      if (alvo) {
+        encerrarTudoAoSair();
+      }
+    }
+
+    function aoOcultarPagina() {
+      if (document.hidden) {
+        limparTimers();
+        pararFala();
+      }
+    }
+
+    document.addEventListener('click', aoClicarSairMapa, true);
+    document.addEventListener('visibilitychange', aoOcultarPagina);
+
+    const observadorSaida = new MutationObserver(() => {
+      if (!faseEstaAtiva() || !area.querySelector('.f19-wrapper')) {
+        encerrarTudoAoSair();
+        observadorSaida.disconnect();
+      }
+    });
 
     /* ========================================================================
        EFEITOS SONOROS SINTÉTICOS
@@ -1148,6 +1206,8 @@ window.Fase19 = {
        CONTROLE DE FLUXO DAS 12 ETAPAS
        ======================================================================== */
     function renderizarEtapa() {
+      if (!faseEstaAtiva()) return;
+
       if (etapaAtual === 0) {
         renderizarEtapa1GruposIguais();
       } else if (etapaAtual === 1) {
@@ -1184,5 +1244,6 @@ window.Fase19 = {
     }
 
     renderizarEtapa();
+    observadorSaida.observe(area, { childList: true });
   }
 };
