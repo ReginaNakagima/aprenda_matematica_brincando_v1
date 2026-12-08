@@ -100,7 +100,10 @@ window.Fases[19] = {
     }
 
     function encerrarTudoAoSair() {
-      if (area) delete area.dataset.fase19Token;
+      if (area) {
+        delete area.dataset.fase19Token;
+        area.onclick = null;
+      }
       limparTimers();
       pararFala();
       if (typeof limpezaEtapaAtual === 'function') {
@@ -113,9 +116,10 @@ window.Fases[19] = {
     }
 
     function aoClicarSairMapa(e) {
-      const alvo = e.target && e.target.closest
-        ? e.target.closest('#btn-mapa, .btn-mapa, [data-acao="mapa"], #btn-voltar-mapa')
-        : null;
+      const alvo =
+        e.target && e.target.closest
+          ? e.target.closest('#btn-mapa, .btn-mapa, [data-acao="mapa"], #btn-voltar-mapa')
+          : null;
       if (alvo) {
         encerrarTudoAoSair();
       }
@@ -323,7 +327,7 @@ window.Fases[19] = {
 
       const btnReiniciar =
         carregarCheckpoint() >= 6
-          ? `<button type="button" class="f19-btn-reiniciar-cp" id="f19-btn-reiniciar" title="Voltar para a Etapa 1">↺ Início</button>`
+          ? `<button type="button" class="f19-btn-reiniciar-cp" data-acao="reiniciar-cp" title="Voltar para a Etapa 1">↺ Início</button>`
           : '';
 
       return `
@@ -336,7 +340,7 @@ window.Fases[19] = {
           </div>
           <div class="f19-acoes-topo">
             ${btnReiniciar}
-            <button type="button" class="f19-btn-ouvir" id="f19-btn-ouvir">
+            <button type="button" class="f19-btn-ouvir" data-acao="ouvir-de-novo">
               🔊 Ouvir de novo
             </button>
           </div>
@@ -344,23 +348,29 @@ window.Fases[19] = {
       `;
     }
 
-    function vincularBotoesTopo() {
-      const btnOuvir = document.getElementById('f19-btn-ouvir');
+    /* ========================================================================
+       DELEGAÇÃO GLOBAL DE CLIQUE NO TOPO (GARANTE FUNCIONAMENTO 100%)
+       ======================================================================== */
+    function tratarCliqueGlobalTopo(e) {
+      const btnOuvir = e.target.closest('[data-acao="ouvir-de-novo"]');
       if (btnOuvir) {
-        btnOuvir.onclick = () => {
-          tocarSom('clique');
-          if (ultimaFala) falar(ultimaFala);
-        };
+        e.preventDefault();
+        tocarSom('clique');
+        if (ultimaFala) falar(ultimaFala);
+        return true;
       }
-      const btnReiniciar = document.getElementById('f19-btn-reiniciar');
+
+      const btnReiniciar = e.target.closest('[data-acao="reiniciar-cp"]');
       if (btnReiniciar) {
-        btnReiniciar.onclick = () => {
-          tocarSom('clique');
-          limparCheckpoint();
-          etapaAtual = 0;
-          renderizarEtapa();
-        };
+        e.preventDefault();
+        tocarSom('clique');
+        limparCheckpoint();
+        etapaAtual = 0;
+        renderizarEtapa();
+        return true;
       }
+
+      return false;
     }
 
     /* ========================================================================
@@ -383,8 +393,8 @@ window.Fases[19] = {
         const q = questoes[idx];
 
         area.innerHTML = `
-          <div class="fase-container f19-wrapper">
-            <div class="f19-cartao">
+          <div class="fase-container f19-wrapper" style="position:relative; z-index:30; pointer-events:auto;">
+            <div class="f19-cartao" style="pointer-events:auto;">
               ${renderizarTopo()}
               <div class="f19-enunciado">${tituloEtapa} (${idx + 1} de ${questoes.length})</div>
               ${historia && idx === 0 ? `<div class="f19-subhistoria">${historia}</div>` : ''}
@@ -410,149 +420,348 @@ window.Fases[19] = {
           </div>
         `;
 
-        vincularBotoesTopo();
         const status = document.getElementById('f19-status');
-
         falar(q.falaInicial, null, q.falaInicial);
 
-        document.querySelectorAll('.f19-btn-opcao').forEach((btn) => {
-          btn.onclick = () => {
-            if (bloqueado) return;
-            const escolha = String(btn.dataset.val);
-            const correto = String(q.correto);
+        area.onclick = (e) => {
+          if (tratarCliqueGlobalTopo(e)) return;
 
-            if (escolha !== correto) {
-              tocarSom('erro');
-              btn.classList.add('errada');
-              status.textContent = q.falaErro;
-              falar(q.falaErro);
-              return;
-            }
+          const btn = e.target.closest('.f19-btn-opcao');
+          if (!btn || bloqueado) return;
 
-            bloquearInteracao();
-            tocarSom('acerto');
-            btn.classList.add('correta');
-            status.textContent = `🎉 ${q.falaAcerto}`;
+          const escolha = String(btn.dataset.val);
+          const correto = String(q.correto);
 
-            falar(
-              q.falaAcerto,
-              () => {
-                if (!faseEstaAtiva()) return;
-                idx++;
-                if (idx < questoes.length) {
-                  mostrarQuestao();
-                } else {
-                  aoConcluirEtapa();
-                }
-              },
-              q.falaAcerto
-            );
-          };
-        });
+          if (escolha !== correto) {
+            tocarSom('erro');
+            btn.classList.add('errada');
+            if (status) status.textContent = q.falaErro;
+            falar(q.falaErro);
+            return;
+          }
+
+          bloquearInteracao();
+          tocarSom('acerto');
+          btn.classList.add('correta');
+          if (status) status.textContent = `🎉 ${q.falaAcerto}`;
+
+          falar(
+            q.falaAcerto,
+            () => {
+              if (!faseEstaAtiva()) return;
+              idx++;
+              if (idx < questoes.length) {
+                mostrarQuestao();
+              } else {
+                aoConcluirEtapa();
+              }
+            },
+            q.falaAcerto
+          );
+        };
       }
 
       mostrarQuestao();
     }
 
     /* ========================================================================
-       ETAPA 1: GRUPOS IGUAIS - ALIMENTANDO OS COELHOS 🥕
+       ETAPA 1: ALIMENTANDO OS COELHOS (DISTRIBUIR CENOURAS + PERGUNTA)
        ======================================================================== */
     function renderizarEtapa1GruposIguais() {
-      const questoes = [
+      prepararNovaEtapa();
+
+      const rodadasCoelhos = [
         {
-          grupos: 3,
-          porGrupo: 2,
-          emoji: '🥕',
-          soma: '2 + 2 + 2 = 6',
-          mult: '3 × 2 = 6',
-          pergunta: '3 grupos de 2 cenouras (2 + 2 + 2). Quantas cenouras ao todo?',
+          coelhos: 3,
+          porCoelho: 2,
+          somaTexto: '2 + 2 + 2',
+          multTexto: '3 × 2',
           correto: 6,
-          opcoes: [5, 6, 8],
-          falaInicial:
-            'Bem-vindo à Cidade dos Agrupamentos! Olhe os coelhos: temos 3 grupos com 2 cenouras em cada grupo. 2 mais 2 mais 2. Quantas cenouras existem ao todo?',
-          falaAcerto:
-            'Isso mesmo! 2 mais 2 mais 2 é igual a 6! Quando os grupos são iguais, podemos multiplicar: 3 vezes 2 é igual a 6!',
-          falaErro: 'Conte de 2 em 2 nos três grupos: 2, 4, 6!'
+          opcoes: [5, 6, 8]
         },
         {
-          grupos: 2,
-          porGrupo: 3,
-          emoji: '🥕',
-          soma: '3 + 3 = 6',
-          mult: '2 × 3 = 6',
-          pergunta: '2 grupos de 3 cenouras (3 + 3). Qual é o total?',
+          coelhos: 2,
+          porCoelho: 3,
+          somaTexto: '3 + 3',
+          multTexto: '2 × 3',
           correto: 6,
-          opcoes: [5, 6, 9],
-          falaInicial: 'Agora temos 2 grupos de 3 cenouras: 3 mais 3. Quantas cenouras ao todo?',
-          falaAcerto: 'Muito bem! 3 mais 3 dá 6, que é 2 vezes 3!',
-          falaErro: 'Some os dois grupos: 3 cenouras mais 3 cenouras.'
+          opcoes: [5, 6, 9]
         },
         {
-          grupos: 3,
-          porGrupo: 4,
-          emoji: '🥕',
-          soma: '4 + 4 + 4 = 12',
-          mult: '3 × 4 = 12',
-          pergunta: '3 grupos de 4 cenouras (4 + 4 + 4). Quantas cenouras são?',
+          coelhos: 3,
+          porCoelho: 4,
+          somaTexto: '4 + 4 + 4',
+          multTexto: '3 × 4',
           correto: 12,
-          opcoes: [10, 12, 16],
-          falaInicial: 'Temos 3 grupos com 4 cenouras em cada: 4 mais 4 mais 4. Qual é o total?',
-          falaAcerto: 'Excelente! 4 mais 4 mais 4 é igual a 12, ou 3 vezes 4!',
-          falaErro: 'Conte todas as cenouras dos 3 grupos de 4.'
+          opcoes: [10, 12, 16]
         },
         {
-          grupos: 4,
-          porGrupo: 2,
-          emoji: '🥕',
-          soma: '2 + 2 + 2 + 2 = 8',
-          mult: '4 × 2 = 8',
-          pergunta: '4 grupos de 2 cenouras (4 × 2). Quantas cenouras ao todo?',
+          coelhos: 4,
+          porCoelho: 2,
+          somaTexto: '2 + 2 + 2 + 2',
+          multTexto: '4 × 2',
           correto: 8,
-          opcoes: [6, 8, 10],
-          falaInicial: '4 grupos de 2 cenouras! Quanto é 4 vezes 2?',
-          falaAcerto: 'Perfeito! 4 vezes 2 é igual a 8!',
-          falaErro: 'Conte de 2 em 2 quatro vezes: 2, 4, 6, 8.'
+          opcoes: [6, 8, 10]
         },
         {
-          grupos: 5,
-          porGrupo: 2,
-          emoji: '🥕',
-          soma: '2 + 2 + 2 + 2 + 2 = 10',
-          mult: '5 × 2 = 10',
-          pergunta: '5 grupos de 2 cenouras (5 × 2). Quantas cenouras ao todo?',
+          coelhos: 5,
+          porCoelho: 2,
+          somaTexto: '2 + 2 + 2 + 2 + 2',
+          multTexto: '5 × 2',
           correto: 10,
-          opcoes: [8, 10, 12],
-          falaInicial: 'Último desafio dos coelhos! 5 grupos de 2 cenouras. Quanto é 5 vezes 2?',
-          falaAcerto: 'Sensacional! 5 grupos de 2 é igual a 10!',
-          falaErro: 'Conte de 2 em 2 cinco vezes!'
+          opcoes: [8, 10, 12]
         }
       ];
 
-      renderizarRodadasQuiz({
-        tituloEtapa: '🐇 Etapa 1: Alimentando os Coelhos',
-        historia:
-          '🦉 A Coruja encontrou a <strong>Cidade dos Agrupamentos</strong>! Quando os grupos são iguais, multiplicar é bem mais rápido do que somar!',
-        dicaCoruja: 'Dica da Coruja: Grupos iguais = Multiplicação (×)',
-        questoes,
-        renderVisual: (q) => `
-          <div class="f19-grupos-grid">
-            ${Array.from({ length: q.grupos }, (_, i) => `
-              <div class="f19-grupo-card">
-                <div class="f19-grupo-itens">${q.emoji.repeat(q.porGrupo)}</div>
-                <div class="f19-grupo-label">Grupo ${i + 1}</div>
+      const avataresCoelhos = ['🐰', '🐇', '🐰', '🐇', '🐰'];
+      let idx = 0;
+
+      function mostrarRodadaCoelho() {
+        if (!faseEstaAtiva()) return;
+        desbloquearInteracao();
+
+        const r = rodadasCoelhos[idx];
+        const totalCenouras = r.coelhos * r.porCoelho;
+        const slotsPreenchidos = Array.from({ length: r.coelhos }, () =>
+          Array(r.porCoelho).fill(false)
+        );
+        const cenourasUsadas = Array(totalCenouras).fill(false);
+        let cenouraSelecionada = null;
+        let cenouraArrastada = null;
+        let distribuicaoConcluida = false;
+
+        area.innerHTML = `
+          <div class="fase-container f19-wrapper" style="position:relative; z-index:30; pointer-events:auto;">
+            <div class="f19-cartao" style="pointer-events:auto;">
+              ${renderizarTopo()}
+              <div class="f19-enunciado">🐇 Alimentando os Coelhos (${idx + 1} de ${rodadasCoelhos.length})</div>
+              <div class="f19-subhistoria" id="f19-coelho-banner">
+                Arraste ou toque nas <strong>${totalCenouras} cenouras</strong>. Cada coelho deve receber <strong>${r.porCoelho}</strong>.
               </div>
-            `).join('')}
+
+              <div class="f19-palco">
+                <!-- Cartões dos Coelhos com Espaços Tracejados -->
+                <div class="f19-coelhos-grid" id="f19-coelhos-grid">
+                  ${Array.from({ length: r.coelhos }, (_, cIdx) => `
+                    <div class="f19-coelho-box">
+                      <div class="f19-coelho-avatar">${avataresCoelhos[cIdx % avataresCoelhos.length]}</div>
+                      <div class="f19-coelho-slots">
+                        ${Array.from({ length: r.porCoelho }, (_, sIdx) => `
+                          <button
+                            type="button"
+                            class="f19-slot-cenoura"
+                            data-coelho="${cIdx}"
+                            data-slot="${sIdx}"
+                            aria-label="Espaço ${sIdx + 1} do coelho ${cIdx + 1}"
+                          ></button>
+                        `).join('')}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <!-- Bandeja de Cenouras -->
+                <div class="f19-bandeja-cenouras" id="f19-bandeja-cenouras">
+                  ${Array.from({ length: totalCenouras }, (_, i) => `
+                    <button
+                      type="button"
+                      class="f19-item-cenoura"
+                      draggable="true"
+                      data-cenoura-idx="${i}"
+                      aria-label="Cenoura ${i + 1}"
+                    >🥕</button>
+                  `).join('')}
+                </div>
+
+                <!-- Pergunta liberada após distribuir todas as cenouras -->
+                <div id="f19-coelho-pergunta-box" style="display:none; flex-direction:column; align-items:center; gap:8px; width:100%;">
+                  <div class="f19-equacao-box">
+                    <span>Soma: <strong>${r.somaTexto}</strong></span>
+                    <span class="f19-tag-mult">${r.multTexto} = ?</span>
+                  </div>
+                  <div style="font-weight:800; font-size:0.98rem; text-align:center; color:#0f172a;">
+                    Quantas cenouras existem ao todo? (${r.multTexto})
+                  </div>
+                  <div class="f19-opcoes-grid">
+                    ${r.opcoes
+                      .map(
+                        (op) =>
+                          `<button type="button" class="f19-btn-opcao" data-val="${op}">${op}</button>`
+                      )
+                      .join('')}
+                  </div>
+                </div>
+              </div>
+
+              <div class="f19-status" id="f19-status">
+                Toque ou arraste cada cenoura para os espaços dos coelhos! (0 de ${totalCenouras})
+              </div>
+            </div>
           </div>
-          <div class="f19-equacao-box">
-            <span>Soma: ${q.soma.split('=')[0]} = ?</span>
-            <span class="f19-tag-mult">${q.grupos} × ${q.porGrupo}</span>
-          </div>
-        `,
-        aoConcluirEtapa: () => {
-          etapaAtual++;
-          renderizarEtapa();
+        `;
+
+        const status = document.getElementById('f19-status');
+        const boxPergunta = document.getElementById('f19-coelho-pergunta-box');
+        const bandeja = document.getElementById('f19-bandeja-cenouras');
+
+        const falaInicial = `Alimentando os Coelhos! Distribua as ${totalCenouras} cenouras: cada coelho deve receber ${r.porCoelho} cenouras. Você pode arrastar ou tocar nas cenouras!`;
+        falar(falaInicial, null, falaInicial);
+
+        function contarPreenchidos() {
+          let total = 0;
+          slotsPreenchidos.forEach((linha) =>
+            linha.forEach((v) => {
+              if (v) total++;
+            })
+          );
+          return total;
         }
-      });
+
+        function colocarCenouraNoSlot(cIdx, sIdx, idxCenouraOrigem = null) {
+          if (distribuicaoConcluida || slotsPreenchidos[cIdx][sIdx]) return;
+
+          let idxUsar = idxCenouraOrigem;
+          if (idxUsar === null || cenourasUsadas[idxUsar]) {
+            idxUsar = cenourasUsadas.findIndex((u) => !u);
+          }
+          if (idxUsar === -1) return;
+
+          tocarSom('clique');
+          cenourasUsadas[idxUsar] = true;
+          slotsPreenchidos[cIdx][sIdx] = true;
+          cenouraSelecionada = null;
+
+          const btnCenoura = area.querySelector(`.f19-item-cenoura[data-cenoura-idx="${idxUsar}"]`);
+          if (btnCenoura) {
+            btnCenoura.classList.add('usada');
+            btnCenoura.classList.remove('selecionada');
+            btnCenoura.disabled = true;
+          }
+
+          const slotEl = area.querySelector(
+            `.f19-slot-cenoura[data-coelho="${cIdx}"][data-slot="${sIdx}"]`
+          );
+          if (slotEl) {
+            slotEl.classList.add('preenchido');
+            slotEl.textContent = '🥕';
+          }
+
+          const qtd = contarPreenchidos();
+          if (status) {
+            status.textContent = `Cenouras entregues: ${qtd} de ${totalCenouras}`;
+          }
+
+          if (qtd >= totalCenouras) {
+            distribuicaoConcluida = true;
+            if (bandeja) bandeja.style.display = 'none';
+            if (boxPergunta) boxPergunta.style.display = 'flex';
+            const falaPergunta = `Muito bem! Cada um dos ${r.coelhos} coelhos recebeu ${r.porCoelho} cenouras: ${r.somaTexto}. Quantas cenouras existem ao todo?`;
+            if (status) {
+              status.textContent = `Agora responda: ${r.somaTexto} (${r.multTexto}) = ?`;
+            }
+            falar(falaPergunta, null, falaPergunta);
+          }
+        }
+
+        function colocarCenouraNoProximoSlotLivre(idxCenouraOrigem) {
+          for (let c = 0; c < r.coelhos; c++) {
+            for (let s = 0; s < r.porCoelho; s++) {
+              if (!slotsPreenchidos[c][s]) {
+                colocarCenouraNoSlot(c, s, idxCenouraOrigem);
+                return;
+              }
+            }
+          }
+        }
+
+        // Suporte a Drag-and-Drop (Desktop)
+        area.querySelectorAll('.f19-item-cenoura').forEach((item) => {
+          item.ondragstart = (ev) => {
+            cenouraArrastada = Number(item.dataset.cenouraIdx);
+            if (ev.dataTransfer) {
+              ev.dataTransfer.setData('text/plain', String(cenouraArrastada));
+            }
+          };
+        });
+
+        area.querySelectorAll('.f19-slot-cenoura').forEach((slot) => {
+          slot.ondragover = (ev) => {
+            ev.preventDefault();
+            slot.classList.add('hover-drop');
+          };
+          slot.ondragleave = () => {
+            slot.classList.remove('hover-drop');
+          };
+          slot.ondrop = (ev) => {
+            ev.preventDefault();
+            slot.classList.remove('hover-drop');
+            const cIdx = Number(slot.dataset.coelho);
+            const sIdx = Number(slot.dataset.slot);
+            colocarCenouraNoSlot(cIdx, sIdx, cenouraArrastada);
+            cenouraArrastada = null;
+          };
+        });
+
+        // Delegação de toque/clique (Mobile e Desktop)
+        area.onclick = (e) => {
+          if (tratarCliqueGlobalTopo(e)) return;
+          if (bloqueado) return;
+
+          // 1) Clique na cenoura da bandeja -> envia direto para o próximo espaço vazio
+          const btnCenoura = e.target.closest('.f19-item-cenoura');
+          if (btnCenoura && !btnCenoura.classList.contains('usada')) {
+            const cOrigem = Number(btnCenoura.dataset.cenouraIdx);
+            colocarCenouraNoProximoSlotLivre(cOrigem);
+            return;
+          }
+
+          // 2) Clique direto no espaço tracejado do coelho -> preenche com a próxima cenoura disponível
+          const btnSlot = e.target.closest('.f19-slot-cenoura');
+          if (btnSlot && !btnSlot.classList.contains('preenchido')) {
+            const cIdx = Number(btnSlot.dataset.coelho);
+            const sIdx = Number(btnSlot.dataset.slot);
+            colocarCenouraNoSlot(cIdx, sIdx, cenouraSelecionada);
+            return;
+          }
+
+          // 3) Clique nas opções da pergunta final da rodada
+          const btnOpcao = e.target.closest('.f19-btn-opcao');
+          if (btnOpcao && distribuicaoConcluida) {
+            const escolha = Number(btnOpcao.dataset.val);
+            if (escolha !== r.correto) {
+              tocarSom('erro');
+              btnOpcao.classList.add('errada');
+              const msgErro = `Conte todas as cenouras dos ${r.coelhos} coelhos: ${r.somaTexto}!`;
+              if (status) status.textContent = msgErro;
+              falar(msgErro);
+              return;
+            }
+
+            bloquearInteracao();
+            tocarSom('acerto');
+            btnOpcao.classList.add('correta');
+            const msgAcerto = `Isso mesmo! ${r.somaTexto} é igual a ${r.correto}! Quando os grupos são iguais, ${r.multTexto} é igual a ${r.correto}!`;
+            if (status) status.textContent = `🎉 ${msgAcerto}`;
+
+            falar(
+              msgAcerto,
+              () => {
+                if (!faseEstaAtiva()) return;
+                idx++;
+                if (idx < rodadasCoelhos.length) {
+                  mostrarRodadaCoelho();
+                } else {
+                  etapaAtual++;
+                  renderizarEtapa();
+                }
+              },
+              msgAcerto
+            );
+          }
+        };
+      }
+
+      mostrarRodadaCoelho();
     }
 
     /* ========================================================================
@@ -581,8 +790,8 @@ window.Fases[19] = {
         );
 
         area.innerHTML = `
-          <div class="fase-container f19-wrapper">
-            <div class="f19-cartao">
+          <div class="fase-container f19-wrapper" style="position:relative; z-index:30; pointer-events:auto;">
+            <div class="f19-cartao" style="pointer-events:auto;">
               ${renderizarTopo()}
               <div class="f19-enunciado">🎭 Etapa 2: Teatro das Cadeiras (${idx + 1} de ${missoes.length})</div>
               <div class="f19-dica-coruja">
@@ -590,7 +799,7 @@ window.Fases[19] = {
               </div>
 
               <div class="f19-palco">
-                <div style="font-size:0.86rem; font-weight:700; color:#475569; text-align:center;" id="f19-teatro-instrucao">
+                <div style="font-size:0.86rem; font-weight:700; color:#475569; text-align:center;">
                   Toque nos espaços vazios (ou no botão) para colocar as cadeiras nas ${m.filas} filas:
                 </div>
 
@@ -638,7 +847,6 @@ window.Fases[19] = {
           </div>
         `;
 
-        vincularBotoesTopo();
         const status = document.getElementById('f19-status');
         const boxPergunta = document.getElementById('f19-teatro-pergunta-box');
         const btnCompletar = document.getElementById('f19-btn-completar-teatro');
@@ -647,56 +855,56 @@ window.Fases[19] = {
         falar(falaInicio, null, falaInicio);
 
         function liberarPerguntaTeatro() {
-          btnCompletar.style.display = 'none';
-          boxPergunta.style.display = 'flex';
+          if (btnCompletar) btnCompletar.style.display = 'none';
+          if (boxPergunta) boxPergunta.style.display = 'flex';
           const falaQ = `Muito bem! Temos ${m.filas} filas com ${m.cols} cadeiras. Quanto é ${m.filas} vezes ${m.cols}?`;
-          status.textContent = `Quantas cadeiras existem no teatro? (${m.filas} × ${m.cols})`;
+          if (status) status.textContent = `Quantas cadeiras existem no teatro? (${m.filas} × ${m.cols})`;
           falar(falaQ, null, falaQ);
         }
 
-        document.querySelectorAll('.f19-cadeira-btn').forEach((btn) => {
-          btn.onclick = () => {
-            if (bloqueado || btn.classList.contains('preenchida')) return;
-            tocarSom('clique');
-            btn.classList.add('preenchida');
-            btn.textContent = '🪑';
-            colocadas++;
-            status.textContent = `Cadeiras colocadas: ${colocadas} de ${total}`;
-            if (colocadas >= total) {
-              liberarPerguntaTeatro();
-            }
-          };
-        });
-
-        btnCompletar.onclick = () => {
+        area.onclick = (e) => {
+          if (tratarCliqueGlobalTopo(e)) return;
           if (bloqueado) return;
-          tocarSom('clique');
-          document.querySelectorAll('.f19-cadeira-btn').forEach((btn) => {
-            btn.classList.add('preenchida');
-            btn.textContent = '🪑';
-          });
-          colocadas = total;
-          liberarPerguntaTeatro();
-        };
 
-        boxPergunta.querySelectorAll('.f19-btn-opcao').forEach((btn) => {
-          btn.onclick = () => {
-            if (bloqueado) return;
-            const val = Number(btn.dataset.val);
+          const btnCadeira = e.target.closest('.f19-cadeira-btn');
+          if (btnCadeira && !btnCadeira.classList.contains('preenchida')) {
+            tocarSom('clique');
+            btnCadeira.classList.add('preenchida');
+            btnCadeira.textContent = '🪑';
+            colocadas++;
+            if (status) status.textContent = `Cadeiras colocadas: ${colocadas} de ${total}`;
+            if (colocadas >= total) liberarPerguntaTeatro();
+            return;
+          }
+
+          if (e.target.closest('#f19-btn-completar-teatro')) {
+            tocarSom('clique');
+            area.querySelectorAll('.f19-cadeira-btn').forEach((btn) => {
+              btn.classList.add('preenchida');
+              btn.textContent = '🪑';
+            });
+            colocadas = total;
+            liberarPerguntaTeatro();
+            return;
+          }
+
+          const btnOpcao = e.target.closest('.f19-btn-opcao');
+          if (btnOpcao) {
+            const val = Number(btnOpcao.dataset.val);
             if (val !== total) {
               tocarSom('erro');
-              btn.classList.add('errada');
+              btnOpcao.classList.add('errada');
               const dica = `Conte as cadeiras nas ${m.filas} filas de ${m.cols}!`;
-              status.textContent = dica;
+              if (status) status.textContent = dica;
               falar(dica);
               return;
             }
 
             bloquearInteracao();
             tocarSom('acerto');
-            btn.classList.add('correta');
+            btnOpcao.classList.add('correta');
             const falaFim = `Isso mesmo! ${m.filas} vezes ${m.cols} é igual a ${total} cadeiras!`;
-            status.textContent = `🎉 ${falaFim}`;
+            if (status) status.textContent = `🎉 ${falaFim}`;
 
             falar(
               falaFim,
@@ -712,8 +920,8 @@ window.Fases[19] = {
               },
               falaFim
             );
-          };
-        });
+          }
+        };
       }
 
       mostrarMissao();
@@ -906,8 +1114,8 @@ window.Fases[19] = {
       tocarSom('checkpoint');
 
       area.innerHTML = `
-        <div class="fase-container f19-wrapper">
-          <div class="f19-cartao">
+        <div class="fase-container f19-wrapper" style="position:relative; z-index:30; pointer-events:auto;">
+          <div class="f19-cartao" style="pointer-events:auto;">
             ${renderizarTopo()}
             <div class="f19-enunciado">🏅 Checkpoint Alcançado! (Metade da Missão Salva)</div>
 
@@ -928,15 +1136,17 @@ window.Fases[19] = {
         </div>
       `;
 
-      vincularBotoesTopo();
       const falaCp =
         'Parabéns! Checkpoint alcançado e salvo! Você já completou metade da Cidade dos Agrupamentos. Toque em Continuar para descobrir o quádruplo, o quíntuplo e as tabuadas do 4 e do 5!';
       falar(falaCp, null, falaCp);
 
-      document.getElementById('f19-btn-continuar-cp').onclick = () => {
-        tocarSom('clique');
-        etapaAtual = 6;
-        renderizarEtapa();
+      area.onclick = (e) => {
+        if (tratarCliqueGlobalTopo(e)) return;
+        if (e.target.closest('#f19-btn-continuar-cp')) {
+          tocarSom('clique');
+          etapaAtual = 6;
+          renderizarEtapa();
+        }
       };
     }
 

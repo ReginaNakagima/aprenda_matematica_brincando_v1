@@ -3103,3 +3103,99 @@ body.f18-fundo-2ano {
   font-weight: 700;
   color: #0369a1;
 }
+
+/* Etapa 1: Coelhos, Espaços Tracejados e Bandeja de Cenouras */
+.f19-coelhos-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.f19-coelho-box {
+  background: linear-gradient(180deg, #e0f2fe 0%, #dbeafe 100%);
+  border: 3px solid #38bdf8;
+  border-radius: 18px;
+  padding: 8px 12px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 3px 0 #7dd3fc;
+}
+
+.f19-coelho-avatar {
+  font-size: 2.35rem;
+  line-height: 1;
+}
+
+.f19-coelho-slots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.f19-slot-cenoura {
+  width: 50px;
+  height: 46px;
+  border: 2.5px dashed #0284c7;
+  border-radius: 12px;
+  background: #f0f9ff;
+  font-size: 1.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.f19-slot-cenoura.hover-drop,
+.f19-slot-cenoura:hover:not(.preenchido) {
+  background: #bae6fd;
+  transform: scale(1.06);
+}
+
+.f19-slot-cenoura.preenchido {
+  border-style: solid;
+  border-color: #16a34a;
+  background: #dcfce7;
+  cursor: default;
+}
+
+.f19-bandeja-cenouras {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 2.5px solid #93c5fd;
+  border-radius: 16px;
+  padding: 8px 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.f19-item-cenoura {
+  width: 50px;
+  height: 46px;
+  border: 2px solid #bae6fd;
+  border-radius: 12px;
+  background: #f0f9ff;
+  font-size: 1.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  transition: transform 0.14s ease, opacity 0.2s ease;
+}
+
+.f19-item-cenoura:active {
+  transform: scale(0.95);
+  cursor: grabbing;
+}
+
+.f19-item-cenoura.usada {
+  opacity: 0.25;
+  pointer-events: none;
+}
