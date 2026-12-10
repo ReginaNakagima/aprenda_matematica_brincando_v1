@@ -2664,33 +2664,36 @@ body.f18-fundo-2ano {
 }
 
 /* ==========================================================================
-   FASE 19 — INTRODUÇÃO À MULTIPLICAÇÃO (CIDADE DOS AGRUPAMENTOS)
+   FASE 19: CIDADE DOS AGRUPAMENTOS (MULTIPLICAÇÃO - 2º ANO)
    ========================================================================== */
+body.f19-fundo-2ano {
+  background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 58%, #86efac 58%, #4ade80 100%) !important;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
 .f19-wrapper {
   width: 100%;
-  min-height: 100%;
+  min-height: 100dvh;
   display: flex;
-  justify-content: center;
   align-items: center;
-  padding: 50px 12px 8px 12px;
+  justify-content: center;
+  padding: 76px 12px 16px 12px;
   box-sizing: border-box;
 }
 
 .f19-cartao {
-  width: min(94vw, 840px);
-  max-height: calc(100dvh - 58px);
-  overflow-y: auto;
-  background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
+  width: 100%;
+  max-width: 860px;
+  background: rgba(255, 255, 255, 0.97);
   border: 4px solid #3b82f6;
-  border-radius: 20px;
-  box-shadow: 0 10px 25px rgba(30, 58, 138, 0.22);
-  padding: 8px 14px 10px 14px;
+  border-radius: 24px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+  padding: 14px 20px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-family: 'Fredoka', 'Nunito', sans-serif;
-  color: #1e293b;
+  gap: 8px;
 }
 
 .f19-topo {
@@ -2698,37 +2701,30 @@ body.f18-fundo-2ano {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  flex-wrap: wrap;
   border-bottom: 2px dashed #cbd5e1;
-  padding-bottom: 5px;
+  padding-bottom: 6px;
 }
 
-.f19-progresso-grupo {
+.f19-progresso-wrap {
   display: flex;
   align-items: center;
-  gap: 7px;
-  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .f19-badge-parte {
-  background: #dbeafe;
+  background: #eff6ff;
   color: #1d4ed8;
-  border: 2px solid #93c5fd;
-  border-radius: 999px;
+  border: 1.5px solid #93c5fd;
   padding: 2px 10px;
-  font-size: 0.76rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
   font-weight: 800;
-}
-
-.f19-badge-parte.cp {
-  background: #fef3c7;
-  color: #b45309;
-  border-color: #fcd34d;
 }
 
 .f19-bolinhas {
   display: flex;
   gap: 5px;
-  align-items: center;
 }
 
 .f19-bolinha {
@@ -2736,7 +2732,7 @@ body.f18-fundo-2ano {
   height: 10px;
   border-radius: 50%;
   background: #e2e8f0;
-  border: 2px solid #94a3b8;
+  border: 1.5px solid #94a3b8;
 }
 
 .f19-bolinha.concluida {
@@ -2745,259 +2741,288 @@ body.f18-fundo-2ano {
 }
 
 .f19-bolinha.ativa {
-  background: #f59e0b;
-  border-color: #b45309;
+  background: #f97316;
+  border-color: #c2410c;
   transform: scale(1.2);
 }
 
-.f19-acoes-topo {
+.f19-topo-acoes {
   display: flex;
   align-items: center;
-  gap: 6px;
-}
-
-.f19-btn-reiniciar-cp {
-  background: #f1f5f9;
-  color: #475569;
-  border: 2px solid #cbd5e1;
-  border-radius: 999px;
-  padding: 3px 9px;
-  font-size: 0.74rem;
-  font-weight: 700;
-  cursor: pointer;
+  gap: 8px;
 }
 
 .f19-btn-ouvir {
   background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
   color: #ffffff;
-  border: 2px solid #d97706;
+  border: 2px solid #b45309;
   border-radius: 999px;
-  padding: 4px 11px;
-  font-size: 0.8rem;
+  padding: 5px 14px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #b45309;
+}
+
+.f19-btn-reiniciar-cp {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1.5px solid #94a3b8;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 2px 0 #b45309;
 }
 
 .f19-enunciado {
-  text-align: center;
-  font-size: 1.02rem;
+  margin: 0;
+  font-size: 1.12rem;
   font-weight: 800;
   color: #1e3a8a;
+  text-align: center;
   line-height: 1.2;
 }
 
 .f19-subhistoria {
-  background: #eff6ff;
-  border: 2px solid #bfdbfe;
-  border-radius: 10px;
-  padding: 4px 10px;
-  font-size: 0.84rem;
-  text-align: center;
-  color: #1e40af;
-}
-
-.f19-dica-coruja {
-  background: linear-gradient(90deg, #fef9c3 0%, #fef08a 100%);
-  border: 2px solid #eab308;
-  border-radius: 10px;
-  padding: 4px 10px;
-  font-size: 0.82rem;
+  background: #fef9c3;
+  border: 2px solid #facc15;
+  border-radius: 12px;
+  padding: 5px 12px;
+  font-size: 0.88rem;
   font-weight: 700;
-  color: #854d0e;
+  color: #713f12;
   text-align: center;
 }
 
 .f19-palco {
   background: #f8fafc;
   border: 2px solid #cbd5e1;
-  border-radius: 14px;
-  padding: 8px 10px;
+  border-radius: 16px;
+  padding: 10px 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
+  gap: 10px;
 }
 
-/* Coelhos SVG e Espaços Tracejados */
-.f19-coelhos-grid {
+/* Etapa 0: Introdução + Tabuada do 1 + Revisão */
+.f19-intro-grid,
+.f19-revisao-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.f19-intro-card,
+.f19-rev-card {
+  background: #ffffff;
+  border: 2.5px solid #60a5fa;
+  border-radius: 16px;
+  padding: 10px 12px;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.f19-intro-card.tabuada1 {
+  border-color: #34d399;
+}
+
+.f19-intro-badge {
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.f19-intro-card.tabuada1 .f19-intro-badge {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.f19-intro-emojis {
+  font-size: 1.35rem;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.f19-intro-exemplo p {
+  margin: 0 0 3px 0;
+  font-size: 0.92rem;
+  color: #0f172a;
+}
+
+.f19-intro-exemplo small {
+  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.f19-rev-card strong {
+  color: #1e3a8a;
+  font-size: 0.95rem;
+}
+
+.f19-rev-card span {
+  font-size: 0.84rem;
+  color: #334155;
+  line-height: 1.3;
+}
+
+/* Layouts Split para Celular Deitado */
+.f19-coelhos-layout,
+.f19-teatro-layout,
+.f19-maq-layout,
+.f19-quiz-layout {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.f19-coelhos-esquerda,
+.f19-coelhos-direita,
+.f19-teatro-esquerda,
+.f19-teatro-direita,
+.f19-maq-esquerda,
+.f19-maq-direita,
+.f19-quiz-visual,
+.f19-quiz-controles {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.f19-aguardando-box {
+  background: #eff6ff;
+  border: 2px dashed #93c5fd;
+  border-radius: 12px;
+  padding: 8px 14px;
+  text-align: center;
+  color: #1e3a8a;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.88rem;
+}
+
+.f19-aguardando-box small {
+  color: #475569;
+  font-size: 0.76rem;
+}
+
+/* Etapa 1: Coelhos e Cenouras */
+.f19-coelhos-grid {
+  width: 100%;
+  display: flex;
   justify-content: center;
   gap: 8px;
-  width: 100%;
+  flex-wrap: nowrap;
 }
 
 .f19-coelho-box {
-  background: linear-gradient(180deg, #e0f2fe 0%, #dbeafe 100%);
-  border: 2.5px solid #38bdf8;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 155px;
+  background: #ffffff;
+  border: 2.5px solid #93c5fd;
   border-radius: 16px;
-  padding: 5px 8px 7px 8px;
+  padding: 6px 6px 8px 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  box-shadow: 0 3px 0 #7dd3fc;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.f19-coelho-box.completo {
+  border-color: #22c55e;
+  background: #f0fdf4;
 }
 
 .f19-coelho-svg {
-  width: 58px;
-  height: 56px;
+  width: 56px;
+  height: 52px;
   display: block;
 }
 
 .f19-coelho-slots {
   display: flex;
-  gap: 6px;
   justify-content: center;
+  gap: 4px;
+  flex-wrap: wrap;
 }
 
 .f19-slot-cenoura {
-  width: 44px;
-  height: 40px;
-  border: 2.5px dashed #0284c7;
-  border-radius: 10px;
-  background: #f0f9ff;
-  font-size: 1.4rem;
+  width: 34px;
+  height: 32px;
+  border: 2px dashed #94a3b8;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  padding: 0;
+  font-size: 1.25rem;
+  background: #f8fafc;
 }
 
-.f19-slot-cenoura.preenchido {
+.f19-slot-cenoura.cheio {
   border-style: solid;
-  border-color: #16a34a;
+  border-color: #22c55e;
   background: #dcfce7;
-  cursor: default;
 }
 
 .f19-bandeja-cenouras {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  background: #ffffff;
-  border: 2px solid #93c5fd;
-  border-radius: 14px;
-  padding: 6px 10px;
   width: 100%;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: #fffbeb;
+  border: 2px solid #fde68a;
+  border-radius: 12px;
+  padding: 6px 8px;
   box-sizing: border-box;
 }
 
 .f19-item-cenoura {
-  width: 44px;
-  height: 40px;
-  border: 2px solid #bae6fd;
-  border-radius: 10px;
-  background: #f0f9ff;
-  font-size: 1.45rem;
+  width: 38px;
+  height: 36px;
+  border-radius: 9px;
+  border: 2px solid #f59e0b;
+  background: #ffffff;
+  font-size: 1.35rem;
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: grab;
   padding: 0;
 }
 
 .f19-item-cenoura.usada {
-  opacity: 0.22;
-  pointer-events: none;
+  opacity: 0.25;
+  cursor: default;
 }
 
-.f19-pergunta-texto {
-  font-weight: 800;
-  font-size: 0.94rem;
-  text-align: center;
-  color: #0f172a;
-}
-
-.f19-grupos-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
+/* Etapa 2: Teatro */
+.f19-palco-teatro-wrap {
   width: 100%;
-}
-
-.f19-grupo-card {
-  background: #ffffff;
-  border: 2px solid #60a5fa;
-  border-radius: 12px;
-  padding: 5px 10px;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  box-shadow: 0 2px 0 #bfdbfe;
-}
-
-.f19-grupo-itens {
-  font-size: 1.25rem;
-  letter-spacing: 2px;
-  line-height: 1.1;
-  text-align: center;
-}
-
-.f19-grupo-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #2563eb;
-}
-
-.f19-equacao-box {
-  display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
-  gap: 8px;
-  background: #eef2ff;
-  border: 2px solid #a5b4fc;
-  border-radius: 10px;
-  padding: 4px 12px;
-  font-size: 0.95rem;
-  font-weight: 800;
-  color: #312e81;
 }
 
-.f19-tag-mult {
-  background: #4f46e5;
-  color: #ffffff;
-  padding: 2px 9px;
-  border-radius: 8px;
-}
-
-.f19-opcoes-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
-}
-
-.f19-btn-opcao {
-  min-width: 72px;
-  padding: 7px 18px;
-  font-size: 1.06rem;
-  font-weight: 800;
-  color: #ffffff;
-  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
-  border: 2.5px solid #1d4ed8;
-  border-radius: 12px;
-  box-shadow: 0 3px 0 #1e40af;
-  cursor: pointer;
-}
-
-.f19-btn-opcao.correta {
-  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
-  border-color: #15803d;
-  box-shadow: 0 3px 0 #166534;
-}
-
-.f19-btn-opcao.errada {
-  background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
-  border-color: #b91c1c;
-  box-shadow: 0 3px 0 #991b1b;
+.f19-palco-svg {
+  width: 210px;
+  height: auto;
+  display: block;
 }
 
 .f19-teatro-grade {
@@ -3005,9 +3030,9 @@ body.f18-fundo-2ano {
   flex-direction: column;
   gap: 5px;
   background: #fff7ed;
-  border: 2px solid #fb923c;
-  border-radius: 12px;
-  padding: 6px 10px;
+  border: 2px solid #fdba74;
+  border-radius: 14px;
+  padding: 8px 12px;
 }
 
 .f19-teatro-fila {
@@ -3017,361 +3042,280 @@ body.f18-fundo-2ano {
 }
 
 .f19-fila-tag {
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 800;
   color: #9a3412;
-  min-width: 52px;
+  min-width: 48px;
 }
 
 .f19-cadeira-btn {
   width: 38px;
   height: 34px;
-  border-radius: 9px;
-  border: 2px dashed #fdba74;
-  background: #ffedd5;
-  font-size: 1.1rem;
+  border-radius: 8px;
+  border: 2px dashed #fb923c;
+  background: #ffffff;
+  font-size: 1rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0;
 }
 
-.f19-cadeira-btn.preenchida {
+.f19-cadeira-btn.ocupada {
   border-style: solid;
   border-color: #ea580c;
-  background: #fed7aa;
-}
-
-.f19-btn-acao-primaria {
-  padding: 7px 16px;
-  font-size: 0.9rem;
-  font-weight: 800;
-  color: #ffffff;
-  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
-  border: 2px solid #047857;
-  border-radius: 12px;
-  box-shadow: 0 3px 0 #065f46;
-  cursor: pointer;
-}
-
-.f19-maquina-box {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.f19-visor-maq {
-  background: #1e293b;
-  color: #38bdf8;
-  border: 2.5px solid #0284c7;
-  border-radius: 12px;
-  padding: 6px 14px;
-  text-align: center;
-  min-width: 80px;
-}
-
-.f19-visor-maq small {
-  display: block;
-  font-size: 0.65rem;
-  color: #94a3b8;
-  text-transform: uppercase;
-}
-
-.f19-visor-maq strong {
-  font-size: 1.35rem;
-}
-
-.f19-engrenagem-maq {
-  background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%);
-  color: #ffffff;
-  border: 2.5px solid #6b21a8;
-  border-radius: 14px;
-  padding: 6px 12px;
-  font-weight: 800;
-  font-size: 0.88rem;
-  text-align: center;
-}
-
-.f19-trilha-pulos {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 5px;
-  width: 100%;
-}
-
-.f19-pulo-item {
-  min-width: 32px;
-  padding: 4px 6px;
-  border-radius: 9px;
-  border: 2px solid #cbd5e1;
-  background: #ffffff;
-  text-align: center;
-  font-size: 0.84rem;
-  font-weight: 800;
-  color: #64748b;
-}
-
-.f19-pulo-item.ativo {
-  background: #dcfce7;
-  border-color: #22c55e;
-  color: #15803d;
-}
-
-.f19-pulo-item.alvo {
-  background: #fef08a;
-  border-color: #eab308;
-  color: #854d0e;
-  transform: scale(1.1);
-}
-
-.f19-checkpoint-box {
-  background: linear-gradient(180deg, #fefce8 0%, #fef08a 100%);
-  border: 3px solid #eab308;
-  border-radius: 16px;
-  padding: 12px 14px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.f19-status {
-  background: #e0f2fe;
-  border: 2px solid #7dd3fc;
-  border-radius: 10px;
-  padding: 4px 10px;
-  text-align: center;
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: #0369a1;
-}
-
-/* Destaque quando "?" vira o resultado correto */
-.f19-incognita.resolvida {
-  display: inline-block;
-  background: #22c55e;
-  color: #ffffff;
-  padding: 0 7px;
-  border-radius: 7px;
-  font-weight: 900;
-  animation: f19PopResultado 0.25s ease-out;
-}
-
-@keyframes f19PopResultado {
-  0% { transform: scale(0.7); }
-  70% { transform: scale(1.18); }
-  100% { transform: scale(1); }
-}
-
-/* Etapa 2: Palco e Poltronas Vermelhas */
-.f19-palco-svg {
-  width: min(230px, 65vw);
-  height: auto;
-  display: block;
-  margin-bottom: -4px;
+  background: #ffedd5;
 }
 
 .f19-poltrona-svg {
-  width: 32px;
-  height: 28px;
+  width: 28px;
+  height: 25px;
   display: block;
 }
 
-.f19-fila-tag {
-  background: #ffedd5;
-  border: 1.5px solid #fdba74;
-  border-radius: 999px;
-  padding: 2px 8px;
-  text-align: center;
-}
-
-/* Etapa 3: Máquina do Dobro com 20 Bloquinhos */
-.f19-bandeja-blocos-wrap {
+/* Etapa 3: Máquina do Dobro Animada + Caixa Coletora */
+.f19-bandeja-blocos {
   width: 100%;
   background: #ffffff;
-  border: 2px solid #93c5fd;
+  border: 2px solid #cbd5e1;
   border-radius: 12px;
-  padding: 5px 8px;
+  padding: 6px 10px;
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
 }
 
-.f19-bandeja-blocos-header {
+.f19-bandeja-topo {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
-  font-size: 0.78rem;
-  color: #1e3a8a;
+  margin-bottom: 5px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #334155;
 }
 
-.f19-btn-mini {
-  background: #2563eb;
-  color: #ffffff;
-  border: none;
+.f19-btn-zerar {
+  background: #e2e8f0;
+  border: 1.5px solid #94a3b8;
   border-radius: 8px;
-  padding: 3px 8px;
-  font-size: 0.72rem;
-  font-weight: 700;
+  padding: 2px 8px;
+  font-size: 0.76rem;
+  font-weight: 800;
   cursor: pointer;
 }
 
-.f19-btn-mini.sec {
-  background: #64748b;
-}
-
-.f19-btn-mini:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
-.f19-bandeja-20-blocos {
+.f19-blocos-grid {
   display: grid;
   grid-template-columns: repeat(10, 1fr);
   gap: 4px;
 }
 
 .f19-bloco-btn {
-  height: 22px;
+  height: 21px;
   border-radius: 5px;
+  border: 2px solid #d97706;
   background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
-  border: 2px solid #b45309;
   cursor: pointer;
   padding: 0;
-  transition: transform 0.1s ease, opacity 0.15s ease;
 }
 
 .f19-bloco-btn.usado {
-  opacity: 0.22;
+  opacity: 0.25;
+  cursor: default;
 }
 
-.f19-maquina-lúdica {
+.f19-maquina-esteira {
+  width: 100%;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
   gap: 8px;
-  width: 100%;
-  flex-wrap: wrap;
 }
 
-.f19-esteira-lado {
-  flex: 1 1 130px;
-  max-width: 210px;
+.f19-visor-maq {
+  flex: 1;
   background: #e2e8f0;
   border: 2.5px solid #475569;
   border-radius: 12px;
-  padding: 5px 6px 4px 6px;
+  padding: 6px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: space-between;
   gap: 4px;
 }
 
-.f19-esteira-tag {
+.f19-visor-maq small {
   background: #1e3a8a;
   color: #ffffff;
-  font-size: 0.68rem;
-  font-weight: 800;
-  padding: 1px 10px;
+  padding: 2px 8px;
   border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
 }
 
-.f19-esteira-blocos-grid {
-  min-height: 36px;
+.f19-esteira-itens {
+  min-height: 28px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 3px;
-  width: 100%;
+  transition: transform 0.6s ease, opacity 0.6s ease;
 }
 
-.f19-bloco-amarelo {
-  width: 16px;
-  height: 16px;
-  border-radius: 4px;
-  background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+.f19-esteira-itens.entrando-maq {
+  transform: translateX(18px);
+  opacity: 0.45;
+}
+
+.f19-rolos-esteira {
+  width: 100%;
+  height: 8px;
+  background: #64748b;
+  border-radius: 999px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.f19-rolos-esteira span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.f19-bloco-esteira {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: #f59e0b;
   border: 1.5px solid #92400e;
   display: inline-block;
 }
 
-.f19-bloco-amarelo.saida {
-  background: linear-gradient(180deg, #86efac 0%, #22c55e 100%);
+.f19-bloco-esteira.saida {
+  background: #22c55e;
   border-color: #15803d;
 }
 
-.f19-maq-interrogacao {
-  font-size: 1.35rem;
+@keyframes f19CairNaCaixa {
+  0% {
+    opacity: 0;
+    transform: translate(-18px, -16px) scale(0.7);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(0, 2px) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+.f19-bloco-esteira.caindo {
+  animation: f19CairNaCaixa 0.45s ease-out both;
+}
+
+.f19-engrenagem-maq {
+  background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%);
+  color: #ffffff;
+  border: 2.5px solid #581c87;
+  border-radius: 14px;
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.f19-luz-maq {
+  width: 14px;
+  height: 7px;
+  border-radius: 999px 999px 0 0;
+  background: #facc15;
+  margin-bottom: 3px;
+}
+
+.f19-engrenagem-maq.girando .f19-luz-maq {
+  background: #4ade80;
+  box-shadow: 0 0 8px #4ade80;
+}
+
+/* Caixa Coletora no final da esteira */
+.f19-caixa-coletora {
+  flex: 1.25;
+  background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+  border: 3px solid #b45309;
+  border-top: 3px dashed #d97706;
+  border-radius: 6px 6px 14px 14px;
+  padding: 5px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  box-shadow: inset 0 -4px 8px rgba(146, 64, 14, 0.16);
+}
+
+.f19-caixa-coletora small {
+  background: #92400e;
+  color: #ffffff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.f19-caixa-coletora.ativa {
+  border-color: #15803d;
+  background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+}
+
+.f19-caixa-interior {
+  min-height: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+}
+
+.f19-interrogacao-maq {
+  font-size: 1.3rem;
   font-weight: 900;
   color: #7e22ce;
 }
 
-.f19-maq-aguardando {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #64748b;
-}
-
-.f19-esteira-rolos {
-  width: 100%;
-  background: #64748b;
-  border-radius: 999px;
-  padding: 2px 8px;
-  display: flex;
-  justify-content: space-around;
-}
-
-.f19-esteira-rolos span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #cbd5e1;
-  border: 1.5px solid #1e293b;
-}
-
-.f19-corpo-maquina {
-  background: linear-gradient(180deg, #c084fc 0%, #9333ea 100%);
-  border: 3px solid #581c87;
-  border-radius: 16px;
-  padding: 5px 12px;
+.f19-conclusao-etapa-box {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
-  color: #ffffff;
-  box-shadow: 0 4px 0 #581c87;
-}
-
-.f19-sirene-maquina {
-  width: 22px;
-  height: 11px;
-  background: #fde047;
-  border: 2px solid #92400e;
-  border-radius: 10px 10px 2px 2px;
-}
-
-.f19-visor-corpo {
-  background: #fef9c3;
-  color: #1e293b;
-  border: 2px solid #eab308;
-  border-radius: 10px;
-  padding: 2px 10px;
-  font-size: 0.8rem;
-  font-weight: 900;
+  gap: 12px;
+  padding: 8px;
   text-align: center;
-  line-height: 1.1;
 }
 
-.f19-engrenagens-linha {
-  font-size: 0.82rem;
-  letter-spacing: 2px;
+.f19-acoes-duplas {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.f19-btn-secundario {
+  background: #f1f5f9;
+  color: #1e293b;
+  border: 2.5px solid #64748b;
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
 }
 
 /* Etapa 4: Cenário Lúdico com Plaquinha Numérica no Final de Cada Cor */
@@ -3393,7 +3337,6 @@ body.f18-fundo-2ano {
   display: flex;
   align-items: flex-end;
   gap: 8px;
-  overflow-x: auto;
 }
 
 .f19-coelho-corredor {
@@ -3402,8 +3345,8 @@ body.f18-fundo-2ano {
 }
 
 .f19-coelho-corredor .f19-coelho-svg {
-  width: 52px;
-  height: 50px;
+  width: 50px;
+  height: 48px;
 }
 
 .f19-pares-container {
@@ -3430,16 +3373,16 @@ body.f18-fundo-2ano {
 
 .f19-arco-pulo {
   flex: 1;
-  height: 28px;
+  height: 26px;
   border-top: 3.5px dashed #ef4444;
-  border-left: 2.5px dashed transparent;
-  border-right: 2.5px dashed transparent;
+  border-left: 2px dashed transparent;
+  border-right: 2px dashed transparent;
   border-radius: 50% 50% 0 0;
 }
 
 .f19-marco-cor {
   position: absolute;
-  right: -6px;
+  right: -4px;
   bottom: -2px;
   min-width: 24px;
   height: 24px;
@@ -3463,10 +3406,29 @@ body.f18-fundo-2ano {
   transform: scale(1.12);
 }
 
-/* Etapas 5 e 6: Foguetes Espaciais e Ônibus Espaciais */
+/* Etapas 5, 6, 8, 9, 10, 12: Grupos de Foguetes, Naves, Robôs, Carros, Mãos */
+.f19-grupos-grid {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.f19-grupo-card {
+  background: #ffffff;
+  border: 2px solid #93c5fd;
+  border-radius: 12px;
+  padding: 5px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
 .f19-foguete-aliens-svg {
-  width: 96px;
-  height: 68px;
+  width: 82px;
+  height: 58px;
   display: block;
 }
 
@@ -3474,11 +3436,236 @@ body.f18-fundo-2ano {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 3px;
 }
 
 .f19-onibus-svg {
-  width: 42px;
-  height: 54px;
+  width: 34px;
+  height: 44px;
   display: block;
+}
+
+/* Etapa 9: Carros e Rodas */
+.f19-carro-svg {
+  width: 82px;
+  height: 46px;
+  display: block;
+}
+
+.f19-carro-acumulado {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1.5px solid #93c5fd;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.f19-carro-acumulado.alvo {
+  background: #fef08a;
+  border-color: #ca8a04;
+  color: #854d0e;
+}
+
+.f19-grupo-itens {
+  font-size: 1.35rem;
+  line-height: 1.15;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.f19-grupo-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #1e40af;
+}
+
+/* Etapa 11: Trilha de Pulos (Moedas) */
+.f19-trilha-pulos {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.f19-pulo-item {
+  background: #ffffff;
+  border: 2px solid #60a5fa;
+  border-radius: 10px;
+  padding: 4px 6px;
+  min-width: 34px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.f19-pulo-item.anterior-destaque {
+  background: #dbeafe;
+  border-color: #2563eb;
+}
+
+.f19-pulo-item.alvo {
+  background: #fef08a;
+  border-color: #eab308;
+  color: #854d0e;
+  transform: scale(1.06);
+}
+
+/* Equação, Incógnita Dinâmica "?" e Opções */
+.f19-equacao-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #ffffff;
+  border: 2px solid #a5b4fc;
+  border-radius: 12px;
+  padding: 5px 14px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #312e81;
+}
+
+.f19-tag-mult {
+  background: #4f46e5;
+  color: #ffffff;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.f19-incognita {
+  display: inline-block;
+  min-width: 18px;
+  text-align: center;
+  font-weight: 900;
+}
+
+.f19-incognita.resolvida {
+  background: #22c55e;
+  color: #ffffff;
+  padding: 0 7px;
+  border-radius: 999px;
+  transform: scale(1.12);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.f19-pergunta-texto {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #0f172a;
+  text-align: center;
+}
+
+.f19-opcoes-grid {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.f19-btn-opcao {
+  min-width: 74px;
+  padding: 8px 18px;
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #ffffff;
+  background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+  border: 2.5px solid #1e3a8a;
+  border-radius: 14px;
+  box-shadow: 0 4px 0 #1e3a8a;
+  cursor: pointer;
+}
+
+.f19-btn-opcao.correta {
+  background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+  border-color: #14532d;
+  box-shadow: 0 4px 0 #14532d;
+}
+
+.f19-btn-opcao.errada {
+  background: #94a3b8;
+  border-color: #475569;
+  box-shadow: none;
+  opacity: 0.65;
+}
+
+.f19-btn-acao-primaria {
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+  color: #ffffff;
+  border: 2.5px solid #14532d;
+  border-radius: 14px;
+  padding: 8px 20px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #14532d;
+  cursor: pointer;
+}
+
+/* Chefe Final e Vitória */
+.f19-chefe-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.f19-chefe-avatar {
+  font-size: 2.2rem;
+}
+
+.f19-chefe-vida {
+  background: #fee2e2;
+  border: 2px solid #f87171;
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #991b1b;
+}
+
+.f19-vitoria-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 8px;
+}
+
+.f19-medalha {
+  font-size: 2.6rem;
+}
+
+.f19-vitoria-resumo {
+  margin: 0;
+  font-size: 0.96rem;
+  color: #1e293b;
+  max-width: 520px;
+}
+
+.f19-status {
+  background: #e0f2fe;
+  border: 1.5px solid #7dd3fc;
+  border-radius: 10px;
+  padding: 5px 10px;
+  text-align: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #0369a1;
+}
+
+.f19-status.sucesso {
+  background: #dcfce7;
+  border-color: #4ade80;
+  color: #166534;
+}
+
+.f19-status.erro {
+  background: #fee2e2;
+  border-color: #f87171;
+  color: #991b1b;
 }

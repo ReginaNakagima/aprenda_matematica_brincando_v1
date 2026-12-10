@@ -1827,8 +1827,7 @@
     font-size: 0.88rem !important;
   }
 
-  .f19-subhistoria,
-  .f19-dica-coruja {
+  .f19-subhistoria {
     font-size: 0.74rem !important;
     padding: 3px 6px !important;
   }
@@ -1838,7 +1837,7 @@
     gap: 5px !important;
   }
 
-  /* Coelhos lado a lado no celular em pé para caber junto com a bandeja */
+  /* Etapa 1: Coelhos lado a lado no retrato */
   .f19-coelhos-grid {
     gap: 4px !important;
   }
@@ -1878,23 +1877,94 @@
     border-radius: 8px !important;
   }
 
-  /* Grupos de foguetes, robôs e mãos */
-  .f19-grupos-grid {
+  /* Etapa 2: Teatro compacto no retrato para caber 5x3 + botões */
+  .f19-palco-svg {
+    width: 145px !important;
+  }
+
+  .f19-teatro-grade {
+    padding: 4px 8px !important;
+    gap: 3px !important;
+  }
+
+  .f19-cadeira-btn {
+    width: 32px !important;
+    height: 27px !important;
+    font-size: 0.88rem !important;
+  }
+
+  .f19-poltrona-svg {
+    width: 23px !important;
+    height: 21px !important;
+  }
+
+  /* Etapa 4: Volta em U / Serpentina no retrato quando passa de 12 (6 pares) */
+  .f19-gramado-pulos {
+    padding: 6px 8px 6px 6px !important;
+  }
+
+  .f19-coelho-corredor .f19-coelho-svg {
+    width: 34px !important;
+    height: 32px !important;
+  }
+
+  .f19-pares-container.com-volta {
+    flex-wrap: wrap !important;
+    row-gap: 10px !important;
+  }
+
+  .f19-pares-container.com-volta .f19-par-pulo {
+    flex: 0 0 calc(16.66% - 4px) !important;
+    min-width: 0 !important;
+  }
+
+  .f19-arco-pulo {
+    height: 18px !important;
+    border-top-width: 2.5px !important;
+  }
+
+  .f19-marco-cor {
+    min-width: 20px !important;
+    height: 20px !important;
+    font-size: 0.72rem !important;
+    border-width: 2px !important;
+    right: -2px !important;
+  }
+
+  /* Etapas 5, 6, 9, 12: Grade compacta de 2 colunas no retrato para até 7 cards */
+  .f19-grid-compacto {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
     gap: 5px !important;
   }
 
   .f19-grupo-card {
-    padding: 3px 7px !important;
+    padding: 3px 6px !important;
     border-radius: 10px !important;
   }
 
+  .f19-foguete-aliens-svg {
+    width: 56px !important;
+    height: 40px !important;
+  }
+
+  .f19-onibus-svg {
+    width: 26px !important;
+    height: 33px !important;
+  }
+
+  .f19-carro-svg {
+    width: 64px !important;
+    height: 36px !important;
+  }
+
   .f19-grupo-itens {
-    font-size: 1.05rem !important;
+    font-size: 1rem !important;
     letter-spacing: 1px !important;
   }
 
   .f19-grupo-label {
-    font-size: 0.66rem !important;
+    font-size: 0.65rem !important;
   }
 
   .f19-equacao-box {
@@ -1944,7 +2014,7 @@
 
   .f19-cartao {
     width: 95vw !important;
-    max-width: 900px !important;
+    max-width: 920px !important;
     max-height: calc(100dvh - 38px) !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch !important;
@@ -1979,8 +2049,7 @@
     line-height: 1.1 !important;
   }
 
-  .f19-subhistoria,
-  .f19-dica-coruja {
+  .f19-subhistoria {
     font-size: 0.72rem !important;
     padding: 2px 8px !important;
     border-width: 1.5px !important;
@@ -1991,103 +2060,140 @@
     gap: 4px !important;
   }
 
+  /* Layouts Lado a Lado (Esquerda: visual / Direita: pergunta e opções) */
+  .f19-coelhos-layout,
+  .f19-teatro-layout,
+  .f19-maq-layout,
+  .f19-quiz-layout.f19-split-landscape {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+  }
+
+  .f19-coelhos-esquerda,
+  .f19-teatro-esquerda,
+  .f19-maq-esquerda,
+  .f19-quiz-layout.f19-split-landscape .f19-quiz-visual {
+    flex: 1.45 !important;
+    min-width: 0 !important;
+  }
+
+  .f19-coelhos-direita,
+  .f19-teatro-direita,
+  .f19-maq-direita,
+  .f19-quiz-layout.f19-split-landscape .f19-quiz-controles {
+    flex: 1 !important;
+    min-width: 0 !important;
+    background: #ffffff !important;
+    border: 1.5px solid #cbd5e1 !important;
+    border-radius: 12px !important;
+    padding: 6px 8px !important;
+  }
+
   /* Etapa 1: Coelhos */
   .f19-coelhos-grid {
-    gap: 5px !important;
+    gap: 4px !important;
   }
 
   .f19-coelho-box {
-    padding: 3px 6px 4px 6px !important;
+    padding: 3px 4px 4px 4px !important;
     border-radius: 10px !important;
     gap: 2px !important;
   }
 
   .f19-coelho-svg {
-    width: 30px !important;
-    height: 28px !important;
+    width: 28px !important;
+    height: 26px !important;
   }
 
   .f19-coelho-slots {
-    gap: 3px !important;
+    gap: 2px !important;
   }
 
   .f19-slot-cenoura {
-    width: 26px !important;
-    height: 24px !important;
-    font-size: 0.92rem !important;
-    border-radius: 6px !important;
+    width: 24px !important;
+    height: 22px !important;
+    font-size: 0.88rem !important;
+    border-radius: 5px !important;
     border-width: 1.5px !important;
   }
 
   .f19-bandeja-cenouras {
-    gap: 5px !important;
-    padding: 3px 6px !important;
+    gap: 4px !important;
+    padding: 3px 5px !important;
   }
 
   .f19-item-cenoura {
-    width: 28px !important;
-    height: 26px !important;
-    font-size: 1rem !important;
-    border-radius: 7px !important;
+    width: 26px !important;
+    height: 24px !important;
+    font-size: 0.95rem !important;
+    border-radius: 6px !important;
   }
 
-  /* Etapa 2: Teatro das Cadeiras */
+  /* Etapa 2: Teatro */
   .f19-palco-svg {
-    width: 140px !important;
+    width: 130px !important;
   }
 
   .f19-teatro-grade {
     display: grid !important;
     grid-template-columns: repeat(2, auto) !important;
-    gap: 4px 12px !important;
+    gap: 4px 10px !important;
     padding: 4px 8px !important;
   }
 
   .f19-teatro-fila {
-    gap: 4px !important;
+    gap: 3px !important;
   }
 
   .f19-fila-tag {
-    font-size: 0.68rem !important;
-    min-width: 42px !important;
+    font-size: 0.66rem !important;
+    min-width: 38px !important;
   }
 
   .f19-cadeira-btn {
-    width: 28px !important;
-    height: 24px !important;
-    font-size: 0.85rem !important;
+    width: 26px !important;
+    height: 22px !important;
+    font-size: 0.82rem !important;
     border-radius: 6px !important;
   }
 
   .f19-poltrona-svg {
-    width: 22px !important;
-    height: 20px !important;
+    width: 20px !important;
+    height: 18px !important;
   }
 
   .f19-btn-acao-primaria {
-    padding: 4px 12px !important;
+    padding: 5px 12px !important;
     font-size: 0.78rem !important;
   }
 
-  /* Etapa 3 e 8: Máquina do Dobro e Garagem */
+  /* Etapa 3: Máquina do Dobro */
+  .f19-bandeja-blocos {
+    padding: 4px 6px !important;
+  }
+
   .f19-bloco-btn {
-    height: 17px !important;
+    height: 16px !important;
   }
 
-  .f19-visor-maq {
-    padding: 3px 10px !important;
+  .f19-visor-maq,
+  .f19-caixa-coletora {
+    padding: 3px 5px !important;
   }
 
-  .f19-visor-maq strong {
-    font-size: 1.05rem !important;
+  .f19-bloco-esteira {
+    width: 11px !important;
+    height: 11px !important;
   }
 
   .f19-engrenagem-maq {
-    padding: 4px 10px !important;
-    font-size: 0.76rem !important;
+    padding: 4px 7px !important;
+    font-size: 0.72rem !important;
   }
 
-  /* Etapa 4 e 10: Gramado de pulos com plaquinhas por cor e trilhas */
+  /* Etapa 4: Gramado de pulos */
   .f19-gramado-pulos {
     padding: 5px 8px 4px 6px !important;
   }
@@ -2098,7 +2204,7 @@
   }
 
   .f19-par-pulo {
-    min-width: 40px !important;
+    min-width: 36px !important;
     padding-bottom: 9px !important;
   }
 
@@ -2114,60 +2220,58 @@
     border-width: 2px !important;
   }
 
-  .f19-pulo-item {
-    min-width: 26px !important;
-    padding: 2px 4px !important;
-    font-size: 0.74rem !important;
-  }
-
-  /* Etapas 5, 6, 7, 9, 11: Foguetes, Ônibus Espaciais, Robôs e Mãos */
+  /* Etapas 5, 6, 8, 9, 10, 12 */
   .f19-grupos-grid {
     gap: 4px !important;
   }
 
   .f19-grupo-card {
-    padding: 2px 6px !important;
+    padding: 2px 5px !important;
     border-radius: 8px !important;
   }
 
   .f19-foguete-aliens-svg {
-    width: 64px !important;
-    height: 46px !important;
+    width: 54px !important;
+    height: 38px !important;
   }
 
   .f19-onibus-svg {
-    width: 28px !important;
-    height: 36px !important;
+    width: 24px !important;
+    height: 30px !important;
+  }
+
+  .f19-carro-svg {
+    width: 58px !important;
+    height: 32px !important;
   }
 
   .f19-grupo-itens {
-    font-size: 0.95rem !important;
+    font-size: 0.9rem !important;
     letter-spacing: 1px !important;
   }
 
   .f19-grupo-label {
-    font-size: 0.62rem !important;
+    font-size: 0.6rem !important;
   }
 
-  /* Equação, pergunta e botões */
   .f19-equacao-box {
-    padding: 2px 10px !important;
-    font-size: 0.8rem !important;
+    padding: 2px 8px !important;
+    font-size: 0.76rem !important;
   }
 
   .f19-pergunta-texto {
-    font-size: 0.78rem !important;
-    line-height: 1.1 !important;
+    font-size: 0.76rem !important;
+    line-height: 1.12 !important;
   }
 
   .f19-opcoes-grid {
-    gap: 8px !important;
+    gap: 6px !important;
   }
 
   .f19-btn-opcao {
-    min-width: 54px !important;
-    padding: 4px 14px !important;
-    font-size: 0.88rem !important;
+    min-width: 50px !important;
+    padding: 4px 12px !important;
+    font-size: 0.86rem !important;
     border-radius: 10px !important;
   }
 
