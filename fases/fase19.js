@@ -5,8 +5,8 @@ window.Fases = window.Fases || {};
 
 window.Fases[19] = (function () {
   const CHAVE_CHECKPOINT = 'progresso_fase_19';
-  const ETAPA_CHECKPOINT = 8; // Salva após a Revisão da Parte 1 (início da Parte 2)
-  const TOTAL_ETAPAS = 14; // 0: Intro+Tab1, 1..6: Parte 1, 7: Revisão, 8..13: Parte 2
+  const ETAPA_CHECKPOINT = 8;
+  const TOTAL_ETAPAS = 14;
 
   let etapaAtual = 0;
   let containerPai = null;
@@ -15,27 +15,29 @@ window.Fases[19] = (function () {
   function falar(texto) {
     if (!texto) return;
     textoFalaAtual = texto;
-    if (typeof window.falarTexto === 'function') {
-      window.falarTexto(texto);
-    } else if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(texto);
-      utter.lang = 'pt-BR';
-      utter.rate = 0.95;
-      window.speechSynthesis.speak(utter);
-    }
+    try {
+      if (typeof window.falarTexto === 'function') {
+        window.falarTexto(texto);
+      } else if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(texto);
+        utter.lang = 'pt-BR';
+        utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+      }
+    } catch (e) {}
   }
 
   function tocarSomAcerto() {
-    if (typeof window.tocarSom === 'function') {
-      window.tocarSom('acerto');
-    }
+    try {
+      if (typeof window.tocarSom === 'function') window.tocarSom('acerto');
+    } catch (e) {}
   }
 
   function tocarSomErro() {
-    if (typeof window.tocarSom === 'function') {
-      window.tocarSom('erro');
-    }
+    try {
+      if (typeof window.tocarSom === 'function') window.tocarSom('erro');
+    } catch (e) {}
   }
 
   function embaralhar(lista) {
@@ -69,7 +71,18 @@ window.Fases[19] = (function () {
     } catch (e) {}
   }
 
+  function obterContainer() {
+    if (containerPai && document.body.contains(containerPai)) return containerPai;
+    containerPai =
+      document.getElementById('area-jogo') ||
+      document.getElementById('conteudo-fase') ||
+      document.getElementById('jogo-container') ||
+      document.body;
+    return containerPai;
+  }
+
   function criarLayoutBase(tituloEtapa, subtituloHTML = '', permitirReiniciarCheckpoint = false) {
+    const host = obterContainer();
     const ehParte2 = etapaAtual >= ETAPA_CHECKPOINT;
     const totalBolinhas = ehParte2 ? 6 : 8;
     const indiceBolinha = ehParte2 ? etapaAtual - ETAPA_CHECKPOINT : etapaAtual;
@@ -82,10 +95,10 @@ window.Fases[19] = (function () {
 
     const botaoReiniciarHTML =
       permitirReiniciarCheckpoint || temCheckpointSalvo
-        ? `<button type="button" class="f19-btn-reiniciar-cp" id="f19-btn-reiniciar-cp" title="Voltar para o início da Fase 19">↺ Início</button>`
+        ? `<button type="button" class="f19-btn-reiniciar-cp" data-f19-acao="reiniciar-cp" title="Voltar para o início da Fase 19">↺ Início</button>`
         : '';
 
-    containerPai.innerHTML = `
+    host.innerHTML = `
       <div class="f19-wrapper">
         <div class="f19-cartao">
           <div class="f19-topo">
@@ -95,13 +108,13 @@ window.Fases[19] = (function () {
             </div>
             <div class="f19-topo-acoes">
               ${botaoReiniciarHTML}
-              <button type="button" class="f19-btn-ouvir" id="f19-btn-ouvir" title="Ouvir instrução novamente">
+              <button type="button" class="f19-btn-ouvir" data-f19-acao="ouvir" title="Ouvir instrução novamente">
                 🔊 Ouvir de novo
               </button>
             </div>
           </div>
 
-          <h2 class="f19-enunciado">${tituloEtapa}</h2>
+          ${tituloEtapa ? `<h2 class="f19-enunciado">${tituloEtapa}</h2>` : ''}
           ${subtituloHTML ? `<div class="f19-subhistoria">${subtituloHTML}</div>` : ''}
 
           <div class="f19-palco" id="f19-palco"></div>
@@ -111,23 +124,44 @@ window.Fases[19] = (function () {
       </div>
     `;
 
-    const btnOuvir = containerPai.querySelector('#f19-btn-ouvir');
-    if (btnOuvir) {
-      btnOuvir.addEventListener('click', () => falar(textoFalaAtual));
-    }
+    // Delegação global no container para garantir que nenhum clique seja perdido
+    host.onclick = function (e) {
+      const alvo = e.target.closest('[data-f19-acao]');
+      if (!alvo) return;
+      const acao = alvo.getAttribute('data-f19-acao');
 
-    const btnReiniciar = containerPai.querySelector('#f19-btn-reiniciar-cp');
-    if (btnReiniciar) {
-      btnReiniciar.addEventListener('click', () => {
+      if (acao === 'ouvir') {
+        e.preventDefault();
+        falar(textoFalaAtual);
+      } else if (acao === 'reiniciar-cp') {
+        e.preventDefault();
         limparCheckpoint();
         etapaAtual = 0;
         renderizarEtapa();
-      });
-    }
+      } else if (acao === 'comecar-fase') {
+        e.preventDefault();
+        tocarSomAcerto();
+        etapaAtual = 1;
+        renderizarEtapa();
+      } else if (acao === 'ir-checkpoint') {
+        e.preventDefault();
+        tocarSomAcerto();
+        salvarCheckpoint(ETAPA_CHECKPOINT);
+        etapaAtual = ETAPA_CHECKPOINT;
+        renderizarEtapa();
+      } else if (acao === 'concluir-fase') {
+        e.preventDefault();
+        if (typeof window.concluirFase === 'function') {
+          window.concluirFase(19);
+        } else if (typeof window.voltarParaMapa === 'function') {
+          window.voltarParaMapa();
+        }
+      }
+    };
 
     return {
-      palco: containerPai.querySelector('#f19-palco'),
-      status: containerPai.querySelector('#f19-status')
+      palco: host.querySelector('#f19-palco'),
+      status: host.querySelector('#f19-status')
     };
   }
 
@@ -138,8 +172,75 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     ILUSTRAÇÕES SVG VETORIAIS (COELHO, PALCO, POLTRONA, FOGUETE, ÔNIBUS, CARRO)
+     ILUSTRAÇÕES SVG VETORIAIS
      ======================================================================== */
+  function renderizarCorujaSVG(apontandoEsquerda = false) {
+    return `
+      <svg class="f19-coruja-svg" viewBox="0 0 90 92" aria-hidden="true">
+        <ellipse cx="45" cy="54" rx="28" ry="31" fill="#8d5524" stroke="#4a2511" stroke-width="2.5"/>
+        <ellipse cx="45" cy="60" rx="19" ry="21" fill="#f5deb3"/>
+        <path d="M36 53 Q40 57 44 53 M46 53 Q50 57 54 53 M40 62 Q45 66 50 62" fill="none" stroke="#b08968" stroke-width="2" stroke-linecap="round"/>
+        <polygon points="22,28 18,14 33,23" fill="#8d5524" stroke="#4a2511" stroke-width="2.5"/>
+        <polygon points="68,28 72,14 57,23" fill="#8d5524" stroke="#4a2511" stroke-width="2.5"/>
+        <circle cx="34" cy="36" r="12" fill="#fff8dc" stroke="#4a2511" stroke-width="2.5"/>
+        <circle cx="56" cy="36" r="12" fill="#fff8dc" stroke="#4a2511" stroke-width="2.5"/>
+        <circle cx="35" cy="36" r="6" fill="#1e293b"/>
+        <circle cx="55" cy="36" r="6" fill="#1e293b"/>
+        <circle cx="37" cy="34" r="2.2" fill="#ffffff"/>
+        <circle cx="57" cy="34" r="2.2" fill="#ffffff"/>
+        <polygon points="45,41 40,48 50,48" fill="#f59e0b" stroke="#b45309" stroke-width="1.8"/>
+        ${
+          apontandoEsquerda
+            ? `<ellipse cx="16" cy="52" rx="11" ry="6" transform="rotate(-25 16 52)" fill="#7f4f24" stroke="#4a2511" stroke-width="2.2"/>
+               <line x1="4" y1="36" x2="22" y2="62" stroke="#92400e" stroke-width="3.5" stroke-linecap="round"/>`
+            : `<ellipse cx="74" cy="44" rx="12" ry="6" transform="rotate(-35 74 44)" fill="#7f4f24" stroke="#4a2511" stroke-width="2.2"/>`
+        }
+        <path d="M31 84 L31 89 M35 84 L35 89 M55 84 L55 89 M59 84 L59 89" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    `;
+  }
+
+  function renderizarCestaMacaSVG() {
+    return `
+      <svg class="f19-cesta-svg" viewBox="0 0 92 74" aria-hidden="true">
+        <circle cx="32" cy="28" r="14" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+        <ellipse cx="27" cy="23" rx="3" ry="5" fill="#fca5a5" opacity="0.7"/>
+        <path d="M32 14 Q36 8 42 11 Q38 16 32 14 Z" fill="#22c55e" stroke="#15803d" stroke-width="1.3"/>
+        <circle cx="60" cy="28" r="14" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+        <ellipse cx="55" cy="23" rx="3" ry="5" fill="#fca5a5" opacity="0.7"/>
+        <path d="M60 14 Q64 8 70 11 Q66 16 60 14 Z" fill="#22c55e" stroke="#15803d" stroke-width="1.3"/>
+        <path d="M12 36 L80 36 L70 66 Q68 69 63 69 L29 69 Q24 69 22 66 Z" fill="#f59e0b" stroke="#92400e" stroke-width="2.5"/>
+        <rect x="9" y="32" width="74" height="7" rx="3.5" fill="#fbbf24" stroke="#92400e" stroke-width="2.2"/>
+        <line x1="15" y1="48" x2="77" y2="48" stroke="#b45309" stroke-width="2"/>
+        <line x1="19" y1="59" x2="73" y2="59" stroke="#b45309" stroke-width="2"/>
+        <line x1="34" y1="39" x2="36" y2="68" stroke="#b45309" stroke-width="2"/>
+        <line x1="58" y1="39" x2="56" y2="68" stroke="#b45309" stroke-width="2"/>
+      </svg>
+    `;
+  }
+
+  function renderizarCestaMorangoSVG() {
+    return `
+      <svg class="f19-cesta-morango-svg" viewBox="0 0 118 68" aria-hidden="true">
+        ${[24, 46, 68, 90]
+          .map(
+            (cx) => `
+          <path d="M${cx} 14 C${cx - 10} 14, ${cx - 11} 28, ${cx} 36 C${cx + 11} 28, ${cx + 10} 14, ${cx} 14 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.8"/>
+          <path d="M${cx - 6} 14 L${cx} 18 L${cx + 6} 14 L${cx} 10 Z" fill="#22c55e"/>
+          <circle cx="${cx - 3}" cy="22" r="1" fill="#fef08a"/>
+          <circle cx="${cx + 3}" cy="22" r="1" fill="#fef08a"/>
+          <circle cx="${cx}" cy="28" r="1" fill="#fef08a"/>
+        `
+          )
+          .join('')}
+        <path d="M10 34 L108 34 L96 60 Q94 63 89 63 L29 63 Q24 63 22 60 Z" fill="#f59e0b" stroke="#92400e" stroke-width="2.2"/>
+        <rect x="7" y="30" width="104" height="6" rx="3" fill="#fbbf24" stroke="#92400e" stroke-width="2"/>
+        <line x1="14" y1="45" x2="104" y2="45" stroke="#b45309" stroke-width="1.8"/>
+        <line x1="18" y1="54" x2="100" y2="54" stroke="#b45309" stroke-width="1.8"/>
+      </svg>
+    `;
+  }
+
   function renderizarCoelhoSVG(variante = 0) {
     const paletas = [
       { pelo: '#f8fafc', borda: '#94a3b8', orelha: '#fbcfe8', bochecha: '#f9a8d4' },
@@ -187,8 +288,6 @@ window.Fases[19] = (function () {
         <path d="M18 8 L62 8 L46 52 L18 52 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
         <path d="M242 8 L198 8 L214 52 L242 52 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
         <path d="M18 8 Q75 24 130 10 Q185 24 242 8 L242 18 Q185 32 130 18 Q75 32 18 18 Z" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
-        <rect x="44" y="30" width="10" height="5" rx="2" fill="#facc15"/>
-        <rect x="206" y="30" width="10" height="5" rx="2" fill="#facc15"/>
         <rect x="10" y="50" width="240" height="9" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="2.5"/>
       </svg>
     `;
@@ -201,8 +300,6 @@ window.Fases[19] = (function () {
         <rect x="4" y="14" width="6" height="14" rx="3" fill="#dc2626" stroke="#991b1b" stroke-width="1.8"/>
         <rect x="30" y="14" width="6" height="14" rx="3" fill="#dc2626" stroke="#991b1b" stroke-width="1.8"/>
         <rect x="8" y="20" width="24" height="9" rx="3" fill="#f87171" stroke="#991b1b" stroke-width="1.8"/>
-        <rect x="10" y="29" width="4" height="4" rx="1" fill="#78350f"/>
-        <rect x="26" y="29" width="4" height="4" rx="1" fill="#78350f"/>
       </svg>
     `;
   }
@@ -211,21 +308,14 @@ window.Fases[19] = (function () {
     return `
       <svg class="f19-foguete-aliens-svg" viewBox="0 0 110 78" aria-hidden="true">
         <polygon points="18,52 6,62 16,66 24,58" fill="#fb923c" stroke="#ea580c" stroke-width="1.5"/>
-        <polygon points="15,55 9,61 16,63" fill="#facc15"/>
         <polygon points="34,26 24,18 42,20" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
         <polygon points="62,54 70,64 68,46" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
         <path d="M22 54 C30 24, 62 12, 92 16 C88 46, 76 78, 46 86 Z" transform="translate(0,-14)" fill="#f8fafc" stroke="#1e3a8a" stroke-width="2.5"/>
         <path d="M74 16 L92 16 L88 32 Z" transform="translate(0,-14)" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
         <ellipse cx="54" cy="40" rx="22" ry="11" transform="rotate(-38 54 40)" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
         <circle cx="45" cy="47" r="4.5" fill="#4ade80" stroke="#166534" stroke-width="1.3"/>
-        <circle cx="43.8" cy="46.2" r="0.9" fill="#0f172a"/>
-        <circle cx="46.2" cy="46.2" r="0.9" fill="#0f172a"/>
         <circle cx="54" cy="40" r="4.5" fill="#4ade80" stroke="#166534" stroke-width="1.3"/>
-        <circle cx="52.8" cy="39.2" r="0.9" fill="#0f172a"/>
-        <circle cx="55.2" cy="39.2" r="0.9" fill="#0f172a"/>
         <circle cx="63" cy="33" r="4.5" fill="#4ade80" stroke="#166534" stroke-width="1.3"/>
-        <circle cx="61.8" cy="32.2" r="0.9" fill="#0f172a"/>
-        <circle cx="64.2" cy="32.2" r="0.9" fill="#0f172a"/>
       </svg>
     `;
   }
@@ -234,18 +324,11 @@ window.Fases[19] = (function () {
     return `
       <svg class="f19-onibus-svg" viewBox="0 0 54 68" aria-hidden="true">
         <polygon points="27,48 21,62 33,62" fill="#f97316"/>
-        <polygon points="27,48 24,58 30,58" fill="#facc15"/>
-        <circle cx="19" cy="60" r="4" fill="#cbd5e1" opacity="0.85"/>
-        <circle cx="35" cy="60" r="4" fill="#cbd5e1" opacity="0.85"/>
         <polygon points="16,28 5,45 16,45" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
         <polygon points="38,28 49,45 38,45" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
-        <rect x="13" y="22" width="4" height="24" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
-        <rect x="37" y="22" width="4" height="24" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
         <path d="M18 46 L18 20 Q18 8 27 6 Q36 8 36 20 L36 46 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
         <path d="M21 13 Q27 6 33 13 Z" fill="#f97316"/>
         <path d="M21 20 Q27 17 33 20 L32 24 Q27 22 22 24 Z" fill="#1e293b"/>
-        <rect x="20" y="45" width="5" height="4" fill="#475569"/>
-        <rect x="29" y="45" width="5" height="4" fill="#475569"/>
       </svg>
     `;
   }
@@ -253,15 +336,10 @@ window.Fases[19] = (function () {
   function renderizarCarroComRodasSVG(cor = '#ef4444') {
     return `
       <svg class="f19-carro-svg" viewBox="0 0 96 54" aria-hidden="true">
-        <!-- Carroceria -->
         <path d="M18 26 L28 11 Q31 8 36 8 L58 8 Q63 8 66 11 L76 26 Z" fill="${cor}" stroke="#1e293b" stroke-width="2.2"/>
         <rect x="8" y="24" width="80" height="16" rx="7" fill="${cor}" stroke="#1e293b" stroke-width="2.2"/>
-        <!-- Janelas -->
         <path d="M31 12 L45 12 L45 23 L23 23 Z" fill="#bae6fd" stroke="#1e293b" stroke-width="1.6"/>
         <path d="M49 12 L63 12 L71 23 L49 23 Z" fill="#bae6fd" stroke="#1e293b" stroke-width="1.6"/>
-        <!-- Farol -->
-        <circle cx="84" cy="31" r="3" fill="#fef08a" stroke="#ca8a04" stroke-width="1.2"/>
-        <!-- 4 Rodas visíveis (2 frontais + 2 traseiras em perspectiva) -->
         <circle cx="22" cy="40" r="6" fill="#334155" stroke="#0f172a" stroke-width="1.8"/>
         <circle cx="68" cy="40" r="6" fill="#334155" stroke="#0f172a" stroke-width="1.8"/>
         <circle cx="28" cy="42" r="7.5" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
@@ -273,7 +351,7 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     HELPER PARA ETAPAS DE QUIZ COM SUBSTITUIÇÃO DO "?" E ALTERNATIVAS ALEATÓRIAS
+     HELPER PARA ETAPAS DE QUIZ
      ======================================================================== */
   function renderizarRodadasQuiz({ tituloEtapa, dicaCoruja, questoes, renderVisual, aoConcluirEtapa, layoutLadoALadoLandscape = false }) {
     let idx = 0;
@@ -322,7 +400,6 @@ window.Fases[19] = (function () {
             btn.classList.add('correta');
             tocarSomAcerto();
 
-            // Substitui todos os "?" da equação/trilha pelo resultado correto!
             palco.querySelectorAll('.f19-incognita').forEach((el) => {
               el.textContent = q.correto;
               el.classList.add('resolvida');
@@ -354,51 +431,98 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 0: INTRODUÇÃO À MULTIPLICAÇÃO + TABUADA DO 1
+     ETAPA 0: CARTAZ ILUSTRADO "O QUE É MULTIPLICAR?" + TABUADA DO 1
      ======================================================================== */
   function renderizarEtapa0Introducao() {
     const falaIntro =
-      'Bem-vindo à Cidade dos Agrupamentos! Tanto faz somar os números repetidos ou multiplicá-los, o resultado será o mesmo! Mas a multiplicação ajuda muito quando temos vários grupos iguais para somar. E lembre-se da Tabuada do 1: qualquer número vezes 1 continua igual a ele mesmo!';
+      'O que é multiplicar? Multiplicar é somar grupos iguais! Tanto faz somar os números repetidos ou multiplicá-los, o resultado será o mesmo, mas a multiplicação facilita quando temos muitos grupos iguais! Veja: 2 mais 2 mais 2 é igual a 6, ou 3 vezes 2 é igual a 6, onde 3 são os grupos e 2 é a quantidade em cada grupo. Podemos usar o sinal de vezes ou um pontinho. E na Tabuada do 1: multiplicar por 1 não muda o número! 1 vezes 4 é igual a 4!';
 
-    const { palco, status } = criarLayoutBase(
-      '🏙️ O que é Multiplicar? (e a Tabuada do 1)',
-      '🦉 Multiplicar é somar grupos iguais de um jeito rápido!'
-    );
+    const { palco, status } = criarLayoutBase('', '');
+
+    const col1Tab1 = [1, 2, 3, 4, 5]
+      .map((n) => `<div class="f19-t1-pill">1 × ${n} = ${n}</div>`)
+      .join('');
+    const col2Tab1 = [6, 7, 8, 9, 10]
+      .map((n) => `<div class="f19-t1-pill">1 × ${n} = ${n}</div>`)
+      .join('');
 
     palco.innerHTML = `
-      <div class="f19-intro-grid">
-        <div class="f19-intro-card">
-          <div class="f19-intro-badge">➕ Soma Repetida = ✖️ Multiplicação</div>
-          <div class="f19-intro-exemplo">
-            <span class="f19-intro-emojis">🍎🍎 &nbsp;+&nbsp; 🍎🍎 &nbsp;+&nbsp; 🍎🍎</span>
-            <p><strong>2 + 2 + 2 = 6</strong> &nbsp;é o mesmo que&nbsp; <strong>3 × 2 = 6</strong></p>
-            <small>Quando há muitos grupos repetidos, multiplicar é muito mais rápido!</small>
+      <div class="f19-cartaz-intro">
+        <!-- Cabeçalho com Coruja -->
+        <div class="f19-cartaz-header">
+          <div class="f19-cartaz-coruja-esq">${renderizarCorujaSVG(false)}</div>
+          <div class="f19-cartaz-titulos">
+            <div class="f19-cartaz-titulo-pill">O que é multiplicar?</div>
+            <div class="f19-cartaz-sub-pill">Multiplicar é somar grupos iguais.</div>
           </div>
         </div>
 
-        <div class="f19-intro-card tabuada1">
-          <div class="f19-intro-badge">1️⃣ Segredo da Tabuada do 1</div>
-          <div class="f19-intro-exemplo">
-            <span class="f19-intro-emojis">🧺 (🍓🍓🍓🍓)</span>
-            <p><strong>1 cesta com 4 morangos: 1 × 4 = 4</strong></p>
-            <small>Todo número multiplicado por <strong>1</strong> permanece ele mesmo (1 × 5 = 5, 1 × 8 = 8)!</small>
+        <!-- Duas Colunas: Esquerda (Conceito) e Direita (Tabuada do 1) -->
+        <div class="f19-cartaz-corpo">
+          <!-- QUADRO ESQUERDO: SINAIS + CESTAS DE MAÇÃS -->
+          <div class="f19-quadro-esq">
+            <div class="f19-sinais-row">
+              <div class="f19-sinal-box azul"><strong>+</strong> juntar</div>
+              <div class="f19-sinal-box roxo"><strong>×</strong> ou <strong>•</strong>:<br>multiplicar</div>
+              <div class="f19-sinal-box azul"><strong>=</strong> é igual a</div>
+            </div>
+
+            <div class="f19-cestas-row">
+              ${renderizarCestaMacaSVG()}
+              <span class="f19-op-mais">+</span>
+              ${renderizarCestaMacaSVG()}
+              <span class="f19-op-mais">+</span>
+              ${renderizarCestaMacaSVG()}
+            </div>
+
+            <div class="f19-comparacao-row">
+              <div class="f19-eq-soma-pill">2 + 2 + 2 = 6</div>
+              <div class="f19-eq-mult-wrap">
+                <div class="f19-eq-mult-pill">
+                  <span class="f19-num-grupos">3</span> × <span class="f19-num-cada">2</span> = 6
+                </div>
+                <div class="f19-legendas-setas">
+                  <span class="f19-leg-grupos">↗ grupos</span>
+                  <span class="f19-leg-cada">↖ em cada grupo</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="f19-ponto-pill">Ou: <strong>3 • 2 = 6</strong> &nbsp;(tanto faz somar ou multiplicar!)</div>
+          </div>
+
+          <!-- QUADRO DIREITO: TABUADA DO 1 -->
+          <div class="f19-quadro-dir">
+            <div class="f19-tab1-banner">Tabuada do 1</div>
+
+            <div class="f19-tab1-top-visual">
+              <div class="f19-morango-info">
+                ${renderizarCestaMorangoSVG()}
+                <span class="f19-grupo4-pill">1 grupo de 4</span>
+                <span class="f19-eq1x4-pill">1 × 4 = 4</span>
+              </div>
+
+              <div class="f19-coruja-balao-wrap">
+                <div class="f19-balao-coruja">Multiplicar por 1 não muda o número!</div>
+                ${renderizarCorujaSVG(true)}
+              </div>
+            </div>
+
+            <div class="f19-tab1-colunas">
+              <div class="f19-tab1-col">${col1Tab1}</div>
+              <div class="f19-tab1-col">${col2Tab1}</div>
+            </div>
           </div>
         </div>
+
+        <button type="button" class="f19-btn-acao-primaria f19-btn-iniciar-cartaz" data-f19-acao="comecar-fase">
+          🚀 Entendi! Começar os Desafios
+        </button>
       </div>
-
-      <button type="button" class="f19-btn-acao-primaria" id="f19-btn-comecar">
-        🚀 Começar os Desafios!
-      </button>
     `;
 
-    atualizarStatus(status, 'Ouça a explicação e toque em Começar os Desafios!');
+    atualizarStatus(status, 'Leia ou ouça a explicação e toque em Começar os Desafios!');
     falar(falaIntro);
-
-    palco.querySelector('#f19-btn-comecar').addEventListener('click', () => {
-      tocarSomAcerto();
-      etapaAtual++;
-      renderizarEtapa();
-    });
   }
 
   /* ========================================================================
@@ -427,8 +551,7 @@ window.Fases[19] = (function () {
       );
 
       const textoCenourasPorCoelho = r.porCoelho === 2 ? 'duas cenouras' : `${r.porCoelho} cenouras`;
-      const falaInicial = `Temos ${r.coelhos} coelhos e ${totalCenouras} cenouras. Dê ${textoCenourasPorCoelho} para cada coelho!`;
-      falar(falaInicial);
+      falar(`Temos ${r.coelhos} coelhos e ${totalCenouras} cenouras. Dê ${textoCenourasPorCoelho} para cada coelho!`);
 
       function renderizarCenario() {
         const todosAlimentados = cenourasDistribuidas === totalCenouras;
@@ -582,7 +705,7 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 2: TEATRO DAS CADEIRAS (ORGANIZAÇÃO RETANGULAR - LADO A LADO LANDSCAPE)
+     ETAPA 2: TEATRO DAS CADEIRAS
      ======================================================================== */
   function renderizarEtapa2Teatro() {
     const desafios = [
@@ -747,7 +870,7 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 3: MÁQUINA DO DOBRO ANIMADA (5 RODADAS + CAIXA + REPETIR)
+     ETAPA 3: MÁQUINA DO DOBRO ANIMADA
      ======================================================================== */
   function renderizarEtapa3MaquinaDobro() {
     const rodadas = [
@@ -888,7 +1011,6 @@ window.Fases[19] = (function () {
                 tocarSomAcerto();
                 renderizarMaquina();
 
-                // Marca o botão certo e atualiza incógnitas após re-render
                 palco.querySelectorAll('.f19-btn-opcao').forEach((b) => {
                   if (Number(b.dataset.valor) === dobro) b.classList.add('correta');
                 });
@@ -962,20 +1084,20 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 4: TABUADA DO 2 (COM VOLTA / SERPENTINA NO CELULAR EM PÉ ACIMA DE 12)
+     ETAPA 4: TABUADA DO 2
      ======================================================================== */
   function renderizarEtapa4Tabuada2() {
     const coresArcos = [
-      '#ef4444', // 2
-      '#3b82f6', // 4
-      '#22c55e', // 6
-      '#a855f7', // 8
-      '#f59e0b', // 10
-      '#ec4899', // 12
-      '#06b6d4', // 14
-      '#84cc16', // 16
-      '#f97316', // 18
-      '#6366f1'  // 20
+      '#ef4444',
+      '#3b82f6',
+      '#22c55e',
+      '#a855f7',
+      '#f59e0b',
+      '#ec4899',
+      '#06b6d4',
+      '#84cc16',
+      '#f97316',
+      '#6366f1'
     ];
 
     const questoes = [
@@ -1042,7 +1164,7 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 5: FOGUETES ESPACIAIS (CONCEITO DE TRIPLO = × 3)
+     ETAPA 5: FOGUETES ESPACIAIS (TRIPLO = × 3)
      ======================================================================== */
   function renderizarEtapa5Triplo() {
     const questoes = [
@@ -1092,7 +1214,7 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 6: ESTAÇÃO ESPACIAL (TABUADA DO 3 COM ÔNIBUS ESPACIAIS)
+     ETAPA 6: ESTAÇÃO ESPACIAL (TABUADA DO 3)
      ======================================================================== */
   function renderizarEtapa6Tabuada3() {
     const questoes = [
@@ -1171,20 +1293,13 @@ window.Fases[19] = (function () {
         </div>
       </div>
 
-      <button type="button" class="f19-btn-acao-primaria" id="f19-btn-ir-checkpoint">
+      <button type="button" class="f19-btn-acao-primaria" data-f19-acao="ir-checkpoint">
         🏅 Salvar Progresso e Ir para a Parte 2!
       </button>
     `;
 
     atualizarStatus(status, 'Toque no botão acima para salvar o checkpoint e continuar!');
     falar(falaRevisao);
-
-    palco.querySelector('#f19-btn-ir-checkpoint').addEventListener('click', () => {
-      tocarSomAcerto();
-      salvarCheckpoint(ETAPA_CHECKPOINT);
-      etapaAtual = ETAPA_CHECKPOINT;
-      renderizarEtapa();
-    });
   }
 
   /* ========================================================================
@@ -1236,7 +1351,7 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 9: RODINHAS DE CARRO (TABUADA DO 4 PROGRESSIVA: 🚗 = 4 RODAS)
+     ETAPA 9: RODINHAS DE CARRO (🚗 = 4 RODAS)
      ======================================================================== */
   function renderizarEtapa9RodinhasCarro() {
     const coresCarros = ['#ef4444', '#3b82f6', '#22c55e', '#f59e0b', '#a855f7'];
@@ -1295,7 +1410,7 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 10: MÃOZINHA MÁGICA (QUÍNTUPLO = × 5 COM EXPLICAÇÃO FALADA)
+     ETAPA 10: MÃOZINHA MÁGICA (QUÍNTUPLO = × 5)
      ======================================================================== */
   function renderizarEtapa10Quintuplo() {
     const questoes = [
@@ -1344,7 +1459,7 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 11: COLETANDO MOEDAS (TABUADA DO 5 - COM DICA DE SOMAR 5)
+     ETAPA 11: COLETANDO MOEDAS (TABUADA DO 5)
      ======================================================================== */
   function renderizarEtapa11Tabuada5() {
     const questoes = [
@@ -1392,7 +1507,7 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 12: DESAFIO DOS AGRUPAMENTOS (COM EXPLICAÇÃO PRÉVIA + MISTURA)
+     ETAPA 12: DESAFIO DOS AGRUPAMENTOS
      ======================================================================== */
   function renderizarEtapa12DesafioMisto() {
     const questoes = [
@@ -1444,7 +1559,7 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 13: CHEFE FINAL — TORRE DA MULTIPLICAÇÃO (5 VIDAS / 5 DESAFIOS)
+     ETAPA 13: CHEFE FINAL — TORRE DA MULTIPLICAÇÃO
      ======================================================================== */
   function renderizarEtapa13ChefeFinal() {
     const desafiosChefe = [
@@ -1527,7 +1642,7 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     TELA FINAL DE VITÓRIA DA FASE 19
+     TELA FINAL DE VITÓRIA
      ======================================================================== */
   function renderizarVitoriaFinal() {
     limparCheckpoint();
@@ -1544,7 +1659,7 @@ window.Fases[19] = (function () {
         <p class="f19-vitoria-resumo">
           Agora você já sabe calcular <strong>Dobro (×2)</strong>, <strong>Triplo (×3)</strong>, <strong>Tabuada do 4 (×4)</strong> e <strong>Quíntuplo (×5)</strong>!
         </p>
-        <button type="button" class="f19-btn-acao-primaria" id="f19-btn-concluir-fase">
+        <button type="button" class="f19-btn-acao-primaria" data-f19-acao="concluir-fase">
           🗺️ Voltar ao Mapa do 2º Ano
         </button>
       </div>
@@ -1552,18 +1667,10 @@ window.Fases[19] = (function () {
 
     atualizarStatus(status, 'Fase 19 concluída com sucesso!', 'sucesso');
     falar('Parabéns! Você venceu a Torre da Multiplicação e conquistou a medalha da Cidade dos Agrupamentos!');
-
-    palco.querySelector('#f19-btn-concluir-fase').addEventListener('click', () => {
-      if (typeof window.concluirFase === 'function') {
-        window.concluirFase(19);
-      } else if (typeof window.voltarParaMapa === 'function') {
-        window.voltarParaMapa();
-      }
-    });
   }
 
   /* ========================================================================
-     ROTEADOR DE ETAPAS E INICIALIZAÇÃO
+     ROTEADOR E INICIALIZAÇÃO
      ======================================================================== */
   function renderizarEtapa() {
     switch (etapaAtual) {
@@ -1615,7 +1722,12 @@ window.Fases[19] = (function () {
   }
 
   function iniciar(container) {
-    containerPai = container || document.getElementById('area-jogo') || document.body;
+    containerPai =
+      container ||
+      document.getElementById('area-jogo') ||
+      document.getElementById('conteudo-fase') ||
+      document.getElementById('jogo-container') ||
+      document.body;
     document.body.classList.add('f19-fundo-2ano');
     const etapaSalva = lerCheckpoint();
     etapaAtual = etapaSalva >= ETAPA_CHECKPOINT ? etapaSalva : 0;
@@ -1624,6 +1736,7 @@ window.Fases[19] = (function () {
 
   return {
     iniciar,
-    init: iniciar
+    init: iniciar,
+    renderizar: iniciar
   };
 })();

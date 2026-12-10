@@ -3669,3 +3669,322 @@ body.f19-fundo-2ano {
   border-color: #f87171;
   color: #991b1b;
 }
+
+/* ==========================================================================
+   CARTAZ ILUSTRADO INICIAL ("O QUE É MULTIPLICAR?" + TABUADA DO 1)
+   ========================================================================== */
+.f19-cartao {
+  position: relative;
+  z-index: 25;
+}
+
+.f19-cartaz-intro {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.f19-cartaz-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.f19-coruja-svg {
+  width: 58px;
+  height: 60px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.f19-cartaz-titulos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.f19-cartaz-titulo-pill {
+  background: #e0f2fe;
+  color: #1e3a8a;
+  border: 2.5px solid #38bdf8;
+  border-radius: 999px;
+  padding: 3px 20px;
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.f19-cartaz-sub-pill {
+  background: linear-gradient(180deg, #fde047 0%, #facc15 100%);
+  color: #1e293b;
+  border: 2px solid #eab308;
+  border-radius: 999px;
+  padding: 2px 18px;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.f19-cartaz-corpo {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.f19-quadro-esq {
+  background: #f0f9ff;
+  border: 3px solid #38bdf8;
+  border-radius: 18px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+}
+
+.f19-sinais-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+}
+
+.f19-sinal-box {
+  flex: 1;
+  background: #ffffff;
+  border: 2px solid #60a5fa;
+  border-radius: 12px;
+  padding: 4px 6px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #1e3a8a;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.f19-sinal-box.roxo {
+  border-color: #a855f7;
+  color: #581c87;
+}
+
+.f19-cestas-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.f19-cesta-svg {
+  width: 72px;
+  height: 58px;
+  display: block;
+}
+
+.f19-op-mais {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #1e3a8a;
+}
+
+.f19-comparacao-row {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.f19-eq-soma-pill {
+  background: #ffffff;
+  border: 2.5px solid #3b82f6;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: #1e3a8a;
+}
+
+.f19-eq-mult-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.f19-eq-mult-pill {
+  background: #f3e8ff;
+  border: 2.5px solid #9333ea;
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 0.98rem;
+  font-weight: 900;
+  color: #581c87;
+}
+
+.f19-num-grupos {
+  color: #1d4ed8;
+}
+
+.f19-num-cada {
+  color: #15803d;
+}
+
+.f19-legendas-setas {
+  display: flex;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.f19-leg-grupos {
+  background: #dbeafe;
+  color: #1e40af;
+  border: 1.5px solid #60a5fa;
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+
+.f19-leg-cada {
+  background: #dcfce7;
+  color: #166534;
+  border: 1.5px solid #4ade80;
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+
+.f19-ponto-pill {
+  background: #ffffff;
+  border: 2px solid #9333ea;
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #1e293b;
+  text-align: center;
+}
+
+/* Quadro Direito: Tabuada do 1 */
+.f19-quadro-dir {
+  background: #f0fdf4;
+  border: 3px solid #22c55e;
+  border-radius: 18px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.f19-tab1-banner {
+  background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 3px 22px;
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.f19-tab1-top-visual {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.f19-morango-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.f19-cesta-morango-svg {
+  width: 92px;
+  height: 52px;
+  display: block;
+}
+
+.f19-grupo4-pill {
+  background: #dcfce7;
+  color: #166534;
+  border: 1.5px solid #4ade80;
+  border-radius: 999px;
+  padding: 1px 9px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.f19-eq1x4-pill {
+  background: #ffffff;
+  color: #581c87;
+  border: 2px solid #9333ea;
+  border-radius: 999px;
+  padding: 1px 11px;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.f19-coruja-balao-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.f19-balao-coruja {
+  background: #ffffff;
+  border: 2px solid #9333ea;
+  border-radius: 12px;
+  padding: 3px 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #1e293b;
+  text-align: center;
+  max-width: 135px;
+  line-height: 1.15;
+}
+
+.f19-coruja-balao-wrap .f19-coruja-svg {
+  width: 48px;
+  height: 50px;
+}
+
+.f19-tab1-colunas {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.f19-tab1-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.f19-t1-pill {
+  background: #ffffff;
+  border: 1.8px solid #22c55e;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #14532d;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .f19-cartaz-corpo {
+    grid-template-columns: 1fr;
+  }
+}
