@@ -3954,6 +3954,16 @@ body.f19-fundo-2ano {
   color: #991b1b;
 }
 
+.f19-wrapper,
+.f19-cartao,
+.f19-cartao button {
+  pointer-events: auto !important;
+}
+
+.f19-cartao {
+  z-index: 999 !important;
+}
+
 @media (max-width: 640px) {
   .f19-cartaz-corpo {
     grid-template-columns: 1fr;

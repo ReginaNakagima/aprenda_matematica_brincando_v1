@@ -81,7 +81,54 @@ window.Fases[19] = (function () {
     return containerPai;
   }
 
+  let listenerGlobalRegistrado = false;
+
+  function registrarListenerGlobal() {
+    if (listenerGlobalRegistrado) return;
+    listenerGlobalRegistrado = true;
+
+    // Fase de captura (true): garante que o clique seja interceptado antes de qualquer bloqueio do motor principal
+    document.addEventListener(
+      'click',
+      function (e) {
+        if (!document.querySelector('.f19-wrapper')) return;
+
+        const alvo = e.target.closest('[data-f19-acao]');
+        if (!alvo) return;
+
+        const acao = alvo.getAttribute('data-f19-acao');
+        e.preventDefault();
+        e.stopPropagation();
+
+        if (acao === 'ouvir') {
+          falar(textoFalaAtual);
+        } else if (acao === 'reiniciar-cp') {
+          limparCheckpoint();
+          etapaAtual = 0;
+          renderizarEtapa();
+        } else if (acao === 'comecar-fase') {
+          tocarSomAcerto();
+          etapaAtual = 1;
+          renderizarEtapa();
+        } else if (acao === 'ir-checkpoint') {
+          tocarSomAcerto();
+          salvarCheckpoint(ETAPA_CHECKPOINT);
+          etapaAtual = ETAPA_CHECKPOINT;
+          renderizarEtapa();
+        } else if (acao === 'concluir-fase') {
+          if (typeof window.concluirFase === 'function') {
+            window.concluirFase(19);
+          } else if (typeof window.voltarParaMapa === 'function') {
+            window.voltarParaMapa();
+          }
+        }
+      },
+      true
+    );
+  }
+
   function criarLayoutBase(tituloEtapa, subtituloHTML = '', permitirReiniciarCheckpoint = false) {
+    registrarListenerGlobal();
     const host = obterContainer();
     const ehParte2 = etapaAtual >= ETAPA_CHECKPOINT;
     const totalBolinhas = ehParte2 ? 6 : 8;
@@ -123,41 +170,6 @@ window.Fases[19] = (function () {
         </div>
       </div>
     `;
-
-    // Delegação global no container para garantir que nenhum clique seja perdido
-    host.onclick = function (e) {
-      const alvo = e.target.closest('[data-f19-acao]');
-      if (!alvo) return;
-      const acao = alvo.getAttribute('data-f19-acao');
-
-      if (acao === 'ouvir') {
-        e.preventDefault();
-        falar(textoFalaAtual);
-      } else if (acao === 'reiniciar-cp') {
-        e.preventDefault();
-        limparCheckpoint();
-        etapaAtual = 0;
-        renderizarEtapa();
-      } else if (acao === 'comecar-fase') {
-        e.preventDefault();
-        tocarSomAcerto();
-        etapaAtual = 1;
-        renderizarEtapa();
-      } else if (acao === 'ir-checkpoint') {
-        e.preventDefault();
-        tocarSomAcerto();
-        salvarCheckpoint(ETAPA_CHECKPOINT);
-        etapaAtual = ETAPA_CHECKPOINT;
-        renderizarEtapa();
-      } else if (acao === 'concluir-fase') {
-        e.preventDefault();
-        if (typeof window.concluirFase === 'function') {
-          window.concluirFase(19);
-        } else if (typeof window.voltarParaMapa === 'function') {
-          window.voltarParaMapa();
-        }
-      }
-    };
 
     return {
       palco: host.querySelector('#f19-palco'),
