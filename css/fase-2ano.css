@@ -2687,27 +2687,33 @@ body.f19-fundo-2ano {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: 6px 12px 12px 12px;
+  padding: 4px 12px 10px 12px;
   margin-top: -6px;
   box-sizing: border-box;
+  pointer-events: auto !important;
 }
 
 .f19-cartao {
   width: 100%;
-  max-width: 880px;
-  max-height: calc(100dvh - 145px);
+  max-width: 900px;
+  max-height: calc(100dvh - 135px);
   overflow-y: auto;
   background: rgba(255, 255, 255, 0.97);
   border: 4px solid #3b82f6;
   border-radius: 24px;
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
-  padding: 10px 16px;
+  padding: 8px 14px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   position: relative;
-  z-index: 25;
+  z-index: 999 !important;
+  pointer-events: auto !important;
+}
+
+.f19-cartao button {
+  pointer-events: auto !important;
 }
 
 .f19-topo {
@@ -2717,7 +2723,7 @@ body.f19-fundo-2ano {
   gap: 8px;
   flex-wrap: wrap;
   border-bottom: 2px dashed #cbd5e1;
-  padding-bottom: 5px;
+  padding-bottom: 4px;
 }
 
 .f19-progresso-wrap {
@@ -2771,8 +2777,8 @@ body.f19-fundo-2ano {
   color: #ffffff;
   border: 2px solid #b45309;
   border-radius: 999px;
-  padding: 5px 14px;
-  font-size: 0.85rem;
+  padding: 4px 13px;
+  font-size: 0.82rem;
   font-weight: 800;
   cursor: pointer;
   box-shadow: 0 3px 0 #b45309;
@@ -2783,27 +2789,27 @@ body.f19-fundo-2ano {
   color: #334155;
   border: 1.5px solid #94a3b8;
   border-radius: 999px;
-  padding: 4px 10px;
-  font-size: 0.78rem;
+  padding: 3px 9px;
+  font-size: 0.76rem;
   font-weight: 700;
   cursor: pointer;
 }
 
 .f19-enunciado {
   margin: 0;
-  font-size: 1.12rem;
+  font-size: 1.06rem;
   font-weight: 800;
   color: #1e3a8a;
   text-align: center;
-  line-height: 1.2;
+  line-height: 1.18;
 }
 
 .f19-subhistoria {
   background: #fef9c3;
   border: 2px solid #facc15;
   border-radius: 12px;
-  padding: 5px 12px;
-  font-size: 0.88rem;
+  padding: 4px 10px;
+  font-size: 0.84rem;
   font-weight: 700;
   color: #713f12;
   text-align: center;
@@ -2813,22 +2819,22 @@ body.f19-fundo-2ano {
   background: #f8fafc;
   border: 2px solid #cbd5e1;
   border-radius: 16px;
-  padding: 8px 12px;
+  padding: 7px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 /* ==========================================================================
-   CARTAZ ILUSTRADO INICIAL ("O QUE É MULTIPLICAR?" + TABUADA DO 1)
+   CARTAZ ILUSTRADO INICIAL ("O QUE É MULTIPLICAR?" + TABUADAS 1..5)
    ========================================================================== */
 .f19-cartaz-intro {
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .f19-cartaz-header {
@@ -2840,8 +2846,8 @@ body.f19-fundo-2ano {
 }
 
 .f19-coruja-svg {
-  width: 48px;
-  height: 50px;
+  width: 44px;
+  height: 46px;
   display: block;
   flex-shrink: 0;
 }
@@ -2850,7 +2856,7 @@ body.f19-fundo-2ano {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
 }
 
 .f19-cartaz-titulo-pill {
@@ -2858,8 +2864,8 @@ body.f19-fundo-2ano {
   color: #1e3a8a;
   border: 2.5px solid #38bdf8;
   border-radius: 999px;
-  padding: 2px 18px;
-  font-size: 1.12rem;
+  padding: 2px 16px;
+  font-size: 1.08rem;
   font-weight: 900;
 }
 
@@ -2868,8 +2874,8 @@ body.f19-fundo-2ano {
   color: #1e293b;
   border: 2px solid #eab308;
   border-radius: 999px;
-  padding: 2px 14px;
-  font-size: 0.85rem;
+  padding: 1px 14px;
+  font-size: 0.82rem;
   font-weight: 800;
 }
 
@@ -2877,20 +2883,20 @@ body.f19-fundo-2ano {
   width: 100%;
   display: grid;
   grid-template-columns: 1.15fr 1fr;
-  gap: 10px;
+  gap: 8px;
   align-items: stretch;
 }
 
 .f19-quadro-esq {
   background: #f0f9ff;
   border: 3px solid #38bdf8;
-  border-radius: 18px;
+  border-radius: 16px;
   padding: 6px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: 5px;
+  gap: 4px;
 }
 
 .f19-sinais-row {
@@ -2905,13 +2911,13 @@ body.f19-fundo-2ano {
   flex: 1;
   background: #ffffff;
   border: 2px solid #60a5fa;
-  border-radius: 12px;
-  padding: 4px 6px;
-  font-size: 0.78rem;
+  border-radius: 10px;
+  padding: 3px 5px;
+  font-size: 0.74rem;
   font-weight: 800;
   color: #1e3a8a;
   text-align: center;
-  line-height: 1.15;
+  line-height: 1.12;
 }
 
 .f19-sinal-box.roxo {
@@ -2923,17 +2929,17 @@ body.f19-fundo-2ano {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 3px;
 }
 
 .f19-cesta-svg {
-  width: 62px;
-  height: 50px;
+  width: 56px;
+  height: 45px;
   display: block;
 }
 
 .f19-op-mais {
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   font-weight: 900;
   color: #1e3a8a;
 }
@@ -2943,7 +2949,7 @@ body.f19-fundo-2ano {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
@@ -2951,8 +2957,8 @@ body.f19-fundo-2ano {
   background: #ffffff;
   border: 2.5px solid #3b82f6;
   border-radius: 999px;
-  padding: 4px 12px;
-  font-size: 0.96rem;
+  padding: 3px 10px;
+  font-size: 0.9rem;
   font-weight: 900;
   color: #1e3a8a;
 }
@@ -2961,15 +2967,15 @@ body.f19-fundo-2ano {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
 }
 
 .f19-eq-mult-pill {
   background: #f3e8ff;
   border: 2.5px solid #9333ea;
   border-radius: 999px;
-  padding: 4px 14px;
-  font-size: 0.98rem;
+  padding: 3px 12px;
+  font-size: 0.92rem;
   font-weight: 900;
   color: #581c87;
 }
@@ -2984,8 +2990,8 @@ body.f19-fundo-2ano {
 
 .f19-legendas-setas {
   display: flex;
-  gap: 6px;
-  font-size: 0.7rem;
+  gap: 5px;
+  font-size: 0.66rem;
   font-weight: 800;
 }
 
@@ -2994,7 +3000,7 @@ body.f19-fundo-2ano {
   color: #1e40af;
   border: 1.5px solid #60a5fa;
   border-radius: 999px;
-  padding: 1px 7px;
+  padding: 1px 6px;
 }
 
 .f19-leg-cada {
@@ -3002,39 +3008,103 @@ body.f19-fundo-2ano {
   color: #166534;
   border: 1.5px solid #4ade80;
   border-radius: 999px;
-  padding: 1px 7px;
+  padding: 1px 6px;
 }
 
 .f19-ponto-pill {
   background: #ffffff;
   border: 2px solid #9333ea;
   border-radius: 999px;
-  padding: 3px 12px;
-  font-size: 0.8rem;
+  padding: 2px 10px;
+  font-size: 0.75rem;
   font-weight: 800;
   color: #1e293b;
   text-align: center;
 }
 
-/* Quadro Direito: Tabuada do 1 */
+/* Quadro Direito: Tabuada do 1 e Cartazes Expandidos das Revisões */
 .f19-quadro-dir {
   background: #f0fdf4;
   border: 3px solid #22c55e;
-  border-radius: 18px;
+  border-radius: 16px;
   padding: 6px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: 5px;
+  gap: 4px;
+}
+
+.f19-cartaz-tabuada-expandido {
+  width: 100%;
+  max-width: 520px;
+  gap: 7px;
+  padding: 10px 14px;
+}
+
+.f19-quadro-dir.tema-azul {
+  background: #eff6ff;
+  border-color: #3b82f6;
+}
+.f19-quadro-dir.tema-azul .f19-tab1-banner {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+}
+.f19-quadro-dir.tema-azul .f19-t1-pill {
+  border-color: #3b82f6;
+  color: #1e3a8a;
+}
+
+.f19-quadro-dir.tema-roxo {
+  background: #faf5ff;
+  border-color: #9333ea;
+}
+.f19-quadro-dir.tema-roxo .f19-tab1-banner {
+  background: linear-gradient(180deg, #9333ea 0%, #7e22ce 100%);
+}
+.f19-quadro-dir.tema-roxo .f19-t1-pill {
+  border-color: #9333ea;
+  color: #581c87;
+}
+
+.f19-quadro-dir.tema-laranja {
+  background: #fff7ed;
+  border-color: #f97316;
+}
+.f19-quadro-dir.tema-laranja .f19-tab1-banner {
+  background: linear-gradient(180deg, #ea580c 0%, #c2410c 100%);
+}
+.f19-quadro-dir.tema-laranja .f19-t1-pill {
+  border-color: #f97316;
+  color: #7c2d12;
+}
+
+.f19-quadro-dir.tema-dourado {
+  background: #fefce8;
+  border-color: #eab308;
+}
+.f19-quadro-dir.tema-dourado .f19-tab1-banner {
+  background: linear-gradient(180deg, #ca8a04 0%, #a16207 100%);
+}
+.f19-quadro-dir.tema-dourado .f19-t1-pill {
+  border-color: #eab308;
+  color: #713f12;
+}
+
+.f19-cartaz-mini-icons {
+  font-size: 1.2rem;
+  font-weight: 800;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 4px 10px;
 }
 
 .f19-tab1-banner {
   background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
   color: #ffffff;
   border-radius: 999px;
-  padding: 2px 20px;
-  font-size: 0.95rem;
+  padding: 2px 18px;
+  font-size: 0.9rem;
   font-weight: 900;
 }
 
@@ -3042,7 +3112,7 @@ body.f19-fundo-2ano {
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-around;
   gap: 6px;
 }
 
@@ -3054,8 +3124,8 @@ body.f19-fundo-2ano {
 }
 
 .f19-cesta-morango-svg {
-  width: 82px;
-  height: 46px;
+  width: 76px;
+  height: 42px;
   display: block;
 }
 
@@ -3064,8 +3134,8 @@ body.f19-fundo-2ano {
   color: #166534;
   border: 1.5px solid #4ade80;
   border-radius: 999px;
-  padding: 1px 9px;
-  font-size: 0.72rem;
+  padding: 1px 8px;
+  font-size: 0.68rem;
   font-weight: 800;
 }
 
@@ -3074,8 +3144,8 @@ body.f19-fundo-2ano {
   color: #581c87;
   border: 2px solid #9333ea;
   border-radius: 999px;
-  padding: 1px 11px;
-  font-size: 0.82rem;
+  padding: 1px 10px;
+  font-size: 0.78rem;
   font-weight: 900;
 }
 
@@ -3089,26 +3159,26 @@ body.f19-fundo-2ano {
 .f19-balao-coruja {
   background: #ffffff;
   border: 2px solid #9333ea;
-  border-radius: 12px;
-  padding: 3px 8px;
-  font-size: 0.72rem;
+  border-radius: 10px;
+  padding: 2px 7px;
+  font-size: 0.68rem;
   font-weight: 800;
   color: #1e293b;
   text-align: center;
   max-width: 135px;
-  line-height: 1.15;
+  line-height: 1.12;
 }
 
 .f19-coruja-balao-wrap .f19-coruja-svg {
-  width: 44px;
-  height: 46px;
+  width: 40px;
+  height: 42px;
 }
 
 .f19-tab1-colunas {
   width: 100%;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  gap: 5px;
 }
 
 .f19-tab1-col {
@@ -3122,41 +3192,53 @@ body.f19-fundo-2ano {
   border: 1.8px solid #22c55e;
   border-radius: 999px;
   padding: 1px 6px;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 900;
   color: #14532d;
   text-align: center;
 }
 
-/* Revisão (Etapa 7) */
+/* Revisão (Etapas 7 e 13) */
 .f19-revisao-grid {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
 }
 
 .f19-rev-card {
   background: #ffffff;
   border: 2.5px solid #60a5fa;
   border-radius: 16px;
-  padding: 10px 12px;
+  padding: 9px 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 6px;
+  gap: 5px;
+  font-family: inherit;
+}
+
+.f19-rev-clicavel {
+  cursor: pointer;
+  box-shadow: 0 4px 0 #3b82f6;
+  transition: transform 0.12s ease;
+}
+
+.f19-rev-clicavel:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #3b82f6;
 }
 
 .f19-rev-card strong {
   color: #1e3a8a;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
 }
 
 .f19-rev-card span {
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   color: #334155;
-  line-height: 1.3;
+  line-height: 1.28;
 }
 
 /* Layouts Split para Celular Deitado */
@@ -3168,7 +3250,7 @@ body.f19-fundo-2ano {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .f19-coelhos-esquerda,
@@ -3183,25 +3265,25 @@ body.f19-fundo-2ano {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .f19-aguardando-box {
   background: #eff6ff;
   border: 2px dashed #93c5fd;
   border-radius: 12px;
-  padding: 8px 14px;
+  padding: 7px 12px;
   text-align: center;
   color: #1e3a8a;
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  font-size: 0.88rem;
+  gap: 2px;
+  font-size: 0.86rem;
 }
 
 .f19-aguardando-box small {
   color: #475569;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
 }
 
 /* Etapa 1: Coelhos e Cenouras */
@@ -3220,11 +3302,11 @@ body.f19-fundo-2ano {
   background: #ffffff;
   border: 2.5px solid #93c5fd;
   border-radius: 16px;
-  padding: 6px 6px 8px 6px;
+  padding: 5px 6px 7px 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   cursor: pointer;
 }
 
@@ -3234,8 +3316,8 @@ body.f19-fundo-2ano {
 }
 
 .f19-coelho-svg {
-  width: 56px;
-  height: 52px;
+  width: 52px;
+  height: 48px;
   display: block;
 }
 
@@ -3247,14 +3329,14 @@ body.f19-fundo-2ano {
 }
 
 .f19-slot-cenoura {
-  width: 34px;
-  height: 32px;
+  width: 32px;
+  height: 30px;
   border: 2px dashed #94a3b8;
   border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   background: #f8fafc;
 }
 
@@ -3273,17 +3355,17 @@ body.f19-fundo-2ano {
   background: #fffbeb;
   border: 2px solid #fde68a;
   border-radius: 12px;
-  padding: 6px 8px;
+  padding: 5px 8px;
   box-sizing: border-box;
 }
 
 .f19-item-cenoura {
-  width: 38px;
-  height: 36px;
+  width: 36px;
+  height: 34px;
   border-radius: 9px;
   border: 2px solid #f59e0b;
   background: #ffffff;
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -3296,7 +3378,7 @@ body.f19-fundo-2ano {
   cursor: default;
 }
 
-/* Etapa 2: Teatro */
+/* Etapa 2: Teatro (Ajustado para Notebook e Celular) */
 .f19-palco-teatro-wrap {
   width: 100%;
   display: flex;
@@ -3304,7 +3386,7 @@ body.f19-fundo-2ano {
 }
 
 .f19-palco-svg {
-  width: 210px;
+  width: 195px;
   height: auto;
   display: block;
 }
@@ -3312,11 +3394,11 @@ body.f19-fundo-2ano {
 .f19-teatro-grade {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
   background: #fff7ed;
   border: 2px solid #fdba74;
   border-radius: 14px;
-  padding: 8px 12px;
+  padding: 6px 12px;
 }
 
 .f19-teatro-fila {
@@ -3326,19 +3408,19 @@ body.f19-fundo-2ano {
 }
 
 .f19-fila-tag {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 800;
   color: #9a3412;
-  min-width: 48px;
+  min-width: 46px;
 }
 
 .f19-cadeira-btn {
-  width: 38px;
-  height: 34px;
+  width: 35px;
+  height: 30px;
   border-radius: 8px;
   border: 2px dashed #fb923c;
   background: #ffffff;
-  font-size: 1rem;
+  font-size: 0.95rem;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -3353,12 +3435,12 @@ body.f19-fundo-2ano {
 }
 
 .f19-poltrona-svg {
-  width: 28px;
-  height: 25px;
+  width: 26px;
+  height: 23px;
   display: block;
 }
 
-/* Etapa 3: Máquina do Dobro Animada + Caixa Coletora */
+/* Etapa 3: Máquina do Dobro Livre e Animada */
 .f19-bandeja-blocos {
   width: 100%;
   background: #ffffff;
@@ -3391,12 +3473,12 @@ body.f19-fundo-2ano {
 .f19-blocos-grid {
   display: grid;
   grid-template-columns: repeat(10, 1fr);
-  gap: 4px;
+  gap: 5px;
 }
 
 .f19-bloco-btn {
-  height: 21px;
-  border-radius: 5px;
+  height: 24px;
+  border-radius: 6px;
   border: 2px solid #d97706;
   background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
   cursor: pointer;
@@ -3421,7 +3503,7 @@ body.f19-fundo-2ano {
   background: #e2e8f0;
   border: 2.5px solid #475569;
   border-radius: 12px;
-  padding: 6px 8px;
+  padding: 5px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3434,12 +3516,12 @@ body.f19-fundo-2ano {
   color: #ffffff;
   padding: 2px 8px;
   border-radius: 999px;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 800;
 }
 
 .f19-esteira-itens {
-  min-height: 28px;
+  min-height: 26px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -3471,8 +3553,8 @@ body.f19-fundo-2ano {
 }
 
 .f19-bloco-esteira {
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   border-radius: 3px;
   background: #f59e0b;
   border: 1.5px solid #92400e;
@@ -3508,13 +3590,13 @@ body.f19-fundo-2ano {
   color: #ffffff;
   border: 2.5px solid #581c87;
   border-radius: 14px;
-  padding: 6px 10px;
+  padding: 5px 9px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
 }
 
 .f19-luz-maq {
@@ -3530,7 +3612,6 @@ body.f19-fundo-2ano {
   box-shadow: 0 0 8px #4ade80;
 }
 
-/* Caixa Coletora no final da esteira */
 .f19-caixa-coletora {
   flex: 1.25;
   background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
@@ -3551,7 +3632,7 @@ body.f19-fundo-2ano {
   color: #ffffff;
   padding: 2px 8px;
   border-radius: 999px;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 800;
 }
 
@@ -3561,7 +3642,7 @@ body.f19-fundo-2ano {
 }
 
 .f19-caixa-interior {
-  min-height: 30px;
+  min-height: 28px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -3570,7 +3651,7 @@ body.f19-fundo-2ano {
 }
 
 .f19-interrogacao-maq {
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 900;
   color: #7e22ce;
 }
@@ -3579,7 +3660,7 @@ body.f19-fundo-2ano {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   padding: 8px;
   text-align: center;
 }
@@ -3596,19 +3677,19 @@ body.f19-fundo-2ano {
   color: #1e293b;
   border: 2.5px solid #64748b;
   border-radius: 12px;
-  padding: 8px 16px;
-  font-size: 0.92rem;
+  padding: 7px 14px;
+  font-size: 0.9rem;
   font-weight: 800;
   cursor: pointer;
 }
 
-/* Etapa 4: Cenário Lúdico com Plaquinha Numérica no Final de Cada Cor */
+/* Etapa 4: Cenário Lúdico da Tabuada do 2 */
 .f19-cenario-pulos {
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .f19-gramado-pulos {
@@ -3616,11 +3697,11 @@ body.f19-fundo-2ano {
   background: linear-gradient(180deg, #fefce8 0%, #dcfce7 74%, #86efac 100%);
   border: 2.5px solid #4ade80;
   border-radius: 16px;
-  padding: 10px 12px 8px 10px;
+  padding: 8px 10px 6px 8px;
   box-sizing: border-box;
   display: flex;
   align-items: flex-end;
-  gap: 8px;
+  gap: 6px;
 }
 
 .f19-coelho-corredor {
@@ -3629,8 +3710,8 @@ body.f19-fundo-2ano {
 }
 
 .f19-coelho-corredor .f19-coelho-svg {
-  width: 50px;
-  height: 48px;
+  width: 46px;
+  height: 44px;
 }
 
 .f19-pares-container {
@@ -3642,8 +3723,8 @@ body.f19-fundo-2ano {
 
 .f19-par-pulo {
   position: relative;
-  flex: 1 1 34px;
-  min-width: 34px;
+  flex: 1 1 30px;
+  min-width: 30px;
   display: flex;
   align-items: flex-end;
   padding-bottom: 12px;
@@ -3657,8 +3738,8 @@ body.f19-fundo-2ano {
 
 .f19-arco-pulo {
   flex: 1;
-  height: 26px;
-  border-top: 3.5px dashed #ef4444;
+  height: 24px;
+  border-top: 3px dashed #ef4444;
   border-left: 2px dashed transparent;
   border-right: 2px dashed transparent;
   border-radius: 50% 50% 0 0;
@@ -3666,15 +3747,15 @@ body.f19-fundo-2ano {
 
 .f19-marco-cor {
   position: absolute;
-  right: -4px;
+  right: -3px;
   bottom: -2px;
-  min-width: 24px;
-  height: 24px;
-  padding: 0 4px;
-  border-radius: 8px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 3px;
+  border-radius: 7px;
   background: #ffffff;
-  border: 2.5px solid #3b82f6;
-  font-size: 0.82rem;
+  border: 2px solid #3b82f6;
+  font-size: 0.78rem;
   font-weight: 900;
   color: #1e293b;
   display: flex;
@@ -3687,23 +3768,23 @@ body.f19-fundo-2ano {
 .f19-marco-cor.alvo {
   background: #fef08a;
   color: #854d0e;
-  transform: scale(1.12);
+  transform: scale(1.1);
 }
 
-/* Etapas 5, 6, 8, 9, 10, 12: Grupos de Foguetes, Naves, Robôs, Carros, Mãos */
+/* Etapas 5, 6, 8, 9, 10, 12: Grupos */
 .f19-grupos-grid {
   width: 100%;
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 7px;
 }
 
 .f19-grupo-card {
   background: #ffffff;
   border: 2px solid #93c5fd;
   border-radius: 12px;
-  padding: 5px 9px;
+  padding: 4px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3711,8 +3792,8 @@ body.f19-fundo-2ano {
 }
 
 .f19-foguete-aliens-svg {
-  width: 82px;
-  height: 58px;
+  width: 78px;
+  height: 54px;
   display: block;
 }
 
@@ -3724,15 +3805,15 @@ body.f19-fundo-2ano {
 }
 
 .f19-onibus-svg {
-  width: 34px;
-  height: 44px;
+  width: 32px;
+  height: 42px;
   display: block;
 }
 
 /* Etapa 9: Carros e Rodas */
 .f19-carro-svg {
-  width: 82px;
-  height: 46px;
+  width: 74px;
+  height: 42px;
   display: block;
 }
 
@@ -3741,8 +3822,8 @@ body.f19-fundo-2ano {
   color: #1d4ed8;
   border: 1.5px solid #93c5fd;
   border-radius: 999px;
-  padding: 1px 8px;
-  font-size: 0.72rem;
+  padding: 1px 7px;
+  font-size: 0.7rem;
   font-weight: 800;
 }
 
@@ -3753,14 +3834,14 @@ body.f19-fundo-2ano {
 }
 
 .f19-grupo-itens {
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   line-height: 1.15;
   letter-spacing: 2px;
   text-align: center;
 }
 
 .f19-grupo-label {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 800;
   color: #1e40af;
 }
@@ -3771,17 +3852,17 @@ body.f19-fundo-2ano {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 4px;
 }
 
 .f19-pulo-item {
   background: #ffffff;
   border: 2px solid #60a5fa;
   border-radius: 10px;
-  padding: 4px 6px;
-  min-width: 34px;
+  padding: 3px 5px;
+  min-width: 31px;
   text-align: center;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 800;
   color: #1e293b;
 }
@@ -3795,7 +3876,7 @@ body.f19-fundo-2ano {
   background: #fef08a;
   border-color: #eab308;
   color: #854d0e;
-  transform: scale(1.06);
+  transform: scale(1.05);
 }
 
 /* Equação, Incógnita Dinâmica "?" e Opções */
@@ -3803,13 +3884,13 @@ body.f19-fundo-2ano {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
   background: #ffffff;
   border: 2px solid #a5b4fc;
   border-radius: 12px;
-  padding: 5px 14px;
-  font-size: 0.96rem;
+  padding: 4px 12px;
+  font-size: 0.9rem;
   font-weight: 800;
   color: #312e81;
 }
@@ -3817,13 +3898,13 @@ body.f19-fundo-2ano {
 .f19-tag-mult {
   background: #4f46e5;
   color: #ffffff;
-  padding: 2px 10px;
+  padding: 2px 9px;
   border-radius: 999px;
 }
 
 .f19-incognita {
   display: inline-block;
-  min-width: 18px;
+  min-width: 16px;
   text-align: center;
   font-weight: 900;
 }
@@ -3838,23 +3919,24 @@ body.f19-fundo-2ano {
 }
 
 .f19-pergunta-texto {
-  font-size: 0.98rem;
+  font-size: 0.94rem;
   font-weight: 800;
   color: #0f172a;
   text-align: center;
+  line-height: 1.22;
 }
 
 .f19-opcoes-grid {
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
 .f19-btn-opcao {
-  min-width: 74px;
-  padding: 8px 18px;
-  font-size: 1.1rem;
+  min-width: 68px;
+  padding: 7px 16px;
+  font-size: 1.06rem;
   font-weight: 900;
   color: #ffffff;
   background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
@@ -3882,11 +3964,16 @@ body.f19-fundo-2ano {
   color: #ffffff;
   border: 2.5px solid #14532d;
   border-radius: 14px;
-  padding: 8px 20px;
-  font-size: 0.96rem;
+  padding: 7px 18px;
+  font-size: 0.92rem;
   font-weight: 800;
   box-shadow: 0 4px 0 #14532d;
   cursor: pointer;
+}
+
+.f19-btn-acao-primaria:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 /* Chefe Final e Vitória */
@@ -3898,15 +3985,15 @@ body.f19-fundo-2ano {
 }
 
 .f19-chefe-avatar {
-  font-size: 2.2rem;
+  font-size: 2rem;
 }
 
 .f19-chefe-vida {
   background: #fee2e2;
   border: 2px solid #f87171;
   border-radius: 999px;
-  padding: 3px 12px;
-  font-size: 0.85rem;
+  padding: 2px 12px;
+  font-size: 0.82rem;
   font-weight: 800;
   color: #991b1b;
 }
@@ -3915,18 +4002,18 @@ body.f19-fundo-2ano {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   text-align: center;
-  padding: 8px;
+  padding: 6px;
 }
 
 .f19-medalha {
-  font-size: 2.6rem;
+  font-size: 2.4rem;
 }
 
 .f19-vitoria-resumo {
   margin: 0;
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   color: #1e293b;
   max-width: 520px;
 }
@@ -3935,9 +4022,9 @@ body.f19-fundo-2ano {
   background: #e0f2fe;
   border: 1.5px solid #7dd3fc;
   border-radius: 10px;
-  padding: 5px 10px;
+  padding: 4px 10px;
   text-align: center;
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: #0369a1;
 }
@@ -3954,18 +4041,213 @@ body.f19-fundo-2ano {
   color: #991b1b;
 }
 
-.f19-wrapper,
-.f19-cartao,
-.f19-cartao button {
-  pointer-events: auto !important;
-}
+/* ==========================================================================
+   RESPONSIVIDADE — CELULAR EM PÉ (RETRATO)
+   ========================================================================== */
+@media (max-width: 640px) and (orientation: portrait) {
+  .f19-cartao {
+    max-height: calc(100dvh - 125px);
+    padding: 8px 10px;
+  }
 
-.f19-cartao {
-  z-index: 999 !important;
-}
-
-@media (max-width: 640px) {
   .f19-cartaz-corpo {
     grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .f19-carros-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+
+  .f19-carro-svg {
+    width: 56px;
+    height: 32px;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE — CELULAR DEITADO (PAISAGEM / LANDSCAPE)
+   ========================================================================== */
+@media (max-height: 520px) and (orientation: landscape) {
+  .f19-wrapper {
+    padding: 2px 8px 4px 8px;
+    margin-top: -10px;
+  }
+
+  .f19-cartao {
+    max-width: 96vw;
+    max-height: calc(100dvh - 76px);
+    padding: 5px 10px;
+    gap: 3px;
+    border-radius: 16px;
+  }
+
+  .f19-topo {
+    padding-bottom: 2px;
+  }
+
+  .f19-enunciado {
+    font-size: 0.92rem;
+  }
+
+  .f19-subhistoria {
+    padding: 2px 8px;
+    font-size: 0.76rem;
+  }
+
+  .f19-palco {
+    padding: 5px 8px;
+    gap: 5px;
+  }
+
+  /* Cartaz Inicial (Etapa 0) compacto no celular deitado */
+  .f19-cartaz-header {
+    gap: 6px;
+  }
+
+  .f19-coruja-svg {
+    width: 34px;
+    height: 36px;
+  }
+
+  .f19-cartaz-titulos {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .f19-cartaz-titulo-pill {
+    font-size: 0.9rem;
+    padding: 1px 12px;
+  }
+
+  .f19-cartaz-sub-pill {
+    font-size: 0.74rem;
+    padding: 1px 10px;
+  }
+
+  .f19-cartaz-corpo {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 6px;
+  }
+
+  .f19-cesta-svg {
+    width: 44px;
+    height: 35px;
+  }
+
+  .f19-cesta-morango-svg {
+    width: 58px;
+    height: 32px;
+  }
+
+  .f19-t1-pill {
+    font-size: 0.66rem;
+    padding: 0 4px;
+  }
+
+  /* Layouts Lado a Lado (Coelhos, Máquina do Dobro, Tabuada 2, Carros, Moedas) */
+  .f19-coelhos-layout,
+  .f19-maq-layout,
+  .f19-quiz-layout.f19-split-landscape {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .f19-coelhos-esquerda,
+  .f19-maq-esquerda,
+  .f19-quiz-layout.f19-split-landscape .f19-quiz-visual {
+    flex: 1.25;
+  }
+
+  .f19-coelhos-direita,
+  .f19-maq-direita,
+  .f19-quiz-layout.f19-split-landscape .f19-quiz-controles {
+    flex: 0.95;
+  }
+
+  /* Teatro no Celular Deitado: Palco em pé à esquerda, Fileiras no centro, Controles à direita */
+  .f19-teatro-layout {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .f19-teatro-esquerda {
+    flex: 1.35;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .f19-palco-teatro-wrap {
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .f19-palco-svg {
+    width: 120px;
+    transform: rotate(-90deg);
+    margin: 0 -28px;
+  }
+
+  .f19-teatro-grade {
+    padding: 4px 8px;
+    gap: 3px;
+  }
+
+  .f19-cadeira-btn {
+    width: 30px;
+    height: 24px;
+  }
+
+  .f19-poltrona-svg {
+    width: 22px;
+    height: 19px;
+  }
+
+  .f19-teatro-direita {
+    flex: 0.9;
+  }
+
+  /* Carros e Revisões no Celular Deitado */
+  .f19-carros-grid {
+    gap: 4px;
+  }
+
+  .f19-carro-svg {
+    width: 54px;
+    height: 31px;
+  }
+
+  .f19-revisao-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .f19-rev-card {
+    padding: 6px 8px;
+  }
+
+  .f19-pergunta-texto {
+    font-size: 0.84rem;
+  }
+
+  .f19-btn-opcao {
+    padding: 5px 13px;
+    font-size: 0.96rem;
+    min-width: 56px;
+  }
+
+  .f19-status {
+    padding: 2px 8px;
+    font-size: 0.74rem;
   }
 }

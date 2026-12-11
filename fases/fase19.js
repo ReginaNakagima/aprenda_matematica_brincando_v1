@@ -6,26 +6,59 @@ window.Fases = window.Fases || {};
 window.Fases[19] = (function () {
   const CHAVE_CHECKPOINT = 'progresso_fase_19';
   const ETAPA_CHECKPOINT = 8;
-  const TOTAL_ETAPAS = 14;
+  const TOTAL_ETAPAS = 15; // 0..7 (Parte 1) + 8..14 (Parte 2, incluindo Revisão 2 e Chefe)
 
   let etapaAtual = 0;
   let containerPai = null;
   let textoFalaAtual = '';
+  let timerAvancoAtual = null;
 
-  function falar(texto) {
-    if (!texto) return;
+  function cancelarAvancoPendente() {
+    if (timerAvancoAtual) {
+      clearTimeout(timerAvancoAtual);
+      timerAvancoAtual = null;
+    }
+  }
+
+  function falar(texto, aoTerminar = null) {
+    cancelarAvancoPendente();
+    if (!texto) {
+      if (typeof aoTerminar === 'function') aoTerminar();
+      return;
+    }
     textoFalaAtual = texto;
+
+    // Tempo estimado proporcional ao texto como fallback seguro
+    const duracaoEstimadaMs = Math.max(2400, texto.length * 68 + 700);
+    let finalizado = false;
+
+    const concluir = () => {
+      if (finalizado) return;
+      finalizado = true;
+      cancelarAvancoPendente();
+      if (typeof aoTerminar === 'function') {
+        timerAvancoAtual = setTimeout(aoTerminar, 450);
+      }
+    };
+
     try {
-      if (typeof window.falarTexto === 'function') {
-        window.falarTexto(texto);
-      } else if ('speechSynthesis' in window) {
+      if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(texto);
         utter.lang = 'pt-BR';
-        utter.rate = 0.95;
+        utter.rate = 0.96;
+        utter.onend = concluir;
+        utter.onerror = concluir;
         window.speechSynthesis.speak(utter);
+        timerAvancoAtual = setTimeout(concluir, duracaoEstimadaMs + 1500);
+        return;
+      }
+      if (typeof window.falarTexto === 'function') {
+        window.falarTexto(texto);
       }
     } catch (e) {}
+
+    timerAvancoAtual = setTimeout(concluir, duracaoEstimadaMs);
   }
 
   function tocarSomAcerto() {
@@ -87,7 +120,6 @@ window.Fases[19] = (function () {
     if (listenerGlobalRegistrado) return;
     listenerGlobalRegistrado = true;
 
-    // Fase de captura (true): garante que o clique seja interceptado antes de qualquer bloqueio do motor principal
     document.addEventListener(
       'click',
       function (e) {
@@ -103,19 +135,28 @@ window.Fases[19] = (function () {
         if (acao === 'ouvir') {
           falar(textoFalaAtual);
         } else if (acao === 'reiniciar-cp') {
+          cancelarAvancoPendente();
           limparCheckpoint();
           etapaAtual = 0;
           renderizarEtapa();
         } else if (acao === 'comecar-fase') {
+          cancelarAvancoPendente();
           tocarSomAcerto();
           etapaAtual = 1;
           renderizarEtapa();
         } else if (acao === 'ir-checkpoint') {
+          cancelarAvancoPendente();
           tocarSomAcerto();
           salvarCheckpoint(ETAPA_CHECKPOINT);
           etapaAtual = ETAPA_CHECKPOINT;
           renderizarEtapa();
+        } else if (acao === 'ir-chefe-final') {
+          cancelarAvancoPendente();
+          tocarSomAcerto();
+          etapaAtual = 14;
+          renderizarEtapa();
         } else if (acao === 'concluir-fase') {
+          cancelarAvancoPendente();
           if (typeof window.concluirFase === 'function') {
             window.concluirFase(19);
           } else if (typeof window.voltarParaMapa === 'function') {
@@ -129,9 +170,10 @@ window.Fases[19] = (function () {
 
   function criarLayoutBase(tituloEtapa, subtituloHTML = '', permitirReiniciarCheckpoint = false) {
     registrarListenerGlobal();
+    cancelarAvancoPendente();
     const host = obterContainer();
     const ehParte2 = etapaAtual >= ETAPA_CHECKPOINT;
-    const totalBolinhas = ehParte2 ? 6 : 8;
+    const totalBolinhas = ehParte2 ? 7 : 8;
     const indiceBolinha = ehParte2 ? etapaAtual - ETAPA_CHECKPOINT : etapaAtual;
     const temCheckpointSalvo = lerCheckpoint() >= ETAPA_CHECKPOINT;
 
@@ -363,7 +405,109 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     HELPER PARA ETAPAS DE QUIZ
+     CARTAZ DETALHADO DE QUALQUER TABUADA (USADO NAS REVISÕES PARTE 1 E 2)
+     ======================================================================== */
+  const DADOS_CARTAZ_TABUADA = {
+    1: {
+      titulo: 'Tabuada do 1',
+      corTema: 'verde',
+      visualTopo: () => renderizarCestaMorangoSVG(),
+      grupoLabel: '1 grupo de 4',
+      exemploEq: '1 × 4 = 4',
+      dicaCoruja: 'Multiplicar por 1 não muda o número!',
+      fala: 'Tabuada do 1! Multiplicar por 1 não muda o número! Veja: 1 grupo de 4 é igual a 4. 1 vezes 1 é 1, 1 vezes 2 é 2, até 1 vezes 10 que é 10!'
+    },
+    2: {
+      titulo: 'Tabuada do 2 (Dobro)',
+      corTema: 'azul',
+      visualTopo: () => `<div class="f19-cartaz-mini-icons">🐇🐇 + 🐇🐇 + 🐇🐇</div>`,
+      grupoLabel: '3 grupos de 2 (Dobro)',
+      exemploEq: '3 × 2 = 6',
+      dicaCoruja: 'Contamos de 2 em 2! Todo resultado é PAR!',
+      fala: 'Tabuada do 2! Multiplicar por 2 é calcular o dobro, contando de 2 em 2! Todo resultado da tabuada do 2 é um número par! 2 vezes 1 é 2, 2 vezes 2 é 4, 2 vezes 3 é 6, até 2 vezes 10 que é 20!'
+    },
+    3: {
+      titulo: 'Tabuada do 3 (Triplo)',
+      corTema: 'roxo',
+      visualTopo: () => `<div class="f19-cartaz-mini-icons">🚀👽👽👽 &nbsp; 🚀👽👽👽</div>`,
+      grupoLabel: '2 grupos de 3 (Triplo)',
+      exemploEq: '2 × 3 = 6',
+      dicaCoruja: 'Triplo = 3 grupos iguais (de 3 em 3)!',
+      fala: 'Tabuada do 3! Multiplicar por 3 é calcular o triplo, somando 3 grupos iguais de 3 em 3! 3 vezes 1 é 3, 3 vezes 2 é 6, 3 vezes 3 é 9, até 3 vezes 10 que é 30!'
+    },
+    4: {
+      titulo: 'Tabuada do 4',
+      corTema: 'laranja',
+      visualTopo: () => `<div class="f19-cartaz-mini-icons">🚗 (4 rodas) + 🚗 (4 rodas)</div>`,
+      grupoLabel: '2 carros de 4 rodas',
+      exemploEq: '2 × 4 = 8',
+      dicaCoruja: 'Somamos de 4 em 4 (o dobro do dobro)!',
+      fala: 'Tabuada do 4! Na tabuada do 4 contamos de 4 em 4, como as 4 rodas de cada carro! 4 vezes 1 é 4, 4 vezes 2 é 8, 4 vezes 3 é 12, até 4 vezes 10 que é 40!'
+    },
+    5: {
+      titulo: 'Tabuada do 5 (Quíntuplo)',
+      corTema: 'dourado',
+      visualTopo: () => `<div class="f19-cartaz-mini-icons">🖐️ + 🖐️ + 🖐️</div>`,
+      grupoLabel: '3 mãos de 5 dedos',
+      exemploEq: '3 × 5 = 15',
+      dicaCoruja: 'Termina sempre em 0 ou 5!',
+      fala: 'Tabuada do 5! Multiplicar por 5 é calcular o quíntuplo, contando de 5 em 5 como os dedos das mãos! Todos os resultados terminam em 0 ou 5! 5 vezes 1 é 5, 5 vezes 2 é 10, até 5 vezes 10 que é 50!'
+    }
+  };
+
+  function renderizarModalTabuada(numeroTabuada, aoVoltar) {
+    const info = DADOS_CARTAZ_TABUADA[numeroTabuada];
+    const col1 = [1, 2, 3, 4, 5]
+      .map((n) => `<div class="f19-t1-pill">${numeroTabuada} × ${n} = ${numeroTabuada * n}</div>`)
+      .join('');
+    const col2 = [6, 7, 8, 9, 10]
+      .map((n) => `<div class="f19-t1-pill">${numeroTabuada} × ${n} = ${numeroTabuada * n}</div>`)
+      .join('');
+
+    const { palco, status } = criarLayoutBase(
+      '',
+      ''
+    );
+
+    palco.innerHTML = `
+      <div class="f19-quadro-dir f19-cartaz-tabuada-expandido tema-${info.corTema}">
+        <div class="f19-tab1-banner">${info.titulo}</div>
+
+        <div class="f19-tab1-top-visual">
+          <div class="f19-morango-info">
+            ${info.visualTopo()}
+            <span class="f19-grupo4-pill">${info.grupoLabel}</span>
+            <span class="f19-eq1x4-pill">${info.exemploEq}</span>
+          </div>
+
+          <div class="f19-coruja-balao-wrap">
+            <div class="f19-balao-coruja">${info.dicaCoruja}</div>
+            ${renderizarCorujaSVG(true)}
+          </div>
+        </div>
+
+        <div class="f19-tab1-colunas">
+          <div class="f19-tab1-col">${col1}</div>
+          <div class="f19-tab1-col">${col2}</div>
+        </div>
+
+        <button type="button" class="f19-btn-acao-primaria" id="f19-voltar-revisao">
+          ⬅️ Voltar para a Revisão
+        </button>
+      </div>
+    `;
+
+    atualizarStatus(status, `Estudando a ${info.titulo}! Toque em Voltar quando terminar.`);
+    falar(info.fala);
+
+    palco.querySelector('#f19-voltar-revisao').addEventListener('click', () => {
+      cancelarAvancoPendente();
+      aoVoltar();
+    });
+  }
+
+  /* ========================================================================
+     HELPER PARA ETAPAS DE QUIZ (AVANÇA SOMENTE APÓS TERMINAR A FALA!)
      ======================================================================== */
   function renderizarRodadasQuiz({ tituloEtapa, dicaCoruja, questoes, renderVisual, aoConcluirEtapa, layoutLadoALadoLandscape = false }) {
     let idx = 0;
@@ -418,16 +562,14 @@ window.Fases[19] = (function () {
             });
 
             atualizarStatus(status, `🎉 ${q.falaAcerto}`, 'sucesso');
-            falar(q.falaAcerto);
-
-            setTimeout(() => {
+            falar(q.falaAcerto, () => {
               idx++;
               if (idx < questoes.length) {
                 desenhar();
               } else {
                 aoConcluirEtapa();
               }
-            }, 1900);
+            });
           } else {
             btn.classList.add('errada');
             btn.disabled = true;
@@ -460,7 +602,6 @@ window.Fases[19] = (function () {
 
     palco.innerHTML = `
       <div class="f19-cartaz-intro">
-        <!-- Cabeçalho com Coruja -->
         <div class="f19-cartaz-header">
           <div class="f19-cartaz-coruja-esq">${renderizarCorujaSVG(false)}</div>
           <div class="f19-cartaz-titulos">
@@ -469,9 +610,7 @@ window.Fases[19] = (function () {
           </div>
         </div>
 
-        <!-- Duas Colunas: Esquerda (Conceito) e Direita (Tabuada do 1) -->
         <div class="f19-cartaz-corpo">
-          <!-- QUADRO ESQUERDO: SINAIS + CESTAS DE MAÇÃS -->
           <div class="f19-quadro-esq">
             <div class="f19-sinais-row">
               <div class="f19-sinal-box azul"><strong>+</strong> juntar</div>
@@ -503,7 +642,6 @@ window.Fases[19] = (function () {
             <div class="f19-ponto-pill">Ou: <strong>3 • 2 = 6</strong> &nbsp;(tanto faz somar ou multiplicar!)</div>
           </div>
 
-          <!-- QUADRO DIREITO: TABUADA DO 1 -->
           <div class="f19-quadro-dir">
             <div class="f19-tab1-banner">Tabuada do 1</div>
 
@@ -538,7 +676,7 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 1: ALIMENTANDO OS COELHOS (LADO A LADO NO CELULAR DEITADO)
+     ETAPA 1: ALIMENTANDO OS COELHOS
      ======================================================================== */
   function renderizarEtapa1Coelhos() {
     const rodadas = [
@@ -687,9 +825,7 @@ window.Fases[19] = (function () {
 
                 const msg = `Excelente! ${r.coelhos} vezes ${r.porCoelho} é igual a ${totalCenouras} cenouras!`;
                 atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
-                falar(msg);
-
-                setTimeout(() => {
+                falar(msg, () => {
                   rodadaIdx++;
                   if (rodadaIdx < rodadas.length) {
                     iniciarRodada();
@@ -697,7 +833,7 @@ window.Fases[19] = (function () {
                     etapaAtual++;
                     renderizarEtapa();
                   }
-                }, 1800);
+                });
               } else {
                 btn.classList.add('errada');
                 btn.disabled = true;
@@ -717,7 +853,7 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 2: TEATRO DAS CADEIRAS
+     ETAPA 2: TEATRO DAS CADEIRAS (PALCO À ESQUERDA NO CELULAR DEITADO)
      ======================================================================== */
   function renderizarEtapa2Teatro() {
     const desafios = [
@@ -734,12 +870,14 @@ window.Fases[19] = (function () {
       const total = d.linhas * d.colunas;
       const grade = Array.from({ length: d.linhas }, () => Array(d.colunas).fill(false));
 
+      const textoCadeiras = d.colunas === 2 ? 'duas cadeiras' : `${d.colunas} cadeiras`;
+
       const { palco, status } = criarLayoutBase(
         `🎭 Etapa 2: Teatro das Cadeiras (${idx + 1} de ${desafios.length})`,
         `🦉 Organização retangular: <strong>${d.linhas} filas × ${d.colunas} cadeiras</strong> em cada fila!`
       );
 
-      falar(`Monte ${d.linhas} filas com ${d.colunas} cadeiras em cada fila no teatro!`);
+      falar(`Monte ${d.linhas} filas com ${textoCadeiras} em cada fila no teatro!`);
 
       function renderizarGrade() {
         const preenchidas = grade.flat().filter(Boolean).length;
@@ -814,7 +952,7 @@ window.Fases[19] = (function () {
                 grade[r][c] = true;
                 renderizarGrade();
                 if (grade.flat().every(Boolean)) {
-                  falar(`Muito bem! Agora temos ${d.linhas} filas com ${d.colunas} cadeiras. Quanto é ${d.linhas} vezes ${d.colunas}?`);
+                  falar(`Muito bem! Agora temos ${d.linhas} filas com ${textoCadeiras}. Quanto é ${d.linhas} vezes ${d.colunas}?`);
                 }
               }
             });
@@ -829,7 +967,7 @@ window.Fases[19] = (function () {
                 }
               }
               renderizarGrade();
-              falar(`Muito bem! Agora temos ${d.linhas} filas com ${d.colunas} cadeiras. Quanto é ${d.linhas} vezes ${d.colunas}?`);
+              falar(`Muito bem! Agora temos ${d.linhas} filas com ${textoCadeiras}. Quanto é ${d.linhas} vezes ${d.colunas}?`);
             });
           }
         } else {
@@ -852,9 +990,7 @@ window.Fases[19] = (function () {
 
                 const msg = `Isso mesmo! ${d.linhas} vezes ${d.colunas} é igual a ${total} cadeiras!`;
                 atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
-                falar(msg);
-
-                setTimeout(() => {
+                falar(msg, () => {
                   idx++;
                   if (idx < desafios.length) {
                     iniciarDesafio();
@@ -862,7 +998,7 @@ window.Fases[19] = (function () {
                     etapaAtual++;
                     renderizarEtapa();
                   }
-                }, 1800);
+                });
               } else {
                 btn.classList.add('errada');
                 btn.disabled = true;
@@ -882,40 +1018,39 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 3: MÁQUINA DO DOBRO ANIMADA
+     ETAPA 3: MÁQUINA DO DOBRO LIVRE E ANIMADA
      ======================================================================== */
   function renderizarEtapa3MaquinaDobro() {
-    const rodadas = [
-      { entrada: 3, opcoes: [6, 5, 9] },
-      { entrada: 4, opcoes: [8, 6, 10] },
-      { entrada: 6, opcoes: [12, 8, 14] },
-      { entrada: 8, opcoes: [16, 10, 18] },
-      { entrada: 10, opcoes: [20, 12, 22] }
-    ];
+    let rodadasConcluidas = 0;
+    const metaRodadas = 4;
 
-    let idx = 0;
-
-    function iniciarRodada() {
-      const r = rodadas[idx];
-      const dobro = r.entrada * 2;
+    function iniciarRodadaLivre() {
       let colocados = 0;
+      let prontoParaPergunta = false;
       let animandoSaida = false;
       let concluidoRodada = false;
 
       const { palco, status } = criarLayoutBase(
-        `⚙️ Etapa 3: Máquina do Dobro (${idx + 1} de ${rodadas.length})`,
-        `🦉 Coloque <strong>${r.entrada} bloquinhos</strong> na esteira (<strong>2 × ${r.entrada}</strong>).`
+        `⚙️ Etapa 3: Máquina do Dobro (${Math.min(rodadasConcluidas + 1, metaRodadas)} de ${metaRodadas})`,
+        `🦉 Coloque <strong>quantos bloquinhos você quiser</strong> na esteira (de 1 a 10) e aperte <strong>Passar na Máquina</strong>!`
       );
 
-      falar(`Coloque ${r.entrada} bloquinhos na esteira da Máquina do Dobro!`);
+      falar('Escolha quantos bloquinhos você quiser colocar na esteira da Máquina do Dobro e depois aperte em Passar na Máquina!');
+
+      function gerarOpcoesDobro(n) {
+        const dobro = n * 2;
+        const distrator1 = n + 2 === dobro ? n + 3 : n + 2;
+        const distrator2 = dobro + 2;
+        return embaralhar([dobro, distrator1, distrator2]);
+      }
 
       function renderizarMaquina() {
-        const pronto = colocados === r.entrada;
-        const opcoesEmbaralhadas = embaralhar(r.opcoes);
+        const dobro = colocados * 2;
+        const opcoes = prontoParaPergunta ? gerarOpcoesDobro(colocados) : [];
 
-        const blocosDisponiveisHTML = Array.from({ length: 20 }, (_, i) => {
+        const blocosDisponiveisHTML = Array.from({ length: 10 }, (_, i) => {
           const usado = i < colocados;
-          return `<button type="button" class="f19-bloco-btn ${usado ? 'usado' : ''}" data-i="${i}" ${usado || pronto ? 'disabled' : ''}></button>`;
+          return `<button type="button" class="f19-bloco-btn ${usado ? 'usado' : ''}" data-i="${i}" ${usado || prontoParaPergunta ? 'disabled' : ''}></button>`;
         }).join('');
 
         const blocosEntradaHTML = Array.from({ length: colocados }, () => `<span class="f19-bloco-esteira"></span>`).join('');
@@ -934,10 +1069,10 @@ window.Fases[19] = (function () {
             <div class="f19-maq-esquerda">
               <div class="f19-bandeja-blocos">
                 <div class="f19-bandeja-topo">
-                  <span>Toque nos bloquinhos (<strong>${colocados} / ${r.entrada}</strong>):</span>
+                  <span>Bloquinhos na esteira: <strong>${colocados}</strong></span>
                   <button type="button" class="f19-btn-zerar" id="f19-zerar-maq" ${colocados === 0 || animandoSaida || concluidoRodada ? 'disabled' : ''}>↺ Zerar</button>
                 </div>
-                <div class="f19-blocos-grid">${blocosDisponiveisHTML}</div>
+                <div class="f19-blocos-grid f19-grid-10">${blocosDisponiveisHTML}</div>
               </div>
 
               <div class="f19-maquina-esteira">
@@ -954,7 +1089,7 @@ window.Fases[19] = (function () {
                 </div>
 
                 <div class="f19-caixa-coletora ${animandoSaida || concluidoRodada ? 'ativa' : ''}">
-                  <small>CAIXA (2 × ${r.entrada})</small>
+                  <small>CAIXA (2 × ${colocados || '?'})</small>
                   <div class="f19-caixa-interior">${blocosCaixaHTML}</div>
                 </div>
               </div>
@@ -962,13 +1097,13 @@ window.Fases[19] = (function () {
 
             <div class="f19-maq-direita">
               ${
-                pronto
+                prontoParaPergunta
                   ? `
                   <div class="f19-pergunta-texto">
-                    Você colocou <strong>${r.entrada}</strong> bloquinhos. Depois que passar pela máquina do dobro, quantos sairão? (2 × ${r.entrada} = <span class="f19-incognita">?</span>)
+                    Você colocou <strong>${colocados}</strong> ${colocados === 1 ? 'bloquinho' : 'bloquinhos'}. Depois que passar pela máquina do dobro, quantos sairão? (2 × ${colocados} = <span class="f19-incognita">?</span>)
                   </div>
                   <div class="f19-opcoes-grid">
-                    ${opcoesEmbaralhadas
+                    ${opcoes
                       .map(
                         (op) =>
                           `<button type="button" class="f19-btn-opcao" data-valor="${op}" ${concluidoRodada ? 'disabled' : ''}>${op}</button>`
@@ -978,9 +1113,12 @@ window.Fases[19] = (function () {
                 `
                   : `
                   <div class="f19-aguardando-box">
-                    <span>🧱 Faltam <strong>${r.entrada - colocados}</strong> bloquinho(s)</span>
-                    <small>Toque nos bloquinhos amarelos acima para abastecer a esteira!</small>
+                    <span>🧱 Colocados: <strong>${colocados}</strong> ${colocados === 1 ? 'bloquinho' : 'bloquinhos'}</span>
+                    <small>Toque nos bloquinhos amarelos para escolher a quantidade!</small>
                   </div>
+                  <button type="button" class="f19-btn-acao-primaria" id="f19-iniciar-esteira" ${colocados === 0 ? 'disabled' : ''}>
+                    ⚙️ Passar na Máquina!
+                  </button>
                 `
               }
             </div>
@@ -991,23 +1129,38 @@ window.Fases[19] = (function () {
         if (btnZerar) {
           btnZerar.addEventListener('click', () => {
             colocados = 0;
+            prontoParaPergunta = false;
             renderizarMaquina();
           });
         }
 
-        if (!pronto) {
-          atualizarStatus(status, `Coloque ${r.entrada - colocados} bloquinho(s) na esteira.`);
+        if (!prontoParaPergunta) {
+          atualizarStatus(
+            status,
+            colocados === 0
+              ? 'Toque nos bloquinhos amarelos para colocar na esteira!'
+              : `Você escolheu ${colocados}! Toque em "Passar na Máquina!"`
+          );
+
           palco.querySelectorAll('.f19-bloco-btn:not(.usado)').forEach((btn) => {
             btn.addEventListener('click', () => {
-              if (colocados < r.entrada) {
+              if (colocados < 10) {
                 colocados++;
                 renderizarMaquina();
-                if (colocados === r.entrada) {
-                  falar(`Você colocou ${r.entrada} bloquinhos. Depois que passar pela máquina do dobro, quantos sairão?`);
-                }
               }
             });
           });
+
+          const btnPassar = palco.querySelector('#f19-iniciar-esteira');
+          if (btnPassar) {
+            btnPassar.addEventListener('click', () => {
+              if (colocados === 0) return;
+              prontoParaPergunta = true;
+              renderizarMaquina();
+              const palavraBloquinho = colocados === 1 ? 'bloquinho' : 'bloquinhos';
+              falar(`Você colocou ${colocados} ${palavraBloquinho}. Depois que passar pela máquina do dobro, quantos sairão?`);
+            });
+          }
         } else {
           atualizarStatus(status, 'Escolha quantos bloquinhos sairão na caixa!');
           let travado = false;
@@ -1031,24 +1184,22 @@ window.Fases[19] = (function () {
                   el.classList.add('resolvida');
                 });
 
-                const msg = `Muito bem! Entraram ${r.entrada} bloquinhos e saíram ${dobro} na caixa! O dobro de ${r.entrada} é ${dobro}!`;
+                const msg = `Muito bem! Entraram ${colocados} e saíram ${dobro} na caixa! O dobro de ${colocados} é ${dobro}!`;
                 atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
-                falar(msg);
-
-                setTimeout(() => {
-                  idx++;
-                  if (idx < rodadas.length) {
-                    iniciarRodada();
+                falar(msg, () => {
+                  rodadasConcluidas++;
+                  if (rodadasConcluidas < metaRodadas) {
+                    iniciarRodadaLivre();
                   } else {
                     renderizarConclusaoMaquina();
                   }
-                }, 2300);
+                });
               } else {
                 btn.classList.add('errada');
                 btn.disabled = true;
                 tocarSomErro();
-                atualizarStatus(status, `Dobrar é somar ${r.entrada} + ${r.entrada}. Tente de novo!`, 'erro');
-                falar(`Dobrar é somar ${r.entrada} mais ${r.entrada}. Tente de novo!`);
+                atualizarStatus(status, `Dobrar é somar ${colocados} + ${colocados}. Tente de novo!`, 'erro');
+                falar(`Dobrar é somar ${colocados} mais ${colocados}. Tente de novo!`);
               }
             });
           });
@@ -1061,15 +1212,15 @@ window.Fases[19] = (function () {
     function renderizarConclusaoMaquina() {
       const { palco, status } = criarLayoutBase(
         '⚙️ Máquina do Dobro Concluída!',
-        '🦉 Você dominou o dobro! Quer praticar mais ou seguir para a Tabuada do 2?'
+        '🦉 Você testou a Máquina do Dobro! Quer continuar testando ou seguir para a Tabuada do 2?'
       );
 
       palco.innerHTML = `
         <div class="f19-conclusao-etapa-box">
-          <p>Você completou as <strong>5 rodadas</strong> da Máquina do Dobro!</p>
+          <p>Você completou <strong>${metaRodadas} experiências</strong> na Máquina do Dobro!</p>
           <div class="f19-acoes-duplas">
             <button type="button" class="f19-btn-secundario" id="f19-repetir-maq">
-              🔁 Repetir esta etapa
+              🔁 Testar mais números
             </button>
             <button type="button" class="f19-btn-acao-primaria" id="f19-avancar-maq">
               🐇 Ir para a Tabuada do 2
@@ -1078,12 +1229,12 @@ window.Fases[19] = (function () {
         </div>
       `;
 
-      atualizarStatus(status, 'Escolha se deseja repetir ou avançar!');
-      falar('Parabéns! Você completou a Máquina do Dobro! Quer repetir esta etapa ou seguir para a Tabuada do 2?');
+      atualizarStatus(status, 'Escolha se deseja testar mais números ou avançar!');
+      falar('Parabéns! Você completou a Máquina do Dobro! Quer testar mais números ou seguir para a Tabuada do 2?');
 
       palco.querySelector('#f19-repetir-maq').addEventListener('click', () => {
-        idx = 0;
-        iniciarRodada();
+        rodadasConcluidas = 0;
+        iniciarRodadaLivre();
       });
 
       palco.querySelector('#f19-avancar-maq').addEventListener('click', () => {
@@ -1092,11 +1243,11 @@ window.Fases[19] = (function () {
       });
     }
 
-    iniciarRodada();
+    iniciarRodadaLivre();
   }
 
   /* ========================================================================
-     ETAPA 4: TABUADA DO 2
+     ETAPA 4: TABUADA DO 2 (RESPONSIVO NO CELULAR DEITADO)
      ======================================================================== */
   function renderizarEtapa4Tabuada2() {
     const coresArcos = [
@@ -1130,6 +1281,7 @@ window.Fases[19] = (function () {
       tituloEtapa: '🐇 Etapa 4: Tabuada do 2 (Pulos de 2 em 2)',
       dicaCoruja: 'Dica da Coruja: Cada cor tem 2 pulos! Todo resultado da tabuada do 2 é PAR!',
       questoes,
+      layoutLadoALadoLandscape: true,
       renderVisual: (q) => {
         const temVolta = q.mult > 6;
 
@@ -1278,31 +1430,31 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 7: REVISÃO RÁPIDA ANTES DO CHECKPOINT
+     ETAPA 7: REVISÃO DA PARTE 1 (CARDS CLICÁVEIS ABREM CARTAZ DE CADA TABUADA)
      ======================================================================== */
   function renderizarEtapa7RevisaoCheckpoint() {
     const falaRevisao =
-      'Antes de salvar seu progresso, vamos relembrar o que já aprendemos! Multiplicar é somar grupos iguais. Na tabuada do 1, o número não muda. Na tabuada do 2, calculamos o dobro e os resultados são pares. E na tabuada do 3, calculamos o triplo somando de 3 em 3!';
+      'Antes de salvar seu progresso, vamos relembrar o que já aprendemos! Toque em qualquer quadro da Tabuada do 1, do 2 ou do 3 para ver a tabuada completa! Depois, toque no botão verde para ir para a Parte 2!';
 
     const { palco, status } = criarLayoutBase(
       '📘 Revisão da Parte 1 (Antes do Checkpoint)',
-      '🦉 Veja tudo o que você já conquistou na Cidade dos Agrupamentos!'
+      '🦉 Toque em um quadro para abrir a tabuada completa!'
     );
 
     palco.innerHTML = `
       <div class="f19-revisao-grid">
-        <div class="f19-rev-card">
-          <strong>1️⃣ Tabuada do 1</strong>
+        <button type="button" class="f19-rev-card f19-rev-clicavel" data-tabuada="1">
+          <strong>1️⃣ Tabuada do 1 🔍</strong>
           <span>O número continua igual.<br>Ex.: <em>1 × 7 = 7</em></span>
-        </div>
-        <div class="f19-rev-card">
-          <strong>2️⃣ Tabuada do 2 (Dobro)</strong>
+        </button>
+        <button type="button" class="f19-rev-card f19-rev-clicavel" data-tabuada="2">
+          <strong>2️⃣ Tabuada do 2 (Dobro) 🔍</strong>
           <span>Pulos de 2 em 2 (sempre PAR).<br>Ex.: <em>4 × 2 = 8</em></span>
-        </div>
-        <div class="f19-rev-card">
-          <strong>3️⃣ Tabuada do 3 (Triplo)</strong>
+        </button>
+        <button type="button" class="f19-rev-card f19-rev-clicavel" data-tabuada="3">
+          <strong>3️⃣ Tabuada do 3 (Triplo) 🔍</strong>
           <span>3 grupos iguais (de 3 em 3).<br>Ex.: <em>4 × 3 = 12</em></span>
-        </div>
+        </button>
       </div>
 
       <button type="button" class="f19-btn-acao-primaria" data-f19-acao="ir-checkpoint">
@@ -1310,12 +1462,19 @@ window.Fases[19] = (function () {
       </button>
     `;
 
-    atualizarStatus(status, 'Toque no botão acima para salvar o checkpoint e continuar!');
+    atualizarStatus(status, 'Toque em uma tabuada para ver detalhes ou salve seu progresso!');
     falar(falaRevisao);
+
+    palco.querySelectorAll('.f19-rev-clicavel').forEach((card) => {
+      card.addEventListener('click', () => {
+        const num = Number(card.dataset.tabuada);
+        renderizarModalTabuada(num, renderizarEtapa7RevisaoCheckpoint);
+      });
+    });
   }
 
   /* ========================================================================
-     ETAPA 8: OFICINA DOS ROBÔS (TABUADA DO 4 - CHECKPOINT)
+     ETAPA 8: OFICINA DOS ROBÔS (TABUADA DO 4 - SEM REPETIR "PARTE 2 DESBLOQUEADA")
      ======================================================================== */
   function renderizarEtapa8Tabuada4() {
     const questoes = [
@@ -1324,17 +1483,20 @@ window.Fases[19] = (function () {
       { mult: 4, correto: 16, opcoes: [16, 12, 20] },
       { mult: 5, correto: 20, opcoes: [20, 16, 24] },
       { mult: 6, correto: 24, opcoes: [24, 20, 28] }
-    ].map((item) => ({
+    ].map((item, idx) => ({
       ...item,
       pergunta: `Oficina dos Robôs: ${item.mult} robôs com 4 parafusos cada (${item.mult} × 4). Quantos parafusos?`,
-      falaInicial: `Parte 2 desbloqueada! Na Oficina dos Robôs, temos ${item.mult} robôs com 4 parafusos em cada um. Quanto é ${item.mult} vezes 4?`,
+      falaInicial:
+        idx === 0
+          ? `Parte 2 desbloqueada! Na Oficina dos Robôs, temos ${item.mult} robôs com 4 parafusos em cada um. Quanto é ${item.mult} vezes 4?`
+          : `Na Oficina dos Robôs, temos ${item.mult} robôs com 4 parafusos em cada um. Quanto é ${item.mult} vezes 4?`,
       falaAcerto: `Ótimo! ${item.mult} vezes 4 é igual a ${item.correto} parafusos!`,
       falaErro: `Conte os parafusos de 4 em 4!`
     }));
 
     renderizarRodadasQuiz({
       tituloEtapa: '🤖 Etapa 8: Oficina dos Robôs (Tabuada do 4)',
-      dicaCoruja: 'Progresso salvo! Na tabuada do 4, contamos de 4 em 4: 4, 8, 12, 16, 20, 24...',
+      dicaCoruja: 'Na tabuada do 4, contamos de 4 em 4: 4, 8, 12, 16, 20, 24...',
       questoes,
       layoutLadoALadoLandscape: true,
       renderVisual: (q) => {
@@ -1363,7 +1525,7 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 9: RODINHAS DE CARRO (🚗 = 4 RODAS)
+     ETAPA 9: RODINHAS DE CARRO (RESPONSIVO NO CELULAR PARA 4 E 5 CARROS)
      ======================================================================== */
   function renderizarEtapa9RodinhasCarro() {
     const coresCarros = ['#ef4444', '#3b82f6', '#22c55e', '#f59e0b', '#a855f7'];
@@ -1398,7 +1560,7 @@ window.Fases[19] = (function () {
           return `
             <div class="f19-grupo-card f19-carro-card">
               ${renderizarCarroComRodasSVG(cor)}
-              <div class="f19-grupo-label">Carro ${i + 1} (4 rodas)</div>
+              <div class="f19-grupo-label">Carro ${i + 1}</div>
               <div class="f19-carro-acumulado ${ehUltimo ? 'alvo' : ''}">
                 ${ehUltimo ? `<span class="f19-incognita">?</span> rodas` : `${acumulado} rodas`}
               </div>
@@ -1407,7 +1569,7 @@ window.Fases[19] = (function () {
         }).join('');
 
         return `
-          <div class="f19-grupos-grid f19-grid-compacto">${carrosHTML}</div>
+          <div class="f19-grupos-grid f19-carros-grid">${carrosHTML}</div>
           <div class="f19-equacao-box">
             <span>${q.somaRodas}</span>
             <span class="f19-tag-mult">${q.mult} × 4 = <span class="f19-incognita">?</span></span>
@@ -1422,7 +1584,7 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 10: MÃOZINHA MÁGICA (QUÍNTUPLO = × 5)
+     ETAPA 10: MÃOZINHA MÁGICA (SEM REPETIR EXPLICAÇÃO DO QUÍNTUPLO)
      ======================================================================== */
   function renderizarEtapa10Quintuplo() {
     const questoes = [
@@ -1431,10 +1593,13 @@ window.Fases[19] = (function () {
       { mult: 4, correto: 20, opcoes: [20, 15, 25] },
       { mult: 5, correto: 25, opcoes: [25, 20, 30] },
       { mult: 6, correto: 30, opcoes: [30, 25, 35] }
-    ].map((item) => ({
+    ].map((item, idx) => ({
       ...item,
       pergunta: `${item.mult} mãos com 5 dedos cada (Quíntuplo de ${item.mult}). Quantos dedos ao todo?`,
-      falaInicial: `Você sabe o que é quíntuplo? Quíntuplo significa multiplicar por 5, ou seja, 5 grupos iguais! Temos ${item.mult} mãos com 5 dedos cada. Quanto é o quíntuplo de ${item.mult}?`,
+      falaInicial:
+        idx === 0
+          ? `Você sabe o que é quíntuplo? Quíntuplo significa multiplicar por 5, ou seja, 5 grupos iguais! Temos ${item.mult} mãos com 5 dedos cada. Quanto é o quíntuplo de ${item.mult}?`
+          : `Temos ${item.mult} mãos com 5 dedos cada. Quanto é o quíntuplo de ${item.mult}?`,
       falaAcerto: `Show! O quíntuplo de ${item.mult} é ${item.correto}!`,
       falaErro: `Quíntuplo é multiplicar por 5! Conte de 5 em 5 dedos!`
     }));
@@ -1471,7 +1636,7 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 11: COLETANDO MOEDAS (TABUADA DO 5)
+     ETAPA 11: COLETANDO MOEDAS (RESPONSIVO NO CELULAR DEITADO)
      ======================================================================== */
   function renderizarEtapa11Tabuada5() {
     const questoes = [
@@ -1495,6 +1660,7 @@ window.Fases[19] = (function () {
       tituloEtapa: '🪙 Etapa 11: Coletando Moedas (Tabuada do 5)',
       dicaCoruja: 'Dica: Olhe para o bloco anterior e some +5 para encontrar o próximo resultado!',
       questoes,
+      layoutLadoALadoLandscape: true,
       renderVisual: (q) => {
         const pulosHTML = Array.from({ length: q.mult }, (_, i) => {
           const val = (i + 1) * 5;
@@ -1571,9 +1737,49 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 13: CHEFE FINAL — TORRE DA MULTIPLICAÇÃO
+     ETAPA 13: REVISÃO DA PARTE 2 (ANTES DO CHEFE FINAL)
      ======================================================================== */
-  function renderizarEtapa13ChefeFinal() {
+  function renderizarEtapa13RevisaoParte2() {
+    const falaRevisao2 =
+      'Antes de enfrentar o Chefe Final na Torre da Multiplicação, vamos revisar a Parte 2! Toque no quadro da Tabuada do 4 ou da Tabuada do 5 para ver a tabuada completa! Quando estiver pronto, toque em Enfrentar o Chefe Final!';
+
+    const { palco, status } = criarLayoutBase(
+      '📘 Revisão da Parte 2 (Antes do Chefe Final)',
+      '🦉 Toque em um quadro para abrir a tabuada completa!'
+    );
+
+    palco.innerHTML = `
+      <div class="f19-revisao-grid">
+        <button type="button" class="f19-rev-card f19-rev-clicavel" data-tabuada="4">
+          <strong>4️⃣ Tabuada do 4 🔍</strong>
+          <span>Contamos de 4 em 4 (4 rodas).<br>Ex.: <em>3 × 4 = 12</em></span>
+        </button>
+        <button type="button" class="f19-rev-card f19-rev-clicavel" data-tabuada="5">
+          <strong>5️⃣ Tabuada do 5 (Quíntuplo) 🔍</strong>
+          <span>De 5 em 5 (termina em 0 ou 5).<br>Ex.: <em>4 × 5 = 20</em></span>
+        </button>
+      </div>
+
+      <button type="button" class="f19-btn-acao-primaria" data-f19-acao="ir-chefe-final">
+        🏰 Enfrentar o Chefe Final!
+      </button>
+    `;
+
+    atualizarStatus(status, 'Toque em uma tabuada para revisar ou vá para o Chefe Final!');
+    falar(falaRevisao2);
+
+    palco.querySelectorAll('.f19-rev-clicavel').forEach((card) => {
+      card.addEventListener('click', () => {
+        const num = Number(card.dataset.tabuada);
+        renderizarModalTabuada(num, renderizarEtapa13RevisaoParte2);
+      });
+    });
+  }
+
+  /* ========================================================================
+     ETAPA 14: CHEFE FINAL — TORRE DA MULTIPLICAÇÃO
+     ======================================================================== */
+  function renderizarEtapa14ChefeFinal() {
     const desafiosChefe = [
       { texto: 'Qual é o DOBRO de 9? (2 × 9)', correto: 18, opcoes: [18, 16, 20] },
       { texto: 'Qual é o TRIPLO de 8? (3 × 8)', correto: 24, opcoes: [24, 21, 27] },
@@ -1594,7 +1800,7 @@ window.Fases[19] = (function () {
       ).join(' ');
 
       const { palco, status } = criarLayoutBase(
-        `🏰 Etapa 13: Chefe Final — Torre da Multiplicação (${idx + 1} de ${desafiosChefe.length})`,
+        `🏰 Etapa 14: Chefe Final — Torre da Multiplicação (${idx + 1} de ${desafiosChefe.length})`,
         `Vença os 5 desafios para conquistar a medalha da Cidade dos Agrupamentos!`
       );
 
@@ -1629,16 +1835,14 @@ window.Fases[19] = (function () {
 
             const msg = `Incrível! Resposta ${q.correto} correta!`;
             atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
-            falar(msg);
-
-            setTimeout(() => {
+            falar(msg, () => {
               idx++;
               if (idx < desafiosChefe.length) {
                 desenharChefe();
               } else {
                 renderizarVitoriaFinal();
               }
-            }, 1700);
+            });
           } else {
             btn.classList.add('errada');
             btn.disabled = true;
@@ -1726,7 +1930,10 @@ window.Fases[19] = (function () {
         renderizarEtapa12DesafioMisto();
         break;
       case 13:
-        renderizarEtapa13ChefeFinal();
+        renderizarEtapa13RevisaoParte2();
+        break;
+      case 14:
+        renderizarEtapa14ChefeFinal();
         break;
       default:
         renderizarVitoriaFinal();
