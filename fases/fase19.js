@@ -1431,13 +1431,9 @@ window.Fases[19] = (function () {
         <div class="f19-quiz-layout f19-split-landscape f19-foguetes-layout">
           <div class="f19-quiz-visual">
             <div class="f19-grupos-grid f19-foguetes-grid">${cardsHTML}</div>
-            <div class="f19-equacao-box f19-eq-portrait-only">
-              <span>Triplo de ${q.mult}:</span>
-              <span class="f19-tag-mult">${q.mult} × 3 = <span class="f19-incognita">?</span></span>
-            </div>
           </div>
           <div class="f19-quiz-controles">
-            <div class="f19-equacao-box f19-eq-landscape-only">
+            <div class="f19-equacao-box f19-eq-foguetes">
               <span>Triplo de ${q.mult}:</span>
               <span class="f19-tag-mult">${q.mult} × 3 = <span class="f19-incognita">?</span></span>
             </div>
