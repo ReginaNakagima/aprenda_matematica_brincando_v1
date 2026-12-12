@@ -4497,31 +4497,44 @@ body.f19-fundo-2ano {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  gap: 8px;
+  flex-wrap: nowrap;
   margin-top: 2px;
 }
 
 .f19-btn-ouvir-intro {
-  padding: 6px 14px;
-  font-size: 0.86rem;
+  padding: 5px 12px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.f19-btn-iniciar-cartaz {
+  padding: 5px 14px;
+  font-size: 0.82rem;
+  white-space: nowrap;
 }
 
 /* Celular em pé (Portrait) - Tela Inicial */
 @media (max-width: 640px) and (orientation: portrait) {
   .f19-wrapper.f19-tela-intro-subida {
-    margin-top: -78px;
+    margin-top: -82px;
     padding-top: 0;
+    padding-bottom: 4px;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-cartao {
-    max-height: calc(100dvh - 82px);
-    padding: 6px 8px;
+    max-height: calc(100dvh - 76px);
+    padding: 6px 8px 8px 8px;
     gap: 3px;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-topo {
     padding-bottom: 2px;
+  }
+
+  /* Esconde o botão "Ouvir de novo" duplicado do topo já que ele está ao lado do botão verde embaixo */
+  .f19-wrapper.f19-tela-intro-subida .f19-topo .f19-btn-ouvir {
+    display: none;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-palco {
@@ -4530,16 +4543,16 @@ body.f19-fundo-2ano {
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-cartaz-intro {
-    gap: 3px;
+    gap: 4px;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-coruja-svg {
-    width: 32px;
-    height: 34px;
+    width: 30px;
+    height: 32px;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-cartaz-titulo-pill {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     padding: 1px 12px;
   }
 
@@ -4560,8 +4573,8 @@ body.f19-fundo-2ano {
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-cesta-svg {
-    width: 42px;
-    height: 34px;
+    width: 40px;
+    height: 32px;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-eq-soma-pill,
@@ -4580,13 +4593,13 @@ body.f19-fundo-2ano {
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-tab1-banner {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     padding: 1px 14px;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-cesta-morango-svg {
-    width: 54px;
-    height: 30px;
+    width: 52px;
+    height: 29px;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-grupo4-pill {
@@ -4617,104 +4630,119 @@ body.f19-fundo-2ano {
 
   .f19-wrapper.f19-tela-intro-subida .f19-intro-acoes-bar {
     gap: 6px;
+    margin-top: 2px;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-btn-ouvir-intro,
   .f19-wrapper.f19-tela-intro-subida .f19-btn-iniciar-cartaz {
-    padding: 5px 11px;
-    font-size: 0.78rem;
+    padding: 5px 10px;
+    font-size: 0.74rem;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-status {
-    padding: 2px 6px;
-    font-size: 0.68rem;
+    display: none;
   }
 }
 
 /* Celular deitado (Landscape) - Tela Inicial */
 @media (max-height: 520px) and (orientation: landscape) {
   .f19-wrapper.f19-tela-intro-subida {
-    margin-top: -18px;
+    margin-top: -24px;
+    padding-bottom: 2px;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-cartao {
-    max-height: calc(100dvh - 58px);
-    padding: 4px 8px;
+    max-height: calc(100dvh - 50px);
+    padding: 3px 8px 4px 8px;
     gap: 2px;
   }
 
+  .f19-wrapper.f19-tela-intro-subida .f19-topo {
+    padding-bottom: 1px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-topo .f19-btn-ouvir {
+    display: none;
+  }
+
   .f19-wrapper.f19-tela-intro-subida .f19-palco {
-    padding: 3px 6px;
-    gap: 3px;
+    padding: 2px 6px 3px 6px;
+    gap: 2px;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-cartaz-intro {
-    gap: 3px;
+    gap: 2px;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-coruja-svg {
-    width: 26px;
-    height: 28px;
+    width: 22px;
+    height: 24px;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-cartaz-titulo-pill {
-    font-size: 0.82rem;
-    padding: 0 10px;
+    font-size: 0.78rem;
+    padding: 0 9px;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-cartaz-sub-pill {
-    font-size: 0.68rem;
-    padding: 0 8px;
+    font-size: 0.64rem;
+    padding: 0 7px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-cartaz-corpo {
+    gap: 5px;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-quadro-esq,
   .f19-wrapper.f19-tela-intro-subida .f19-quadro-dir {
-    padding: 3px 6px;
-    gap: 2px;
+    padding: 2px 5px;
+    gap: 1.5px;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-sinal-box {
-    font-size: 0.64rem;
-    padding: 1px 4px;
+    font-size: 0.6rem;
+    padding: 1px 3px;
+    line-height: 1.05;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-cesta-svg {
-    width: 36px;
-    height: 29px;
+    width: 30px;
+    height: 24px;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-eq-soma-pill,
   .f19-wrapper.f19-tela-intro-subida .f19-eq-mult-pill {
-    font-size: 0.74rem;
-    padding: 1px 7px;
+    font-size: 0.7rem;
+    padding: 0 6px;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-legendas-setas,
   .f19-wrapper.f19-tela-intro-subida .f19-ponto-pill {
-    font-size: 0.6rem;
-    padding: 0 6px;
+    font-size: 0.56rem;
+    padding: 0 5px;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-tab1-banner {
-    font-size: 0.74rem;
-    padding: 0 12px;
+    font-size: 0.7rem;
+    padding: 0 10px;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-cesta-morango-svg {
-    width: 44px;
-    height: 25px;
+    width: 38px;
+    height: 21px;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-grupo4-pill,
   .f19-wrapper.f19-tela-intro-subida .f19-eq1x4-pill {
-    font-size: 0.6rem;
-    padding: 0 6px;
+    font-size: 0.56rem;
+    padding: 0 5px;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-balao-coruja {
-    font-size: 0.58rem;
+    font-size: 0.54rem;
     padding: 1px 4px;
-    max-width: 110px;
+    max-width: 105px;
+    line-height: 1.05;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-tab1-col {
@@ -4722,20 +4750,25 @@ body.f19-fundo-2ano {
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-t1-pill {
-    font-size: 0.58rem;
+    font-size: 0.55rem;
     padding: 0 3px;
-    line-height: 1.08;
+    line-height: 1.02;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-intro-acoes-bar {
     gap: 8px;
-    margin-top: 1px;
+    margin-top: 2px;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-btn-ouvir-intro,
   .f19-wrapper.f19-tela-intro-subida .f19-btn-iniciar-cartaz {
     padding: 3px 10px;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
+    box-shadow: 0 2px 0 #14532d;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-btn-ouvir-intro {
+    box-shadow: 0 2px 0 #b45309;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-status {
