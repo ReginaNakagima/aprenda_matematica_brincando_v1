@@ -4647,12 +4647,12 @@ body.f19-fundo-2ano {
 /* Celular deitado (Landscape) - Tela Inicial */
 @media (max-height: 520px) and (orientation: landscape) {
   .f19-wrapper.f19-tela-intro-subida {
-    margin-top: -24px;
+    margin-top: -54px;
     padding-bottom: 2px;
   }
 
   .f19-wrapper.f19-tela-intro-subida .f19-cartao {
-    max-height: calc(100dvh - 50px);
+    max-height: calc(100dvh - 34px);
     padding: 3px 8px 4px 8px;
     gap: 2px;
   }
