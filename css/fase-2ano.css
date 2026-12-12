@@ -4286,17 +4286,137 @@ body.f19-fundo-2ano {
 
   /* Etapa 5: Foguetes Espaciais (6 de 6 -> 4 em cima + 3 embaixo, sem cortar) no Celular Deitado */
   .f19-wrapper.f19-etapa-foguetes {
-    margin-top: -28px !important;
+    margin-top: -42px !important;
+    padding-top: 0 !important;
+    padding-bottom: 4px !important;
   }
 
   .f19-wrapper.f19-etapa-foguetes .f19-cartao {
-    max-height: calc(100dvh - 52px) !important;
+    max-height: calc(100dvh - 102px) !important;
+    padding: 6px 8px 8px 8px !important;
+    gap: 3px !important;
+  }
+
+  .f19-etapa-foguetes .f19-topo {
+    padding-bottom: 2px !important;
+  }
+
+  .f19-etapa-foguetes .f19-btn-ouvir {
+    padding: 4px 10px !important;
+    font-size: 0.76rem !important;
+  }
+
+  .f19-etapa-foguetes .f19-titulo-etapa {
+    font-size: 0.88rem !important;
+    line-height: 1.15 !important;
+    margin: 0 !important;
+  }
+
+  .f19-etapa-foguetes .f19-dica-coruja {
+    padding: 2px 8px !important;
+    font-size: 0.72rem !important;
+  }
+
+  .f19-etapa-foguetes .f19-palco {
+    padding: 4px 6px !important;
+    gap: 4px !important;
+  }
+
+  .f19-etapa-foguetes .f19-quiz-visual,
+  .f19-etapa-foguetes .f19-quiz-controles {
+    width: 100% !important;
+    gap: 4px !important;
+  }
+
+  .f19-etapa-foguetes .f19-grupos-grid.f19-foguetes-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    width: 100% !important;
+  }
+
+  .f19-etapa-foguetes .f19-grupo-card.f19-foguete-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 3px 3px !important;
+    border-radius: 10px !important;
+    gap: 1px !important;
+  }
+
+  .f19-etapa-foguetes .f19-foguete-aliens-svg,
+  .f19-etapa-foguetes .f19-foguete-card svg {
+    width: 48px !important;
+    height: 32px !important;
+  }
+
+  .f19-etapa-foguetes .f19-grupo-label {
+    font-size: 0.58rem !important;
+    line-height: 1.05 !important;
+    white-space: nowrap !important;
+  }
+
+  .f19-etapa-foguetes .f19-eq-foguetes {
+    padding: 2px 10px !important;
+    font-size: 0.8rem !important;
+    margin: 0 !important;
+  }
+
+  .f19-etapa-foguetes .f19-pergunta-texto {
+    font-size: 0.8rem !important;
+    line-height: 1.15 !important;
+    margin: 2px 0 !important;
+  }
+
+  .f19-etapa-foguetes .f19-opcoes-grid {
+    gap: 8px !important;
+    margin-top: 2px !important;
+  }
+
+  .f19-etapa-foguetes .f19-btn-opcao {
+    padding: 6px 14px !important;
+    font-size: 0.95rem !important;
+  }
+
+  .f19-etapa-foguetes .f19-status {
+    display: none !important;
+  }
+
+  /* Carros no Celular em Pé */
+  .f19-carros-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+
+  .f19-carro-svg {
+    width: 56px;
+    height: 32px;
+  }
+}
+
+/* ==========================================================================
+   ETAPA 5: FOGUETES ESPACIAIS (O TRIPLO) — CELULAR DEITADO (4 EM CIMA + 3 EMBAIXO)
+   ========================================================================== */
+@media (orientation: landscape) and (max-width: 960px) and (max-height: 600px) {
+  .f19-wrapper.f19-etapa-foguetes {
+    margin-top: -28px !important;
+    padding-top: 0 !important;
+    padding-bottom: 2px !important;
+  }
+
+  .f19-wrapper.f19-etapa-foguetes .f19-cartao {
+    max-height: calc(100dvh - 50px) !important;
     padding: 4px 8px !important;
     gap: 2px !important;
   }
 
+  .f19-etapa-foguetes .f19-palco {
+    padding: 4px 6px !important;
+    gap: 6px !important;
+  }
+
   .f19-etapa-foguetes .f19-quiz-visual {
-    flex: 1.5 !important;
+    flex: 1.52 !important;
     min-width: 0 !important;
   }
 
@@ -4354,18 +4474,6 @@ body.f19-fundo-2ano {
 
   .f19-etapa-foguetes .f19-status {
     display: none !important;
-  }
-
-  /* Carros no Celular em Pé */
-  .f19-carros-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 5px;
-  }
-
-  .f19-carro-svg {
-    width: 56px;
-    height: 32px;
   }
 }
 
