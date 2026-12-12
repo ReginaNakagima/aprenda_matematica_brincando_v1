@@ -3042,6 +3042,14 @@ body.f19-fundo-2ano {
   padding: 10px 14px;
 }
 
+.f19-modal-tabuada-esq {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
 .f19-quadro-dir.tema-azul {
   background: #eff6ff;
   border-color: #3b82f6;
@@ -3217,6 +3225,11 @@ body.f19-fundo-2ano {
   text-align: center;
   gap: 5px;
   font-family: inherit;
+}
+
+.f19-rev-card.revisada {
+  border-color: #22c55e;
+  background: #f0fdf4;
 }
 
 .f19-rev-clicavel {
@@ -3407,6 +3420,12 @@ body.f19-fundo-2ano {
   gap: 6px;
 }
 
+.f19-fila-cadeiras-grupo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .f19-fila-tag {
   font-size: 0.76rem;
   font-weight: 800;
@@ -3500,15 +3519,17 @@ body.f19-fundo-2ano {
 
 .f19-visor-maq {
   flex: 1;
+  min-width: 0;
   background: #e2e8f0;
   border: 2.5px solid #475569;
   border-radius: 12px;
-  padding: 5px 8px;
+  padding: 5px 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   gap: 4px;
+  overflow: hidden;
 }
 
 .f19-visor-maq small {
@@ -3521,7 +3542,9 @@ body.f19-fundo-2ano {
 }
 
 .f19-esteira-itens {
-  min-height: 26px;
+  width: 100%;
+  max-width: 82px;
+  min-height: 28px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -3531,8 +3554,8 @@ body.f19-fundo-2ano {
 }
 
 .f19-esteira-itens.entrando-maq {
-  transform: translateX(18px);
-  opacity: 0.45;
+  transform: translateX(6px);
+  opacity: 0.7;
 }
 
 .f19-rolos-esteira {
@@ -3553,12 +3576,13 @@ body.f19-fundo-2ano {
 }
 
 .f19-bloco-esteira {
-  width: 13px;
-  height: 13px;
+  width: 12px;
+  height: 12px;
   border-radius: 3px;
   background: #f59e0b;
   border: 1.5px solid #92400e;
   display: inline-block;
+  box-sizing: border-box;
 }
 
 .f19-bloco-esteira.saida {
@@ -3597,6 +3621,7 @@ body.f19-fundo-2ano {
   justify-content: center;
   text-align: center;
   font-size: 0.78rem;
+  flex-shrink: 0;
 }
 
 .f19-luz-maq {
@@ -3614,6 +3639,7 @@ body.f19-fundo-2ano {
 
 .f19-caixa-coletora {
   flex: 1.25;
+  min-width: 0;
   background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
   border: 3px solid #b45309;
   border-top: 3px dashed #d97706;
@@ -3719,12 +3745,13 @@ body.f19-fundo-2ano {
   align-items: flex-end;
   gap: 4px;
   flex: 1;
+  min-width: 0;
 }
 
 .f19-par-pulo {
   position: relative;
-  flex: 1 1 30px;
-  min-width: 30px;
+  flex: 1 1 0;
+  min-width: 24px;
   display: flex;
   align-items: flex-end;
   padding-bottom: 12px;
@@ -3747,15 +3774,15 @@ body.f19-fundo-2ano {
 
 .f19-marco-cor {
   position: absolute;
-  right: -3px;
+  right: -2px;
   bottom: -2px;
-  min-width: 22px;
-  height: 22px;
+  min-width: 21px;
+  height: 21px;
   padding: 0 3px;
   border-radius: 7px;
   background: #ffffff;
   border: 2px solid #3b82f6;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 900;
   color: #1e293b;
   display: flex;
@@ -4045,14 +4072,36 @@ body.f19-fundo-2ano {
    RESPONSIVIDADE — CELULAR EM PÉ (RETRATO)
    ========================================================================== */
 @media (max-width: 640px) and (orientation: portrait) {
+  /* Sobe o frame mais perto da coruja no celular em pé (Explicação Inicial e Foguetes) */
+  .f19-wrapper.f19-tela-intro-subida,
+  .f19-wrapper.f19-etapa-foguetes {
+    margin-top: -34px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-cartao,
+  .f19-wrapper.f19-etapa-foguetes .f19-cartao {
+    max-height: calc(100dvh - 96px);
+    padding: 6px 9px;
+    gap: 4px;
+  }
+
   .f19-cartao {
-    max-height: calc(100dvh - 125px);
+    max-height: calc(100dvh - 115px);
     padding: 8px 10px;
   }
 
   .f19-cartaz-corpo {
     grid-template-columns: 1fr;
     gap: 6px;
+  }
+
+  .f19-etapa-foguetes .f19-foguete-aliens-svg {
+    width: 64px;
+    height: 44px;
+  }
+
+  .f19-etapa-foguetes .f19-foguete-card {
+    padding: 3px 6px;
   }
 
   .f19-carros-grid {
@@ -4073,12 +4122,17 @@ body.f19-fundo-2ano {
 @media (max-height: 520px) and (orientation: landscape) {
   .f19-wrapper {
     padding: 2px 8px 4px 8px;
-    margin-top: -10px;
+    margin-top: -12px;
+  }
+
+  /* Sobe mais o frame na Explicação Inicial no celular deitado */
+  .f19-wrapper.f19-tela-intro-subida {
+    margin-top: -22px;
   }
 
   .f19-cartao {
     max-width: 96vw;
-    max-height: calc(100dvh - 76px);
+    max-height: calc(100dvh - 66px);
     padding: 5px 10px;
     gap: 3px;
     border-radius: 16px;
@@ -4149,7 +4203,31 @@ body.f19-fundo-2ano {
     padding: 0 4px;
   }
 
-  /* Layouts Lado a Lado (Coelhos, Máquina do Dobro, Tabuada 2, Carros, Moedas) */
+  /* Modal da Tabuada nas Revisões 1 e 2 no celular deitado (Botão Voltar à esquerda, colunas à direita) */
+  .f19-cartaz-tabuada-expandido {
+    max-width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 10px;
+  }
+
+  .f19-modal-tabuada-esq {
+    flex: 1;
+    gap: 4px;
+  }
+
+  .f19-modal-tabuada-dir {
+    flex: 1.15;
+  }
+
+  .f19-btn-voltar-rev {
+    padding: 4px 12px;
+    font-size: 0.8rem;
+  }
+
+  /* Layouts Lado a Lado (Coelhos, Máquina do Dobro, Tabuada 2, Foguetes, Carros, Moedas) */
   .f19-coelhos-layout,
   .f19-maq-layout,
   .f19-quiz-layout.f19-split-landscape {
@@ -4163,15 +4241,17 @@ body.f19-fundo-2ano {
   .f19-maq-esquerda,
   .f19-quiz-layout.f19-split-landscape .f19-quiz-visual {
     flex: 1.25;
+    min-width: 0;
   }
 
   .f19-coelhos-direita,
   .f19-maq-direita,
   .f19-quiz-layout.f19-split-landscape .f19-quiz-controles {
     flex: 0.95;
+    min-width: 0;
   }
 
-  /* Teatro no Celular Deitado: Palco em pé à esquerda, Fileiras no centro, Controles à direita */
+  /* Teatro no Celular Deitado: Palco à esquerda e Fileiras em colunas da esquerda para a direita (Imagem 4) */
   .f19-teatro-layout {
     flex-direction: row;
     align-items: center;
@@ -4185,6 +4265,10 @@ body.f19-fundo-2ano {
     align-items: center;
     justify-content: center;
     gap: 6px;
+    background: #fff7ed;
+    border: 2px solid #fdba74;
+    border-radius: 14px;
+    padding: 4px 8px;
   }
 
   .f19-palco-teatro-wrap {
@@ -4193,14 +4277,43 @@ body.f19-fundo-2ano {
   }
 
   .f19-palco-svg {
-    width: 120px;
+    width: 118px;
     transform: rotate(-90deg);
-    margin: 0 -28px;
+    margin: 0 -34px;
   }
 
   .f19-teatro-grade {
-    padding: 4px 8px;
+    flex-direction: row;
+    align-items: flex-start;
+    background: transparent;
+    border: none;
+    padding: 2px 4px;
+    gap: 5px;
+  }
+
+  .f19-teatro-fila {
+    flex-direction: column;
+    align-items: center;
     gap: 3px;
+  }
+
+  .f19-fila-tag {
+    min-width: auto;
+    background: #ffffff;
+    border: 1.5px solid #fdba74;
+    border-radius: 7px;
+    padding: 1px 5px;
+    font-size: 0.68rem;
+  }
+
+  .f19-fila-cadeiras-grupo {
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    border: 1.5px solid #fed7aa;
+    border-radius: 9px;
+    padding: 3px;
+    background: rgba(255, 255, 255, 0.7);
   }
 
   .f19-cadeira-btn {
@@ -4211,22 +4324,146 @@ body.f19-fundo-2ano {
   .f19-poltrona-svg {
     width: 22px;
     height: 19px;
+    transform: rotate(-90deg);
   }
 
   .f19-teatro-direita {
     flex: 0.9;
   }
 
-  /* Carros e Revisões no Celular Deitado */
-  .f19-carros-grid {
+  /* Tabuada do 2 no Celular Deitado: garante 18 e 20 dentro do quadro verde (Imagem 7) */
+  .f19-etapa-tab2 .f19-quiz-visual {
+    flex: 1.48;
+  }
+
+  .f19-etapa-tab2 .f19-quiz-controles {
+    flex: 0.82;
+  }
+
+  .f19-etapa-tab2 .f19-gramado-pulos {
+    padding: 5px 6px 4px 5px;
     gap: 4px;
   }
 
-  .f19-carro-svg {
-    width: 54px;
-    height: 31px;
+  .f19-etapa-tab2 .f19-coelho-corredor .f19-coelho-svg {
+    width: 34px;
+    height: 32px;
   }
 
+  .f19-etapa-tab2 .f19-pares-container {
+    gap: 2px;
+  }
+
+  .f19-etapa-tab2 .f19-par-pulo {
+    min-width: 0;
+    padding-bottom: 10px;
+  }
+
+  .f19-etapa-tab2 .f19-arco-pulo {
+    height: 17px;
+    border-top-width: 2.5px;
+  }
+
+  .f19-etapa-tab2 .f19-marco-cor {
+    right: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 17px;
+    height: 17px;
+    padding: 0 2px;
+    font-size: 0.65rem;
+    border-radius: 5px;
+  }
+
+  .f19-etapa-tab2 .f19-marco-cor.alvo {
+    transform: translateX(-50%) scale(1.08);
+  }
+
+  /* Foguetes Espaciais (6 de 6 -> 4 em cima + 3 embaixo à esquerda, Triplo + Pergunta compactos à direita) */
+  .f19-etapa-foguetes .f19-quiz-visual {
+    flex: 1.38;
+  }
+
+  .f19-etapa-foguetes .f19-quiz-controles {
+    flex: 0.86;
+    gap: 4px;
+  }
+
+  .f19-etapa-foguetes .f19-foguetes-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .f19-etapa-foguetes .f19-foguete-card {
+    padding: 2px 3px;
+  }
+
+  .f19-etapa-foguetes .f19-foguete-aliens-svg {
+    width: 50px;
+    height: 34px;
+  }
+
+  .f19-etapa-foguetes .f19-grupo-label {
+    font-size: 0.62rem;
+    line-height: 1.05;
+  }
+
+  .f19-etapa-foguetes .f19-eq-foguetes {
+    padding: 2px 8px;
+    font-size: 0.78rem;
+  }
+
+  .f19-etapa-foguetes .f19-pergunta-texto {
+    font-size: 0.78rem;
+  }
+
+  /* Rodinhas de Carro (4 de 4 -> 5 carros à esquerda e frame da direita compacto e elevado) */
+  .f19-etapa-carros .f19-quiz-layout.f19-split-landscape {
+    align-items: flex-start;
+  }
+
+  .f19-etapa-carros .f19-quiz-visual {
+    flex: 1.42;
+    gap: 4px;
+  }
+
+  .f19-etapa-carros .f19-quiz-controles {
+    flex: 0.82;
+    gap: 5px;
+    padding-top: 2px;
+  }
+
+  .f19-etapa-carros .f19-carros-grid {
+    flex-wrap: nowrap;
+    gap: 3px;
+  }
+
+  .f19-etapa-carros .f19-carro-card {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 3px 3px;
+  }
+
+  .f19-etapa-carros .f19-carro-svg {
+    width: 46px;
+    height: 26px;
+  }
+
+  .f19-etapa-carros .f19-grupo-label {
+    font-size: 0.64rem;
+  }
+
+  .f19-etapa-carros .f19-carro-acumulado {
+    font-size: 0.6rem;
+    padding: 1px 4px;
+  }
+
+  .f19-etapa-carros .f19-pergunta-texto {
+    font-size: 0.78rem;
+  }
+
+  /* Revisões no Celular Deitado */
   .f19-revisao-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 6px;

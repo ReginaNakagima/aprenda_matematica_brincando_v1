@@ -12,6 +12,9 @@ window.Fases[19] = (function () {
   let containerPai = null;
   let textoFalaAtual = '';
   let timerAvancoAtual = null;
+  let falaIdAtual = 0;
+  let revisadasParte1 = new Set();
+  let revisadasParte2 = new Set();
 
   function cancelarAvancoPendente() {
     if (timerAvancoAtual) {
@@ -22,6 +25,9 @@ window.Fases[19] = (function () {
 
   function falar(texto, aoTerminar = null) {
     cancelarAvancoPendente();
+    falaIdAtual++;
+    const idEstaFala = falaIdAtual;
+
     if (!texto) {
       if (typeof aoTerminar === 'function') aoTerminar();
       return;
@@ -29,28 +35,43 @@ window.Fases[19] = (function () {
     textoFalaAtual = texto;
 
     // Tempo estimado proporcional ao texto como fallback seguro
-    const duracaoEstimadaMs = Math.max(2400, texto.length * 68 + 700);
+    const duracaoEstimadaMs = Math.max(2600, texto.length * 72 + 900);
     let finalizado = false;
 
     const concluir = () => {
-      if (finalizado) return;
+      if (finalizado || idEstaFala !== falaIdAtual) return;
       finalizado = true;
       cancelarAvancoPendente();
       if (typeof aoTerminar === 'function') {
-        timerAvancoAtual = setTimeout(aoTerminar, 450);
+        timerAvancoAtual = setTimeout(() => {
+          if (idEstaFala === falaIdAtual) {
+            aoTerminar();
+          }
+        }, 450);
       }
     };
 
     try {
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(texto);
-        utter.lang = 'pt-BR';
-        utter.rate = 0.96;
-        utter.onend = concluir;
-        utter.onerror = concluir;
-        window.speechSynthesis.speak(utter);
-        timerAvancoAtual = setTimeout(concluir, duracaoEstimadaMs + 1500);
+        // Pequeno respiro para o navegador limpar o buffer anterior sem disparar onerror falso na nova fala
+        setTimeout(() => {
+          if (idEstaFala !== falaIdAtual) return;
+          try {
+            const utter = new SpeechSynthesisUtterance(texto);
+            utter.lang = 'pt-BR';
+            utter.rate = 0.96;
+            utter.onend = concluir;
+            utter.onerror = (ev) => {
+              if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
+              concluir();
+            };
+            window.speechSynthesis.speak(utter);
+            timerAvancoAtual = setTimeout(concluir, duracaoEstimadaMs + 1800);
+          } catch (err) {
+            timerAvancoAtual = setTimeout(concluir, duracaoEstimadaMs);
+          }
+        }, 60);
         return;
       }
       if (typeof window.falarTexto === 'function') {
@@ -137,6 +158,8 @@ window.Fases[19] = (function () {
         } else if (acao === 'reiniciar-cp') {
           cancelarAvancoPendente();
           limparCheckpoint();
+          revisadasParte1.clear();
+          revisadasParte2.clear();
           etapaAtual = 0;
           renderizarEtapa();
         } else if (acao === 'comecar-fase') {
@@ -168,7 +191,7 @@ window.Fases[19] = (function () {
     );
   }
 
-  function criarLayoutBase(tituloEtapa, subtituloHTML = '', permitirReiniciarCheckpoint = false) {
+  function criarLayoutBase(tituloEtapa, subtituloHTML = '', permitirReiniciarCheckpoint = false, classeExtraWrapper = '') {
     registrarListenerGlobal();
     cancelarAvancoPendente();
     const host = obterContainer();
@@ -188,7 +211,7 @@ window.Fases[19] = (function () {
         : '';
 
     host.innerHTML = `
-      <div class="f19-wrapper">
+      <div class="f19-wrapper ${classeExtraWrapper}">
         <div class="f19-cartao">
           <div class="f19-topo">
             <div class="f19-progresso-wrap">
@@ -347,6 +370,23 @@ window.Fases[19] = (function () {
     `;
   }
 
+  function renderizarPalcoTeatroVerticalSVG() {
+    return `
+      <svg class="f19-palco-vertical-svg" viewBox="0 0 74 220" aria-hidden="true">
+        <rect x="6" y="8" width="54" height="204" rx="8" fill="#6d28d9" stroke="#4c1d95" stroke-width="3"/>
+        <line x1="6" y1="52" x2="60" y2="52" stroke="#5b21b6" stroke-width="2"/>
+        <line x1="6" y1="110" x2="60" y2="110" stroke="#5b21b6" stroke-width="2"/>
+        <line x1="6" y1="168" x2="60" y2="168" stroke="#5b21b6" stroke-width="2"/>
+        <path d="M6 8 L58 8 L58 34 Q30 42 6 58 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2.5"/>
+        <path d="M6 212 L58 212 L58 186 Q30 178 6 162 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2.5"/>
+        <path d="M6 8 Q22 65 10 110 Q22 155 6 212 L17 212 Q30 155 18 110 Q30 65 17 8 Z" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+        <rect x="57" y="4" width="11" height="212" rx="5" fill="#f59e0b" stroke="#92400e" stroke-width="2.5"/>
+        <rect x="23" y="64" width="24" height="92" rx="12" fill="#fef9c3" stroke="#92400e" stroke-width="2"/>
+        <text x="35" y="110" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 35 110)" font-size="16" font-weight="900" fill="#311042" letter-spacing="1.5">PALCO</text>
+      </svg>
+    `;
+  }
+
   function renderizarPoltronaSVG() {
     return `
       <svg class="f19-poltrona-svg" viewBox="0 0 40 36" aria-hidden="true">
@@ -466,34 +506,38 @@ window.Fases[19] = (function () {
 
     const { palco, status } = criarLayoutBase(
       '',
-      ''
+      '',
+      false,
+      'f19-modo-cartaz-revisao'
     );
 
     palco.innerHTML = `
       <div class="f19-quadro-dir f19-cartaz-tabuada-expandido tema-${info.corTema}">
-        <div class="f19-tab1-banner">${info.titulo}</div>
+        <div class="f19-cartaz-lado-esq">
+          <div class="f19-tab1-banner">${info.titulo}</div>
 
-        <div class="f19-tab1-top-visual">
-          <div class="f19-morango-info">
-            ${info.visualTopo()}
-            <span class="f19-grupo4-pill">${info.grupoLabel}</span>
-            <span class="f19-eq1x4-pill">${info.exemploEq}</span>
+          <div class="f19-tab1-top-visual">
+            <div class="f19-morango-info">
+              ${info.visualTopo()}
+              <span class="f19-grupo4-pill">${info.grupoLabel}</span>
+              <span class="f19-eq1x4-pill">${info.exemploEq}</span>
+            </div>
+
+            <div class="f19-coruja-balao-wrap">
+              <div class="f19-balao-coruja">${info.dicaCoruja}</div>
+              ${renderizarCorujaSVG(true)}
+            </div>
           </div>
 
-          <div class="f19-coruja-balao-wrap">
-            <div class="f19-balao-coruja">${info.dicaCoruja}</div>
-            ${renderizarCorujaSVG(true)}
-          </div>
+          <button type="button" class="f19-btn-acao-primaria f19-btn-voltar-rev" id="f19-voltar-revisao">
+            ⬅️ Voltar para a Revisão
+          </button>
         </div>
 
         <div class="f19-tab1-colunas">
           <div class="f19-tab1-col">${col1}</div>
           <div class="f19-tab1-col">${col2}</div>
         </div>
-
-        <button type="button" class="f19-btn-acao-primaria" id="f19-voltar-revisao">
-          ⬅️ Voltar para a Revisão
-        </button>
       </div>
     `;
 
@@ -509,7 +553,7 @@ window.Fases[19] = (function () {
   /* ========================================================================
      HELPER PARA ETAPAS DE QUIZ (AVANÇA SOMENTE APÓS TERMINAR A FALA!)
      ======================================================================== */
-  function renderizarRodadasQuiz({ tituloEtapa, dicaCoruja, questoes, renderVisual, aoConcluirEtapa, layoutLadoALadoLandscape = false }) {
+  function renderizarRodadasQuiz({ tituloEtapa, dicaCoruja, questoes, renderVisual, aoConcluirEtapa, layoutLadoALadoLandscape = false, classeExtraEtapa = '' }) {
     let idx = 0;
 
     function desenhar() {
@@ -518,7 +562,9 @@ window.Fases[19] = (function () {
 
       const { palco, status } = criarLayoutBase(
         `${tituloEtapa} (${idx + 1} de ${questoes.length})`,
-        dicaCoruja ? `🦉 ${dicaCoruja}` : ''
+        dicaCoruja ? `🦉 ${dicaCoruja}` : '',
+        false,
+        classeExtraEtapa
       );
 
       palco.innerHTML = `
@@ -591,7 +637,7 @@ window.Fases[19] = (function () {
     const falaIntro =
       'O que é multiplicar? Multiplicar é somar grupos iguais! Tanto faz somar os números repetidos ou multiplicá-los, o resultado será o mesmo, mas a multiplicação facilita quando temos muitos grupos iguais! Veja: 2 mais 2 mais 2 é igual a 6, ou 3 vezes 2 é igual a 6, onde 3 são os grupos e 2 é a quantidade em cada grupo. Podemos usar o sinal de vezes ou um pontinho. E na Tabuada do 1: multiplicar por 1 não muda o número! 1 vezes 4 é igual a 4!';
 
-    const { palco, status } = criarLayoutBase('', '');
+    const { palco, status } = criarLayoutBase('', '', false, 'f19-modo-intro');
 
     const col1Tab1 = [1, 2, 3, 4, 5]
       .map((n) => `<div class="f19-t1-pill">1 × ${n} = ${n}</div>`)
@@ -853,7 +899,7 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 2: TEATRO DAS CADEIRAS (PALCO À ESQUERDA NO CELULAR DEITADO)
+     ETAPA 2: TEATRO DAS CADEIRAS (PALCO À ESQUERDA + COLUNAS DE FILAS NO DEITADO)
      ======================================================================== */
   function renderizarEtapa2Teatro() {
     const desafios = [
@@ -874,7 +920,9 @@ window.Fases[19] = (function () {
 
       const { palco, status } = criarLayoutBase(
         `🎭 Etapa 2: Teatro das Cadeiras (${idx + 1} de ${desafios.length})`,
-        `🦉 Organização retangular: <strong>${d.linhas} filas × ${d.colunas} cadeiras</strong> em cada fila!`
+        `🦉 Organização retangular: <strong>${d.linhas} filas × ${d.colunas} cadeiras</strong> em cada fila!`,
+        false,
+        'f19-etapa-teatro'
       );
 
       falar(`Monte ${d.linhas} filas com ${textoCadeiras} em cada fila no teatro!`);
@@ -889,15 +937,17 @@ window.Fases[19] = (function () {
             (fila, rIdx) => `
             <div class="f19-teatro-fila">
               <span class="f19-fila-tag">Fila ${rIdx + 1}:</span>
-              ${fila
-                .map(
-                  (ocupada, cIdx) => `
-                  <button type="button" class="f19-cadeira-btn ${ocupada ? 'ocupada' : ''}" data-r="${rIdx}" data-c="${cIdx}">
-                    ${ocupada ? renderizarPoltronaSVG() : '➕'}
-                  </button>
-                `
-                )
-                .join('')}
+              <div class="f19-fila-cadeiras-wrap">
+                ${fila
+                  .map(
+                    (ocupada, cIdx) => `
+                    <button type="button" class="f19-cadeira-btn ${ocupada ? 'ocupada' : ''}" data-r="${rIdx}" data-c="${cIdx}">
+                      ${ocupada ? renderizarPoltronaSVG() : '➕'}
+                    </button>
+                  `
+                  )
+                  .join('')}
+              </div>
             </div>
           `
           )
@@ -906,8 +956,9 @@ window.Fases[19] = (function () {
         palco.innerHTML = `
           <div class="f19-teatro-layout">
             <div class="f19-teatro-esquerda">
-              <div class="f19-palco-teatro-wrap">${renderizarPalcoTeatroSVG()}</div>
-              <div class="f19-teatro-grade">${filasHTML}</div>
+              <div class="f19-palco-teatro-wrap f19-palco-horiz-only">${renderizarPalcoTeatroSVG()}</div>
+              <div class="f19-palco-teatro-wrap f19-palco-vert-only">${renderizarPalcoTeatroVerticalSVG()}</div>
+              <div class="f19-teatro-grade" style="--qtd-filas:${d.linhas}; --qtd-cadeiras:${d.colunas};">${filasHTML}</div>
             </div>
 
             <div class="f19-teatro-direita">
@@ -1078,7 +1129,7 @@ window.Fases[19] = (function () {
               <div class="f19-maquina-esteira">
                 <div class="f19-visor-maq entrada">
                   <small>ENTRA (${colocados})</small>
-                  <div class="f19-esteira-itens ${animandoSaida ? 'entrando-maq' : ''}">${blocosEntradaHTML || '—'}</div>
+                  <div class="f19-esteira-itens ${colocados > 5 ? 'duas-linhas' : ''} ${animandoSaida ? 'entrando-maq' : ''}">${blocosEntradaHTML || '—'}</div>
                   <div class="f19-rolos-esteira"><span></span><span></span><span></span></div>
                 </div>
 
@@ -1282,6 +1333,7 @@ window.Fases[19] = (function () {
       dicaCoruja: 'Dica da Coruja: Cada cor tem 2 pulos! Todo resultado da tabuada do 2 é PAR!',
       questoes,
       layoutLadoALadoLandscape: true,
+      classeExtraEtapa: 'f19-etapa-tab2',
       renderVisual: (q) => {
         const temVolta = q.mult > 6;
 
@@ -1346,35 +1398,99 @@ window.Fases[19] = (function () {
       falaErro: `Cada foguete tem 3 alienígenas. Conte de 3 em 3!`
     }));
 
-    renderizarRodadasQuiz({
-      tituloEtapa: '🚀 Etapa 5: Foguetes Espaciais (O Triplo)',
-      dicaCoruja: 'Triplo = multiplicar por 3 (3 grupos iguais)',
-      questoes,
-      layoutLadoALadoLandscape: true,
-      renderVisual: (q) => {
-        const cardsHTML = Array.from(
-          { length: q.mult },
-          (_, i) => `
-            <div class="f19-grupo-card f19-foguete-card">
-              ${renderizarFogueteComAliensSVG()}
-              <div class="f19-grupo-label">Foguete ${i + 1} (3 aliens)</div>
-            </div>
-          `
-        ).join('');
+    let idx = 0;
 
-        return `
-          <div class="f19-grupos-grid f19-grid-compacto">${cardsHTML}</div>
-          <div class="f19-equacao-box">
-            <span>Triplo de ${q.mult}:</span>
-            <span class="f19-tag-mult">${q.mult} × 3 = <span class="f19-incognita">?</span></span>
+    function desenharFoguetes() {
+      const q = questoes[idx];
+      const opcoesEmbaralhadas = embaralhar(q.opcoes);
+
+      const { palco, status } = criarLayoutBase(
+        `🚀 Etapa 5: Foguetes Espaciais (O Triplo) (${idx + 1} de ${questoes.length})`,
+        `🦉 Triplo = multiplicar por 3 (3 grupos iguais)`,
+        false,
+        `f19-etapa-foguetes f19-foguetes-${q.mult}`
+      );
+
+      const cardsHTML = Array.from(
+        { length: q.mult },
+        (_, i) => `
+          <div class="f19-grupo-card f19-foguete-card">
+            ${renderizarFogueteComAliensSVG()}
+            <div class="f19-grupo-label">Foguete ${i + 1} (3 aliens)</div>
           </div>
-        `;
-      },
-      aoConcluirEtapa: () => {
-        etapaAtual++;
-        renderizarEtapa();
-      }
-    });
+        `
+      ).join('');
+
+      palco.innerHTML = `
+        <div class="f19-quiz-layout f19-split-landscape f19-foguetes-layout">
+          <div class="f19-quiz-visual">
+            <div class="f19-grupos-grid f19-foguetes-grid">${cardsHTML}</div>
+            <div class="f19-equacao-box f19-eq-portrait-only">
+              <span>Triplo de ${q.mult}:</span>
+              <span class="f19-tag-mult">${q.mult} × 3 = <span class="f19-incognita">?</span></span>
+            </div>
+          </div>
+          <div class="f19-quiz-controles">
+            <div class="f19-equacao-box f19-eq-landscape-only">
+              <span>Triplo de ${q.mult}:</span>
+              <span class="f19-tag-mult">${q.mult} × 3 = <span class="f19-incognita">?</span></span>
+            </div>
+            <div class="f19-pergunta-texto">${q.pergunta}</div>
+            <div class="f19-opcoes-grid">
+              ${opcoesEmbaralhadas
+                .map(
+                  (op) =>
+                    `<button type="button" class="f19-btn-opcao" data-valor="${op}">${op}</button>`
+                )
+                .join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      atualizarStatus(status, 'Toque na resposta correta!');
+      falar(q.falaInicial);
+
+      const botoes = palco.querySelectorAll('.f19-btn-opcao');
+      let travado = false;
+
+      botoes.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (travado) return;
+          const escolhido = Number(btn.dataset.valor);
+
+          if (escolhido === q.correto) {
+            travado = true;
+            btn.classList.add('correta');
+            tocarSomAcerto();
+
+            palco.querySelectorAll('.f19-incognita').forEach((el) => {
+              el.textContent = q.correto;
+              el.classList.add('resolvida');
+            });
+
+            atualizarStatus(status, `🎉 ${q.falaAcerto}`, 'sucesso');
+            falar(q.falaAcerto, () => {
+              idx++;
+              if (idx < questoes.length) {
+                desenharFoguetes();
+              } else {
+                etapaAtual++;
+                renderizarEtapa();
+              }
+            });
+          } else {
+            btn.classList.add('errada');
+            btn.disabled = true;
+            tocarSomErro();
+            atualizarStatus(status, `💡 ${q.falaErro}`, 'erro');
+            falar(q.falaErro);
+          }
+        });
+      });
+    }
+
+    desenharFoguetes();
   }
 
   /* ========================================================================
@@ -1433,26 +1549,31 @@ window.Fases[19] = (function () {
      ETAPA 7: REVISÃO DA PARTE 1 (CARDS CLICÁVEIS ABREM CARTAZ DE CADA TABUADA)
      ======================================================================== */
   function renderizarEtapa7RevisaoCheckpoint() {
-    const falaRevisao =
-      'Antes de salvar seu progresso, vamos relembrar o que já aprendemos! Toque em qualquer quadro da Tabuada do 1, do 2 ou do 3 para ver a tabuada completa! Depois, toque no botão verde para ir para a Parte 2!';
+    const todasRevisadas = revisadasParte1.has(1) && revisadasParte1.has(2) && revisadasParte1.has(3);
+
+    const falaRevisao = todasRevisadas
+      ? 'Você já fez a revisão da tabuada do 1, 2 e 3. Pode Salvar o Progresso e ir para a Parte 2.'
+      : 'Antes de salvar seu progresso, vamos relembrar o que já aprendemos! Toque em qualquer quadro da Tabuada do 1, do 2 ou do 3 para ver a tabuada completa! Depois, toque no botão verde para ir para a Parte 2!';
 
     const { palco, status } = criarLayoutBase(
       '📘 Revisão da Parte 1 (Antes do Checkpoint)',
-      '🦉 Toque em um quadro para abrir a tabuada completa!'
+      todasRevisadas
+        ? '🦉 Você já revisou as tabuadas do 1, 2 e 3! Salve o progresso para ir para a Parte 2!'
+        : '🦉 Toque em um quadro para abrir a tabuada completa!'
     );
 
     palco.innerHTML = `
       <div class="f19-revisao-grid">
-        <button type="button" class="f19-rev-card f19-rev-clicavel" data-tabuada="1">
-          <strong>1️⃣ Tabuada do 1 🔍</strong>
+        <button type="button" class="f19-rev-card f19-rev-clicavel ${revisadasParte1.has(1) ? 'revisada' : ''}" data-tabuada="1">
+          <strong>1️⃣ Tabuada do 1 ${revisadasParte1.has(1) ? '✅' : '🔍'}</strong>
           <span>O número continua igual.<br>Ex.: <em>1 × 7 = 7</em></span>
         </button>
-        <button type="button" class="f19-rev-card f19-rev-clicavel" data-tabuada="2">
-          <strong>2️⃣ Tabuada do 2 (Dobro) 🔍</strong>
+        <button type="button" class="f19-rev-card f19-rev-clicavel ${revisadasParte1.has(2) ? 'revisada' : ''}" data-tabuada="2">
+          <strong>2️⃣ Tabuada do 2 (Dobro) ${revisadasParte1.has(2) ? '✅' : '🔍'}</strong>
           <span>Pulos de 2 em 2 (sempre PAR).<br>Ex.: <em>4 × 2 = 8</em></span>
         </button>
-        <button type="button" class="f19-rev-card f19-rev-clicavel" data-tabuada="3">
-          <strong>3️⃣ Tabuada do 3 (Triplo) 🔍</strong>
+        <button type="button" class="f19-rev-card f19-rev-clicavel ${revisadasParte1.has(3) ? 'revisada' : ''}" data-tabuada="3">
+          <strong>3️⃣ Tabuada do 3 (Triplo) ${revisadasParte1.has(3) ? '✅' : '🔍'}</strong>
           <span>3 grupos iguais (de 3 em 3).<br>Ex.: <em>4 × 3 = 12</em></span>
         </button>
       </div>
@@ -1462,12 +1583,18 @@ window.Fases[19] = (function () {
       </button>
     `;
 
-    atualizarStatus(status, 'Toque em uma tabuada para ver detalhes ou salve seu progresso!');
+    atualizarStatus(
+      status,
+      todasRevisadas
+        ? 'Você já revisou as tabuadas do 1, 2 e 3! Pode salvar e ir para a Parte 2!'
+        : 'Toque em uma tabuada para ver detalhes ou salve seu progresso!'
+    );
     falar(falaRevisao);
 
     palco.querySelectorAll('.f19-rev-clicavel').forEach((card) => {
       card.addEventListener('click', () => {
         const num = Number(card.dataset.tabuada);
+        revisadasParte1.add(num);
         renderizarModalTabuada(num, renderizarEtapa7RevisaoCheckpoint);
       });
     });
@@ -1552,6 +1679,7 @@ window.Fases[19] = (function () {
       dicaCoruja: '🚗 = 4 rodas! Observe como aumentamos de 4 em 4 a cada novo carro!',
       questoes,
       layoutLadoALadoLandscape: true,
+      classeExtraEtapa: 'f19-etapa-carros',
       renderVisual: (q) => {
         const carrosHTML = Array.from({ length: q.mult }, (_, i) => {
           const cor = coresCarros[i % coresCarros.length];
@@ -1569,7 +1697,7 @@ window.Fases[19] = (function () {
         }).join('');
 
         return `
-          <div class="f19-grupos-grid f19-carros-grid">${carrosHTML}</div>
+          <div class="f19-grupos-grid f19-carros-grid f19-carros-${q.mult}">${carrosHTML}</div>
           <div class="f19-equacao-box">
             <span>${q.somaRodas}</span>
             <span class="f19-tag-mult">${q.mult} × 4 = <span class="f19-incognita">?</span></span>
@@ -1584,7 +1712,7 @@ window.Fases[19] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 10: MÃOZINHA MÁGICA (SEM REPETIR EXPLICAÇÃO DO QUÍNTUPLO)
+     ETAPA 10: MÃOZINHA MÁGICA ("DUAS MÃOS" CORRIGIDO)
      ======================================================================== */
   function renderizarEtapa10Quintuplo() {
     const questoes = [
@@ -1593,16 +1721,19 @@ window.Fases[19] = (function () {
       { mult: 4, correto: 20, opcoes: [20, 15, 25] },
       { mult: 5, correto: 25, opcoes: [25, 20, 30] },
       { mult: 6, correto: 30, opcoes: [30, 25, 35] }
-    ].map((item, idx) => ({
-      ...item,
-      pergunta: `${item.mult} mãos com 5 dedos cada (Quíntuplo de ${item.mult}). Quantos dedos ao todo?`,
-      falaInicial:
-        idx === 0
-          ? `Você sabe o que é quíntuplo? Quíntuplo significa multiplicar por 5, ou seja, 5 grupos iguais! Temos ${item.mult} mãos com 5 dedos cada. Quanto é o quíntuplo de ${item.mult}?`
-          : `Temos ${item.mult} mãos com 5 dedos cada. Quanto é o quíntuplo de ${item.mult}?`,
-      falaAcerto: `Show! O quíntuplo de ${item.mult} é ${item.correto}!`,
-      falaErro: `Quíntuplo é multiplicar por 5! Conte de 5 em 5 dedos!`
-    }));
+    ].map((item, idx) => {
+      const textoMaos = item.mult === 2 ? 'duas mãos' : `${item.mult} mãos`;
+      return {
+        ...item,
+        pergunta: `${item.mult} mãos com 5 dedos cada (Quíntuplo de ${item.mult}). Quantos dedos ao todo?`,
+        falaInicial:
+          idx === 0
+            ? `Você sabe o que é quíntuplo? Quíntuplo significa multiplicar por 5, ou seja, 5 grupos iguais! Temos ${textoMaos} com 5 dedos cada. Quanto é o quíntuplo de ${item.mult}?`
+            : `Temos ${textoMaos} com 5 dedos cada. Quanto é o quíntuplo de ${item.mult}?`,
+        falaAcerto: `Show! O quíntuplo de ${item.mult} é ${item.correto}!`,
+        falaErro: `Quíntuplo é multiplicar por 5! Conte de 5 em 5 dedos!`
+      };
+    });
 
     renderizarRodadasQuiz({
       tituloEtapa: '🖐️ Etapa 10: Mãozinha Mágica (O Quíntuplo)',
@@ -1740,22 +1871,27 @@ window.Fases[19] = (function () {
      ETAPA 13: REVISÃO DA PARTE 2 (ANTES DO CHEFE FINAL)
      ======================================================================== */
   function renderizarEtapa13RevisaoParte2() {
-    const falaRevisao2 =
-      'Antes de enfrentar o Chefe Final na Torre da Multiplicação, vamos revisar a Parte 2! Toque no quadro da Tabuada do 4 ou da Tabuada do 5 para ver a tabuada completa! Quando estiver pronto, toque em Enfrentar o Chefe Final!';
+    const todasRevisadas = revisadasParte2.has(4) && revisadasParte2.has(5);
+
+    const falaRevisao2 = todasRevisadas
+      ? 'Você já fez a revisão da tabuada do 4 e do 5. Pode Enfrentar o Chefe Final!'
+      : 'Antes de enfrentar o Chefe Final na Torre da Multiplicação, vamos revisar a Parte 2! Toque no quadro da Tabuada do 4 ou da Tabuada do 5 para ver a tabuada completa! Quando estiver pronto, toque em Enfrentar o Chefe Final!';
 
     const { palco, status } = criarLayoutBase(
       '📘 Revisão da Parte 2 (Antes do Chefe Final)',
-      '🦉 Toque em um quadro para abrir a tabuada completa!'
+      todasRevisadas
+        ? '🦉 Você já revisou as tabuadas do 4 e do 5! Pode enfrentar o Chefe Final!'
+        : '🦉 Toque em um quadro para abrir a tabuada completa!'
     );
 
     palco.innerHTML = `
       <div class="f19-revisao-grid">
-        <button type="button" class="f19-rev-card f19-rev-clicavel" data-tabuada="4">
-          <strong>4️⃣ Tabuada do 4 🔍</strong>
+        <button type="button" class="f19-rev-card f19-rev-clicavel ${revisadasParte2.has(4) ? 'revisada' : ''}" data-tabuada="4">
+          <strong>4️⃣ Tabuada do 4 ${revisadasParte2.has(4) ? '✅' : '🔍'}</strong>
           <span>Contamos de 4 em 4 (4 rodas).<br>Ex.: <em>3 × 4 = 12</em></span>
         </button>
-        <button type="button" class="f19-rev-card f19-rev-clicavel" data-tabuada="5">
-          <strong>5️⃣ Tabuada do 5 (Quíntuplo) 🔍</strong>
+        <button type="button" class="f19-rev-card f19-rev-clicavel ${revisadasParte2.has(5) ? 'revisada' : ''}" data-tabuada="5">
+          <strong>5️⃣ Tabuada do 5 (Quíntuplo) ${revisadasParte2.has(5) ? '✅' : '🔍'}</strong>
           <span>De 5 em 5 (termina em 0 ou 5).<br>Ex.: <em>4 × 5 = 20</em></span>
         </button>
       </div>
@@ -1765,12 +1901,18 @@ window.Fases[19] = (function () {
       </button>
     `;
 
-    atualizarStatus(status, 'Toque em uma tabuada para revisar ou vá para o Chefe Final!');
+    atualizarStatus(
+      status,
+      todasRevisadas
+        ? 'Você já revisou as tabuadas do 4 e do 5! Toque em Enfrentar o Chefe Final!'
+        : 'Toque em uma tabuada para revisar ou vá para o Chefe Final!'
+    );
     falar(falaRevisao2);
 
     palco.querySelectorAll('.f19-rev-clicavel').forEach((card) => {
       card.addEventListener('click', () => {
         const num = Number(card.dataset.tabuada);
+        revisadasParte2.add(num);
         renderizarModalTabuada(num, renderizarEtapa13RevisaoParte2);
       });
     });
