@@ -23,8 +23,13 @@ window.Fases[19] = (function () {
     }
   }
 
+  function setCorujaFalando(ativa) {
+    document.body.classList.toggle('f19-coruja-falando', Boolean(ativa));
+  }
+
   function falar(texto, aoTerminar = null) {
     cancelarAvancoPendente();
+    setCorujaFalando(false);
     falaIdAtual++;
     const idEstaFala = falaIdAtual;
 
@@ -41,6 +46,7 @@ window.Fases[19] = (function () {
     const concluir = () => {
       if (finalizado || idEstaFala !== falaIdAtual) return;
       finalizado = true;
+      setCorujaFalando(false);
       cancelarAvancoPendente();
       if (typeof aoTerminar === 'function') {
         timerAvancoAtual = setTimeout(() => {
@@ -50,6 +56,8 @@ window.Fases[19] = (function () {
         }, 450);
       }
     };
+
+    setCorujaFalando(true);
 
     try {
       if ('speechSynthesis' in window) {
@@ -61,6 +69,11 @@ window.Fases[19] = (function () {
             const utter = new SpeechSynthesisUtterance(texto);
             utter.lang = 'pt-BR';
             utter.rate = 0.96;
+            utter.onstart = () => {
+              if (idEstaFala === falaIdAtual && !finalizado) {
+                setCorujaFalando(true);
+              }
+            };
             utter.onend = concluir;
             utter.onerror = (ev) => {
               if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
@@ -506,11 +519,36 @@ window.Fases[19] = (function () {
       .map((n) => `<div class="f19-t1-pill">${numeroTabuada} × ${n} = ${numeroTabuada * n}</div>`)
       .join('');
 
+    let visualTopoHTML = info.visualTopo();
+
+    if (numeroTabuada === 2) {
+      visualTopoHTML = `
+        <div class="f19-rev-grupos-coelhos">
+          <div class="f19-rev-par-coelho">
+            ${renderizarCoelhoSVG()}
+            ${renderizarCoelhoSVG()}
+          </div>
+          <span class="f19-rev-mais">+</span>
+          <div class="f19-rev-par-coelho">
+            ${renderizarCoelhoSVG()}
+            ${renderizarCoelhoSVG()}
+          </div>
+          <span class="f19-rev-mais">+</span>
+          <div class="f19-rev-par-coelho">
+            ${renderizarCoelhoSVG()}
+            ${renderizarCoelhoSVG()}
+          </div>
+        </div>
+      `;
+    } else if (numeroTabuada === 3) {
+      visualTopoHTML = '';
+    }
+
     const { palco, status } = criarLayoutBase(
       '',
       '',
       false,
-      'f19-modo-cartaz-revisao'
+      `f19-modo-cartaz-revisao f19-revisao-tab-${numeroTabuada}`
     );
 
     palco.innerHTML = `
@@ -520,7 +558,7 @@ window.Fases[19] = (function () {
 
           <div class="f19-tab1-top-visual">
             <div class="f19-morango-info">
-              ${info.visualTopo()}
+              ${visualTopoHTML}
               <span class="f19-grupo4-pill">${info.grupoLabel}</span>
               <span class="f19-eq1x4-pill">${info.exemploEq}</span>
             </div>

@@ -31,6 +31,43 @@ body.fundo-2ano #mascote-fase {
 }
 
 /* ==========================================================================
+   ANIMAÇÃO DA CORUJA QUANDO FALA
+   ========================================================================== */
+@keyframes f19CorujaBalancoFala {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-2px) rotate(-3deg) scale(1.03);
+  }
+  75% {
+    transform: translateY(-2px) rotate(3deg) scale(1.03);
+  }
+}
+
+@keyframes f19CorujaBicoFala {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.38);
+  }
+}
+
+body.f19-coruja-falando .f19-coruja-svg,
+body.f19-coruja-falando .f19-coruja-topo,
+body.f19-coruja-falando img[src*="coruja"] {
+  animation: f19CorujaBalancoFala 0.45s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+body.f19-coruja-falando .f19-coruja-bico {
+  animation: f19CorujaBicoFala 0.22s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center top;
+}
+
+/* ==========================================================================
    ESTILOS COMPARTILHADOS - 2º ANO (FASE 15 E FASE 16)
    Sistema de Numeração Decimal até 1.000
    ========================================================================== */
@@ -4746,6 +4783,81 @@ body.f19-fundo-2ano {
   .f19-status {
     padding: 2px 8px;
     font-size: 0.74rem;
+  }
+}
+
+/* ==========================================================================
+   REVISÃO PARTE 1 E 2 — CARTAZ EXPANDIDO DA TABUADA (COELHOS E BOTÃO VOLTAR)
+   ========================================================================== */
+.f19-rev-grupos-coelhos {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 6px 10px;
+}
+
+.f19-rev-par-coelho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.f19-rev-par-coelho svg,
+.f19-rev-par-coelho .f19-coelho-svg {
+  width: 28px !important;
+  height: 28px !important;
+}
+
+.f19-rev-mais {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #1e293b;
+  line-height: 1;
+}
+
+/* Celular deitado: mantém o botão "Voltar para a Revisão" 100% visível em todas as tabuadas */
+@media (orientation: landscape) and (max-width: 960px) and (max-height: 600px) {
+  .f19-modo-cartaz-revisao .f19-cartaz-tabuada-expandido {
+    padding: 4px 10px !important;
+    gap: 8px !important;
+  }
+
+  .f19-modo-cartaz-revisao .f19-cartaz-lado-esq {
+    gap: 3px !important;
+  }
+
+  .f19-modo-cartaz-revisao .f19-tab1-banner {
+    padding: 2px 12px !important;
+    font-size: 0.88rem !important;
+  }
+
+  .f19-rev-grupos-coelhos {
+    padding: 3px 8px !important;
+    gap: 5px !important;
+  }
+
+  .f19-rev-par-coelho svg,
+  .f19-rev-par-coelho .f19-coelho-svg {
+    width: 21px !important;
+    height: 21px !important;
+  }
+
+  .f19-rev-mais {
+    font-size: 0.95rem !important;
+  }
+
+  .f19-modo-cartaz-revisao .f19-btn-voltar-rev {
+    padding: 4px 12px !important;
+    font-size: 0.78rem !important;
+    margin-top: 2px !important;
   }
 }
 
