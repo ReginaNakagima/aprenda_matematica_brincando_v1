@@ -484,7 +484,7 @@ window.Fases[19] = (function () {
     3: {
       titulo: 'Tabuada do 3 (Triplo)',
       corTema: 'roxo',
-      visualTopo: () => `<div class="f19-cartaz-mini-icons">🚀👽👽👽 &nbsp; 🚀👽👽👽</div>`,
+      visualTopo: () => `<div class="f19-cartaz-mini-icons">👽👽👽 &nbsp; 👽👽👽</div>`,
       grupoLabel: '2 grupos de 3 (Triplo)',
       exemploEq: '2 × 3 = 6',
       dicaCoruja: 'Triplo = 3 grupos iguais (de 3 em 3)!',
@@ -540,8 +540,6 @@ window.Fases[19] = (function () {
           </div>
         </div>
       `;
-    } else if (numeroTabuada === 3) {
-      visualTopoHTML = '';
     }
 
     const { palco, status } = criarLayoutBase(

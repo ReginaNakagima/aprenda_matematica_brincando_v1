@@ -31,7 +31,7 @@ body.fundo-2ano #mascote-fase {
 }
 
 /* ==========================================================================
-   ANIMAÇÃO DA CORUJA QUANDO FALA
+   ANIMAÇÃO DA CORUJA QUANDO FALA (CORUJA DA PLACA 2º ANO + CORUJAS INTERNAS)
    ========================================================================== */
 @keyframes f19CorujaBalancoFala {
   0%, 100% {
@@ -56,6 +56,8 @@ body.fundo-2ano #mascote-fase {
 
 body.f19-coruja-falando .f19-coruja-svg,
 body.f19-coruja-falando .f19-coruja-topo,
+body.f19-coruja-falando #coruja-mascote,
+body.f19-coruja-falando .coruja-mascote,
 body.f19-coruja-falando img[src*="coruja"] {
   animation: f19CorujaBalancoFala 0.45s ease-in-out infinite;
   transform-origin: center bottom;
