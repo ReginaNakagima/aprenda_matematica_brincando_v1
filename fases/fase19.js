@@ -356,7 +356,7 @@ window.Fases[19] = (function () {
 
   function renderizarPalcoTeatroSVG() {
     return `
-      <svg class="f19-palco-svg" viewBox="0 0 260 62" aria-hidden="true">
+      <svg class="f19-palco-novo-svg" viewBox="0 0 260 62" aria-hidden="true">
         <rect x="18" y="8" width="224" height="44" rx="6" fill="#7c3aed" stroke="#4c1d95" stroke-width="2.5"/>
         <line x1="65" y1="8" x2="65" y2="52" stroke="#6d28d9" stroke-width="2"/>
         <line x1="110" y1="8" x2="110" y2="52" stroke="#6d28d9" stroke-width="2"/>
@@ -905,7 +905,7 @@ window.Fases[19] = (function () {
     iniciarRodada();
   }
 
-  /* ========================================================================
+/* ========================================================================
      ETAPA 2: TEATRO DAS CADEIRAS (PALCO À ESQUERDA + COLUNAS DE FILAS NO DEITADO)
      ======================================================================== */
   function renderizarEtapa2Teatro() {
@@ -942,13 +942,13 @@ window.Fases[19] = (function () {
         const filasHTML = grade
           .map(
             (fila, rIdx) => `
-            <div class="f19-teatro-fila">
-              <span class="f19-fila-tag">Fila ${rIdx + 1}:</span>
-              <div class="f19-fila-cadeiras-wrap">
+            <div class="f19-fila-nova-item">
+              <span class="f19-fila-nova-tag">Fila ${rIdx + 1}:</span>
+              <div class="f19-fila-nova-cadeiras">
                 ${fila
                   .map(
                     (ocupada, cIdx) => `
-                    <button type="button" class="f19-cadeira-btn ${ocupada ? 'ocupada' : ''}" data-r="${rIdx}" data-c="${cIdx}">
+                    <button type="button" class="f19-cadeira-nova-btn ${ocupada ? 'ocupada' : 'vazia'}" data-r="${rIdx}" data-c="${cIdx}">
                       ${ocupada ? renderizarPoltronaSVG() : '➕'}
                     </button>
                   `
@@ -961,14 +961,13 @@ window.Fases[19] = (function () {
           .join('');
 
         palco.innerHTML = `
-          <div class="f19-teatro-layout">
-            <div class="f19-teatro-esquerda">
-              <div class="f19-palco-teatro-wrap f19-palco-horiz-only">${renderizarPalcoTeatroSVG()}</div>
-              <div class="f19-palco-teatro-wrap f19-palco-vert-only">${renderizarPalcoTeatroVerticalSVG()}</div>
-              <div class="f19-teatro-grade" style="--qtd-filas:${d.linhas}; --qtd-cadeiras:${d.colunas};">${filasHTML}</div>
+          <div class="f19-teatro-novo-layout">
+            <div class="f19-teatro-novo-esquerda">
+              <div class="f19-palco-novo-box">${renderizarPalcoTeatroSVG()}</div>
+              <div class="f19-teatro-nova-grade">${filasHTML}</div>
             </div>
 
-            <div class="f19-teatro-direita">
+            <div class="f19-teatro-novo-direita">
               ${
                 !completo
                   ? `
@@ -1002,7 +1001,7 @@ window.Fases[19] = (function () {
         if (!completo) {
           atualizarStatus(status, `Monte ${d.linhas} filas com ${d.colunas} cadeiras em cada fila!`);
 
-          palco.querySelectorAll('.f19-cadeira-btn').forEach((btn) => {
+          palco.querySelectorAll('.f19-cadeira-nova-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
               const r = Number(btn.dataset.r);
               const c = Number(btn.dataset.c);

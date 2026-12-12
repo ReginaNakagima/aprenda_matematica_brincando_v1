@@ -3391,155 +3391,262 @@ body.f19-fundo-2ano {
   cursor: default;
 }
 
-/* Etapa 2: Teatro (Ajustado para Notebook e Celular) */
-.f19-palco-teatro-wrap {
+/* ==========================================================================
+   ETAPA 2: TEATRO DAS CADEIRAS (NOTEBOOK, CELULAR EM PÉ E CELULAR DEITADO)
+   ========================================================================== */
+.f19-teatro-novo-layout {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.f19-teatro-novo-esquerda {
+  flex: 1.25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.f19-palco-novo-box {
   width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.f19-palco-svg {
-  width: 195px !important;
-  height: auto !important;
-  max-width: 195px !important;
-  max-height: 52px !important;
+.f19-palco-novo-svg {
+  width: 210px;
+  height: auto;
   display: block;
-  transform: none !important;
-  margin: 0 auto !important;
 }
 
-.f19-teatro-grade {
+.f19-teatro-nova-grade {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 5px;
   background: #fff7ed;
   border: 2px solid #fdba74;
   border-radius: 14px;
-  padding: 6px 12px;
+  padding: 7px 14px;
 }
 
-.f19-teatro-fila {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-.f19-fila-cadeiras-grupo {
+.f19-fila-nova-item {
   display: flex;
   flex-direction: row;
   align-items: center;
   gap: 6px;
 }
 
-.f19-fila-tag {
-  font-size: 0.78rem;
+.f19-fila-nova-tag {
+  font-size: 0.82rem;
   font-weight: 800;
   color: #9a3412;
-  min-width: 46px;
+  min-width: 48px;
   text-align: right;
 }
 
-.f19-cadeira-btn {
-  width: 35px;
+.f19-fila-nova-cadeiras {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.f19-cadeira-nova-btn {
+  width: 36px;
   height: 30px;
   border-radius: 8px;
-  border: 2px dashed #fb923c;
-  background: #ffffff;
-  font-size: 0.95rem;
-  cursor: pointer;
+  border: 2px solid #ea580c;
+  background: #ffedd5;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
+  font-size: 0.9rem;
+  cursor: pointer;
 }
 
-.f19-cadeira-btn.ocupada {
-  border-style: solid;
-  border-color: #ea580c;
-  background: #ffedd5;
+.f19-cadeira-nova-btn.vazia {
+  border-style: dashed;
+  border-color: #fb923c;
+  background: #ffffff;
 }
 
-.f19-poltrona-svg {
-  width: 26px !important;
-  height: 23px !important;
+.f19-cadeira-nova-btn .f19-poltrona-svg {
+  width: 25px;
+  height: 22px;
   display: block;
-  transform: none !important;
+  transform: none;
 }
 
-/* Celular em pé (Portrait): Palco no topo, 4 filas horizontais com 3 cadeiras lado a lado */
+.f19-teatro-novo-direita {
+  flex: 0.95;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* CELULAR EM PÉ (PORTRAIT): Palco pequeno no topo + 4 filas horizontais com 3 cadeiras lado a lado */
 @media (max-width: 640px) and (orientation: portrait) {
-  .f19-teatro-layout {
-    flex-direction: column !important;
-    gap: 6px !important;
+  .f19-teatro-novo-layout {
+    flex-direction: column;
+    gap: 8px;
   }
 
-  .f19-teatro-esquerda {
-    flex-direction: column !important;
-    width: 100% !important;
-    gap: 5px !important;
-    background: transparent !important;
-    border: none !important;
-    padding: 0 !important;
+  .f19-teatro-novo-esquerda {
+    width: 100%;
+    flex-direction: column;
+    gap: 6px;
   }
 
-  .f19-palco-teatro-wrap {
-    width: 100% !important;
+  .f19-palco-novo-svg {
+    width: 170px;
+    height: auto;
+    transform: none;
   }
 
-  .f19-palco-svg {
-    width: 165px !important;
-    max-width: 165px !important;
-    max-height: 42px !important;
-    transform: none !important;
-    margin: 0 auto !important;
+  .f19-teatro-nova-grade {
+    flex-direction: column;
+    padding: 6px 12px;
+    gap: 5px;
   }
 
-  .f19-teatro-grade {
-    width: auto !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    background: #fff7ed !important;
-    border: 2px solid #fdba74 !important;
-    border-radius: 14px !important;
-    padding: 6px 12px !important;
-    gap: 5px !important;
+  .f19-fila-nova-item {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
   }
 
-  .f19-teatro-fila {
-    flex-direction: row !important;
-    align-items: center !important;
-    gap: 6px !important;
+  .f19-fila-nova-tag {
+    min-width: 44px;
+    font-size: 0.78rem;
+    text-align: right;
   }
 
-  .f19-fila-tag {
-    min-width: 44px !important;
-    background: transparent !important;
-    border: none !important;
-    padding: 0 !important;
-    font-size: 0.78rem !important;
-    text-align: right !important;
+  .f19-fila-nova-cadeiras {
+    flex-direction: row;
+    gap: 6px;
   }
 
-  .f19-fila-cadeiras-grupo {
-    flex-direction: row !important;
-    gap: 6px !important;
-    border: none !important;
-    padding: 0 !important;
-    background: transparent !important;
+  .f19-cadeira-nova-btn {
+    width: 34px;
+    height: 28px;
   }
 
-  .f19-cadeira-btn {
-    width: 34px !important;
-    height: 28px !important;
+  .f19-cadeira-nova-btn .f19-poltrona-svg {
+    width: 24px;
+    height: 21px;
+    transform: none;
   }
 
-  .f19-poltrona-svg {
-    width: 24px !important;
-    height: 21px !important;
-    transform: none !important;
+  .f19-teatro-novo-direita {
+    width: 100%;
+  }
+}
+
+/* CELULAR DEITADO (LANDSCAPE): Palco vertical à esquerda + 4 filas em 1 única linha da esquerda para a direita */
+@media (max-height: 520px) and (orientation: landscape) {
+  .f19-teatro-novo-layout {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .f19-teatro-novo-esquerda {
+    flex: 1.48;
+    min-width: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #fff7ed;
+    border: 2px solid #fdba74;
+    border-radius: 14px;
+    padding: 5px 8px;
+  }
+
+  .f19-palco-novo-box {
+    width: 34px;
+    height: 112px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .f19-palco-novo-svg {
+    width: 112px;
+    max-width: none;
+    height: auto;
+    transform: rotate(-90deg);
+    flex-shrink: 0;
+  }
+
+  .f19-teatro-nova-grade {
+    flex: 1;
+    min-width: 0;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    padding: 0;
+    gap: 5px;
+  }
+
+  .f19-fila-nova-item {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .f19-fila-nova-tag {
+    min-width: 0;
+    white-space: nowrap;
+    background: #ffffff;
+    border: 1.5px solid #fdba74;
+    border-radius: 7px;
+    padding: 1px 4px;
+    font-size: 0.64rem;
+    text-align: center;
+  }
+
+  .f19-fila-nova-cadeiras {
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    border: 1.5px solid #fed7aa;
+    border-radius: 9px;
+    padding: 3px;
+    background: rgba(255, 255, 255, 0.85);
+  }
+
+  .f19-cadeira-nova-btn {
+    width: 28px;
+    height: 23px;
+    font-size: 0.78rem;
+  }
+
+  .f19-cadeira-nova-btn .f19-poltrona-svg {
+    width: 20px;
+    height: 18px;
+    transform: rotate(-90deg);
+  }
+
+  .f19-teatro-novo-direita {
+    flex: 0.85;
+    min-width: 0;
   }
 }
 
@@ -4334,109 +4441,6 @@ body.f19-fundo-2ano {
     flex: 0.95;
     min-width: 0;
   }
-
-  /* Celular deitado (Landscape): Palco vertical à esquerda + 4 filas em 1 linha da esquerda para a direita */
-@media (max-height: 520px) and (orientation: landscape) {
-  .f19-teatro-layout {
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 8px !important;
-  }
-
-  .f19-teatro-esquerda {
-    flex: 1.48 !important;
-    min-width: 0 !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 6px !important;
-    background: #fff7ed !important;
-    border: 2px solid #fdba74 !important;
-    border-radius: 14px !important;
-    padding: 5px 8px !important;
-  }
-
-  .f19-palco-teatro-wrap {
-    width: 34px !important;
-    height: 112px !important;
-    flex-shrink: 0 !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    overflow: visible !important;
-  }
-
-  .f19-palco-svg {
-    width: 112px !important;
-    max-width: 112px !important;
-    max-height: 32px !important;
-    transform: rotate(-90deg) !important;
-    margin: 0 !important;
-    flex-shrink: 0 !important;
-  }
-
-  .f19-teatro-grade {
-    flex: 1 !important;
-    min-width: 0 !important;
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    align-items: flex-start !important;
-    justify-content: center !important;
-    background: transparent !important;
-    border: none !important;
-    padding: 0 !important;
-    gap: 5px !important;
-  }
-
-  .f19-teatro-fila {
-    flex: 1 1 0 !important;
-    min-width: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    gap: 3px !important;
-  }
-
-  .f19-fila-tag {
-    min-width: auto !important;
-    white-space: nowrap !important;
-    background: #ffffff !important;
-    border: 1.5px solid #fdba74 !important;
-    border-radius: 7px !important;
-    padding: 1px 5px !important;
-    font-size: 0.65rem !important;
-    text-align: center !important;
-  }
-
-  .f19-fila-cadeiras-grupo {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    gap: 3px !important;
-    border: 1.5px solid #fed7aa !important;
-    border-radius: 9px !important;
-    padding: 3px !important;
-    background: rgba(255, 255, 255, 0.8) !important;
-  }
-
-  .f19-cadeira-btn {
-    width: 28px !important;
-    height: 23px !important;
-  }
-
-  .f19-poltrona-svg {
-    width: 20px !important;
-    height: 18px !important;
-    transform: rotate(-90deg) !important;
-  }
-
-  .f19-teatro-direita {
-    flex: 0.85 !important;
-    min-width: 0 !important;
-  }
-}
 
   /* Tabuada do 2 no Celular Deitado: garante 18 e 20 dentro do quadro verde (Imagem 7) */
   .f19-etapa-tab2 .f19-quiz-visual {
