@@ -365,6 +365,8 @@ window.Fases[19] = (function () {
         <path d="M18 8 L62 8 L46 52 L18 52 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
         <path d="M242 8 L198 8 L214 52 L242 52 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
         <path d="M18 8 Q75 24 130 10 Q185 24 242 8 L242 18 Q185 32 130 18 Q75 32 18 18 Z" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+        <rect x="82" y="18" width="96" height="22" rx="11" fill="#fefce8" stroke="#92400e" stroke-width="2"/>
+        <text x="130" y="34" text-anchor="middle" font-size="14" font-weight="900" fill="#3b0764" font-family="sans-serif">PALCO</text>
         <rect x="10" y="50" width="240" height="9" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="2.5"/>
       </svg>
     `;
