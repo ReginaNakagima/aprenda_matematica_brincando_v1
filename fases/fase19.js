@@ -44,21 +44,30 @@ window.Fases[19] = (function () {
     }
     textoFalaAtual = texto;
 
-    // Tempo estimado proporcional ao texto como fallback seguro
-    const duracaoEstimadaMs = Math.max(2600, texto.length * 72 + 900);
+    const inicioChamada = Date.now();
+    // Garante tempo mínimo proporcional ao texto para o Android não cortar a fala no final
+    const duracaoMinimaMs = Math.min(14000, Math.max(1600, texto.length * 68));
+    const tempoSeguranca = Math.min(28000, Math.max(5000, texto.length * 145));
     let finalizado = false;
+    let iniciouFala = false;
 
-    const concluir = () => {
+    const concluir = (ignorarTempoMinimo = false) => {
       if (finalizado || idEstaFala !== falaIdAtual) return;
       finalizado = true;
       setCorujaFalando(false);
       cancelarAvancoPendente();
+
       if (typeof aoTerminar === 'function') {
+        const decorrido = Date.now() - inicioChamada;
+        const atraso = ignorarTempoMinimo
+          ? 450
+          : Math.max(450, duracaoMinimaMs - decorrido + 450);
+
         timerAvancoAtual = setTimeout(() => {
           if (idEstaFala === falaIdAtual) {
             aoTerminar();
           }
-        }, 450);
+        }, atraso);
       }
     };
 
@@ -66,30 +75,45 @@ window.Fases[19] = (function () {
 
     try {
       if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        // Pequeno respiro para o navegador limpar o buffer anterior sem disparar onerror falso na nova fala
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+
+        timerAvancoAtual = setTimeout(() => concluir(true), tempoSeguranca);
+
         setTimeout(() => {
-          if (idEstaFala !== falaIdAtual) return;
+          if (idEstaFala !== falaIdAtual || finalizado) return;
           try {
             const utter = new SpeechSynthesisUtterance(texto);
             utter.lang = 'pt-BR';
             utter.rate = 0.96;
+            utter.pitch = 1.06;
+            window._utteranceAtiva = utter;
+
             utter.onstart = () => {
+              iniciouFala = true;
               if (idEstaFala === falaIdAtual && !finalizado) {
                 setCorujaFalando(true);
               }
             };
-            utter.onend = concluir;
+
+            utter.onend = () => {
+              concluir(false);
+            };
+
             utter.onerror = (ev) => {
               if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
-              concluir();
+              concluir(!iniciouFala);
             };
+
             window.speechSynthesis.speak(utter);
-            timerAvancoAtual = setTimeout(concluir, duracaoEstimadaMs + 1800);
           } catch (err) {
-            timerAvancoAtual = setTimeout(concluir, duracaoEstimadaMs);
+            concluir(false);
           }
-        }, 60);
+        }, 80);
         return;
       }
       if (typeof window.falarTexto === 'function') {
@@ -97,7 +121,7 @@ window.Fases[19] = (function () {
       }
     } catch (e) {}
 
-    timerAvancoAtual = setTimeout(concluir, duracaoEstimadaMs);
+    timerAvancoAtual = setTimeout(() => concluir(false), duracaoMinimaMs);
   }
 
   function tocarSomAcerto() {
