@@ -4442,52 +4442,71 @@ body.f19-fundo-2ano {
     min-width: 0;
   }
 
-  /* Tabuada do 2 no Celular Deitado: garante 18 e 20 dentro do quadro verde (Imagem 7) */
+/* Tabuada do 2 no Celular Deitado: garante 18 e 20 (?) dentro do quadro verde na etapa 5 de 5 */
   .f19-etapa-tab2 .f19-quiz-visual {
-    flex: 1.48;
+    flex: 1.52 !important;
+    min-width: 0 !important;
   }
 
   .f19-etapa-tab2 .f19-quiz-controles {
-    flex: 0.82;
+    flex: 0.78 !important;
+    min-width: 0 !important;
   }
 
   .f19-etapa-tab2 .f19-gramado-pulos {
-    padding: 5px 6px 4px 5px;
-    gap: 4px;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 5px 6px 4px 4px !important;
+    gap: 3px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  .f19-etapa-tab2 .f19-coelho-corredor {
+    flex-shrink: 0 !important;
   }
 
   .f19-etapa-tab2 .f19-coelho-corredor .f19-coelho-svg {
-    width: 34px;
-    height: 32px;
+    width: 26px !important;
+    height: 26px !important;
   }
 
   .f19-etapa-tab2 .f19-pares-container {
-    gap: 2px;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 2px !important;
   }
 
   .f19-etapa-tab2 .f19-par-pulo {
-    min-width: 0;
-    padding-bottom: 10px;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    padding-bottom: 9px !important;
   }
 
   .f19-etapa-tab2 .f19-arco-pulo {
-    height: 17px;
-    border-top-width: 2.5px;
+    height: 15px !important;
+    border-top-width: 2px !important;
   }
 
   .f19-etapa-tab2 .f19-marco-cor {
-    right: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    min-width: 17px;
-    height: 17px;
-    padding: 0 2px;
-    font-size: 0.65rem;
-    border-radius: 5px;
+    right: auto !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    min-width: 16px !important;
+    width: 16px !important;
+    height: 16px !important;
+    padding: 0 !important;
+    font-size: 0.6rem !important;
+    border-radius: 4px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
   }
 
   .f19-etapa-tab2 .f19-marco-cor.alvo {
-    transform: translateX(-50%) scale(1.08);
+    transform: translateX(-50%) scale(1.06) !important;
   }
 
   /* Foguetes Espaciais (6 de 6 -> 4 em cima + 3 embaixo à esquerda, Triplo + Pergunta compactos à direita) */
