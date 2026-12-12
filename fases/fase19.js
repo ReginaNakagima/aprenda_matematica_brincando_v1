@@ -24,7 +24,12 @@ window.Fases[19] = (function () {
   }
 
   function setCorujaFalando(ativa) {
-    document.body.classList.toggle('f19-coruja-falando', Boolean(ativa));
+    const ligado = Boolean(ativa);
+    document.body.classList.toggle('f19-coruja-falando', ligado);
+    const mascoteFase = document.getElementById('mascote-fase');
+    if (mascoteFase) {
+      mascoteFase.classList.toggle('falando', ligado);
+    }
   }
 
   function falar(texto, aoTerminar = null) {
@@ -538,6 +543,14 @@ window.Fases[19] = (function () {
             ${renderizarCoelhoSVG()}
             ${renderizarCoelhoSVG()}
           </div>
+        </div>
+      `;
+    } else if (numeroTabuada === 3) {
+      visualTopoHTML = `
+        <div class="f19-rev-grupos-aliens">
+          <span class="f19-rev-grupo-alien">👽👽👽</span>
+          <span class="f19-rev-mais">+</span>
+          <span class="f19-rev-grupo-alien">👽👽👽</span>
         </div>
       `;
     }

@@ -4864,6 +4864,42 @@ body.f19-fundo-2ano {
 }
 
 /* ==========================================================================
+   REVISÃO — 2 GRUPOS DE 3 ALIENÍGENAS (TABUADA DO 3 SEM QUEBRAR GRUPO)
+   ========================================================================== */
+.f19-rev-grupos-aliens {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 6px 10px;
+}
+
+.f19-rev-grupo-alien {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  font-size: 1.15rem;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+@media (max-width: 640px) and (orientation: portrait) {
+  .f19-rev-grupos-aliens {
+    padding: 5px 8px !important;
+    gap: 5px !important;
+  }
+
+  .f19-rev-grupo-alien {
+    font-size: 1rem !important;
+  }
+}
+
+/* ==========================================================================
    AJUSTE ESPECÍFICO DA TELA INICIAL ("O QUE É MULTIPLICAR?")
    ========================================================================== */
 .f19-intro-acoes-bar {
