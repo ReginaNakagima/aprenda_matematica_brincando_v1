@@ -4488,3 +4488,257 @@ body.f19-fundo-2ano {
     font-size: 0.74rem;
   }
 }
+
+/* ==========================================================================
+   AJUSTE ESPECÍFICO DA TELA INICIAL ("O QUE É MULTIPLICAR?")
+   ========================================================================== */
+.f19-intro-acoes-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.f19-btn-ouvir-intro {
+  padding: 6px 14px;
+  font-size: 0.86rem;
+}
+
+/* Celular em pé (Portrait) - Tela Inicial */
+@media (max-width: 640px) and (orientation: portrait) {
+  .f19-wrapper.f19-tela-intro-subida {
+    margin-top: -78px;
+    padding-top: 0;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-cartao {
+    max-height: calc(100dvh - 82px);
+    padding: 6px 8px;
+    gap: 3px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-topo {
+    padding-bottom: 2px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-palco {
+    padding: 4px 6px;
+    gap: 4px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-cartaz-intro {
+    gap: 3px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-coruja-svg {
+    width: 32px;
+    height: 34px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-cartaz-titulo-pill {
+    font-size: 0.92rem;
+    padding: 1px 12px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-cartaz-sub-pill {
+    font-size: 0.72rem;
+    padding: 1px 10px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-quadro-esq,
+  .f19-wrapper.f19-tela-intro-subida .f19-quadro-dir {
+    padding: 4px 6px;
+    gap: 3px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-sinal-box {
+    font-size: 0.66rem;
+    padding: 2px 4px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-cesta-svg {
+    width: 42px;
+    height: 34px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-eq-soma-pill,
+  .f19-wrapper.f19-tela-intro-subida .f19-eq-mult-pill {
+    font-size: 0.78rem;
+    padding: 2px 8px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-legendas-setas {
+    font-size: 0.6rem;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-ponto-pill {
+    font-size: 0.66rem;
+    padding: 1px 8px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-tab1-banner {
+    font-size: 0.78rem;
+    padding: 1px 14px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-cesta-morango-svg {
+    width: 54px;
+    height: 30px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-grupo4-pill {
+    font-size: 0.6rem;
+    padding: 0 6px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-eq1x4-pill {
+    font-size: 0.68rem;
+    padding: 0 8px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-balao-coruja {
+    font-size: 0.6rem;
+    padding: 2px 5px;
+    max-width: 115px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-tab1-col {
+    gap: 1.5px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-t1-pill {
+    font-size: 0.64rem;
+    padding: 0 4px;
+    line-height: 1.15;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-intro-acoes-bar {
+    gap: 6px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-btn-ouvir-intro,
+  .f19-wrapper.f19-tela-intro-subida .f19-btn-iniciar-cartaz {
+    padding: 5px 11px;
+    font-size: 0.78rem;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-status {
+    padding: 2px 6px;
+    font-size: 0.68rem;
+  }
+}
+
+/* Celular deitado (Landscape) - Tela Inicial */
+@media (max-height: 520px) and (orientation: landscape) {
+  .f19-wrapper.f19-tela-intro-subida {
+    margin-top: -18px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-cartao {
+    max-height: calc(100dvh - 58px);
+    padding: 4px 8px;
+    gap: 2px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-palco {
+    padding: 3px 6px;
+    gap: 3px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-cartaz-intro {
+    gap: 3px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-coruja-svg {
+    width: 26px;
+    height: 28px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-cartaz-titulo-pill {
+    font-size: 0.82rem;
+    padding: 0 10px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-cartaz-sub-pill {
+    font-size: 0.68rem;
+    padding: 0 8px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-quadro-esq,
+  .f19-wrapper.f19-tela-intro-subida .f19-quadro-dir {
+    padding: 3px 6px;
+    gap: 2px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-sinal-box {
+    font-size: 0.64rem;
+    padding: 1px 4px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-cesta-svg {
+    width: 36px;
+    height: 29px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-eq-soma-pill,
+  .f19-wrapper.f19-tela-intro-subida .f19-eq-mult-pill {
+    font-size: 0.74rem;
+    padding: 1px 7px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-legendas-setas,
+  .f19-wrapper.f19-tela-intro-subida .f19-ponto-pill {
+    font-size: 0.6rem;
+    padding: 0 6px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-tab1-banner {
+    font-size: 0.74rem;
+    padding: 0 12px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-cesta-morango-svg {
+    width: 44px;
+    height: 25px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-grupo4-pill,
+  .f19-wrapper.f19-tela-intro-subida .f19-eq1x4-pill {
+    font-size: 0.6rem;
+    padding: 0 6px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-balao-coruja {
+    font-size: 0.58rem;
+    padding: 1px 4px;
+    max-width: 110px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-tab1-col {
+    gap: 1px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-t1-pill {
+    font-size: 0.58rem;
+    padding: 0 3px;
+    line-height: 1.08;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-intro-acoes-bar {
+    gap: 8px;
+    margin-top: 1px;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-btn-ouvir-intro,
+  .f19-wrapper.f19-tela-intro-subida .f19-btn-iniciar-cartaz {
+    padding: 3px 10px;
+    font-size: 0.74rem;
+  }
+
+  .f19-wrapper.f19-tela-intro-subida .f19-status {
+    display: none;
+  }
+}

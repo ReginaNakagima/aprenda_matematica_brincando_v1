@@ -637,7 +637,7 @@ window.Fases[19] = (function () {
     const falaIntro =
       'O que é multiplicar? Multiplicar é somar grupos iguais! Tanto faz somar os números repetidos ou multiplicá-los, o resultado será o mesmo, mas a multiplicação facilita quando temos muitos grupos iguais! Veja: 2 mais 2 mais 2 é igual a 6, ou 3 vezes 2 é igual a 6, onde 3 são os grupos e 2 é a quantidade em cada grupo. Podemos usar o sinal de vezes ou um pontinho. E na Tabuada do 1: multiplicar por 1 não muda o número! 1 vezes 4 é igual a 4!';
 
-    const { palco, status } = criarLayoutBase('', '', false, 'f19-modo-intro');
+    const { palco, status } = criarLayoutBase('', '', false, 'f19-tela-intro-subida');
 
     const col1Tab1 = [1, 2, 3, 4, 5]
       .map((n) => `<div class="f19-t1-pill">1 × ${n} = ${n}</div>`)
@@ -711,13 +711,18 @@ window.Fases[19] = (function () {
           </div>
         </div>
 
-        <button type="button" class="f19-btn-acao-primaria f19-btn-iniciar-cartaz" data-f19-acao="comecar-fase">
-          🚀 Entendi! Começar os Desafios
-        </button>
+        <div class="f19-intro-acoes-bar">
+          <button type="button" class="f19-btn-ouvir f19-btn-ouvir-intro" data-f19-acao="ouvir">
+            🔊 Ouvir de novo
+          </button>
+          <button type="button" class="f19-btn-acao-primaria f19-btn-iniciar-cartaz" data-f19-acao="comecar-fase">
+            👍 Entendi! Começar os Desafios
+          </button>
+        </div>
       </div>
     `;
 
-    atualizarStatus(status, 'Leia ou ouça a explicação e toque em Começar os Desafios!');
+    atualizarStatus(status, 'Leia ou ouça a explicação e toque em 👍 Entendi! Começar os Desafios!');
     falar(falaIntro);
   }
 
