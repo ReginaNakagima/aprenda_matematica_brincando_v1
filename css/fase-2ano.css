@@ -4285,58 +4285,71 @@ body.f19-fundo-2ano {
   }
 
   /* Etapa 5: Foguetes Espaciais (6 de 6 -> 4 em cima + 3 embaixo, sem cortar) no Celular Deitado */
+  .f19-wrapper.f19-etapa-foguetes {
+    margin-top: -28px !important;
+  }
+
+  .f19-wrapper.f19-etapa-foguetes .f19-cartao {
+    max-height: calc(100dvh - 52px) !important;
+    padding: 4px 8px !important;
+    gap: 2px !important;
+  }
+
   .f19-etapa-foguetes .f19-quiz-visual {
-    flex: 1.42 !important;
+    flex: 1.5 !important;
     min-width: 0 !important;
   }
 
   .f19-etapa-foguetes .f19-quiz-controles {
-    flex: 0.85 !important;
+    flex: 0.82 !important;
     min-width: 0 !important;
-    gap: 4px !important;
+    gap: 3px !important;
+    padding: 4px 6px !important;
   }
 
-  .f19-etapa-foguetes .f19-quiz-visual .f19-eq-foguetes {
-    display: none !important;
-  }
-
-  .f19-etapa-foguetes .f19-foguetes-grid {
+  .f19-etapa-foguetes .f19-grupos-grid.f19-foguetes-grid {
     display: grid !important;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     gap: 4px !important;
     width: 100% !important;
   }
 
-  .f19-etapa-foguetes .f19-foguete-card {
+  .f19-etapa-foguetes .f19-grupo-card.f19-foguete-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
     padding: 2px 2px !important;
-    border-radius: 9px !important;
+    border-radius: 8px !important;
     gap: 1px !important;
   }
 
-  .f19-etapa-foguetes .f19-foguete-aliens-svg {
-    width: 44px !important;
-    height: 30px !important;
+  .f19-etapa-foguetes .f19-foguete-aliens-svg,
+  .f19-etapa-foguetes .f19-foguete-card svg {
+    width: 34px !important;
+    height: 24px !important;
   }
 
   .f19-etapa-foguetes .f19-grupo-label {
-    font-size: 0.56rem !important;
+    font-size: 0.52rem !important;
     line-height: 1.05 !important;
     white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
   }
 
   .f19-etapa-foguetes .f19-eq-foguetes {
     padding: 2px 8px !important;
-    font-size: 0.76rem !important;
+    font-size: 0.74rem !important;
   }
 
   .f19-etapa-foguetes .f19-pergunta-texto {
-    font-size: 0.76rem !important;
-    line-height: 1.15 !important;
+    font-size: 0.74rem !important;
+    line-height: 1.12 !important;
   }
 
   .f19-etapa-foguetes .f19-btn-opcao {
-    padding: 5px 10px !important;
-    font-size: 0.88rem !important;
+    padding: 4px 10px !important;
+    font-size: 0.85rem !important;
   }
 
   .f19-etapa-foguetes .f19-status {
