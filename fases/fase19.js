@@ -2074,7 +2074,7 @@ window.Fases[19] = (function () {
     desenharChefe();
   }
 
-  /* ========================================================================
+/* ========================================================================
      TELA FINAL DE VITÓRIA
      ======================================================================== */
   function renderizarVitoriaFinal() {
@@ -2092,7 +2092,7 @@ window.Fases[19] = (function () {
         <p class="f19-vitoria-resumo">
           Agora você já sabe calcular <strong>Dobro (×2)</strong>, <strong>Triplo (×3)</strong>, <strong>Tabuada do 4 (×4)</strong> e <strong>Quíntuplo (×5)</strong>!
         </p>
-        <button type="button" class="f19-btn-acao-primaria" data-f19-acao="concluir-fase">
+        <button type="button" class="f19-btn-acao-primaria" id="f19-btn-concluir-fase" data-f19-acao="concluir-fase">
           🗺️ Voltar ao Mapa do 2º Ano
         </button>
       </div>
@@ -2100,8 +2100,27 @@ window.Fases[19] = (function () {
 
     atualizarStatus(status, 'Fase 19 concluída com sucesso!', 'sucesso');
     falar('Parabéns! Você venceu a Torre da Multiplicação e conquistou a medalha da Cidade dos Agrupamentos!');
-  }
 
+    const btnConcluir = palco.querySelector('#f19-btn-concluir-fase');
+    if (btnConcluir) {
+      btnConcluir.addEventListener('click', () => {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        document.body.classList.remove('f19-fundo-2ano');
+        const mascoteFase = document.getElementById('mascote-fase');
+        if (mascoteFase) mascoteFase.classList.remove('falando');
+
+        if (typeof Jogo !== 'undefined' && typeof Jogo.concluirFase === 'function') {
+          Jogo.concluirFase();
+        } else {
+          const btnMapa = document.querySelector('#btn-mapa');
+          if (btnMapa) btnMapa.click();
+        }
+      });
+    }
+  }
+  
   /* ========================================================================
      ROTEADOR E INICIALIZAÇÃO
      ======================================================================== */

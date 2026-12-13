@@ -3,10 +3,9 @@
    Parte 1: Abertura + Jogos 1 a 5 + Revisão Parte 1 + Checkpoint
    Parte 2: Jogos 6 a 10 (Desafio Final) + Revisão Parte 2 + Conclusão
    ============================================================================ */
-(function () {
-  'use strict';
+window.Fases = window.Fases || {};
 
-  const FASE_NUMERO = 20;
+window.Fases[20] = (function () {
   const STORAGE_CHECKPOINT_KEY = 'amb_2ano_fase20_checkpoint_v1';
 
   let containerRaiz = null;
@@ -2291,80 +2290,54 @@
     });
 
     palco.querySelector('#f20-btn-concluir-fase').addEventListener('click', () => {
-      pararFala();
-      if (typeof window.concluirFase === 'function') {
-        window.concluirFase(FASE_NUMERO);
-      } else if (typeof window.avancarParaProximaFase === 'function') {
-        window.avancarParaProximaFase(FASE_NUMERO);
+      encerrarTudoAoSair();
+      if (typeof Jogo !== 'undefined' && typeof Jogo.concluirFase === 'function') {
+        Jogo.concluirFase();
       } else {
-        etapaAtual = 0;
-        renderizarEtapa();
+        const btnMapa = document.querySelector('#btn-mapa');
+        if (btnMapa) btnMapa.click();
       }
     });
   }
 
   /* ========================================================================
-     ROTEADOR DE ETAPAS E INICIALIZAÇÃO GLOBAL
+     ROTEADOR E CICLO DE VIDA (PADRÃO OFICIAL)
      ======================================================================== */
   function renderizarEtapa() {
     if (!containerRaiz) return;
 
     switch (etapaAtual) {
-      case 0:
-        renderizarEtapa0Abertura();
-        break;
-      case 1:
-        renderizarJogo1Coelhinhos();
-        break;
-      case 2:
-        renderizarJogo2Pizzaria();
-        break;
-      case 3:
-        renderizarJogo3Trenzinho();
-        break;
-      case 4:
-        renderizarJogo4Fabrica();
-        break;
-      case 5:
-        renderizarJogo5Metades();
-        break;
-      case 6:
-        renderizarEtapa6Revisao1();
-        break;
-      case 7:
-        renderizarEtapa7Checkpoint();
-        break;
-      case 8:
-        renderizarJogo6TercaParte();
-        break;
-      case 9:
-        renderizarJogo7QuartaParte();
-        break;
-      case 10:
-        renderizarJogo8Casinhas();
-        break;
-      case 11:
-        renderizarJogo9Sapinho();
-        break;
-      case 12:
-        renderizarJogo10FestaFinal();
-        break;
-      case 13:
-        renderizarEtapa13Revisao2();
-        break;
-      case 14:
-        renderizarEtapa14Conclusao();
-        break;
+      case 0: renderizarEtapa0Abertura(); break;
+      case 1: renderizarJogo1Coelhinhos(); break;
+      case 2: renderizarJogo2Pizzaria(); break;
+      case 3: renderizarJogo3Trenzinho(); break;
+      case 4: renderizarJogo4Fabrica(); break;
+      case 5: renderizarJogo5Metades(); break;
+      case 6: renderizarEtapa6Revisao1(); break;
+      case 7: renderizarEtapa7Checkpoint(); break;
+      case 8: renderizarJogo6TercaParte(); break;
+      case 9: renderizarJogo7QuartaParte(); break;
+      case 10: renderizarJogo8Casinhas(); break;
+      case 11: renderizarJogo9Sapinho(); break;
+      case 12: renderizarJogo10FestaFinal(); break;
+      case 13: renderizarEtapa13Revisao2(); break;
+      case 14: renderizarEtapa14Conclusao(); break;
       default:
         etapaAtual = 0;
         renderizarEtapa0Abertura();
-        break;
     }
+  }
+
+  function encerrarTudoAoSair() {
+    pararFala();
+    document.body.classList.remove('f20-fundo-2ano');
+    const mascoteFase = document.getElementById('mascote-fase');
+    if (mascoteFase) mascoteFase.classList.remove('falando');
+    if (containerRaiz) containerRaiz.innerHTML = '';
   }
 
   function iniciar(container, opcoes = {}) {
     pararFala();
-    document.body.classList.add('f20-fundo-2ano');
     containerRaiz =
       typeof container === 'string'
         ? document.querySelector(container)
@@ -2375,6 +2348,8 @@
 
     if (!containerRaiz) return;
 
+    document.body.classList.add('f20-fundo-2ano');
+
     if (typeof opcoes.etapaInicial === 'number') {
       etapaAtual = opcoes.etapaInicial;
     } else {
@@ -2384,23 +2359,15 @@
     renderizarEtapa();
   }
 
-  function destruir() {
-    pararFala();
-    document.body.classList.remove('f20-fundo-2ano');
-    if (containerRaiz) containerRaiz.innerHTML = '';
-  }
-
-  window.Fase20 = {
+  return {
     iniciar,
-    destruir,
+    init: iniciar,
+    renderizar: iniciar,
+    destruir: encerrarTudoAoSair,
     irParaEtapa: (n) => {
       pararFala();
       etapaAtual = n;
       renderizarEtapa();
     }
-  };
-
-  window.iniciarFase20 = function (container, opcoes) {
-    iniciar(container, opcoes);
   };
 })();
