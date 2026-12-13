@@ -4861,6 +4861,81 @@ body.f19-fundo-2ano {
     font-size: 0.78rem !important;
     margin-top: 2px !important;
   }
+
+  /* ==========================================================================
+   REVISÃO PARTE 2 — TABUADA DO 4 E 5 NO CELULAR DEITADO (SEM CORTAR BOTÃO VOLTAR)
+   ========================================================================== */
+   .f19-modo-cartaz-revisao .f19-cartaz-tabuada-expandido {
+    padding: 4px 10px !important;
+    gap: 8px !important;
+    align-items: center !important;
+  }
+
+  .f19-modo-cartaz-revisao .f19-cartaz-lado-esq {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    min-width: 0 !important;
+  }
+
+  /* Mantém "Tabuada do 5 (Quíntuplo)" em 1 linha só */
+  .f19-modo-cartaz-revisao .f19-tab1-banner {
+    padding: 2px 10px !important;
+    font-size: 0.82rem !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+  }
+
+  .f19-modo-cartaz-revisao .f19-tab1-top-visual {
+    gap: 6px !important;
+    align-items: center !important;
+  }
+
+  .f19-modo-cartaz-revisao .f19-morango-info {
+    gap: 3px !important;
+  }
+
+  /* Mantém "🖐️ + 🖐️ + 🖐️" e "🚗 (4 rodas) + 🚗 (4 rodas)" em 1 linha sem quebrar */
+  .f19-modo-cartaz-revisao .f19-cartaz-mini-icons {
+    padding: 3px 8px !important;
+    font-size: 0.92rem !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+  }
+
+  /* Mantém "3 mãos de 5 dedos" em 1 linha só */
+  .f19-modo-cartaz-revisao .f19-grupo4-pill {
+    padding: 2px 8px !important;
+    font-size: 0.72rem !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+  }
+
+  .f19-modo-cartaz-revisao .f19-eq1x4-pill {
+    padding: 1px 10px !important;
+    font-size: 0.76rem !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+  }
+
+  .f19-modo-cartaz-revisao .f19-balao-coruja {
+    padding: 4px 7px !important;
+    font-size: 0.72rem !important;
+    line-height: 1.15 !important;
+  }
+
+  .f19-modo-cartaz-revisao .f19-coruja-svg {
+    width: 34px !important;
+    height: 36px !important;
+  }
+
+  .f19-modo-cartaz-revisao .f19-btn-voltar-rev {
+    padding: 4px 12px !important;
+    font-size: 0.78rem !important;
+    margin-top: 1px !important;
+    white-space: nowrap !important;
+  }
 }
 
 /* ==========================================================================
