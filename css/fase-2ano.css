@@ -5260,3 +5260,1245 @@ body.f19-fundo-2ano {
     display: none;
   }
 }
+
+/* ==========================================================================
+   FASE 20: A FLORESTA DA DIVISÃO (ESTILOS ISOLADOS .f20-*)
+   ========================================================================== */
+.f20-wrapper {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 8px;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.f20-cartao {
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+  border: 3px solid #22c55e;
+  border-radius: 22px;
+  padding: 12px 16px;
+  box-shadow: 0 10px 24px rgba(22, 101, 52, 0.14);
+}
+
+/* Cabeçalho e Progresso */
+.f20-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.f20-topo-esq,
+.f20-topo-dir {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.f20-badge-parte {
+  background: #dcfce7;
+  color: #166534;
+  border: 1.5px solid #86efac;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.f20-progresso-bolinhas {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.f20-ponto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.f20-ponto.concluido {
+  background: #22c55e;
+}
+
+.f20-ponto.ativo {
+  background: #f97316;
+  transform: scale(1.25);
+}
+
+.f20-btn-topo {
+  border: none;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.f20-btn-inicio {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1.5px solid #cbd5e1;
+}
+
+.f20-btn-ouvir {
+  background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+  color: #fff;
+  box-shadow: 0 3px 0 #9a3412;
+}
+
+.f20-titulo-etapa {
+  margin: 4px 0;
+  font-size: 1.18rem;
+  color: #14532d;
+  text-align: center;
+}
+
+.f20-dica-coruja {
+  background: #fef9c3;
+  border: 1.5px solid #fde047;
+  color: #713f12;
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.f20-palco {
+  width: 100%;
+}
+
+.f20-status {
+  margin-top: 8px;
+  min-height: 24px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: #1e293b;
+  padding: 4px 10px;
+  border-radius: 10px;
+}
+
+.f20-status.sucesso {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.f20-status.erro {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.f20-status.info,
+.f20-status.alerta {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+/* Animação da Coruja Falando */
+.f20-coruja-svg {
+  width: 68px;
+  height: 72px;
+  flex-shrink: 0;
+}
+
+body.f20-coruja-falando .f20-coruja-svg {
+  animation: f20CorujaBalança 0.45s ease-in-out infinite alternate;
+}
+
+body.f20-coruja-falando .f20-coruja-bico {
+  transform-origin: 45px 47px;
+  animation: f20BicoFala 0.22s ease-in-out infinite alternate;
+}
+
+@keyframes f20CorujaBalança {
+  from { transform: rotate(-3deg) translateY(0); }
+  to { transform: rotate(3deg) translateY(-2px); }
+}
+
+@keyframes f20BicoFala {
+  from { transform: scaleY(0.85); }
+  to { transform: scaleY(1.22); }
+}
+
+/* Botões Padrão */
+.f20-btn-acao-primaria {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #15803d;
+}
+
+.f20-btn-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 2px solid #7dd3fc;
+  border-radius: 14px;
+  padding: 9px 16px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.f20-acoes-rodada {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.f20-btn-mostre {
+  background: #fef3c7;
+  color: #92400e;
+  border: 2px solid #f59e0b;
+  border-radius: 12px;
+  padding: 7px 14px;
+  font-weight: 800;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.f20-btn-limpar {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 14px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.f20-btn-conferir {
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 8px 18px;
+  font-weight: 800;
+  font-size: 0.94rem;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #15803d;
+}
+
+.f20-opcoes-grid {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.f20-btn-opcao {
+  min-width: 96px;
+  padding: 9px 16px;
+  border-radius: 14px;
+  border: 2.5px solid #38bdf8;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #7dd3fc;
+}
+
+.f20-btn-opcao.correta {
+  background: #22c55e;
+  border-color: #15803d;
+  color: #fff;
+  box-shadow: 0 3px 0 #166534;
+}
+
+.f20-btn-opcao.errada {
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #991b1b;
+  opacity: 0.7;
+}
+
+/* Etapa 0: Abertura */
+.f20-abertura-cartaz {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.f20-abertura-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #dcfce7;
+  border: 2px solid #86efac;
+  border-radius: 16px;
+  padding: 8px 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.f20-abertura-badge {
+  display: inline-block;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #14532d;
+}
+
+.f20-abertura-sub {
+  margin: 2px 0 0;
+  font-size: 0.92rem;
+  color: #166534;
+}
+
+.f20-abertura-conceitos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  width: 100%;
+}
+
+.f20-conceito-card {
+  background: #ffffff;
+  border: 2px solid #bae6fd;
+  border-radius: 14px;
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.f20-conceito-titulo {
+  font-weight: 800;
+  color: #0369a1;
+  font-size: 0.92rem;
+  margin-bottom: 4px;
+}
+
+.f20-conceito-visual {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: #f0f9ff;
+  border-radius: 10px;
+  padding: 5px;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.f20-conceito-desc {
+  font-size: 0.85rem;
+  color: #334155;
+}
+
+.f20-abertura-acoes {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Jogo 1: Banquete dos Coelhinhos */
+.f20-coelhos-fila {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.f20-coelho-box {
+  flex: 1 1 120px;
+  max-width: 175px;
+  background: #ffffff;
+  border: 2.5px solid #86efac;
+  border-radius: 16px;
+  padding: 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.2s;
+}
+
+.f20-coelho-box:active {
+  transform: scale(0.97);
+}
+
+.f20-coelho-box.acertou {
+  border-color: #16a34a;
+  background: #dcfce7;
+}
+
+.f20-coelho-svg {
+  width: 46px;
+  height: 46px;
+}
+
+.f20-coelho-nome {
+  font-weight: 800;
+  font-size: 0.84rem;
+  color: #166534;
+}
+
+.f20-prato-coelho {
+  min-height: 36px;
+  background: #fef9c3;
+  border: 1.5px dashed #eab308;
+  border-radius: 12px;
+  margin: 4px 0;
+  padding: 3px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+}
+
+.f20-cenoura-no-prato {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.f20-cenoura-svg {
+  width: 24px;
+  height: 24px;
+}
+
+.f20-prato-qtd {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.f20-cesta-area {
+  background: #fffbeb;
+  border: 2px solid #fcd34d;
+  border-radius: 14px;
+  padding: 6px 10px;
+  margin-top: 8px;
+}
+
+.f20-cesta-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+  color: #78350f;
+}
+
+.f20-instrucao-toque {
+  font-size: 0.8rem;
+  color: #92400e;
+  font-weight: 600;
+}
+
+.f20-cesta-itens {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  min-height: 28px;
+  margin-top: 4px;
+}
+
+/* Jogo 2: Pizzaria da Coruja */
+.f20-pergunta-texto {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #1e293b;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.f20-pizzas-grid {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.f20-pizza-card {
+  background: #ffffff;
+  border: 3px solid #fdba74;
+  border-radius: 18px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  min-width: 130px;
+}
+
+.f20-pizza-card.correta {
+  border-color: #16a34a;
+  background: #dcfce7;
+}
+
+.f20-pizza-card.errada {
+  border-color: #ef4444;
+  background: #fee2e2;
+  opacity: 0.65;
+}
+
+.f20-pizza-svg {
+  width: 84px;
+  height: 84px;
+}
+
+.f20-pizza-legenda {
+  font-weight: 800;
+  font-size: 0.88rem;
+  color: #7c2d12;
+}
+
+/* Jogo 3: Trenzinho dos Passageiros */
+.f20-estacao-box,
+.f20-esteira-box {
+  background: #eff6ff;
+  border: 2px solid #93c5fd;
+  border-radius: 14px;
+  padding: 6px 10px;
+  margin-bottom: 8px;
+}
+
+.f20-estacao-topo,
+.f20-esteira-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+}
+
+.f20-btn-embarcar,
+.f20-btn-embalar {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 5px 12px;
+  font-weight: 800;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.f20-estacao-fila,
+.f20-esteira-fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: 26px;
+  margin-top: 4px;
+  font-size: 1.15rem;
+}
+
+.f20-trilho-trem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.f20-locomotiva {
+  font-size: 2rem;
+}
+
+.f20-vagoes-lista {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.f20-vagao {
+  background: #f8fafc;
+  border: 2px solid #94a3b8;
+  border-radius: 12px;
+  padding: 5px 8px;
+  text-align: center;
+  cursor: pointer;
+  min-width: 78px;
+}
+
+.f20-vagao.cheio {
+  background: #dcfce7;
+  border-color: #16a34a;
+  box-shadow: 0 0 0 2px #bbf7d0;
+}
+
+.f20-vagao-titulo {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #334155;
+}
+
+.f20-vagao-assentos {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 3px;
+  font-size: 0.98rem;
+}
+
+/* Jogo 4: Fábrica de Embalagens */
+.f20-caixas-grid {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.f20-caixa-emb {
+  background: #fff7ed;
+  border: 2px solid #fdba74;
+  border-radius: 12px;
+  padding: 5px 8px;
+  text-align: center;
+  cursor: pointer;
+  min-width: 82px;
+}
+
+.f20-caixa-emb.fechada {
+  background: #dcfce7;
+  border-color: #16a34a;
+}
+
+.f20-caixa-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #9a3412;
+}
+
+.f20-caixa-conteudo {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 3px;
+  font-size: 0.95rem;
+}
+
+.f20-ponte-mult {
+  display: none;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #fef9c3;
+  border: 1.5px solid #facc15;
+  border-radius: 10px;
+  padding: 4px 10px;
+  font-size: 0.88rem;
+  color: #713f12;
+  margin-bottom: 6px;
+}
+
+.f20-ponte-mult.visivel {
+  display: flex;
+}
+
+/* Jogos 5, 6 e 7: Metade, Terça Parte e Quarta Parte */
+.f20-frac-pergunta {
+  text-align: center;
+  font-size: 1rem;
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+.f20-frac-cestos-grid {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.f20-frac-cesto {
+  flex: 1 1 130px;
+  max-width: 210px;
+  background: #ffffff;
+  border: 2.5px solid #60a5fa;
+  border-radius: 14px;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+
+.f20-frac-cesto.acertou {
+  border-color: #16a34a;
+  background: #dcfce7;
+}
+
+.f20-frac-cesto-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #1e3a8a;
+}
+
+.f20-frac-cesto-itens {
+  min-height: 36px;
+  background: #f0f9ff;
+  border-radius: 10px;
+  margin-top: 4px;
+  padding: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  justify-content: center;
+}
+
+.f20-frac-item-no-cesto {
+  background: transparent;
+  border: none;
+  font-size: 1.15rem;
+  padding: 0;
+  cursor: pointer;
+}
+
+.f20-frac-monte-box {
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 6px 10px;
+  margin-top: 8px;
+}
+
+.f20-frac-monte-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+}
+
+.f20-frac-monte-itens {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  min-height: 26px;
+  margin-top: 4px;
+  font-size: 1.15rem;
+}
+
+.f20-dica-extra-box {
+  background: #fef3c7;
+  border: 1.5px solid #fbbf24;
+  border-radius: 10px;
+  padding: 4px 10px;
+  margin-top: 6px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #78350f;
+}
+
+/* Jogo 8: Casinhas das Operações */
+.f20-casinhas-arena {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.f20-trio-numeros {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.f20-num-pill {
+  background: #e0e7ff;
+  color: #3730a3;
+  border: 2px solid #818cf8;
+  border-radius: 10px;
+  padding: 2px 10px;
+  font-size: 1.05rem;
+}
+
+.f20-casinhas-historico {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.f20-casinha-feito {
+  background: #dcfce7;
+  color: #166534;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-weight: 800;
+  font-size: 0.84rem;
+}
+
+.f20-casinha-card {
+  width: 100%;
+  max-width: 440px;
+  border-radius: 18px;
+  padding: 12px;
+  text-align: center;
+  border: 3px solid #60a5fa;
+  background: #eff6ff;
+}
+
+.f20-casinha-card.amarela {
+  border-color: #facc15;
+  background: #fefce8;
+}
+
+.f20-casinha-telhado {
+  font-weight: 800;
+  font-size: 0.92rem;
+  margin-bottom: 4px;
+}
+
+.f20-casinha-conta {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #0f172a;
+  margin: 6px 0;
+}
+
+/* Jogo 9: Saltos do Sapinho */
+.f20-sapo-painel {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: #ecfdf5;
+  border: 1.5px solid #6ee7b7;
+  border-radius: 12px;
+  padding: 5px 12px;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.f20-trilha-sapo {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.f20-trilha-casa {
+  width: 52px;
+  height: 54px;
+  border-radius: 12px;
+  background: #f1f5f9;
+  border: 2px solid #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px;
+}
+
+.f20-trilha-casa.visitada {
+  background: #dcfce7;
+  border-color: #22c55e;
+}
+
+.f20-trilha-casa.alvo {
+  border-color: #f97316;
+}
+
+.f20-sapo-no-numero {
+  font-size: 1.15rem;
+  line-height: 1.1;
+  min-height: 20px;
+}
+
+.f20-trilha-num {
+  font-weight: 900;
+  font-size: 0.88rem;
+  color: #0f172a;
+}
+
+.f20-sapo-controles {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.f20-btn-pular {
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 8px 18px;
+  font-weight: 800;
+  font-size: 0.96rem;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #047857;
+}
+
+/* Jogo 10: Festa dos Animais */
+.f20-festa-decoracoes {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.f20-festa-deco {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1.5px solid #cbd5e1;
+}
+
+.f20-festa-deco.acesa {
+  background: #fef08a;
+  color: #854d0e;
+  border-color: #eab308;
+}
+
+.f20-festa-deco.proxima {
+  background: #dbeafe;
+  color: #1e40af;
+  border-color: #60a5fa;
+}
+
+.f20-festa-missao-card {
+  background: #ffffff;
+  border: 2.5px solid #a855f7;
+  border-radius: 18px;
+  padding: 12px;
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.f20-festa-missao-titulo {
+  font-weight: 900;
+  color: #6b21a8;
+  font-size: 0.96rem;
+}
+
+.f20-festa-missao-texto {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 6px 0;
+}
+
+.f20-festa-operacao {
+  display: inline-block;
+  background: #f3e8ff;
+  color: #581c87;
+  border-radius: 10px;
+  padding: 4px 14px;
+  font-size: 1.2rem;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+/* Revisão, Cartaz Expandido, Checkpoint e Conclusão */
+.f20-revisao-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.f20-rev-card {
+  background: #ffffff;
+  border: 2.5px solid #38bdf8;
+  border-radius: 16px;
+  padding: 10px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.f20-rev-card.revisada {
+  border-color: #22c55e;
+  background: #f0fdf4;
+}
+
+.f20-rev-card strong {
+  font-size: 0.92rem;
+  color: #0f172a;
+}
+
+.f20-rev-card span {
+  font-size: 0.82rem;
+  color: #475569;
+}
+
+.f20-cartaz-rev-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: #ffffff;
+  border: 3px solid #22c55e;
+  border-radius: 18px;
+  padding: 12px 16px;
+}
+
+.f20-cartaz-rev-esq {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.f20-cartaz-rev-titulo {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #14532d;
+}
+
+.f20-cartaz-rev-visual {
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  border-radius: 12px;
+  padding: 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.f20-cartaz-rev-resumo {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.f20-cartaz-rev-exemplo {
+  display: inline-block;
+  align-self: flex-start;
+  background: #fef9c3;
+  border: 1.5px solid #facc15;
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-weight: 900;
+  color: #713f12;
+}
+
+.f20-cartaz-rev-dir {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: 220px;
+}
+
+.f20-balao-coruja {
+  background: #fef3c7;
+  border: 1.5px solid #f59e0b;
+  border-radius: 12px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #78350f;
+  text-align: center;
+}
+
+.f20-checkpoint-card,
+.f20-conclusao-card {
+  background: #ffffff;
+  border: 2.5px solid #22c55e;
+  border-radius: 18px;
+  padding: 14px;
+  text-align: center;
+}
+
+.f20-checkpoint-badge,
+.f20-conclusao-estrelas {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #15803d;
+  margin-bottom: 8px;
+}
+
+.f20-checkpoint-texto {
+  font-size: 0.96rem;
+  color: #334155;
+  margin: 0 auto 12px;
+  max-width: 560px;
+}
+
+.f20-conclusao-corpo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  margin-bottom: 12px;
+}
+
+.f20-conclusao-texto p {
+  margin: 0 0 6px;
+  font-size: 0.94rem;
+  color: #1e293b;
+}
+
+.f20-proxima-aventura {
+  background: #eff6ff;
+  border: 1.5px solid #93c5fd;
+  border-radius: 10px;
+  padding: 5px 10px;
+  font-size: 0.88rem;
+  color: #1e40af;
+}
+
+.f20-conclusao-acoes {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE MOBILE (EM PÉ E DEITADO)
+   ========================================================================== */
+@media (max-width: 640px) {
+  .f20-abertura-conceitos,
+  .f20-revisao-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .f20-cartaz-rev-box,
+  .f20-conclusao-corpo {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Celular deitado (landscape): compacta altura para caber 100% sem rolar */
+@media (orientation: landscape) and (max-width: 960px) and (max-height: 600px) {
+  .f20-wrapper {
+    padding: 3px 6px;
+  }
+
+  .f20-cartao {
+    padding: 6px 10px;
+    border-radius: 16px;
+  }
+
+  .f20-topo {
+    margin-bottom: 3px;
+  }
+
+  .f20-titulo-etapa {
+    font-size: 0.98rem;
+    margin: 2px 0;
+  }
+
+  .f20-dica-coruja {
+    padding: 3px 8px;
+    font-size: 0.8rem;
+    margin-bottom: 4px;
+  }
+
+  .f20-status {
+    margin-top: 4px;
+    min-height: 18px;
+    font-size: 0.82rem;
+    padding: 2px 8px;
+  }
+
+  .f20-coruja-svg {
+    width: 42px;
+    height: 44px;
+  }
+
+  .f20-coelho-svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .f20-coelho-box {
+    padding: 4px;
+    max-width: 145px;
+  }
+
+  .f20-prato-coelho {
+    min-height: 26px;
+  }
+
+  .f20-cenoura-svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .f20-cesta-area {
+    padding: 4px 8px;
+    margin-top: 4px;
+  }
+
+  .f20-pizza-svg {
+    width: 58px;
+    height: 58px;
+  }
+
+  .f20-pizza-card {
+    padding: 6px 10px;
+    min-width: 105px;
+  }
+
+  .f20-btn-opcao {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+    min-width: 78px;
+  }
+
+  .f20-acoes-rodada {
+    margin-top: 4px;
+    gap: 6px;
+  }
+
+  .f20-btn-mostre,
+  .f20-btn-limpar,
+  .f20-btn-conferir {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+  }
+
+  .f20-cartaz-rev-box {
+    padding: 6px 12px;
+    gap: 10px;
+  }
+
+  .f20-btn-voltar-rev {
+    padding: 5px 12px;
+    font-size: 0.8rem;
+  }
+}
