@@ -453,7 +453,6 @@ window.Fases[20] = (function () {
           </div>
 
           <div class="f20-acoes-rodada">
-            <button type="button" class="f20-btn-mostre" id="f20-btn-demo">💡 Mostre como fazer</button>
             <button type="button" class="f20-btn-limpar" id="f20-btn-limpar">🔄 Zerar pratos</button>
             <button type="button" class="f20-btn-conferir" id="f20-btn-conferir">✅ Conferir divisão</button>
           </div>
@@ -461,7 +460,7 @@ window.Fases[20] = (function () {
 
         palco.querySelectorAll('.f20-coelho-box').forEach((btn) => {
           btn.addEventListener('click', () => {
-            if (travado || demoEmAndamento) return;
+            if (travado) return;
             const i = Number(btn.dataset.coelho);
             if (restantes > 0) {
               pratos[i]++;
@@ -470,7 +469,7 @@ window.Fases[20] = (function () {
               atualizarStatus(
                 status,
                 restantes > 0
-                  ? `Toque em outro coelhinho! Faltam ${restantes} cenouras na cesta.`
+                  ? `Toque nos coelhos para eles receberem as cenouras! Faltam ${restantes} na cesta.`
                   : 'Todas as cenouras foram distribuídas! Agora toque em "Conferir divisão".'
               );
             } else {
@@ -480,49 +479,19 @@ window.Fases[20] = (function () {
         });
 
         palco.querySelector('#f20-btn-limpar').addEventListener('click', () => {
-          if (travado || demoEmAndamento) return;
+          if (travado) return;
           pratos.fill(0);
           restantes = r.totalCenouras;
           atualizarTela();
-          atualizarStatus(status, 'Pratos zerados! Distribua uma cenoura para cada coelhinho por vez.');
-        });
-
-        palco.querySelector('#f20-btn-demo').addEventListener('click', () => {
-          if (travado || demoEmAndamento) return;
-          demoEmAndamento = true;
-          pratos.fill(0);
-          restantes = r.totalCenouras;
-          atualizarTela();
-          atualizarStatus(status, '👀 Veja como distribuímos 1 cenoura para cada coelhinho por rodada!');
-          falar(`Veja só: vamos dar uma cenoura para cada um dos ${r.qtdCoelhos} coelhinhos até acabar a cesta!`);
-
-          let passo = 0;
-          function animarPasso() {
-            if (passo >= r.totalCenouras) {
-              demoEmAndamento = false;
-              atualizarStatus(
-                status,
-                `Viu? Cada coelhinho ficou com ${esperadoPorCoelho} cenouras! Agora zere e faça você!`,
-                'sucesso'
-              );
-              return;
-            }
-            const alvo = passo % r.qtdCoelhos;
-            pratos[alvo]++;
-            restantes--;
-            passo++;
-            atualizarTela();
-            timerDemoAtual = setTimeout(animarPasso, 340);
-          }
-          timerDemoAtual = setTimeout(animarPasso, 400);
+          atualizarStatus(status, 'Pratos zerados! Toque nos coelhos para eles receberem as cenouras.');
         });
 
         palco.querySelector('#f20-btn-conferir').addEventListener('click', () => {
-          if (travado || demoEmAndamento) return;
+          if (travado) return;
           if (restantes > 0) {
             tocarSomErro();
             atualizarStatus(status, `Ainda restam ${restantes} cenouras na cesta! Reparta todas antes de conferir.`, 'erro');
-            falar(`Ainda faltam ${restantes} cenouras na cesta. Distribua todas!`);
+            falar(`Ainda faltam ${restantes} cenouras na cesta. Toque nos coelhos para distribuir todas!`);
             return;
           }
 
@@ -554,9 +523,9 @@ window.Fases[20] = (function () {
       }
 
       atualizarTela();
-      atualizarStatus(status, 'Toque nos coelhinhos para entregar 1 cenoura de cada vez!');
+      atualizarStatus(status, 'Toque nos coelhos para eles receberem as cenouras!');
       falar(
-        `Rodada ${idxRodada + 1}: reparta ${r.totalCenouras} cenouras igualmente entre ${r.qtdCoelhos} coelhinhos!`
+        `Rodada ${idxRodada + 1}: reparta ${r.totalCenouras} cenouras igualmente entre ${r.qtdCoelhos} coelhinhos! Toque nos coelhos para eles receberem as cenouras.`
       );
     }
 
