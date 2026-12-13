@@ -20,18 +20,9 @@ window.Fases[20] = (function () {
   const revisadasParte2 = new Set();
 
   /* ========================================================================
-     UTILITÁRIOS DE ÁUDIO, ANIMAÇÃO DA CORUJA E CONTROLE DE FLUXO
+     UTILITÁRIOS DE ÁUDIO, FALA, CHECKPOINT E TIMERS
      ======================================================================== */
-  function setCorujaFalando(ativa) {
-    const ligado = Boolean(ativa);
-    document.body.classList.toggle('f20-coruja-falando', ligado);
-    const mascoteFase = document.getElementById('mascote-fase');
-    if (mascoteFase) {
-      mascoteFase.classList.toggle('falando', ligado);
-    }
-  }
-
-  function cancelarAvancoPendente() {
+  function limparTimers() {
     if (timerAvancoAtual) {
       clearTimeout(timerAvancoAtual);
       timerAvancoAtual = null;
@@ -45,148 +36,137 @@ window.Fases[20] = (function () {
 
   function pararFala() {
     falaIdAtual++;
-    cancelarAvancoPendente();
-    setCorujaFalando(false);
-    try {
-      if ('speechSynthesis' in window) {
+    limparTimers();
+    if ('speechSynthesis' in window) {
+      try {
         window.speechSynthesis.cancel();
-      }
-    } catch (_) {}
+      } catch (e) {}
+    }
+    const mascote = document.getElementById('mascote-fase');
+    if (mascote) mascote.classList.remove('falando');
   }
 
-  function falar(texto, aoTerminar = null) {
-    cancelarAvancoPendente();
-    setCorujaFalando(false);
-    falaIdAtual++;
-    const idEstaFala = falaIdAtual;
+  function prepararTextoFala(texto) {
+    return String(texto || '')
+      .replace(/÷/g, ' dividido por ')
+      .replace(/×/g, ' vezes ')
+      .replace(/=/g, ' igual a ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
 
-    if (!texto) {
-      if (typeof aoTerminar === 'function') aoTerminar();
+  function falar(texto, aoTerminar) {
+    textoFalaAtual = texto;
+    const idLocal = ++falaIdAtual;
+    const textoLimpo = prepararTextoFala(texto);
+
+    if ('speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch (e) {}
+    }
+
+    const mascote = document.getElementById('mascote-fase');
+    if (mascote) mascote.classList.add('falando');
+
+    if (!('speechSynthesis' in window) || !textoLimpo) {
+      if (mascote) mascote.classList.remove('falando');
+      if (typeof aoTerminar === 'function') {
+        timerAvancoAtual = setTimeout(() => {
+          if (idLocal === falaIdAtual) aoTerminar();
+        }, 900);
+      }
       return;
     }
-    textoFalaAtual = texto;
 
-    const inicioChamada = Date.now();
-    const duracaoMinimaMs = Math.min(14500, Math.max(1600, texto.length * 68));
-    const tempoSeguranca = Math.min(28000, Math.max(5000, texto.length * 145));
+    const utter = new SpeechSynthesisUtterance(textoLimpo);
+    utter.lang = 'pt-BR';
+    utter.rate = 0.96;
+    utter.pitch = 1.08;
+
     let finalizado = false;
-    let iniciouFala = false;
-
-    const concluir = (ignorarTempoMinimo = false) => {
-      if (finalizado || idEstaFala !== falaIdAtual) return;
+    const concluir = () => {
+      if (finalizado) return;
       finalizado = true;
-      setCorujaFalando(false);
-      if (timerAvancoAtual) {
-        clearTimeout(timerAvancoAtual);
-        timerAvancoAtual = null;
-      }
-
-      if (typeof aoTerminar === 'function') {
-        const decorrido = Date.now() - inicioChamada;
-        const atraso = ignorarTempoMinimo
-          ? 450
-          : Math.max(450, duracaoMinimaMs - decorrido + 450);
-
-        timerAvancoAtual = setTimeout(() => {
-          if (idEstaFala === falaIdAtual) {
-            aoTerminar();
-          }
-        }, atraso);
+      if (mascote) mascote.classList.remove('falando');
+      if (idLocal === falaIdAtual && typeof aoTerminar === 'function') {
+        aoTerminar();
       }
     };
 
-    setCorujaFalando(true);
+    utter.onend = concluir;
+    utter.onerror = concluir;
 
     try {
-      if ('speechSynthesis' in window) {
-        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
-          window.speechSynthesis.cancel();
-        }
-        if (window.speechSynthesis.paused) {
-          window.speechSynthesis.resume();
-        }
-
-        timerAvancoAtual = setTimeout(() => concluir(true), tempoSeguranca);
-
-        setTimeout(() => {
-          if (idEstaFala !== falaIdAtual || finalizado) return;
-          try {
-            const utter = new SpeechSynthesisUtterance(texto);
-            utter.lang = 'pt-BR';
-            utter.rate = 0.96;
-            utter.pitch = 1.06;
-            window._utteranceAtiva = utter;
-
-            utter.onstart = () => {
-              iniciouFala = true;
-              if (idEstaFala === falaIdAtual && !finalizado) {
-                setCorujaFalando(true);
-              }
-            };
-
-            utter.onend = () => concluir(false);
-
-            utter.onerror = (ev) => {
-              if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
-              concluir(!iniciouFala);
-            };
-
-            window.speechSynthesis.speak(utter);
-          } catch (_) {
-            concluir(false);
-          }
-        }, 80);
-        return;
-      }
-      if (typeof window.falarTexto === 'function') {
-        window.falarTexto(texto);
-      }
-    } catch (_) {}
-
-    timerAvancoAtual = setTimeout(() => concluir(false), duracaoMinimaMs);
+      window.speechSynthesis.speak(utter);
+    } catch (e) {
+      concluir();
+    }
   }
 
   function tocarSomAcerto() {
     try {
-      if (typeof window.tocarSomAcerto === 'function') {
-        window.tocarSomAcerto();
-        return;
-      }
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(523.25, ctx.currentTime);
-      osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.11);
-      osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.22);
-      gain.gain.setValueAtTime(0.14, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.42);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.43);
-    } catch (_) {}
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const notas = [523.25, 659.25, 783.99];
+      notas.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.09);
+        gain.gain.setValueAtTime(0.14, ctx.currentTime + i * 0.09);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.09 + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.09);
+        osc.stop(ctx.currentTime + i * 0.09 + 0.23);
+      });
+    } catch (e) {}
   }
 
   function tocarSomErro() {
     try {
-      if (typeof window.tocarSomErro === 'function') {
-        window.tocarSomErro();
-        return;
-      }
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = 'sine';
       osc.frequency.setValueAtTime(240, ctx.currentTime);
-      osc.frequency.setValueAtTime(195, ctx.currentTime + 0.14);
-      gain.gain.setValueAtTime(0.12, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.32);
+      osc.frequency.linearRampToValueAtTime(180, ctx.currentTime + 0.22);
+      gain.gain.setValueAtTime(0.13, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start();
-      osc.stop(ctx.currentTime + 0.34);
-    } catch (_) {}
+      osc.stop(ctx.currentTime + 0.25);
+    } catch (e) {}
+  }
+
+  function lerCheckpoint() {
+    try {
+      const raw = localStorage.getItem(STORAGE_CHECKPOINT_KEY);
+      if (!raw) return null;
+      return JSON.parse(raw);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function salvarCheckpointParte1() {
+    try {
+      localStorage.setItem(
+        STORAGE_CHECKPOINT_KEY,
+        JSON.stringify({ concluidoParte1: true, etapa: 8, data: Date.now() })
+      );
+    } catch (e) {}
+  }
+
+  function limparCheckpoint() {
+    try {
+      localStorage.removeItem(STORAGE_CHECKPOINT_KEY);
+    } catch (e) {}
   }
 
   function embaralhar(lista) {
@@ -198,136 +178,97 @@ window.Fases[20] = (function () {
     return arr;
   }
 
-  function salvarCheckpoint() {
-    try {
-      localStorage.setItem(
-        STORAGE_CHECKPOINT_KEY,
-        JSON.stringify({ etapa: 8, concluidoParte1: true, data: Date.now() })
-      );
-    } catch (_) {}
-  }
-
-  function lerCheckpoint() {
-    try {
-      const raw = localStorage.getItem(STORAGE_CHECKPOINT_KEY);
-      return raw ? JSON.parse(raw) : null;
-    } catch (_) {
-      return null;
-    }
-  }
-
-  function limparCheckpoint() {
-    try {
-      localStorage.removeItem(STORAGE_CHECKPOINT_KEY);
-    } catch (_) {}
-  }
-
   /* ========================================================================
-     SVGs ILUSTRATIVOS DA FLORESTA DA DIVISÃO
+     SVGs TEMÁTICOS DA FLORESTA DA DIVISÃO
      ======================================================================== */
   function renderizarCorujaSVG() {
     return `
-      <svg class="f20-coruja-svg" viewBox="0 0 90 96" aria-hidden="true">
-        <ellipse cx="45" cy="56" rx="28" ry="31" fill="#8b5a2b" stroke="#4a2e12" stroke-width="2.5"/>
-        <ellipse cx="45" cy="61" rx="19" ry="22" fill="#f7e3c4"/>
-        <path d="M22 33 L16 18 L32 26 Z" fill="#6f431d" stroke="#4a2e12" stroke-width="2"/>
-        <path d="M68 33 L74 18 L58 26 Z" fill="#6f431d" stroke="#4a2e12" stroke-width="2"/>
-        <circle cx="35" cy="40" r="11" fill="#fff" stroke="#4a2e12" stroke-width="2"/>
-        <circle cx="55" cy="40" r="11" fill="#fff" stroke="#4a2e12" stroke-width="2"/>
-        <circle cx="36" cy="40" r="5" fill="#1e293b"/>
-        <circle cx="54" cy="40" r="5" fill="#1e293b"/>
-        <circle cx="38" cy="38" r="1.8" fill="#fff"/>
-        <circle cx="56" cy="38" r="1.8" fill="#fff"/>
-        <polygon class="f20-coruja-bico" points="41,47 49,47 45,56" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
-        <path d="M17 53 Q8 64 20 73" fill="#6f431d" stroke="#4a2e12" stroke-width="2"/>
-        <path d="M73 53 Q82 64 70 73" fill="#6f431d" stroke="#4a2e12" stroke-width="2"/>
-        <path d="M33 86 L30 92 M36 86 L36 92 M39 86 L42 92" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M51 86 L48 92 M54 86 L54 92 M57 86 L60 92" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
+      <svg class="f20-coruja-svg" viewBox="0 0 80 84" aria-hidden="true">
+        <ellipse cx="40" cy="48" rx="26" ry="28" fill="#8B5A2B" />
+        <ellipse cx="40" cy="54" rx="18" ry="20" fill="#FDE68A" />
+        <polygon points="18,24 26,10 34,24" fill="#6D431D" />
+        <polygon points="62,24 54,10 46,24" fill="#6D431D" />
+        <circle cx="30" cy="36" r="10" fill="#FFFFFF" stroke="#451A03" stroke-width="2" />
+        <circle cx="50" cy="36" r="10" fill="#FFFFFF" stroke="#451A03" stroke-width="2" />
+        <circle cx="31" cy="36" r="4.5" fill="#1E293B" />
+        <circle cx="49" cy="36" r="4.5" fill="#1E293B" />
+        <circle cx="32.5" cy="34.5" r="1.5" fill="#FFFFFF" />
+        <circle cx="50.5" cy="34.5" r="1.5" fill="#FFFFFF" />
+        <polygon points="36,43 44,43 40,51" fill="#F59E0B" />
+        <path d="M27,54 Q32,59 37,54 M43,54 Q48,59 53,54" stroke="#B45309" stroke-width="2" fill="none" stroke-linecap="round"/>
       </svg>
     `;
   }
 
-  function renderizarCoelhoSVG() {
+  function renderizarCoelhoSVG(cor = '#F8FAFC') {
     return `
       <svg class="f20-coelho-svg" viewBox="0 0 64 64" aria-hidden="true">
-        <ellipse cx="24" cy="16" rx="5" ry="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
-        <ellipse cx="24" cy="16" rx="2.5" ry="10" fill="#fbcfe8"/>
-        <ellipse cx="40" cy="16" rx="5" ry="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
-        <ellipse cx="40" cy="16" rx="2.5" ry="10" fill="#fbcfe8"/>
-        <circle cx="32" cy="38" r="17" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
-        <circle cx="26" cy="35" r="2.4" fill="#1e293b"/>
-        <circle cx="38" cy="35" r="2.4" fill="#1e293b"/>
-        <ellipse cx="32" cy="41" rx="3" ry="2.2" fill="#f472b6"/>
-        <path d="M27 45 Q32 49 37 45" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="23" cy="16" rx="5.5" ry="14" fill="${cor}" stroke="#94A3B8" stroke-width="2"/>
+        <ellipse cx="41" cy="16" rx="5.5" ry="14" fill="${cor}" stroke="#94A3B8" stroke-width="2"/>
+        <ellipse cx="23" cy="16" rx="2.5" ry="10" fill="#FBCFE8"/>
+        <ellipse cx="41" cy="16" rx="2.5" ry="10" fill="#FBCFE8"/>
+        <circle cx="32" cy="40" r="18" fill="${cor}" stroke="#94A3B8" stroke-width="2"/>
+        <circle cx="26" cy="37" r="2.5" fill="#1E293B"/>
+        <circle cx="38" cy="37" r="2.5" fill="#1E293B"/>
+        <polygon points="29,43 35,43 32,46.5" fill="#F472B6"/>
+        <path d="M28,48 Q32,52 36,48" stroke="#64748B" stroke-width="2" fill="none" stroke-linecap="round"/>
       </svg>
     `;
   }
 
   function renderizarCenouraSVG() {
     return `
-      <svg class="f20-cenoura-svg" viewBox="0 0 40 40" aria-hidden="true">
-        <path d="M26 11 C29 5, 34 6, 31 12 M28 13 C35 11, 36 16, 29 16" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M25 11 L9 31 C7 33, 9 35, 11 33 L29 16 Z" fill="#f97316" stroke="#c2410c" stroke-width="1.8" stroke-linejoin="round"/>
+      <svg class="f20-cenoura-svg" viewBox="0 0 36 36" aria-hidden="true">
+        <path d="M18,10 C15,4 11,5 13,10 C17,6 19,6 23,10 C25,5 21,4 18,10 Z" fill="#16A34A"/>
+        <path d="M12,11 L24,11 L18,32 Z" fill="#F97316" stroke="#C2410C" stroke-width="1.5" stroke-linejoin="round"/>
+        <line x1="15" y1="16" x2="20" y2="16" stroke="#FED7AA" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="16" y1="22" x2="19" y2="22" stroke="#FED7AA" stroke-width="1.5" stroke-linecap="round"/>
       </svg>
     `;
   }
 
-  function renderizarPizzaSVG(tipoCorte) {
-    // tipoCorte: '2-iguais', '2-desiguais', '4-iguais', '4-desiguais', '3-iguais', '3-desiguais'
+  function renderizarPizzaSVG(fatias) {
+    const cx = 50;
+    const cy = 50;
+    const r = 42;
     let linhas = '';
-    if (tipoCorte === '2-iguais') {
-      linhas = `<line x1="50" y1="8" x2="50" y2="92" stroke="#991b1b" stroke-width="3"/>`;
-    } else if (tipoCorte === '2-desiguais') {
-      linhas = `<line x1="28" y1="14" x2="28" y2="86" stroke="#991b1b" stroke-width="3"/>`;
-    } else if (tipoCorte === '4-iguais') {
-      linhas = `
-        <line x1="50" y1="8" x2="50" y2="92" stroke="#991b1b" stroke-width="3"/>
-        <line x1="8" y1="50" x2="92" y2="50" stroke="#991b1b" stroke-width="3"/>
-      `;
-    } else if (tipoCorte === '4-desiguais') {
-      linhas = `
-        <line x1="25" y1="16" x2="25" y2="84" stroke="#991b1b" stroke-width="3"/>
-        <line x1="50" y1="8" x2="50" y2="92" stroke="#991b1b" stroke-width="3"/>
-        <line x1="75" y1="16" x2="75" y2="84" stroke="#991b1b" stroke-width="3"/>
-      `;
-    } else if (tipoCorte === '3-iguais') {
-      linhas = `
-        <line x1="50" y1="50" x2="50" y2="8" stroke="#991b1b" stroke-width="3"/>
-        <line x1="50" y1="50" x2="86" y2="71" stroke="#991b1b" stroke-width="3"/>
-        <line x1="50" y1="50" x2="14" y2="71" stroke="#991b1b" stroke-width="3"/>
-      `;
-    } else if (tipoCorte === '3-desiguais') {
-      linhas = `
-        <line x1="50" y1="50" x2="50" y2="8" stroke="#991b1b" stroke-width="3"/>
-        <line x1="50" y1="50" x2="91" y2="42" stroke="#991b1b" stroke-width="3"/>
-        <line x1="50" y1="50" x2="24" y2="83" stroke="#991b1b" stroke-width="3"/>
-      `;
+    if (fatias > 1) {
+      for (let i = 0; i < fatias; i++) {
+        const ang = (i * 2 * Math.PI) / fatias - Math.PI / 2;
+        const x2 = cx + r * Math.cos(ang);
+        const y2 = cy + r * Math.sin(ang);
+        linhas += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#9A3412" stroke-width="2.2" />`;
+      }
     }
+    const pepperonis = [
+      [35, 34], [64, 33], [34, 62], [65, 62], [50, 26], [50, 72], [28, 49], [72, 49]
+    ]
+      .slice(0, Math.min(8, fatias + 2))
+      .map(([px, py]) => `<circle cx="${px}" cy="${py}" r="4.2" fill="#DC2626" />`)
+      .join('');
 
     return `
       <svg class="f20-pizza-svg" viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r="44" fill="#d97706" stroke="#92400e" stroke-width="2.5"/>
-        <circle cx="50" cy="50" r="38" fill="#fde047"/>
-        <circle cx="36" cy="34" r="4.5" fill="#dc2626"/>
-        <circle cx="64" cy="35" r="4.5" fill="#dc2626"/>
-        <circle cx="35" cy="64" r="4.5" fill="#dc2626"/>
-        <circle cx="65" cy="63" r="4.5" fill="#dc2626"/>
-        <circle cx="50" cy="50" r="4" fill="#16a34a"/>
+        <circle cx="50" cy="50" r="45" fill="#D97706" stroke="#92400E" stroke-width="2"/>
+        <circle cx="50" cy="50" r="39" fill="#FDE047"/>
+        ${pepperonis}
         ${linhas}
+        <circle cx="50" cy="50" r="3.5" fill="#9A3412"/>
       </svg>
     `;
   }
 
   /* ========================================================================
-     LAYOUT BASE DA FASE 20 (CABEÇALHO, PROGRESSO E PALCO)
+     LAYOUT BASE DA FASE 20
      ======================================================================== */
-  function criarLayoutBase(titulo, subhistoria, mostrarBtnInicio = true, classeExtra = '') {
-    const ehParte2 = etapaAtual >= 8;
-    const pontosParte1 = [1, 2, 3, 4, 5, 6, 7];
-    const pontosParte2 = [8, 9, 10, 11, 12, 13, 14];
-    const listaPontos = ehParte2 ? pontosParte2 : pontosParte1;
+  function criarLayoutBase(titulo, dicaCoruja, mostrarTopo = true, classeExtra = '') {
+    if (!containerRaiz) return { palco: document.createElement('div'), status: document.createElement('div') };
 
-    const bolinhasHTML = listaPontos
+    const ehParte2 = etapaAtual >= 8;
+    const parteTexto = ehParte2 ? '🏅 Parte 2/2' : '🌱 Parte 1/2';
+
+    const listaEtapas = ehParte2 ? [8, 9, 10, 11, 12, 13, 14] : [0, 1, 2, 3, 4, 5, 6, 7];
+    const bolinhasHTML = listaEtapas
       .map((et) => {
         let cls = 'f20-ponto';
         if (et < etapaAtual) cls += ' concluido';
@@ -339,24 +280,21 @@ window.Fases[20] = (function () {
     containerRaiz.innerHTML = `
       <div class="f20-wrapper ${classeExtra}">
         <div class="f20-cartao">
-          <div class="f20-topo">
-            <div class="f20-topo-esq">
-              <span class="f20-badge-parte">${ehParte2 ? '🏅 Parte 2/2' : '🌳 Parte 1/2'}</span>
-              <div class="f20-progresso-bolinhas">${bolinhasHTML}</div>
+          ${
+            mostrarTopo
+              ? `
+            <div class="f20-topo">
+              <div class="f20-progresso-grupo">
+                <span class="f20-badge-parte">${parteTexto}</span>
+                <div class="f20-pontos">${bolinhasHTML}</div>
+              </div>
+              <button type="button" class="f20-btn-topo" id="f20-btn-ouvir">🔊 Ouvir de novo</button>
             </div>
-            <div class="f20-topo-dir">
-              ${
-                mostrarBtnInicio && etapaAtual > 0
-                  ? `<button type="button" class="f20-btn-topo f20-btn-inicio" id="f20-btn-inicio">↺ Início</button>`
-                  : ''
-              }
-              <button type="button" class="f20-btn-topo f20-btn-ouvir" id="f20-btn-ouvir">🔊 Ouvir de novo</button>
-            </div>
-          </div>
-
+          `
+              : ''
+          }
           ${titulo ? `<h2 class="f20-titulo-etapa">${titulo}</h2>` : ''}
-          ${subhistoria ? `<div class="f20-dica-coruja">${subhistoria}</div>` : ''}
-
+          ${dicaCoruja ? `<div class="f20-dica-coruja">${dicaCoruja}</div>` : ''}
           <div class="f20-palco" id="f20-palco"></div>
           <div class="f20-status" id="f20-status"></div>
         </div>
@@ -370,25 +308,16 @@ window.Fases[20] = (function () {
       });
     }
 
-    const btnInicio = containerRaiz.querySelector('#f20-btn-inicio');
-    if (btnInicio) {
-      btnInicio.addEventListener('click', () => {
-        pararFala();
-        etapaAtual = 0;
-        renderizarEtapa();
-      });
-    }
-
     return {
       palco: containerRaiz.querySelector('#f20-palco'),
       status: containerRaiz.querySelector('#f20-status')
     };
   }
 
-  function atualizarStatus(el, msg, tipo = '') {
-    if (!el) return;
-    el.textContent = msg;
-    el.className = `f20-status ${tipo}`.trim();
+  function atualizarStatus(elStatus, texto, tipo = '') {
+    if (!elStatus) return;
+    elStatus.textContent = texto;
+    elStatus.className = 'f20-status' + (tipo ? ` ${tipo}` : '');
   }
 
   /* ========================================================================
@@ -448,15 +377,22 @@ window.Fases[20] = (function () {
       'Olá, amiguinho! Bem-vindo à Floresta da Divisão! Os animais estão preparando uma grande festa e precisam da nossa ajuda para repartir os alimentos, os presentes e os convidados de maneira justa, para que todos recebam a mesma quantidade! Vamos começar?'
     );
 
-    palco.querySelector('#f20-btn-comecar').addEventListener('click', () => {
-      pararFala();
-      etapaAtual = 1;
-      renderizarEtapa();
-    });
+    const btnComecar = palco.querySelector('#f20-btn-comecar');
+    if (btnComecar) {
+      btnComecar.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        pararFala();
+        etapaAtual = 1;
+        renderizarEtapa();
+      });
+    }
 
     const btnP2 = palco.querySelector('#f20-btn-continuar-p2');
     if (btnP2) {
-      btnP2.addEventListener('click', () => {
+      btnP2.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
         pararFala();
         etapaAtual = 8;
         renderizarEtapa();
@@ -465,758 +401,505 @@ window.Fases[20] = (function () {
   }
 
   /* ========================================================================
-     JOGO 1: O BANQUETE DOS COELHINHOS (REPARTIÇÃO EQUITATIVA + MOSTRE-ME)
+     ETAPA 1 (JOGO 1): COELHINHOS GULOSOS — REPARTIR IGUALMENTE
      ======================================================================== */
-  function renderizarJogo1Coelhinhos() {
+  function renderizarEtapa1Jogo1Coelhos() {
     const rodadas = [
-      { total: 6, coelhos: 2, cada: 3 },
-      { total: 8, coelhos: 4, cada: 2 },
-      { total: 12, coelhos: 3, cada: 4 },
-      { total: 15, coelhos: 5, cada: 3 },
-      { total: 20, coelhos: 4, cada: 5 }
+      { totalCenouras: 6, qtdCoelhos: 2, nomes: ['Pipoca', 'Algodão'], cores: ['#FFFFFF', '#FDE68A'] },
+      { totalCenouras: 9, qtdCoelhos: 3, nomes: ['Bolinha', 'Canela', 'Neve'], cores: ['#FFFFFF', '#FED7AA', '#E2E8F0'] },
+      { totalCenouras: 12, qtdCoelhos: 4, nomes: ['Lili', 'Tico', 'Mimi', 'Dudu'], cores: ['#FFFFFF', '#FDE68A', '#FBCFE8', '#E2E8F0'] }
     ];
 
-    let idx = 0;
+    let idxRodada = 0;
 
     function desenharRodada() {
-      const r = rodadas[idx];
-      let cestaRestante = r.total;
-      let pratos = Array(r.coelhos).fill(0);
+      const r = rodadas[idxRodada];
+      const esperadoPorCoelho = r.totalCenouras / r.qtdCoelhos;
+      const pratos = Array(r.qtdCoelhos).fill(0);
+      let restantes = r.totalCenouras;
       let travado = false;
 
       const { palco, status } = criarLayoutBase(
-        `🐰 Jogo 1: O Banquete dos Coelhinhos (${idx + 1} de ${rodadas.length})`,
-        `🦉 Reparta ${r.total} cenouras igualmente entre ${r.coelhos} coelhinhos!`,
-        true,
-        `f20-jogo-coelhos f20-coelhos-${r.coelhos}`
+        `🐰 Jogo 1: Coelhinhos Gulosos (${idxRodada + 1} de ${rodadas.length})`,
+        `Reparta <strong>${r.totalCenouras} cenouras</strong> igualmente entre <strong>${r.qtdCoelhos} coelhinhos</strong>! (${r.totalCenouras} ÷ ${r.qtdCoelhos})`
       );
 
-      function atualizarVisual() {
-        const cestaEl = palco.querySelector('#f20-cesta-cenouras');
-        const contadorCestaEl = palco.querySelector('#f20-cesta-qtd');
-        if (contadorCestaEl) contadorCestaEl.textContent = cestaRestante;
-
-        if (cestaEl) {
-          cestaEl.innerHTML = Array.from({ length: cestaRestante })
-            .map((_, i) => `<span class="f20-item-cesta" data-idx="${i}">${renderizarCenouraSVG()}</span>`)
-            .join('');
-        }
-
-        pratos.forEach((qtd, cIdx) => {
-          const pratoEl = palco.querySelector(`.f20-prato-coelho[data-coelho="${cIdx}"]`);
-          const qtdEl = palco.querySelector(`.f20-prato-qtd[data-coelho="${cIdx}"]`);
-          if (qtdEl) qtdEl.textContent = `${qtd} ${qtd === 1 ? 'cenoura' : 'cenouras'}`;
-          if (pratoEl) {
-            pratoEl.innerHTML = Array.from({ length: qtd })
+      function atualizarTela() {
+        palco.innerHTML = `
+          <div class="f20-coelhos-fila">
+            ${pratos
               .map(
-                () =>
-                  `<button type="button" class="f20-cenoura-no-prato" title="Toque para devolver">${renderizarCenouraSVG()}</button>`
-              )
-              .join('');
-
-            pratoEl.querySelectorAll('.f20-cenoura-no-prato').forEach((btnDevolver) => {
-              btnDevolver.addEventListener('click', (e) => {
-                e.stopPropagation();
-                if (travado || demoEmAndamento) return;
-                if (pratos[cIdx] > 0) {
-                  pratos[cIdx]--;
-                  cestaRestante++;
-                  atualizarVisual();
-                }
-              });
-            });
-          }
-        });
-      }
-
-      const coelhosHTML = Array.from({ length: r.coelhos })
-        .map(
-          (_, cIdx) => `
-          <div class="f20-coelho-box" data-coelho="${cIdx}">
-            ${renderizarCoelhoSVG()}
-            <div class="f20-coelho-nome">Coelho ${cIdx + 1}</div>
-            <div class="f20-prato-coelho" data-coelho="${cIdx}"></div>
-            <div class="f20-prato-qtd" data-coelho="${cIdx}">0 cenouras</div>
-          </div>
-        `
-        )
-        .join('');
-
-      palco.innerHTML = `
-        <div class="f20-coelhos-arena">
-          <div class="f20-coelhos-fila">${coelhosHTML}</div>
-
-          <div class="f20-cesta-area">
-            <div class="f20-cesta-header">
-              <span>🧺 Cesta: <strong id="f20-cesta-qtd">${r.total}</strong> cenouras</span>
-              <span class="f20-instrucao-toque">Toque em um coelho para dar 1 cenoura</span>
-            </div>
-            <div class="f20-cesta-itens" id="f20-cesta-cenouras"></div>
-          </div>
-
-          <div class="f20-acoes-rodada">
-            <button type="button" class="f20-btn-mostre" id="f20-btn-mostre">🦉 Mostre-me como fazer</button>
-            <button type="button" class="f20-btn-limpar" id="f20-btn-limpar">🔄 Limpar</button>
-            <button type="button" class="f20-btn-conferir" id="f20-btn-conferir">✅ Conferir</button>
-          </div>
-        </div>
-      `;
-
-      atualizarVisual();
-
-      palco.querySelectorAll('.f20-coelho-box').forEach((box) => {
-        box.addEventListener('click', () => {
-          if (travado || demoEmAndamento) return;
-          const cIdx = Number(box.dataset.coelho);
-          if (cestaRestante > 0) {
-            cestaRestante--;
-            pratos[cIdx]++;
-            atualizarVisual();
-          } else {
-            atualizarStatus(status, 'A cesta já está vazia! Toque em Conferir ou devolva uma cenoura.', 'alerta');
-          }
-        });
-      });
-
-      palco.querySelector('#f20-btn-limpar').addEventListener('click', () => {
-        if (travado || demoEmAndamento) return;
-        cestaRestante = r.total;
-        pratos = Array(r.coelhos).fill(0);
-        atualizarVisual();
-        atualizarStatus(status, 'Pratos limpos! Tente repartir novamente.');
-      });
-
-      // Recurso "Mostre-me como fazer": distribui 1 cenoura para cada coelho por rodada
-      palco.querySelector('#f20-btn-mostre').addEventListener('click', () => {
-        if (travado || demoEmAndamento) return;
-        pararFala();
-        demoEmAndamento = true;
-        cestaRestante = r.total;
-        pratos = Array(r.coelhos).fill(0);
-        atualizarVisual();
-
-        atualizarStatus(status, '🦉 Observe: uma cenoura para cada coelhinho por rodada!', 'info');
-        falar(
-          `Observe como fazemos: damos uma cenoura para cada coelhinho por rodada, até acabar a cesta!`
-        );
-
-        let passo = 0;
-        function executarPassoDemo() {
-          if (!demoEmAndamento) return;
-          if (cestaRestante > 0) {
-            const coelhoAlvo = passo % r.coelhos;
-            cestaRestante--;
-            pratos[coelhoAlvo]++;
-            passo++;
-            atualizarVisual();
-            timerDemoAtual = setTimeout(executarPassoDemo, 360);
-          } else {
-            atualizarStatus(
-              status,
-              `✨ Viu? Cada coelho ficou com ${r.cada} cenouras! Agora é a sua vez!`,
-              'sucesso'
-            );
-            timerDemoAtual = setTimeout(() => {
-              demoEmAndamento = false;
-              cestaRestante = r.total;
-              pratos = Array(r.coelhos).fill(0);
-              atualizarVisual();
-              atualizarStatus(status, 'Agora tente você repartir as cenouras igualmente!');
-            }, 2200);
-          }
-        }
-
-        timerDemoAtual = setTimeout(executarPassoDemo, 650);
-      });
-
-      palco.querySelector('#f20-btn-conferir').addEventListener('click', () => {
-        if (travado || demoEmAndamento) return;
-
-        if (cestaRestante > 0) {
-          tocarSomErro();
-          const msg = `Ainda faltam ${cestaRestante} cenouras na cesta! Reparta todas entre os coelhinhos.`;
-          atualizarStatus(status, `💡 ${msg}`, 'erro');
-          falar(msg);
-          return;
-        }
-
-        const todosIguais = pratos.every((qtd) => qtd === r.cada);
-        if (todosIguais) {
-          travado = true;
-          tocarSomAcerto();
-          palco.querySelectorAll('.f20-coelho-box').forEach((b) => b.classList.add('acertou'));
-
-          const msgAcerto = `Muito bem! ${r.total} cenouras repartidas entre ${r.coelhos} coelhos dá ${r.cada} para cada um! ${r.total} dividido por ${r.coelhos} é igual a ${r.cada}!`;
-          atualizarStatus(
-            status,
-            `🎉 ${r.total} ÷ ${r.coelhos} = ${r.cada} cenouras para cada coelho!`,
-            'sucesso'
-          );
-
-          falar(msgAcerto, () => {
-            idx++;
-            if (idx < rodadas.length) {
-              desenharRodada();
-            } else {
-              etapaAtual++;
-              renderizarEtapa();
-            }
-          });
-        } else {
-          tocarSomErro();
-          const msgErro =
-            'Ops! Parece que um coelhinho recebeu mais cenouras que outro. Vamos tentar deixar todos com a mesma quantidade?';
-          atualizarStatus(status, `💡 ${msgErro}`, 'erro');
-          falar(msgErro);
-        }
-      });
-
-      const falaInicio =
-        idx === 0
-          ? `${r.coelhos} coelhinhos estão com muita fome! Temos ${r.total} cenouras para repartir entre eles. Todos precisam receber a mesma quantidade! Toque em cada coelho para entregar cenouras.`
-          : `Agora temos ${r.total} cenouras para repartir igualmente entre ${r.coelhos} coelhinhos!`;
-
-      atualizarStatus(status, 'Toque nos coelhinhos para repartir as cenouras!');
-      falar(falaInicio);
-    }
-
-    desenharRodada();
-  }
-
-  /* ========================================================================
-     JOGO 2: A PIZZARIA DA CORUJA (DIVISÃO DE UM INTEIRO EM PARTES IGUAIS)
-     ======================================================================== */
-  function renderizarJogo2Pizzaria() {
-    const rodadas = [
-      {
-        pergunta: 'Dois amigos querem dividir uma pizza. Qual pizza foi cortada em 2 partes iguais?',
-        dica: 'Para repartir igualmente, as duas metades precisam ter exatamente o mesmo tamanho!',
-        fala: 'Dois amigos querem dividir uma pizza. Toque na pizza que foi cortada em duas partes iguais!',
-        opcoes: [
-          { id: 'a', tipo: '2-iguais', legenda: '2 partes iguais', correta: true },
-          { id: 'b', tipo: '2-desiguais', legenda: '2 partes diferentes', correta: false }
-        ]
-      },
-      {
-        pergunta: 'Quatro amigos vão dividir uma pizza inteira. Qual pizza tem 4 partes iguais?',
-        dica: 'Observe o tamanho de cada fatia: todas as 4 precisam ser iguais!',
-        fala: 'Agora quatro amigos querem dividir uma pizza. Qual pizza foi dividida em quatro partes iguais?',
-        opcoes: [
-          { id: 'a', tipo: '4-desiguais', legenda: '4 fatias desiguais', correta: false },
-          { id: 'b', tipo: '4-iguais', legenda: '4 partes iguais', correta: true }
-        ]
-      },
-      {
-        pergunta: 'Três irmãos pediram uma pizza. Qual pizza foi dividida em 3 partes iguais?',
-        dica: 'Três partes iguais formam três terços do mesmo tamanho!',
-        fala: 'Três irmãos vão dividir uma pizza. Identifique qual pizza foi dividida em três partes iguais!',
-        opcoes: [
-          { id: 'a', tipo: '3-iguais', legenda: '3 partes iguais', correta: true },
-          { id: 'b', tipo: '3-desiguais', legenda: '3 partes diferentes', correta: false }
-        ]
-      },
-      {
-        pergunta: 'Qual destas pizzas mostra uma divisão justa em partes iguais?',
-        dica: 'Compare os cortes: apenas uma pizza tem todas as fatias do mesmo tamanho!',
-        fala: 'Observe com atenção! Entre essas pizzas, escolha aquela dividida corretamente em partes iguais!',
-        opcoes: [
-          { id: 'a', tipo: '2-desiguais', legenda: 'Pizza A', correta: false },
-          { id: 'b', tipo: '4-desiguais', legenda: 'Pizza B', correta: false },
-          { id: 'c', tipo: '3-iguais', legenda: 'Pizza C', correta: true }
-        ]
-      },
-      {
-        pergunta: 'Temos 4 convidados na mesa. Qual pizza entrega 1 fatia igual para cada convidado?',
-        dica: 'Se são 4 convidados, precisamos de 4 fatias iguais!',
-        fala: 'Chegaram quatro convidados! Qual pizza entrega uma parte igual para cada convidado?',
-        opcoes: [
-          { id: 'a', tipo: '2-iguais', legenda: '2 fatias iguais', correta: false },
-          { id: 'b', tipo: '3-iguais', legenda: '3 fatias iguais', correta: false },
-          { id: 'c', tipo: '4-iguais', legenda: '4 fatias iguais', correta: true }
-        ]
-      }
-    ];
-
-    let idx = 0;
-
-    function desenharRodada() {
-      const r = rodadas[idx];
-      const opcoes = embaralhar(r.opcoes);
-      let travado = false;
-
-      const { palco, status } = criarLayoutBase(
-        `🍕 Jogo 2: A Pizzaria da Coruja (${idx + 1} de ${rodadas.length})`,
-        `🦉 ${r.dica}`,
-        true,
-        'f20-jogo-pizzaria'
-      );
-
-      palco.innerHTML = `
-        <div class="f20-pizzaria-arena">
-          <div class="f20-pergunta-texto">${r.pergunta}</div>
-          <div class="f20-pizzas-grid">
-            ${opcoes
-              .map(
-                (op) => `
-                <button type="button" class="f20-pizza-card" data-correta="${op.correta}">
-                  ${renderizarPizzaSVG(op.tipo)}
-                  <span class="f20-pizza-legenda">${op.legenda}</span>
-                </button>
-              `
+                (qtd, i) => `
+              <button type="button" class="f20-coelho-box" data-coelho="${i}">
+                ${renderizarCoelhoSVG(r.cores[i])}
+                <div class="f20-coelho-nome">${r.nomes[i]}</div>
+                <div class="f20-prato-coelho">
+                  ${Array.from({ length: qtd }, () => renderizarCenouraSVG()).join('')}
+                </div>
+                <div class="f20-prato-qtd">${qtd} ${qtd === 1 ? 'cenoura' : 'cenouras'}</div>
+              </button>
+            `
               )
               .join('')}
           </div>
-        </div>
-      `;
 
-      atualizarStatus(status, 'Toque na pizza dividida em partes iguais!');
-      falar(r.fala);
+          <div class="f20-cesta-area">
+            <div class="f20-cesta-header">
+              🧺 Cesta da Horta: <strong>${restantes}</strong> ${restantes === 1 ? 'cenoura restante' : 'cenouras restantes'}
+            </div>
+            <div class="f20-cesta-itens">
+              ${Array.from({ length: restantes }, () => renderizarCenouraSVG()).join('')}
+            </div>
+          </div>
 
-      palco.querySelectorAll('.f20-pizza-card').forEach((card) => {
-        card.addEventListener('click', () => {
-          if (travado) return;
-          const ok = card.dataset.correta === 'true';
+          <div class="f20-acoes-rodada">
+            <button type="button" class="f20-btn-mostre" id="f20-btn-demo">💡 Mostre como fazer</button>
+            <button type="button" class="f20-btn-limpar" id="f20-btn-limpar">🔄 Zerar pratos</button>
+            <button type="button" class="f20-btn-conferir" id="f20-btn-conferir">✅ Conferir divisão</button>
+          </div>
+        `;
 
-          if (ok) {
+        palco.querySelectorAll('.f20-coelho-box').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (travado || demoEmAndamento) return;
+            const i = Number(btn.dataset.coelho);
+            if (restantes > 0) {
+              pratos[i]++;
+              restantes--;
+              atualizarTela();
+              atualizarStatus(
+                status,
+                restantes > 0
+                  ? `Toque em outro coelhinho! Faltam ${restantes} cenouras na cesta.`
+                  : 'Todas as cenouras foram distribuídas! Agora toque em "Conferir divisão".'
+              );
+            } else {
+              atualizarStatus(status, 'A cesta já está vazia! Toque em "Conferir divisão" ou em "Zerar pratos".');
+            }
+          });
+        });
+
+        palco.querySelector('#f20-btn-limpar').addEventListener('click', () => {
+          if (travado || demoEmAndamento) return;
+          pratos.fill(0);
+          restantes = r.totalCenouras;
+          atualizarTela();
+          atualizarStatus(status, 'Pratos zerados! Distribua uma cenoura para cada coelhinho por vez.');
+        });
+
+        palco.querySelector('#f20-btn-demo').addEventListener('click', () => {
+          if (travado || demoEmAndamento) return;
+          demoEmAndamento = true;
+          pratos.fill(0);
+          restantes = r.totalCenouras;
+          atualizarTela();
+          atualizarStatus(status, '👀 Veja como distribuímos 1 cenoura para cada coelhinho por rodada!');
+          falar(`Veja só: vamos dar uma cenoura para cada um dos ${r.qtdCoelhos} coelhinhos até acabar a cesta!`);
+
+          let passo = 0;
+          function animarPasso() {
+            if (passo >= r.totalCenouras) {
+              demoEmAndamento = false;
+              atualizarStatus(
+                status,
+                `Viu? Cada coelhinho ficou com ${esperadoPorCoelho} cenouras! Agora zere e faça você!`,
+                'sucesso'
+              );
+              return;
+            }
+            const alvo = passo % r.qtdCoelhos;
+            pratos[alvo]++;
+            restantes--;
+            passo++;
+            atualizarTela();
+            timerDemoAtual = setTimeout(animarPasso, 340);
+          }
+          timerDemoAtual = setTimeout(animarPasso, 400);
+        });
+
+        palco.querySelector('#f20-btn-conferir').addEventListener('click', () => {
+          if (travado || demoEmAndamento) return;
+          if (restantes > 0) {
+            tocarSomErro();
+            atualizarStatus(status, `Ainda restam ${restantes} cenouras na cesta! Reparta todas antes de conferir.`, 'erro');
+            falar(`Ainda faltam ${restantes} cenouras na cesta. Distribua todas!`);
+            return;
+          }
+
+          const todosIguais = pratos.every((q) => q === esperadoPorCoelho);
+          if (todosIguais) {
             travado = true;
-            card.classList.add('correta');
             tocarSomAcerto();
-            const msgAcerto =
-              idx === rodadas.length - 1
-                ? 'Fantástico! Agora você sabe repartir uma pizza em partes iguais!'
-                : 'Isso mesmo! Todos os pedaços têm exatamente o mesmo tamanho!';
-            atualizarStatus(status, `🎉 ${msgAcerto}`, 'sucesso');
-            falar(msgAcerto, () => {
-              idx++;
-              if (idx < rodadas.length) {
+            const frase = `Perfeito! ${r.totalCenouras} dividido por ${r.qtdCoelhos} é igual a ${esperadoPorCoelho}! Cada coelhinho ganhou ${esperadoPorCoelho} cenouras!`;
+            atualizarStatus(status, `🎉 ${frase}`, 'sucesso');
+            falar(frase, () => {
+              idxRodada++;
+              if (idxRodada < rodadas.length) {
                 desenharRodada();
               } else {
-                etapaAtual++;
+                etapaAtual = 2;
                 renderizarEtapa();
               }
             });
           } else {
-            card.classList.add('errada');
-            card.disabled = true;
             tocarSomErro();
-            const msgErro =
-              'Não basta cortar a pizza em pedaços! Para repartir igualmente, os pedaços precisam ter o mesmo tamanho!';
-            atualizarStatus(status, `💡 ${msgErro}`, 'erro');
-            falar(msgErro);
+            atualizarStatus(
+              status,
+              'Ops! Nem todos os coelhinhos receberam a mesma quantidade. Zere os pratos e tente novamente!',
+              'erro'
+            );
+            falar('Ops! Os pratos não ficaram iguais. Para ser justo, todos devem ter a mesma quantidade!');
           }
         });
-      });
+      }
+
+      atualizarTela();
+      atualizarStatus(status, 'Toque nos coelhinhos para entregar 1 cenoura de cada vez!');
+      falar(
+        `Rodada ${idxRodada + 1}: reparta ${r.totalCenouras} cenouras igualmente entre ${r.qtdCoelhos} coelhinhos!`
+      );
     }
 
     desenharRodada();
   }
 
   /* ========================================================================
-     JOGO 3: O TRENZINHO DOS PASSAGEIROS (DIVISÃO POR MEDIDA: QUANTOS CABEM)
+     ETAPA 2 (JOGO 2): PIZZARIA DA RAPOSA — PARTES IGUAIS
      ======================================================================== */
-  function renderizarJogo3Trenzinho() {
-    const rodadas = [
-      { total: 8, porVagao: 2, vagoes: 4 },
-      { total: 12, porVagao: 3, vagoes: 4 },
-      { total: 16, porVagao: 4, vagoes: 4 },
-      { total: 20, porVagao: 5, vagoes: 4 },
-      { total: 18, porVagao: 3, vagoes: 6 }
+  function renderizarEtapa2Jogo2Pizzaria() {
+    const perguntas = [
+      {
+        enunciado: 'A Raposa quer dividir 1 pizza igualmente entre 2 amigos (Metade). Qual pizza tem 2 fatias iguais?',
+        fala: 'A Raposa quer dividir uma pizza igualmente entre 2 amigos. Qual pizza tem 2 fatias iguais?',
+        opcoes: [
+          { fatias: 2, legenda: '2 fatias iguais', correta: true },
+          { fatias: 3, legenda: '3 fatias iguais', correta: false },
+          { fatias: 4, legenda: '4 fatias iguais', correta: false }
+        ]
+      },
+      {
+        enunciado: 'Agora chegaram 4 amigos na pizzaria! Qual pizza está dividida em 4 partes iguais?',
+        fala: 'Agora chegaram 4 amigos na pizzaria! Qual pizza está dividida em 4 partes iguais?',
+        opcoes: [
+          { fatias: 2, legenda: '2 fatias iguais', correta: false },
+          { fatias: 4, legenda: '4 fatias iguais', correta: true },
+          { fatias: 6, legenda: '6 fatias iguais', correta: false }
+        ]
+      },
+      {
+        enunciado: 'Chegaram 3 esquilos para dividir 1 pizza em partes iguais. Qual pizza escolher?',
+        fala: 'Chegaram 3 esquilos para dividir uma pizza em partes iguais. Qual pizza escolher?',
+        opcoes: [
+          { fatias: 4, legenda: '4 fatias iguais', correta: false },
+          { fatias: 3, legenda: '3 fatias iguais', correta: true },
+          { fatias: 2, legenda: '2 fatias iguais', correta: false }
+        ]
+      },
+      {
+        enunciado: 'A Raposa tem 8 fatias de pizza para dividir igualmente entre 4 amigos (8 ÷ 4). Quantas fatias cada um ganha?',
+        fala: 'A Raposa tem 8 fatias de pizza para dividir igualmente entre 4 amigos. 8 dividido por 4. Quantas fatias cada um ganha?',
+        modoNumero: true,
+        opcoesNumericas: [2, 3, 4],
+        corretaNumero: 2
+      }
     ];
 
     let idx = 0;
 
-    function desenharRodada() {
-      const r = rodadas[idx];
-      let naEstacao = r.total;
-      let vagoesOcupados = 0; // quantidade de passageiros já embarcados nos vagões
+    function desenhar() {
+      const q = perguntas[idx];
       let travado = false;
 
       const { palco, status } = criarLayoutBase(
-        `🚂 Jogo 3: O Trenzinho dos Passageiros (${idx + 1} de ${rodadas.length})`,
-        `🦉 Cada vagão leva exatamente ${r.porVagao} passageiros. Quantos vagões vamos completar?`,
-        true,
-        `f20-jogo-trem f20-trem-vagoes-${r.vagoes}`
+        `🍕 Jogo 2: Pizzaria da Raposa (${idx + 1} de ${perguntas.length})`,
+        '🦊 Dividir em partes iguais garante que cada amigo receba o mesmo tamanho!'
       );
 
-      function atualizarVisual() {
-        const estacaoEl = palco.querySelector('#f20-estacao-passageiros');
-        const qtdEl = palco.querySelector('#f20-estacao-qtd');
-        if (qtdEl) qtdEl.textContent = naEstacao;
-
-        if (estacaoEl) {
-          estacaoEl.innerHTML = Array.from({ length: naEstacao })
-            .map(() => `<span class="f20-passageiro-icon">🧑</span>`)
-            .join('');
-        }
-
-        const vagoesEls = palco.querySelectorAll('.f20-vagao');
-        vagoesEls.forEach((vEl, vIdx) => {
-          const inicio = vIdx * r.porVagao;
-          const ocupadosNeste = Math.max(0, Math.min(r.porVagao, vagoesOcupados - inicio));
-          const cheio = ocupadosNeste === r.porVagao;
-          vEl.classList.toggle('cheio', cheio);
-
-          const assentosEl = vEl.querySelector('.f20-vagao-assentos');
-          if (assentosEl) {
-            assentosEl.innerHTML = Array.from({ length: r.porVagao })
-              .map((_, aIdx) =>
-                aIdx < ocupadosNeste
-                  ? `<span class="f20-assento ocupado">🧑</span>`
-                  : `<span class="f20-assento vazio">⬜</span>`
+      if (q.modoNumero) {
+        const opcoesEmb = embaralhar(q.opcoesNumericas);
+        palco.innerHTML = `
+          <div class="f20-pergunta-texto">${q.enunciado}</div>
+          <div class="f20-pizzaria-mesa">
+            <div class="f20-pizza-card" style="cursor:default;">
+              ${renderizarPizzaSVG(8)}
+              <div class="f20-pizza-legenda">8 fatias ÷ 4 amigos</div>
+            </div>
+          </div>
+          <div class="f20-opcoes-grid">
+            ${opcoesEmb
+              .map(
+                (num) =>
+                  `<button type="button" class="f20-btn-opcao" data-num="${num}">${num} fatias</button>`
               )
-              .join('');
-          }
+              .join('')}
+          </div>
+        `;
+
+        palco.querySelectorAll('.f20-btn-opcao').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (travado) return;
+            const val = Number(btn.dataset.num);
+            if (val === q.corretaNumero) {
+              travado = true;
+              btn.classList.add('correta');
+              tocarSomAcerto();
+              const msg = 'Isso mesmo! 8 dividido por 4 é igual a 2 fatias para cada amigo!';
+              atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
+              falar(msg, () => {
+                etapaAtual = 3;
+                renderizarEtapa();
+              });
+            } else {
+              btn.classList.add('errada');
+              btn.disabled = true;
+              tocarSomErro();
+              atualizarStatus(status, 'Quase! Pense: 4 amigos recebendo a mesma quantidade de 8 fatias.', 'erro');
+              falar('Quase! Pense em repartir 8 fatias igualmente entre 4 amigos.');
+            }
+          });
+        });
+      } else {
+        const opcoesEmb = embaralhar(q.opcoes);
+        palco.innerHTML = `
+          <div class="f20-pergunta-texto">${q.enunciado}</div>
+          <div class="f20-pizzaria-mesa">
+            ${opcoesEmb
+              .map(
+                (op, i) => `
+              <button type="button" class="f20-pizza-card" data-idx="${i}" data-correta="${op.correta}">
+                ${renderizarPizzaSVG(op.fatias)}
+                <div class="f20-pizza-legenda">${op.legenda}</div>
+              </button>
+            `
+              )
+              .join('')}
+          </div>
+        `;
+
+        palco.querySelectorAll('.f20-pizza-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            if (travado) return;
+            const ok = card.dataset.correta === 'true';
+            if (ok) {
+              travado = true;
+              card.classList.add('correta');
+              tocarSomAcerto();
+              const msg = 'Muito bem! Você escolheu a pizza dividida na quantidade exata de partes iguais!';
+              atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
+              falar(msg, () => {
+                idx++;
+                if (idx < perguntas.length) {
+                  desenhar();
+                } else {
+                  etapaAtual = 3;
+                  renderizarEtapa();
+                }
+              });
+            } else {
+              card.classList.add('errada');
+              card.disabled = true;
+              tocarSomErro();
+              atualizarStatus(status, 'Conte quantas fatias a pizza tem e tente novamente!', 'erro');
+              falar('Conte quantas fatias a pizza tem e tente outra!');
+            }
+          });
         });
       }
 
-      const vagoesHTML = Array.from({ length: r.vagoes })
-        .map(
-          (_, vIdx) => `
-          <div class="f20-vagao" data-vagao="${vIdx}">
-            <div class="f20-vagao-titulo">Vagão ${vIdx + 1}</div>
-            <div class="f20-vagao-assentos"></div>
-          </div>
-        `
-        )
-        .join('');
+      atualizarStatus(status, 'Toque na opção correta!');
+      falar(q.fala);
+    }
 
-      palco.innerHTML = `
-        <div class="f20-trem-arena">
+    desenhar();
+  }
+
+  /* ========================================================================
+     ETAPA 3 (JOGO 3): TRENZINHO DA FLORESTA — AGRUPAMENTO (MEDIDA)
+     ======================================================================== */
+  function renderizarEtapa3Jogo3Trem() {
+    const rodadas = [
+      { totalPassageiros: 6, porVagao: 2, vagoesEsperados: 3 },
+      { totalPassageiros: 8, porVagao: 4, vagoesEsperados: 2 },
+      { totalPassageiros: 10, porVagao: 2, vagoesEsperados: 5 }
+    ];
+
+    let idx = 0;
+
+    function desenhar() {
+      const r = rodadas[idx];
+      let vagoesCriados = 0;
+      let travado = false;
+
+      const { palco, status } = criarLayoutBase(
+        `🚂 Jogo 3: Trenzinho da Floresta (${idx + 1} de ${rodadas.length})`,
+        `Há <strong>${r.totalPassageiros} bichinhos</strong> na estação. Cabem <strong>${r.porVagao} por vagão</strong>. Quantos vagões precisamos? (${r.totalPassageiros} ÷ ${r.porVagao})`
+      );
+
+      function atualizar() {
+        const embarcaram = Math.min(r.totalPassageiros, vagoesCriados * r.porVagao);
+        const esperando = Math.max(0, r.totalPassageiros - embarcaram);
+
+        let vagoesHTML = '';
+        for (let v = 0; v < vagoesCriados; v++) {
+          const qtdNeste = Math.min(r.porVagao, Math.max(0, r.totalPassageiros - v * r.porVagao));
+          vagoesHTML += `
+            <div class="f20-vagao">
+              <div class="f20-vagao-num">Vagão ${v + 1}</div>
+              <div class="f20-vagao-assentos">${'🐾'.repeat(qtdNeste)}${'▫️'.repeat(Math.max(0, r.porVagao - qtdNeste))}</div>
+            </div>
+          `;
+        }
+
+        palco.innerHTML = `
           <div class="f20-estacao-box">
             <div class="f20-estacao-topo">
-              <span>🚉 Estação: <strong id="f20-estacao-qtd">${r.total}</strong> passageiros esperando</span>
-              <button type="button" class="f20-btn-embarcar" id="f20-btn-embarcar">
-                ➕ Embarcar ${r.porVagao} no próximo vagão
-              </button>
+              <span>🚉 Na plataforma: <strong>${esperando}</strong> ${esperando === 1 ? 'bichinho' : 'bichinhos'}</span>
+              <span>💺 Capacidade: <strong>${r.porVagao} por vagão</strong></span>
             </div>
-            <div class="f20-estacao-fila" id="f20-estacao-passageiros"></div>
+            <div class="f20-estacao-fila">${esperando > 0 ? '🐾 '.repeat(esperando) : '✨ Todos embarcaram!'}</div>
           </div>
 
           <div class="f20-trilho-trem">
             <div class="f20-locomotiva">🚂</div>
-            <div class="f20-vagoes-lista">${vagoesHTML}</div>
-          </div>
-
-          <div class="f20-trem-pergunta-bar" id="f20-trem-pergunta-bar">
-            <span class="f20-pergunta-texto">${r.total} passageiros, ${r.porVagao} em cada vagão. Quantos vagões utilizamos? (${r.total} ÷ ${r.porVagao} = ?)</span>
-            <div class="f20-opcoes-grid">
-              ${embaralhar([r.vagoes, r.vagoes - 1, r.vagoes + 1])
-                .map(
-                  (op) =>
-                    `<button type="button" class="f20-btn-opcao" data-valor="${op}">${op} vagões</button>`
-                )
-                .join('')}
-            </div>
+            ${vagoesHTML || '<div class="f20-vagao" style="opacity:0.65;"><div class="f20-vagao-num">Nenhum vagão</div><div class="f20-vagao-assentos">Adicione abaixo</div></div>'}
           </div>
 
           <div class="f20-acoes-rodada">
-            <button type="button" class="f20-btn-mostre" id="f20-btn-mostre">🦉 Mostre-me como fazer</button>
+            <button type="button" class="f20-btn-secundario" id="f20-btn-add-vagao">➕ Engatar 1 Vagão</button>
+            <button type="button" class="f20-btn-limpar" id="f20-btn-rem-vagao">➖ Tirar 1 Vagão</button>
+            <button type="button" class="f20-btn-conferir" id="f20-btn-partir">🚦 Partir Trem!</button>
           </div>
-        </div>
-      `;
+        `;
 
-      atualizarVisual();
-
-      function embarcarGrupo() {
-        if (travado || demoEmAndamento) return;
-        if (naEstacao >= r.porVagao) {
-          naEstacao -= r.porVagao;
-          vagoesOcupados += r.porVagao;
-          atualizarVisual();
-          if (naEstacao === 0) {
-            atualizarStatus(
-              status,
-              `✨ Todos embarcaram! Agora toque em quantos vagões foram utilizados!`,
-              'info'
-            );
+        palco.querySelector('#f20-btn-add-vagao').addEventListener('click', () => {
+          if (travado) return;
+          if (vagoesCriados < 7) {
+            vagoesCriados++;
+            atualizar();
           }
-        }
-      }
+        });
 
-      palco.querySelector('#f20-btn-embarcar').addEventListener('click', embarcarGrupo);
-      palco.querySelectorAll('.f20-vagao').forEach((v) => v.addEventListener('click', embarcarGrupo));
-
-      palco.querySelector('#f20-btn-mostre').addEventListener('click', () => {
-        if (travado || demoEmAndamento) return;
-        pararFala();
-        demoEmAndamento = true;
-        naEstacao = r.total;
-        vagoesOcupados = 0;
-        atualizarVisual();
-
-        atualizarStatus(status, `🦉 Observe: formamos grupos de ${r.porVagao} em ${r.porVagao} passageiros!`, 'info');
-        falar(`Veja: colocamos ${r.porVagao} passageiros em cada vagão até não sobrar ninguém na estação!`);
-
-        function passoTrem() {
-          if (!demoEmAndamento) return;
-          if (naEstacao >= r.porVagao) {
-            naEstacao -= r.porVagao;
-            vagoesOcupados += r.porVagao;
-            atualizarVisual();
-            timerDemoAtual = setTimeout(passoTrem, 650);
-          } else {
-            atualizarStatus(
-              status,
-              `✨ Enchemos ${r.vagoes} vagões! Agora é sua vez de embarcar e responder!`,
-              'sucesso'
-            );
-            timerDemoAtual = setTimeout(() => {
-              demoEmAndamento = false;
-              naEstacao = r.total;
-              vagoesOcupados = 0;
-              atualizarVisual();
-              atualizarStatus(status, 'Embarque os passageiros e toque na resposta correta!');
-            }, 2200);
+        palco.querySelector('#f20-btn-rem-vagao').addEventListener('click', () => {
+          if (travado) return;
+          if (vagoesCriados > 0) {
+            vagoesCriados--;
+            atualizar();
           }
-        }
+        });
 
-        timerDemoAtual = setTimeout(passoTrem, 700);
-      });
-
-      palco.querySelectorAll('.f20-btn-opcao').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          if (travado || demoEmAndamento) return;
-          if (naEstacao > 0) {
-            tocarSomErro();
-            const msgFalta = 'Primeiro embarque todos os passageiros nos vagões para contar quantos vagões encheram!';
-            atualizarStatus(status, `💡 ${msgFalta}`, 'erro');
-            falar(msgFalta);
-            return;
-          }
-
-          const valor = Number(btn.dataset.valor);
-          if (valor === r.vagoes) {
+        palco.querySelector('#f20-btn-partir').addEventListener('click', () => {
+          if (travado) return;
+          if (vagoesCriados === r.vagoesEsperados) {
             travado = true;
-            btn.classList.add('correta');
             tocarSomAcerto();
-            const msgAcerto = `Parabéns! ${r.total} passageiros, com ${r.porVagao} em cada vagão, precisam de ${r.vagoes} vagões! ${r.total} dividido por ${r.porVagao} é igual a ${r.vagoes}!`;
-            atualizarStatus(status, `🎉 ${r.total} ÷ ${r.porVagao} = ${r.vagoes} vagões!`, 'sucesso');
-            falar(msgAcerto, () => {
+            const msg = `Excelente! ${r.totalPassageiros} dividido em grupos de ${r.porVagao} dá ${r.vagoesEsperados} vagões cheios!`;
+            atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
+            falar(msg, () => {
               idx++;
               if (idx < rodadas.length) {
-                desenharRodada();
+                desenhar();
               } else {
-                etapaAtual++;
+                etapaAtual = 4;
                 renderizarEtapa();
               }
             });
-          } else {
-            btn.classList.add('errada');
-            btn.disabled = true;
+          } else if (vagoesCriados < r.vagoesEsperados) {
             tocarSomErro();
-            const msgErro = `Conte quantos vagões ficaram iluminados com ${r.porVagao} passageiros cada!`;
-            atualizarStatus(status, `💡 ${msgErro}`, 'erro');
-            falar(msgErro);
+            atualizarStatus(status, `Ainda ficaram ${esperando} bichinhos na estação! Engate mais vagões.`, 'erro');
+            falar('Ainda ficaram bichinhos na estação! Engate mais vagões.');
+          } else {
+            tocarSomErro();
+            atualizarStatus(status, 'Sobrou vagão vazio! Tire um vagão para não desperdiçar.', 'erro');
+            falar('Sobrou vagão vazio! Tire um vagão.');
           }
         });
-      });
+      }
 
-      atualizarStatus(status, `Toque em "Embarcar ${r.porVagao}" para preencher os vagões!`);
+      atualizar();
+      atualizarStatus(status, `Engate vagões de ${r.porVagao} lugares até embarcar todos os ${r.totalPassageiros} bichinhos!`);
       falar(
-        `Nosso trenzinho precisa transportar ${r.total} passageiros. Em cada vagão cabem apenas ${r.porVagao} passageiros. Quantos vagões vamos precisar?`
+        `Rodada ${idx + 1}: temos ${r.totalPassageiros} bichinhos na estação e cabem ${r.porVagao} em cada vagão. Quantos vagões precisamos engatar?`
       );
     }
 
-    desenharRodada();
+    desenhar();
   }
 
   /* ========================================================================
-     JOGO 4: A FÁBRICA DE EMBALAGENS (AGRUPAMENTO + SOMA + MULTIPLICAÇÃO)
+     ETAPA 4 (JOGO 4): FÁBRICA DE BRINQUEDOS — QUANTAS CAIXAS?
      ======================================================================== */
-  function renderizarJogo4Fabrica() {
+  function renderizarEtapa4Jogo4Fabrica() {
     const rodadas = [
-      { total: 12, porCaixa: 3, caixas: 4 },
-      { total: 15, porCaixa: 5, caixas: 3 },
-      { total: 16, porCaixa: 4, caixas: 4 },
-      { total: 20, porCaixa: 4, caixas: 5 },
-      { total: 18, porCaixa: 6, caixas: 3 }
+      { totalBrinquedos: 8, porCaixa: 2, caixasCorretas: 4, opcoes: [3, 4, 5], emoji: '🧸' },
+      { totalBrinquedos: 9, porCaixa: 3, caixasCorretas: 3, opcoes: [2, 3, 4], emoji: '🚗' },
+      { totalBrinquedos: 12, porCaixa: 4, caixasCorretas: 3, opcoes: [3, 4, 6], emoji: '⚽' }
     ];
 
     let idx = 0;
 
-    function desenharRodada() {
+    function desenhar() {
       const r = rodadas[idx];
-      let naEsteira = r.total;
-      let embaladas = 0;
+      const opcoesEmb = embaralhar(r.opcoes);
       let travado = false;
 
       const { palco, status } = criarLayoutBase(
-        `📦 Jogo 4: A Fábrica de Embalagens (${idx + 1} de ${rodadas.length})`,
-        `🦉 Cada caixa guarda exatamente ${r.porCaixa} bolinhas. Vamos embalar todas!`,
-        true,
-        `f20-jogo-fabrica f20-fabrica-caixas-${r.caixas}`
+        `🏭 Jogo 4: Fábrica de Brinquedos (${idx + 1} de ${rodadas.length})`,
+        `Embale <strong>${r.totalBrinquedos} brinquedos</strong> colocando <strong>${r.porCaixa} em cada caixa</strong>! (${r.totalBrinquedos} ÷ ${r.porCaixa})`
       );
 
-      const somaStr = Array(r.caixas).fill(r.porCaixa).join(' + ');
-
-      function atualizarVisual() {
-        const esteiraEl = palco.querySelector('#f20-esteira-bolinhas');
-        const qtdEl = palco.querySelector('#f20-esteira-qtd');
-        if (qtdEl) qtdEl.textContent = naEsteira;
-
-        if (esteiraEl) {
-          esteiraEl.innerHTML = Array.from({ length: naEsteira })
-            .map(() => `<span class="f20-bolinha-icon">⚽</span>`)
-            .join('');
-        }
-
-        const caixasEls = palco.querySelectorAll('.f20-caixa-emb');
-        caixasEls.forEach((cEl, cIdx) => {
-          const inicio = cIdx * r.porCaixa;
-          const dentro = Math.max(0, Math.min(r.porCaixa, embaladas - inicio));
-          const fechada = dentro === r.porCaixa;
-          cEl.classList.toggle('fechada', fechada);
-
-          const conteudoEl = cEl.querySelector('.f20-caixa-conteudo');
-          if (conteudoEl) {
-            conteudoEl.innerHTML = Array.from({ length: r.porCaixa })
-              .map((_, bIdx) =>
-                bIdx < dentro
-                  ? `<span class="f20-slot-bola cheio">⚽</span>`
-                  : `<span class="f20-slot-bola vazio">○</span>`
-              )
-              .join('');
-          }
-        });
+      let gruposHTML = '';
+      for (let c = 0; c < r.caixasCorretas; c++) {
+        gruposHTML += `
+          <div class="f20-caixa-emb">
+            <div class="f20-caixa-titulo">Caixa ?</div>
+            <div class="f20-caixa-conteudo">${r.emoji.repeat(r.porCaixa)}</div>
+          </div>
+        `;
       }
 
-      const caixasHTML = Array.from({ length: r.caixas })
-        .map(
-          (_, cIdx) => `
-          <div class="f20-caixa-emb" data-caixa="${cIdx}">
-            <div class="f20-caixa-label">Caixa ${cIdx + 1}</div>
-            <div class="f20-caixa-conteudo"></div>
-          </div>
-        `
-        )
-        .join('');
-
       palco.innerHTML = `
-        <div class="f20-fabrica-arena">
-          <div class="f20-esteira-box">
-            <div class="f20-esteira-topo">
-              <span>🏭 Esteira: <strong id="f20-esteira-qtd">${r.total}</strong> bolinhas</span>
-              <button type="button" class="f20-btn-embalar" id="f20-btn-embalar">
-                📦 Embalar ${r.porCaixa} bolinhas
-              </button>
-            </div>
-            <div class="f20-esteira-fila" id="f20-esteira-bolinhas"></div>
+        <div class="f20-esteira-box">
+          <div class="f20-esteira-topo">
+            <span>📦 Total na esteira: <strong>${r.totalBrinquedos}</strong></span>
+            <span>🎁 Cada caixa leva: <strong>${r.porCaixa}</strong></span>
           </div>
+          <div class="f20-esteira-fila">${(r.emoji + ' ').repeat(r.totalBrinquedos)}</div>
+        </div>
 
-          <div class="f20-caixas-grid">${caixasHTML}</div>
+        <div class="f20-caixas-grid">${gruposHTML}</div>
 
-          <div class="f20-ponte-mult" id="f20-ponte-mult">
-            <span>Soma: <strong>${somaStr} = ${r.total}</strong></span>
-            <span>•</span>
-            <span>Multiplicação: <strong>${r.caixas} × ${r.porCaixa} = ${r.total}</strong></span>
-          </div>
-
-          <div class="f20-fabrica-pergunta">
-            <span class="f20-pergunta-texto">Quantas caixas completas formamos? (${r.total} ÷ ${r.porCaixa} = ?)</span>
-            <div class="f20-opcoes-grid">
-              ${embaralhar([r.caixas, r.caixas - 1, r.caixas + 1])
-                .map(
-                  (op) =>
-                    `<button type="button" class="f20-btn-opcao" data-valor="${op}">${op} caixas</button>`
-                )
-                .join('')}
-            </div>
-          </div>
-
-          <div class="f20-acoes-rodada">
-            <button type="button" class="f20-btn-mostre" id="f20-btn-mostre">🦉 Mostre-me como fazer</button>
-          </div>
+        <div class="f20-pergunta-texto">De quantas caixas iguais vamos precisar?</div>
+        <div class="f20-opcoes-grid">
+          ${opcoesEmb
+            .map(
+              (op) =>
+                `<button type="button" class="f20-btn-opcao" data-val="${op}">${op} caixas</button>`
+            )
+            .join('')}
         </div>
       `;
 
-      atualizarVisual();
-
-      function embalarGrupo() {
-        if (travado || demoEmAndamento) return;
-        if (naEsteira >= r.porCaixa) {
-          naEsteira -= r.porCaixa;
-          embaladas += r.porCaixa;
-          atualizarVisual();
-          if (naEsteira === 0) {
-            const ponteEl = palco.querySelector('#f20-ponte-mult');
-            if (ponteEl) ponteEl.classList.add('visivel');
-            atualizarStatus(
-              status,
-              `✨ Todas as caixas fecharam! Veja como ${r.caixas} × ${r.porCaixa} = ${r.total} ajuda na divisão!`,
-              'info'
-            );
-          }
-        }
-      }
-
-      palco.querySelector('#f20-btn-embalar').addEventListener('click', embalarGrupo);
-      palco.querySelectorAll('.f20-caixa-emb').forEach((c) => c.addEventListener('click', embalarGrupo));
-
-      palco.querySelector('#f20-btn-mostre').addEventListener('click', () => {
-        if (travado || demoEmAndamento) return;
-        pararFala();
-        demoEmAndamento = true;
-        naEsteira = r.total;
-        embaladas = 0;
-        const ponteEl = palco.querySelector('#f20-ponte-mult');
-        if (ponteEl) ponteEl.classList.remove('visivel');
-        atualizarVisual();
-
-        atualizarStatus(status, `🦉 Observe: colocamos ${r.porCaixa} bolinhas em cada caixa!`, 'info');
-        falar(`Veja: colocamos ${r.porCaixa} bolinhas por caixa até fechar todas as caixas!`);
-
-        function passoFabrica() {
-          if (!demoEmAndamento) return;
-          if (naEsteira >= r.porCaixa) {
-            naEsteira -= r.porCaixa;
-            embaladas += r.porCaixa;
-            atualizarVisual();
-            timerDemoAtual = setTimeout(passoFabrica, 620);
-          } else {
-            if (ponteEl) ponteEl.classList.add('visivel');
-            atualizarStatus(
-              status,
-              `✨ Formamos ${r.caixas} caixas de ${r.porCaixa}! Agora tente você!`,
-              'sucesso'
-            );
-            timerDemoAtual = setTimeout(() => {
-              demoEmAndamento = false;
-              naEsteira = r.total;
-              embaladas = 0;
-              if (ponteEl) ponteEl.classList.remove('visivel');
-              atualizarVisual();
-              atualizarStatus(status, 'Embale todas as bolinhas e toque na resposta!');
-            }, 2300);
-          }
-        }
-
-        timerDemoAtual = setTimeout(passoFabrica, 650);
-      });
+      atualizarStatus(status, 'Conte os grupos iguais e toque na quantidade de caixas!');
+      falar(
+        `Temos ${r.totalBrinquedos} brinquedos e colocamos ${r.porCaixa} em cada caixa. Quantas caixas vamos usar? ${r.totalBrinquedos} dividido por ${r.porCaixa}.`
+      );
 
       palco.querySelectorAll('.f20-btn-opcao').forEach((btn) => {
         btn.addEventListener('click', () => {
-          if (travado || demoEmAndamento) return;
-          if (naEsteira > 0) {
-            tocarSomErro();
-            const msgFalta = 'Primeiro embale todas as bolinhas nas caixas!';
-            atualizarStatus(status, `💡 ${msgFalta}`, 'erro');
-            falar(msgFalta);
-            return;
-          }
-
-          const valor = Number(btn.dataset.valor);
-          if (valor === r.caixas) {
+          if (travado) return;
+          const val = Number(btn.dataset.val);
+          if (val === r.caixasCorretas) {
             travado = true;
             btn.classList.add('correta');
             tocarSomAcerto();
-            const msgAcerto = `Excelente! ${r.caixas} vezes ${r.porCaixa} é ${r.total}, então ${r.total} dividido por ${r.porCaixa} é igual a ${r.caixas} caixas!`;
-            atualizarStatus(status, `🎉 ${r.total} ÷ ${r.porCaixa} = ${r.caixas} caixas!`, 'sucesso');
-            falar(msgAcerto, () => {
+            const msg = `Isso aí! ${r.totalBrinquedos} dividido por ${r.porCaixa} é igual a ${r.caixasCorretas} caixas!`;
+            atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
+            falar(msg, () => {
               idx++;
               if (idx < rodadas.length) {
-                desenharRodada();
+                desenhar();
               } else {
-                etapaAtual++;
+                etapaAtual = 5;
                 renderizarEtapa();
               }
             });
@@ -1224,395 +907,189 @@ window.Fases[20] = (function () {
             btn.classList.add('errada');
             btn.disabled = true;
             tocarSomErro();
-            const msgErro = 'Lembra da multiplicação? Conte quantas caixas fechadas você formou!';
-            atualizarStatus(status, `💡 ${msgErro}`, 'erro');
-            falar(msgErro);
+            atualizarStatus(status, `Conte quantos grupinhos de ${r.porCaixa} brinquedos formamos!`, 'erro');
+            falar(`Conte quantos grupinhos de ${r.porCaixa} brinquedos foram formados!`);
           }
         });
       });
-
-      atualizarStatus(status, `Toque em "Embalar ${r.porCaixa} bolinhas" para completar cada caixa!`);
-      falar(
-        `Precisamos guardar ${r.total} bolinhas em caixas. Cada caixa comporta exatamente ${r.porCaixa} bolinhas. Quantas caixas conseguiremos completar?`
-      );
     }
 
-    desenharRodada();
+    desenhar();
   }
 
   /* ========================================================================
-     FUNÇÃO AUXILIAR PARA JOGOS DE FRAÇÕES UNITÁRIAS (METADE, TERÇA E QUARTA)
+     ETAPA 5 (JOGO 5): METADE (÷ 2) — DOIS CESTOS IGUAIS
      ======================================================================== */
-  function criarJogoReparticaoFracao(config) {
-    // config: { tituloBase, dicaTopo, iconeItem, nomeGrupo, emojiGrupo, divisor, nomeFracao, rodadas, dicaExtra }
+  function renderizarEtapa5Jogo5Metades() {
+    const rodadas = [
+      { total: 6, emoji: '🍎', itemNome: 'maçãs' },
+      { total: 10, emoji: '🍓', itemNome: 'morangos' },
+      { total: 14, emoji: '🍪', itemNome: 'biscoitos' }
+    ];
+
     let idx = 0;
 
-    function desenharRodada() {
-      const total = config.rodadas[idx];
-      const cada = total / config.divisor;
-      let restante = total;
-      let grupos = Array(config.divisor).fill(0);
+    function desenhar() {
+      const r = rodadas[idx];
+      const metade = r.total / 2;
+      const cestos = [0, 0];
+      let monte = r.total;
       let travado = false;
 
       const { palco, status } = criarLayoutBase(
-        `${config.tituloBase} (${idx + 1} de ${config.rodadas.length})`,
-        `🦉 ${config.dicaTopo}`,
-        true,
-        `f20-jogo-fracao f20-fracao-${config.divisor}`
+        `🧺 Jogo 5: Descobrindo a Metade (${idx + 1} de ${rodadas.length})`,
+        `A <strong>METADE</strong> é dividir em <strong>2 partes iguais (÷ 2)</strong>! Descubra a metade de <strong>${r.total} ${r.itemNome}</strong>.`
       );
 
-      function atualizarVisual() {
-        const qtdEl = palco.querySelector('#f20-frac-restante');
-        const monteEl = palco.querySelector('#f20-frac-monte');
-        if (qtdEl) qtdEl.textContent = restante;
-
-        if (monteEl) {
-          monteEl.innerHTML = Array.from({ length: restante })
-            .map(() => `<span class="f20-frac-item">${config.iconeItem}</span>`)
-            .join('');
-        }
-
-        grupos.forEach((qtd, gIdx) => {
-          const areaEl = palco.querySelector(`.f20-frac-cesto-itens[data-grupo="${gIdx}"]`);
-          const badgeEl = palco.querySelector(`.f20-frac-cesto-qtd[data-grupo="${gIdx}"]`);
-          if (badgeEl) badgeEl.textContent = qtd;
-          if (areaEl) {
-            areaEl.innerHTML = Array.from({ length: qtd })
+      function atualizar() {
+        palco.innerHTML = `
+          <div class="f20-frac-pergunta">Qual é a METADE de ${r.total}? (${r.total} ÷ 2)</div>
+          <div class="f20-frac-cestos">
+            ${[0, 1]
               .map(
-                () =>
-                  `<button type="button" class="f20-frac-item-no-cesto" title="Toque para devolver">${config.iconeItem}</button>`
+                (i) => `
+              <button type="button" class="f20-frac-cesto" data-cesto="${i}">
+                <div class="f20-frac-cesto-titulo">🧺 Cesto ${i + 1}</div>
+                <div class="f20-frac-cesto-itens">
+                  ${Array.from({ length: cestos[i] }, () => `<span class="f20-frac-item-no-cesto">${r.emoji}</span>`).join('')}
+                </div>
+                <div class="f20-prato-qtd">${cestos[i]} ${r.itemNome}</div>
+              </button>
+            `
               )
-              .join('');
+              .join('')}
+          </div>
 
-            areaEl.querySelectorAll('.f20-frac-item-no-cesto').forEach((btnDev) => {
-              btnDev.addEventListener('click', (e) => {
-                e.stopPropagation();
-                if (travado || demoEmAndamento) return;
-                if (grupos[gIdx] > 0) {
-                  grupos[gIdx]--;
-                  restante++;
-                  atualizarVisual();
-                }
-              });
+          <div class="f20-frac-monte-box">
+            <div>Monte central: <strong>${monte}</strong> ${r.itemNome} restantes</div>
+            <div class="f20-frac-monte-itens">${(r.emoji + ' ').repeat(monte)}</div>
+          </div>
+
+          <div class="f20-acoes-rodada">
+            <button type="button" class="f20-btn-limpar" id="f20-btn-zerar-metade">🔄 Zerar cestos</button>
+            <button type="button" class="f20-btn-conferir" id="f20-btn-conf-metade">✅ Conferir Metade</button>
+          </div>
+        `;
+
+        palco.querySelectorAll('.f20-frac-cesto').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (travado) return;
+            const c = Number(btn.dataset.cesto);
+            if (monte > 0) {
+              cestos[c]++;
+              monte--;
+              atualizar();
+            }
+          });
+        });
+
+        palco.querySelector('#f20-btn-zerar-metade').addEventListener('click', () => {
+          if (travado) return;
+          cestos[0] = 0;
+          cestos[1] = 0;
+          monte = r.total;
+          atualizar();
+        });
+
+        palco.querySelector('#f20-btn-conf-metade').addEventListener('click', () => {
+          if (travado) return;
+          if (monte > 0) {
+            tocarSomErro();
+            atualizarStatus(status, `Distribua todos os ${r.total} ${r.itemNome} nos 2 cestos!`, 'erro');
+            return;
+          }
+          if (cestos[0] === metade && cestos[1] === metade) {
+            travado = true;
+            tocarSomAcerto();
+            const msg = `Parabéns! A metade de ${r.total} é ${metade}, porque ${r.total} dividido por 2 é igual a ${metade}!`;
+            atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
+            falar(msg, () => {
+              idx++;
+              if (idx < rodadas.length) {
+                desenhar();
+              } else {
+                etapaAtual = 6;
+                renderizarEtapa();
+              }
             });
+          } else {
+            tocarSomErro();
+            atualizarStatus(status, 'Os 2 cestos precisam ter a mesma quantidade! Zere e tente de novo.', 'erro');
+            falar('Os dois cestos precisam ter a mesma quantidade!');
           }
         });
       }
 
-      const cestosHTML = Array.from({ length: config.divisor })
-        .map(
-          (_, gIdx) => `
-          <div class="f20-frac-cesto" data-grupo="${gIdx}">
-            <div class="f20-frac-cesto-topo">
-              <span>${config.emojiGrupo} ${config.nomeGrupo} ${gIdx + 1}</span>
-              <strong class="f20-frac-cesto-qtd" data-grupo="${gIdx}">0</strong>
-            </div>
-            <div class="f20-frac-cesto-itens" data-grupo="${gIdx}"></div>
-          </div>
-        `
-        )
-        .join('');
-
-      palco.innerHTML = `
-        <div class="f20-fracao-arena">
-          <div class="f20-frac-pergunta">
-            Quanto é a <strong>${config.nomeFracao} de ${total}</strong>? (${total} ÷ ${config.divisor} = ?)
-          </div>
-
-          <div class="f20-frac-cestos-grid">${cestosHTML}</div>
-
-          <div class="f20-frac-monte-box">
-            <div class="f20-frac-monte-topo">
-              <span>Para repartir: <strong id="f20-frac-restante">${total}</strong></span>
-              <span class="f20-instrucao-toque">Toque em um ${config.nomeGrupo.toLowerCase()} para colocar 1</span>
-            </div>
-            <div class="f20-frac-monte-itens" id="f20-frac-monte"></div>
-          </div>
-
-          ${config.dicaExtra ? `<div class="f20-dica-extra-box">${config.dicaExtra(total, cada)}</div>` : ''}
-
-          <div class="f20-acoes-rodada">
-            <button type="button" class="f20-btn-mostre" id="f20-btn-mostre">🦉 Mostre-me como fazer</button>
-            <button type="button" class="f20-btn-limpar" id="f20-btn-limpar">🔄 Limpar</button>
-            <button type="button" class="f20-btn-conferir" id="f20-btn-conferir">✅ Conferir</button>
-          </div>
-        </div>
-      `;
-
-      atualizarVisual();
-
-      palco.querySelectorAll('.f20-frac-cesto').forEach((cesto) => {
-        cesto.addEventListener('click', () => {
-          if (travado || demoEmAndamento) return;
-          const gIdx = Number(cesto.dataset.grupo);
-          if (restante > 0) {
-            restante--;
-            grupos[gIdx]++;
-            atualizarVisual();
-          }
-        });
-      });
-
-      palco.querySelector('#f20-btn-limpar').addEventListener('click', () => {
-        if (travado || demoEmAndamento) return;
-        restante = total;
-        grupos = Array(config.divisor).fill(0);
-        atualizarVisual();
-        atualizarStatus(status, 'Limpo! Distribua igualmente novamente.');
-      });
-
-      palco.querySelector('#f20-btn-mostre').addEventListener('click', () => {
-        if (travado || demoEmAndamento) return;
-        pararFala();
-        demoEmAndamento = true;
-        restante = total;
-        grupos = Array(config.divisor).fill(0);
-        atualizarVisual();
-
-        atualizarStatus(
-          status,
-          `🦉 Observe: colocamos 1 em cada ${config.nomeGrupo.toLowerCase()} por rodada!`,
-          'info'
-        );
-        falar(
-          `Observe como encontramos a ${config.nomeFracao} de ${total}: repartimos um por um em ${config.divisor} partes iguais!`
-        );
-
-        let passo = 0;
-        function passoDemo() {
-          if (!demoEmAndamento) return;
-          if (restante > 0) {
-            const alvo = passo % config.divisor;
-            restante--;
-            grupos[alvo]++;
-            passo++;
-            atualizarVisual();
-            timerDemoAtual = setTimeout(passoDemo, 320);
-          } else {
-            atualizarStatus(
-              status,
-              `✨ A ${config.nomeFracao} de ${total} é ${cada}! Agora tente você!`,
-              'sucesso'
-            );
-            timerDemoAtual = setTimeout(() => {
-              demoEmAndamento = false;
-              restante = total;
-              grupos = Array(config.divisor).fill(0);
-              atualizarVisual();
-              atualizarStatus(status, 'Agora é sua vez! Reparta em partes iguais e toque em Conferir.');
-            }, 2200);
-          }
-        }
-
-        timerDemoAtual = setTimeout(passoDemo, 600);
-      });
-
-      palco.querySelector('#f20-btn-conferir').addEventListener('click', () => {
-        if (travado || demoEmAndamento) return;
-
-        if (restante > 0) {
-          tocarSomErro();
-          const msgFalta = `Ainda faltam ${restante} para repartir! Distribua tudo em ${config.divisor} partes iguais.`;
-          atualizarStatus(status, `💡 ${msgFalta}`, 'erro');
-          falar(msgFalta);
-          return;
-        }
-
-        if (grupos.every((q) => q === cada)) {
-          travado = true;
-          tocarSomAcerto();
-          palco.querySelectorAll('.f20-frac-cesto').forEach((c) => c.classList.add('acertou'));
-          const msgAcerto = `Perfeito! ${total} dividido por ${config.divisor} é ${cada}. A ${config.nomeFracao} de ${total} é ${cada}!`;
-          atualizarStatus(
-            status,
-            `🎉 ${total} ÷ ${config.divisor} = ${cada} (A ${config.nomeFracao} de ${total} é ${cada}!)`,
-            'sucesso'
-          );
-          falar(msgAcerto, () => {
-            idx++;
-            if (idx < config.rodadas.length) {
-              desenharRodada();
-            } else {
-              etapaAtual++;
-              renderizarEtapa();
-            }
-          });
-        } else {
-          tocarSomErro();
-          const msgErro = `As ${config.divisor} partes precisam ter exatamente a mesma quantidade!`;
-          atualizarStatus(status, `💡 ${msgErro}`, 'erro');
-          falar(msgErro);
-        }
-      });
-
-      atualizarStatus(status, `Reparta ${total} em ${config.divisor} partes iguais!`);
-      falar(
-        `Vamos descobrir a ${config.nomeFracao} de ${total}! Reparta ${total} igualmente entre os ${config.divisor} ${config.nomeGrupo.toLowerCase()}s.`
-      );
+      atualizar();
+      atualizarStatus(status, 'Toque nos 2 cestos para dividir igualmente ao meio!');
+      falar(`Divida ${r.total} ${r.itemNome} igualmente entre os dois cestos para descobrir a metade de ${r.total}!`);
     }
 
-    desenharRodada();
-  }
-
-  /* ========================================================================
-     JOGO 5: O POMAR DAS METADES (METADE = ÷ 2)
-     ======================================================================== */
-  function renderizarJogo5Metades() {
-    criarJogoReparticaoFracao({
-      tituloBase: '🍎 Jogo 5: O Pomar das Metades',
-      dicaTopo: 'Para descobrir a metade, repartimos em 2 partes iguais!',
-      iconeItem: '🍎',
-      nomeGrupo: 'Cesto',
-      emojiGrupo: '🧺',
-      divisor: 2,
-      nomeFracao: 'metade',
-      rodadas: [6, 8, 10, 12, 20]
-    });
-  }
-
-  /* ========================================================================
-     CARTAZES DETALHADOS DAS REVISÕES (PARTE 1 E PARTE 2)
-     ======================================================================== */
-  const DADOS_REVISAO_F20 = {
-    repartir: {
-      titulo: 'Repartir em Partes Iguais',
-      tema: 'verde',
-      visual: '🐰 🥕🥕🥕 &nbsp;|&nbsp; 🐰 🥕🥕🥕',
-      resumo: '1 para cada um por rodada até acabar!',
-      exemplo: '6 ÷ 2 = 3',
-      dica: 'Dividir igualmente é dar a mesma quantidade para todos!',
-      fala: 'Repartir em partes iguais! Entregamos um por um para cada grupo até acabar, garantindo que todos fiquem com a mesma quantidade! Por exemplo: 6 cenouras divididas para 2 coelhos dá 3 para cada um!'
-    },
-    grupos: {
-      titulo: 'Formar Grupos ("Quantos Cabem")',
-      tema: 'laranja',
-      visual: '🚃 [🧑🧑🧑] + 🚃 [🧑🧑🧑]',
-      resumo: 'Agrupamos de 3 em 3 até todos embarcarem!',
-      exemplo: '6 ÷ 3 = 2 grupos',
-      dica: 'Contamos quantos grupos completos conseguimos formar!',
-      fala: 'Formar grupos iguais! Quando sabemos quantos cabem em cada grupo, vamos completando um grupo de cada vez e contamos quantos grupos formamos! 6 passageiros, 3 por vagão, formam 2 vagões!'
-    },
-    metade: {
-      titulo: 'Metade (Dividir por 2)',
-      tema: 'azul',
-      visual: '🧺 🍎🍎🍎🍎🍎 &nbsp;|&nbsp; 🧺 🍎🍎🍎🍎🍎',
-      resumo: 'Metade = repartir em 2 partes iguais',
-      exemplo: '10 ÷ 2 = 5 (Metade de 10 é 5)',
-      dica: 'Para achar a metade, basta dividir por 2!',
-      fala: 'Metade! Encontrar a metade é repartir uma quantidade em duas partes iguais! A metade de 10 maçãs é 5, porque 10 dividido por 2 é igual a 5!'
-    },
-    terca: {
-      titulo: 'Terça Parte (Dividir por 3)',
-      tema: 'roxo',
-      visual: '🌷 🌼🌼🌼🌼 &nbsp;|&nbsp; 🌷 🌼🌼🌼🌼 &nbsp;|&nbsp; 🌷 🌼🌼🌼🌼',
-      resumo: 'Terça parte = repartir em 3 partes iguais',
-      exemplo: '12 ÷ 3 = 4 (Terça parte de 12 é 4)',
-      dica: 'Divida em 3 grupos iguais e veja quanto fica em 1 grupo!',
-      fala: 'Terça parte! Para encontrar a terça parte, dividimos em 3 partes iguais e vemos quanto há em uma delas! A terça parte de 12 é 4, porque 12 dividido por 3 é igual a 4!'
-    },
-    quarta: {
-      titulo: 'Quarta Parte (Dividir por 4)',
-      tema: 'dourado',
-      visual: '🏴‍☠️ 🪙🪙🪙🪙🪙 (× 4 baús)',
-      resumo: 'Quarta parte = metade da metade (÷ 4)',
-      exemplo: '20 ÷ 4 = 5 (Quarta parte de 20 é 5)',
-      dica: 'Dica mágica: metade de 20 é 10, metade de 10 é 5!',
-      fala: 'Quarta parte! Dividimos em 4 partes iguais! Uma dica especial é achar a metade da metade: metade de 20 é 10, e a metade de 10 é 5! Então a quarta parte de 20 é 5!'
-    },
-    inversa: {
-      titulo: 'Multiplicação e Divisão Amigas',
-      tema: 'azul',
-      visual: '🏠 3 × 4 = 12 &nbsp;↔&nbsp; 12 ÷ 3 = 4',
-      resumo: 'Os mesmos 3 números formam × e ÷!',
-      exemplo: '12 ÷ 4 = 3',
-      dica: 'Se você sabe 3 × 4 = 12, já sabe resolver 12 ÷ 3 e 12 ÷ 4!',
-      fala: 'Multiplicação e divisão são amigas! Com os números 3, 4 e 12, sabemos que 3 vezes 4 é 12, então 12 dividido por 3 é 4, e 12 dividido por 4 é 3!'
-    }
-  };
-
-  function abrirCartazRevisaoF20(chave, aoVoltar) {
-    const info = DADOS_REVISAO_F20[chave];
-    const { palco, status } = criarLayoutBase('', '', false, 'f20-modo-cartaz-revisao');
-
-    palco.innerHTML = `
-      <div class="f20-cartaz-rev-box tema-${info.tema}">
-        <div class="f20-cartaz-rev-esq">
-          <div class="f20-cartaz-rev-titulo">${info.titulo}</div>
-          <div class="f20-cartaz-rev-visual">${info.visual}</div>
-          <div class="f20-cartaz-rev-resumo">${info.resumo}</div>
-          <div class="f20-cartaz-rev-exemplo">${info.exemplo}</div>
-        </div>
-
-        <div class="f20-cartaz-rev-dir">
-          <div class="f20-balao-coruja">${info.dica}</div>
-          ${renderizarCorujaSVG()}
-          <button type="button" class="f20-btn-acao-primaria f20-btn-voltar-rev" id="f20-voltar-rev">
-            ⬅️ Voltar para a Revisão
-          </button>
-        </div>
-      </div>
-    `;
-
-    atualizarStatus(status, 'Toque em Voltar para a Revisão quando terminar!');
-    falar(info.fala);
-
-    palco.querySelector('#f20-voltar-rev').addEventListener('click', () => {
-      pararFala();
-      aoVoltar();
-    });
+    desenhar();
   }
 
   /* ========================================================================
      ETAPA 6: REVISÃO DA PARTE 1
      ======================================================================== */
   function renderizarEtapa6Revisao1() {
-    const todas =
-      revisadasParte1.has('repartir') &&
-      revisadasParte1.has('grupos') &&
-      revisadasParte1.has('metade');
+    const cartazes = [
+      {
+        titulo: '1️⃣ Repartir Igualmente',
+        conta: '12 ÷ 4 = 3',
+        texto: 'Dividir é repartir uma quantidade em partes iguais, sem deixar ninguém com menos.',
+        fala: 'Repartir igualmente: 12 dividido por 4 é igual a 3 para cada um.'
+      },
+      {
+        titulo: '2️⃣ Formar Grupos Iguais',
+        conta: '10 ÷ 2 = 5',
+        texto: 'Quando agrupamos de 2 em 2, descobrimos quantos grupos iguais conseguimos formar.',
+        fala: 'Formar grupos iguais: 10 dividido em grupos de 2 forma 5 grupos.'
+      },
+      {
+        titulo: '3️⃣ Metade (÷ 2)',
+        conta: 'Metade de 14 = 7',
+        texto: 'Para achar a metade de um número, dividimos por 2 em duas partes iguais.',
+        fala: 'Metade: para encontrar a metade, dividimos por 2. A metade de 14 é 7.'
+      }
+    ];
 
     const { palco, status } = criarLayoutBase(
-      '📘 Revisão da Parte 1 (Antes do Checkpoint)',
-      todas
-        ? '🦉 Você já revisou os 3 conceitos da Parte 1! Salve seu progresso!'
-        : '🦉 Toque em cada quadro para relembrar o que aprendemos!'
+      '📚 Revisão da Parte 1 — O que já aprendemos!',
+      '🦉 Toque em cada cartaz para ouvir a revisão antes do Checkpoint!'
     );
 
     palco.innerHTML = `
       <div class="f20-revisao-grid">
-        <button type="button" class="f20-rev-card ${revisadasParte1.has('repartir') ? 'revisada' : ''}" data-chave="repartir">
-          <strong>1️⃣ Repartir Igualmente ${revisadasParte1.has('repartir') ? '✅' : '🔍'}</strong>
-          <span>Um para cada um por rodada.<br>Ex.: <em>12 ÷ 3 = 4</em></span>
-        </button>
-
-        <button type="button" class="f20-rev-card ${revisadasParte1.has('grupos') ? 'revisada' : ''}" data-chave="grupos">
-          <strong>2️⃣ Formar Grupos ${revisadasParte1.has('grupos') ? '✅' : '🔍'}</strong>
-          <span>Descobrir quantos grupos cabem.<br>Ex.: <em>20 ÷ 4 = 5</em></span>
-        </button>
-
-        <button type="button" class="f20-rev-card ${revisadasParte1.has('metade') ? 'revisada' : ''}" data-chave="metade">
-          <strong>3️⃣ Metade (÷ 2) ${revisadasParte1.has('metade') ? '✅' : '🔍'}</strong>
-          <span>Dividir em 2 partes iguais.<br>Ex.: <em>10 ÷ 2 = 5</em></span>
+        ${cartazes
+          .map(
+            (c, i) => `
+          <button type="button" class="f20-cartaz-rev-box ${revisadasParte1.has(i) ? 'lido' : ''}" data-rev="${i}">
+            <div>
+              <div class="f20-conceito-titulo">${c.titulo}</div>
+              <div class="f20-festa-operacao" style="margin:4px 0;">${c.conta}</div>
+              <div class="f20-conceito-desc">${c.texto}</div>
+            </div>
+          </button>
+        `
+          )
+          .join('')}
+      </div>
+      <div class="f20-acoes-rodada">
+        <button type="button" class="f20-btn-acao-primaria" id="f20-btn-ir-checkpoint">
+          🏅 Ir para o Checkpoint!
         </button>
       </div>
-
-      <button type="button" class="f20-btn-acao-primaria" id="f20-btn-ir-checkpoint">
-        🏅 Salvar Progresso e Ir para a Parte 2!
-      </button>
     `;
 
-    atualizarStatus(status, 'Toque nos quadros para revisar ou avance para o Checkpoint!');
-    falar(
-      todas
-        ? 'Você já revisou tudo da Parte 1! Toque no botão verde para salvar seu progresso e ir para a Parte 2!'
-        : 'Antes de salvar seu progresso, toque em cada quadro para revisar repartir igualmente, formar grupos e metade!'
-    );
+    atualizarStatus(status, 'Toque nos cartazes para revisar ou avance para o Checkpoint!');
+    falar('Muito bem! Você completou a primeira parte da Floresta da Divisão! Toque nos cartazes para revisar ou avance para o Checkpoint!');
 
-    palco.querySelectorAll('.f20-rev-card').forEach((card) => {
-      card.addEventListener('click', () => {
-        const chave = card.dataset.chave;
-        revisadasParte1.add(chave);
-        abrirCartazRevisaoF20(chave, renderizarEtapa6Revisao1);
+    palco.querySelectorAll('.f20-cartaz-rev-box').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.rev);
+        revisadasParte1.add(i);
+        btn.classList.add('lido');
+        falar(cartazes[i].fala);
       });
     });
 
@@ -1624,35 +1101,36 @@ window.Fases[20] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 7: CHECKPOINT ENTRE A PARTE 1 E A PARTE 2
+     ETAPA 7: CHECKPOINT — PARTE 1 CONCLUÍDA!
      ======================================================================== */
   function renderizarEtapa7Checkpoint() {
-    salvarCheckpoint();
+    salvarCheckpointParte1();
+    tocarSomAcerto();
+
     const { palco, status } = criarLayoutBase(
-      '🏅 Checkpoint da Floresta da Divisão!',
-      '🦉 Progresso da Parte 1 salvo com sucesso!'
+      '🏅 Checkpoint Alcançado! Parte 1 Concluída!',
+      '🦉 Seu progresso até aqui foi salvo com sucesso!'
     );
 
     palco.innerHTML = `
       <div class="f20-checkpoint-card">
-        <div class="f20-checkpoint-badge">⭐ Parte 1 Concluída! ⭐</div>
+        <div class="f20-checkpoint-badge">🌟 Parte 1 Salva! 🌟</div>
         <p class="f20-checkpoint-texto">
-          Você já domina <strong>repartir em partes iguais</strong>, <strong>formar grupos</strong> e calcular a <strong>metade</strong>!
-          Na <strong>Parte 2</strong> vamos descobrir a <strong>terça parte</strong>, a <strong>quarta parte</strong> e a <strong>Grande Festa dos Animais</strong>!
+          Você já domina <strong>repartir igualmente</strong>, <strong>formar grupos</strong> e calcular a <strong>metade (÷ 2)</strong>!
+          Agora vamos para a <strong>Parte 2</strong> aprender a <strong>Terça Parte (÷ 3)</strong>, a <strong>Quarta Parte (÷ 4)</strong> e a ligação com a <strong>Multiplicação</strong>!
         </p>
-        <button type="button" class="f20-btn-acao-primaria" id="f20-btn-comecar-p2">
-          🚀 Continuar para a Parte 2!
-        </button>
+        <div class="f20-acoes-rodada">
+          <button type="button" class="f20-btn-acao-primaria" id="f20-btn-iniciar-p2">
+            🚀 Continuar para a Parte 2!
+          </button>
+        </div>
       </div>
     `;
 
-    tocarSomAcerto();
-    atualizarStatus(status, 'Progresso salvo! Toque no botão para iniciar a Parte 2.');
-    falar(
-      'Parabéns! Seu progresso da Parte 1 foi salvo! Agora vamos para a Parte 2 descobrir a terça parte, a quarta parte e a grande festa dos animais!'
-    );
+    atualizarStatus(status, 'Checkpoint salvo! Toque no botão para começar a Parte 2.', 'sucesso');
+    falar('Parabéns! Você chegou ao Checkpoint e salvou seu progresso! Vamos continuar para a segunda parte da Floresta da Divisão!');
 
-    palco.querySelector('#f20-btn-comecar-p2').addEventListener('click', () => {
+    palco.querySelector('#f20-btn-iniciar-p2').addEventListener('click', () => {
       pararFala();
       etapaAtual = 8;
       renderizarEtapa();
@@ -1660,504 +1138,319 @@ window.Fases[20] = (function () {
   }
 
   /* ========================================================================
-     JOGO 6: O JARDIM DAS TRÊS FADAS (TERÇA PARTE = ÷ 3)
+     ETAPA 8 (JOGO 6): TERÇA PARTE (÷ 3) — TRÊS CESTOS IGUAIS
      ======================================================================== */
-  function renderizarJogo6TercaParte() {
-    criarJogoReparticaoFracao({
-      tituloBase: '🌷 Jogo 6: O Jardim das Três Fadas',
-      dicaTopo: 'Terça parte = dividir em 3 partes iguais e ver quanto há em uma delas!',
-      iconeItem: '🌼',
-      nomeGrupo: 'Jardim',
-      emojiGrupo: '🧚',
-      divisor: 3,
-      nomeFracao: 'terça parte',
-      rodadas: [6, 9, 12, 15, 18]
-    });
-  }
-
-  /* ========================================================================
-     JOGO 7: O TESOURO DOS QUATRO PIRATAS (QUARTA PARTE = ÷ 4)
-     ======================================================================== */
-  function renderizarJogo7QuartaParte() {
-    criarJogoReparticaoFracao({
-      tituloBase: '🏴‍☠️ Jogo 7: O Tesouro dos Quatro Piratas',
-      dicaTopo: 'Quarta parte = dividir em 4 partes iguais (ou calcular a metade da metade)!',
-      iconeItem: '🪙',
-      nomeGrupo: 'Baú',
-      emojiGrupo: '🏴‍☠️',
-      divisor: 4,
-      nomeFracao: 'quarta parte',
-      rodadas: [8, 12, 16, 20, 24],
-      dicaExtra: (total, cada) =>
-        `💡 Dica da Coruja: Metade de ${total} = <strong>${total / 2}</strong> → Metade de ${total / 2} = <strong>${cada}</strong>!`
-    });
-  }
-
-  /* ========================================================================
-     JOGO 8: AS CASINHAS DAS OPERAÇÕES (RELAÇÃO ENTRE × E ÷)
-     ======================================================================== */
-  function renderizarJogo8Casinhas() {
+  function renderizarEtapa8Jogo6TercaParte() {
     const rodadas = [
-      { a: 3, b: 4, total: 12 },
-      { a: 2, b: 4, total: 8 },
-      { a: 3, b: 5, total: 15 },
-      { a: 4, b: 4, total: 16 },
-      { a: 5, b: 4, total: 20 },
-      { a: 3, b: 6, total: 18 }
+      { total: 6, emoji: '🍌', itemNome: 'bananas' },
+      { total: 9, emoji: '🍊', itemNome: 'laranjas' },
+      { total: 12, emoji: '🍇', itemNome: 'cachos de uva' }
     ];
 
     let idx = 0;
 
-    function desenharRodada() {
+    function desenhar() {
       const r = rodadas[idx];
-      const ehQuadrado = r.a === r.b;
-      // 3 passos por rodada (ou 2 quando a === b, como 4x4=16 -> 16÷4=4)
-      const passos = ehQuadrado
-        ? [
-            {
-              casinha: 'azul',
-              titulo: 'Casinha Azul (Multiplicação)',
-              equacao: `${r.a} × ${r.b} = ?`,
-              resposta: r.total,
-              opcoes: embaralhar([r.total, r.total - r.a, r.total + r.a]),
-              fala: `Usando os números ${r.a}, ${r.b} e ${r.total}, quanto é ${r.a} vezes ${r.b}?`
-            },
-            {
-              casinha: 'amarela',
-              titulo: 'Casinha Amarela (Divisão)',
-              equacao: `${r.total} ÷ ${r.a} = ?`,
-              resposta: r.b,
-              opcoes: embaralhar([r.b, r.b + 1, r.b - 1]),
-              fala: `Se ${r.a} vezes ${r.b} é ${r.total}, quanto é ${r.total} dividido por ${r.a}?`
-            }
-          ]
-        : [
-            {
-              casinha: 'azul',
-              titulo: 'Casinha Azul (Multiplicação)',
-              equacao: `${r.a} × ${r.b} = ?`,
-              resposta: r.total,
-              opcoes: embaralhar([r.total, r.total - r.a, r.total + r.b]),
-              fala: `Com os números ${r.a}, ${r.b} e ${r.total}, complete a casinha azul: quanto é ${r.a} vezes ${r.b}?`
-            },
-            {
-              casinha: 'amarela',
-              titulo: 'Casinha Amarela (Divisão 1)',
-              equacao: `${r.total} ÷ ${r.a} = ?`,
-              resposta: r.b,
-              opcoes: embaralhar([r.b, r.a, r.b + 2]),
-              fala: `Agora na casinha amarela: se ${r.a} vezes ${r.b} é ${r.total}, quanto é ${r.total} dividido por ${r.a}?`
-            },
-            {
-              casinha: 'amarela',
-              titulo: 'Casinha Amarela (Divisão 2)',
-              equacao: `${r.total} ÷ ${r.b} = ?`,
-              resposta: r.a,
-              opcoes: embaralhar([r.a, r.b, r.a + 2]),
-              fala: `E quanto é ${r.total} dividido por ${r.b}?`
-            }
-          ];
-
-      let passoIdx = 0;
-
-      function desenharPasso() {
-        const p = passos[passoIdx];
-        let travado = false;
-
-        const { palco, status } = criarLayoutBase(
-          `🏠 Jogo 8: As Casinhas das Operações (${idx + 1} de ${rodadas.length})`,
-          '🦉 Os mesmos 3 números moram na casinha da multiplicação e na casinha da divisão!',
-          true,
-          'f20-jogo-casinhas'
-        );
-
-        const historicoHTML = passos
-          .slice(0, passoIdx)
-          .map(
-            (ant) =>
-              `<span class="f20-casinha-feito">${ant.equacao.replace('?', ant.resposta)} ✅</span>`
-          )
-          .join('');
-
-        palco.innerHTML = `
-          <div class="f20-casinhas-arena">
-            <div class="f20-trio-numeros">
-              <span>Números da família:</span>
-              <strong class="f20-num-pill">${r.a}</strong>
-              <strong class="f20-num-pill">${r.b}</strong>
-              <strong class="f20-num-pill">${r.total}</strong>
-            </div>
-
-            ${historicoHTML ? `<div class="f20-casinhas-historico">${historicoHTML}</div>` : ''}
-
-            <div class="f20-casinha-card ${p.casinha}">
-              <div class="f20-casinha-telhado">${p.casinha === 'azul' ? '🟦' : '🟨'} ${p.titulo}</div>
-              <div class="f20-casinha-conta">${p.equacao}</div>
-              <div class="f20-opcoes-grid">
-                ${p.opcoes
-                  .map(
-                    (op) => `<button type="button" class="f20-btn-opcao" data-valor="${op}">${op}</button>`
-                  )
-                  .join('')}
-              </div>
-            </div>
-          </div>
-        `;
-
-        atualizarStatus(status, 'Toque no número que completa a operação!');
-        falar(p.fala);
-
-        palco.querySelectorAll('.f20-btn-opcao').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            if (travado) return;
-            const val = Number(btn.dataset.valor);
-
-            if (val === p.resposta) {
-              travado = true;
-              btn.classList.add('correta');
-              tocarSomAcerto();
-              const contaCompleta = p.equacao.replace('?', p.resposta);
-              atualizarStatus(status, `🎉 Isso mesmo! ${contaCompleta}!`, 'sucesso');
-
-              falar(`Muito bem! ${contaCompleta}!`, () => {
-                passoIdx++;
-                if (passoIdx < passos.length) {
-                  desenharPasso();
-                } else {
-                  idx++;
-                  if (idx < rodadas.length) {
-                    desenharRodada();
-                  } else {
-                    etapaAtual++;
-                    renderizarEtapa();
-                  }
-                }
-              });
-            } else {
-              btn.classList.add('errada');
-              btn.disabled = true;
-              tocarSomErro();
-              const msgErro = `Olhe para os 3 números da família: ${r.a}, ${r.b} e ${r.total}!`;
-              atualizarStatus(status, `💡 ${msgErro}`, 'erro');
-              falar(msgErro);
-            }
-          });
-        });
-      }
-
-      desenharPasso();
-    }
-
-    desenharRodada();
-  }
-
-  /* ========================================================================
-     JOGO 9: OS SALTOS DO SAPINHO (RETA NUMÉRICA / SALTOS IGUAIS)
-     ======================================================================== */
-  function renderizarJogo9Sapinho() {
-    const rodadas = [
-      { alvo: 18, passo: 3, saltos: 6 },
-      { alvo: 10, passo: 2, saltos: 5 },
-      { alvo: 12, passo: 3, saltos: 4 },
-      { alvo: 16, passo: 4, saltos: 4 },
-      { alvo: 20, passo: 5, saltos: 4 },
-      { alvo: 24, passo: 4, saltos: 6 }
-    ];
-
-    let idx = 0;
-
-    function desenharRodada() {
-      const r = rodadas[idx];
-      let posAtual = 0;
-      let saltosDados = 0;
+      const terca = r.total / 3;
+      const cestos = [0, 0, 0];
+      let monte = r.total;
       let travado = false;
 
-      const marcas = [];
-      for (let n = 0; n <= r.alvo; n += r.passo) {
-        marcas.push(n);
-      }
-
       const { palco, status } = criarLayoutBase(
-        `🐸 Jogo 9: Os Saltos do Sapinho (${idx + 1} de ${rodadas.length})`,
-        `🦉 Toque no sapinho para ele pular de ${r.passo} em ${r.passo} até chegar ao ${r.alvo}!`,
-        true,
-        'f20-jogo-sapo'
+        `🧺 Jogo 6: Descobrindo a Terça Parte (${idx + 1} de ${rodadas.length})`,
+        `A <strong>TERÇA PARTE</strong> é dividir em <strong>3 partes iguais (÷ 3)</strong>! Encontre a terça parte de <strong>${r.total}</strong>.`
       );
 
-      function atualizarVisual() {
-        const qtdEl = palco.querySelector('#f20-sapo-saltos-qtd');
-        const posEl = palco.querySelector('#f20-sapo-pos-atual');
-        if (qtdEl) qtdEl.textContent = saltosDados;
-        if (posEl) posEl.textContent = posAtual;
-
-        palco.querySelectorAll('.f20-trilha-casa').forEach((casaEl) => {
-          const num = Number(casaEl.dataset.num);
-          const visitada = num <= posAtual;
-          const aqui = num === posAtual;
-          casaEl.classList.toggle('visitada', visitada);
-          casaEl.classList.toggle('atual', aqui);
-          const sapoSlot = casaEl.querySelector('.f20-sapo-no-numero');
-          if (sapoSlot) {
-            sapoSlot.textContent = aqui ? '🐸' : visitada && num > 0 ? '👣' : '';
-          }
-        });
-      }
-
-      palco.innerHTML = `
-        <div class="f20-sapo-arena">
-          <div class="f20-sapo-painel">
-            <span>Alvo: <strong>${r.alvo}</strong></span>
-            <span>Salto: <strong>+${r.passo}</strong></span>
-            <span>Posição: <strong id="f20-sapo-pos-atual">0</strong></span>
-            <span>Saltos: <strong id="f20-sapo-saltos-qtd">0</strong></span>
-          </div>
-
-          <div class="f20-trilha-sapo">
-            ${marcas
+      function atualizar() {
+        palco.innerHTML = `
+          <div class="f20-frac-pergunta">Qual é a TERÇA PARTE de ${r.total}? (${r.total} ÷ 3)</div>
+          <div class="f20-frac-cestos">
+            ${[0, 1, 2]
               .map(
-                (n) => `
-                <div class="f20-trilha-casa ${n === r.alvo ? 'alvo' : ''}" data-num="${n}">
-                  <span class="f20-sapo-no-numero">${n === 0 ? '🐸' : ''}</span>
-                  <span class="f20-trilha-num">${n}</span>
+                (i) => `
+              <button type="button" class="f20-frac-cesto" data-cesto="${i}">
+                <div class="f20-frac-cesto-titulo">🧺 Cesto ${i + 1}</div>
+                <div class="f20-frac-cesto-itens">
+                  ${Array.from({ length: cestos[i] }, () => `<span class="f20-frac-item-no-cesto">${r.emoji}</span>`).join('')}
                 </div>
-              `
+                <div class="f20-prato-qtd">${cestos[i]} ${r.itemNome}</div>
+              </button>
+            `
               )
               .join('')}
           </div>
 
-          <div class="f20-sapo-controles">
-            <button type="button" class="f20-btn-pular" id="f20-btn-pular">
-              🐸 Pular +${r.passo}
-            </button>
+          <div class="f20-frac-monte-box">
+            <div>Monte central: <strong>${monte}</strong> restantes</div>
+            <div class="f20-frac-monte-itens">${(r.emoji + ' ').repeat(monte)}</div>
           </div>
 
-          <div class="f20-sapo-pergunta">
-            <span class="f20-pergunta-texto">Quantos saltos de ${r.passo} foram necessários para chegar ao ${r.alvo}? (${r.alvo} ÷ ${r.passo} = ?)</span>
-            <div class="f20-opcoes-grid">
-              ${embaralhar([r.saltos, r.saltos - 1, r.saltos + 1])
-                .map(
-                  (op) =>
-                    `<button type="button" class="f20-btn-opcao" data-valor="${op}">${op} saltos</button>`
-                )
-                .join('')}
-            </div>
+          <div class="f20-acoes-rodada">
+            <button type="button" class="f20-btn-limpar" id="f20-btn-zerar-terca">🔄 Zerar cestos</button>
+            <button type="button" class="f20-btn-conferir" id="f20-btn-conf-terca">✅ Conferir Terça Parte</button>
           </div>
-        </div>
-      `;
+        `;
 
-      atualizarVisual();
+        palco.querySelectorAll('.f20-frac-cesto').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (travado) return;
+            const c = Number(btn.dataset.cesto);
+            if (monte > 0) {
+              cestos[c]++;
+              monte--;
+              atualizar();
+            }
+          });
+        });
 
-      function darSalto() {
-        if (travado) return;
-        if (posAtual < r.alvo) {
-          posAtual += r.passo;
-          saltosDados++;
-          atualizarVisual();
-          if (posAtual === r.alvo) {
-            atualizarStatus(
-              status,
-              `✨ O sapinho chegou ao ${r.alvo}! Agora toque em quantos saltos ele deu!`,
-              'info'
-            );
-          }
-        }
-      }
-
-      palco.querySelector('#f20-btn-pular').addEventListener('click', darSalto);
-      palco.querySelector('.f20-trilha-sapo').addEventListener('click', darSalto);
-
-      palco.querySelectorAll('.f20-btn-opcao').forEach((btn) => {
-        btn.addEventListener('click', () => {
+        palco.querySelector('#f20-btn-zerar-terca').addEventListener('click', () => {
           if (travado) return;
-          if (posAtual < r.alvo) {
+          cestos.fill(0);
+          monte = r.total;
+          atualizar();
+        });
+
+        palco.querySelector('#f20-btn-conf-terca').addEventListener('click', () => {
+          if (travado) return;
+          if (monte > 0) {
             tocarSomErro();
-            const msgFalta = `Primeiro faça o sapinho pular até o número ${r.alvo}!`;
-            atualizarStatus(status, `💡 ${msgFalta}`, 'erro');
-            falar(msgFalta);
+            atualizarStatus(status, `Distribua todos os ${r.total} itens nos 3 cestos!`, 'erro');
             return;
           }
-
-          const val = Number(btn.dataset.valor);
-          if (val === r.saltos) {
+          if (cestos.every((v) => v === terca)) {
             travado = true;
-            btn.classList.add('correta');
             tocarSomAcerto();
-            const msgAcerto = `Isso mesmo! Para chegar ao ${r.alvo} pulando de ${r.passo} em ${r.passo}, o sapinho deu ${r.saltos} saltos! ${r.alvo} dividido por ${r.passo} é igual a ${r.saltos}!`;
-            atualizarStatus(status, `🎉 ${r.alvo} ÷ ${r.passo} = ${r.saltos} saltos!`, 'sucesso');
-            falar(msgAcerto, () => {
+            const msg = `Excelente! A terça parte de ${r.total} é ${terca}, pois ${r.total} dividido por 3 é igual a ${terca}!`;
+            atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
+            falar(msg, () => {
               idx++;
               if (idx < rodadas.length) {
-                desenharRodada();
+                desenhar();
               } else {
-                etapaAtual++;
+                etapaAtual = 9;
                 renderizarEtapa();
               }
             });
           } else {
-            btn.classList.add('errada');
-            btn.disabled = true;
             tocarSomErro();
-            const msgErro = `Olhe no contador de saltos: o sapinho deu ${r.saltos} saltos!`;
-            atualizarStatus(status, `💡 ${msgErro}`, 'erro');
-            falar(msgErro);
+            atualizarStatus(status, 'Os 3 cestos precisam ficar com quantidades iguais!', 'erro');
+            falar('Os três cestos precisam ficar com quantidades iguais!');
           }
         });
-      });
+      }
 
-      atualizarStatus(status, `Toque em "Pular +${r.passo}" até o sapinho alcançar o ${r.alvo}!`);
-      falar(
-        `Nosso sapinho precisa chegar ao número ${r.alvo}, pulando de ${r.passo} em ${r.passo}. Quantos saltos serão necessários?`
-      );
+      atualizar();
+      atualizarStatus(status, 'Distribua igualmente entre os 3 cestos para achar a terça parte!');
+      falar(`Divida ${r.total} ${r.itemNome} igualmente nos três cestos para descobrir a terça parte de ${r.total}!`);
     }
 
-    desenharRodada();
+    desenhar();
   }
 
   /* ========================================================================
-     JOGO 10: A FESTA DOS ANIMAIS (GRANDE DESAFIO FINAL — 8 MISSÕES)
+     ETAPA 9 (JOGO 7): QUARTA PARTE (÷ 4) — QUATRO CESTOS IGUAIS
      ======================================================================== */
-  function renderizarJogo10FestaFinal() {
-    const missoes = [
+  function renderizarEtapa9Jogo7QuartaParte() {
+    const rodadas = [
+      { total: 8, emoji: '🧁', itemNome: 'bolinhos' },
+      { total: 12, emoji: '🍬', itemNome: 'balas' },
+      { total: 16, emoji: '🍒', itemNome: 'cerejas' }
+    ];
+
+    let idx = 0;
+
+    function desenhar() {
+      const r = rodadas[idx];
+      const quarta = r.total / 4;
+      const cestos = [0, 0, 0, 0];
+      let monte = r.total;
+      let travado = false;
+
+      const { palco, status } = criarLayoutBase(
+        `🧺 Jogo 7: Descobrindo a Quarta Parte (${idx + 1} de ${rodadas.length})`,
+        `A <strong>QUARTA PARTE</strong> é dividir em <strong>4 partes iguais (÷ 4)</strong>! Encontre a quarta parte de <strong>${r.total}</strong>.`
+      );
+
+      function atualizar() {
+        palco.innerHTML = `
+          <div class="f20-frac-pergunta">Qual é a QUARTA PARTE de ${r.total}? (${r.total} ÷ 4)</div>
+          <div class="f20-frac-cestos">
+            ${[0, 1, 2, 3]
+              .map(
+                (i) => `
+              <button type="button" class="f20-frac-cesto" data-cesto="${i}">
+                <div class="f20-frac-cesto-titulo">🧺 Cesto ${i + 1}</div>
+                <div class="f20-frac-cesto-itens">
+                  ${Array.from({ length: cestos[i] }, () => `<span class="f20-frac-item-no-cesto">${r.emoji}</span>`).join('')}
+                </div>
+                <div class="f20-prato-qtd">${cestos[i]} ${r.itemNome}</div>
+              </button>
+            `
+              )
+              .join('')}
+          </div>
+
+          <div class="f20-frac-monte-box">
+            <div>Monte central: <strong>${monte}</strong> restantes</div>
+            <div class="f20-frac-monte-itens">${(r.emoji + ' ').repeat(monte)}</div>
+          </div>
+
+          <div class="f20-dica-extra-box">
+            💡 Dica da Coruja: A quarta parte é a <strong>metade da metade</strong>!
+          </div>
+
+          <div class="f20-acoes-rodada">
+            <button type="button" class="f20-btn-limpar" id="f20-btn-zerar-quarta">🔄 Zerar cestos</button>
+            <button type="button" class="f20-btn-conferir" id="f20-btn-conf-quarta">✅ Conferir Quarta Parte</button>
+          </div>
+        `;
+
+        palco.querySelectorAll('.f20-frac-cesto').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (travado) return;
+            const c = Number(btn.dataset.cesto);
+            if (monte > 0) {
+              cestos[c]++;
+              monte--;
+              atualizar();
+            }
+          });
+        });
+
+        palco.querySelector('#f20-btn-zerar-quarta').addEventListener('click', () => {
+          if (travado) return;
+          cestos.fill(0);
+          monte = r.total;
+          atualizar();
+        });
+
+        palco.querySelector('#f20-btn-conf-quarta').addEventListener('click', () => {
+          if (travado) return;
+          if (monte > 0) {
+            tocarSomErro();
+            atualizarStatus(status, `Distribua todos os ${r.total} itens nos 4 cestos!`, 'erro');
+            return;
+          }
+          if (cestos.every((v) => v === quarta)) {
+            travado = true;
+            tocarSomAcerto();
+            const msg = `Mandou bem! A quarta parte de ${r.total} é ${quarta}, porque ${r.total} dividido por 4 é igual a ${quarta}!`;
+            atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
+            falar(msg, () => {
+              idx++;
+              if (idx < rodadas.length) {
+                desenhar();
+              } else {
+                etapaAtual = 10;
+                renderizarEtapa();
+              }
+            });
+          } else {
+            tocarSomErro();
+            atualizarStatus(status, 'Os 4 cestos precisam ficar com quantidades iguais!', 'erro');
+            falar('Os quatro cestos precisam ficar com quantidades iguais!');
+          }
+        });
+      }
+
+      atualizar();
+      atualizarStatus(status, 'Divida igualmente entre os 4 cestos para achar a quarta parte!');
+      falar(`Divida ${r.total} ${r.itemNome} igualmente nos quatro cestos para encontrar a quarta parte de ${r.total}!`);
+    }
+
+    desenhar();
+  }
+
+  /* ========================================================================
+     ETAPA 10 (JOGO 8): CASINHAS AMIGAS — MULTIPLICAÇÃO E DIVISÃO JUNTAS
+     ======================================================================== */
+  function renderizarEtapa10Jogo8Casinhas() {
+    const desafios = [
       {
-        titulo: 'Missão 1: Alimentos 🥕',
-        decoracao: '🎏 Bandeirolas',
-        enunciado: 'Repartir 12 cenouras igualmente entre 4 coelhos. Quantas cenouras cada coelho ganha?',
-        operacao: '12 ÷ 4 = ?',
-        resposta: 3,
-        opcoes: [2, 3, 4],
-        fala: 'Missão 1: Alimentos! Vamos repartir 12 cenouras igualmente entre 4 coelhos. Quantas cenouras cada coelho ganha?'
+        mult: '3 × 4 = 12',
+        div: '12 ÷ 3 = ?',
+        correto: 4,
+        opcoes: [3, 4, 6],
+        explicacao: 'Se 3 grupos de 4 dão 12, então 12 dividido por 3 é igual a 4!'
       },
       {
-        titulo: 'Missão 2: Convidados 🪑',
-        decoracao: '🎈 Balões',
-        enunciado: 'Organizar 20 animais em mesas com 5 lugares cada. De quantas mesas precisamos?',
-        operacao: '20 ÷ 5 = ?',
-        resposta: 4,
-        opcoes: [3, 4, 5],
-        fala: 'Missão 2: Convidados! Precisamos organizar 20 animais em mesas com 5 lugares cada. De quantas mesas precisamos?'
+        mult: '5 × 2 = 10',
+        div: '10 ÷ 5 = ?',
+        correto: 2,
+        opcoes: [2, 4, 5],
+        explicacao: 'Se 5 vezes 2 é 10, então 10 dividido por 5 é igual a 2!'
       },
       {
-        titulo: 'Missão 3: Sobremesas 🍓',
-        decoracao: '🎂 Bolo da Festa',
-        enunciado: 'Qual é a metade de 16 morangos?',
-        operacao: '16 ÷ 2 = ?',
-        resposta: 8,
-        opcoes: [6, 8, 9],
-        fala: 'Missão 3: Sobremesas! Qual é a metade de 16 morangos?'
-      },
-      {
-        titulo: 'Missão 4: Presentes 🎁',
-        decoracao: '🎁 Caixas de Presente',
-        enunciado: 'Qual é a terça parte de 15 brinquedos?',
-        operacao: '15 ÷ 3 = ?',
-        resposta: 5,
-        opcoes: [3, 5, 6],
-        fala: 'Missão 4: Presentes! Qual é a terça parte de 15 brinquedos?'
-      },
-      {
-        titulo: 'Missão 5: Tesouro 🪙',
-        decoracao: '👑 Coroa Dourada',
-        enunciado: 'Qual é a quarta parte de 20 moedas de ouro?',
-        operacao: '20 ÷ 4 = ?',
-        resposta: 5,
+        mult: '4 × 5 = 20',
+        div: '20 ÷ 4 = ?',
+        correto: 5,
         opcoes: [4, 5, 10],
-        fala: 'Missão 5: Tesouro! Qual é a quarta parte de 20 moedas de ouro?'
+        explicacao: 'Se 4 vezes 5 é 20, então 20 dividido por 4 é igual a 5!'
       },
       {
-        titulo: 'Missão 6: Multiplicação e Divisão 🏠',
-        decoracao: '🎵 Música',
-        enunciado: 'Se 3 × 4 = 12, quanto é 12 ÷ 3?',
-        operacao: '12 ÷ 3 = ?',
-        resposta: 4,
-        opcoes: [3, 4, 6],
-        fala: 'Missão 6: Multiplicação e Divisão! Se 3 vezes 4 é 12, quanto é 12 dividido por 3?'
-      },
-      {
-        titulo: 'Missão 7: Saltos do Sapinho 🐸',
-        decoracao: '🏮 Lanternas',
-        enunciado: 'O sapinho precisa chegar ao 20 pulando de 4 em 4. Quantos saltos ele dá?',
-        operacao: '20 ÷ 4 = ?',
-        resposta: 5,
-        opcoes: [4, 5, 6],
-        fala: 'Missão 7: Saltos! O sapinho precisa chegar ao 20 pulando de 4 em 4. Quantos saltos ele dá?'
-      },
-      {
-        titulo: 'Missão 8: Desafio da Coruja 🦉',
-        decoracao: '🎆 Fogos e Estrelas',
-        enunciado: 'Temos 12 flores para colocar igualmente em 3 cestos. Quantas flores vão em cada cesto?',
-        operacao: '12 ÷ 3 = ?',
-        resposta: 4,
-        opcoes: [3, 4, 6],
-        fala: 'Missão 8: Desafio final da Coruja! Temos 12 flores para colocar igualmente em 3 cestos. Quantas flores vão em cada cesto?'
+        mult: '3 × 6 = 18',
+        div: '18 ÷ 3 = ?',
+        correto: 6,
+        opcoes: [3, 6, 9],
+        explicacao: 'Se 3 vezes 6 é 18, então 18 dividido por 3 é igual a 6!'
       }
     ];
 
     let idx = 0;
 
-    function desenharMissao() {
-      const m = missoes[idx];
+    function desenhar() {
+      const q = desafios[idx];
+      const opcoesEmb = embaralhar(q.opcoes);
       let travado = false;
 
       const { palco, status } = criarLayoutBase(
-        `🎉 Jogo 10: A Festa dos Animais — Missão ${idx + 1} de ${missoes.length}`,
-        '🦉 Cada missão concluída acende uma decoração para a grande festa!',
-        true,
-        'f20-jogo-festa'
+        `🏡 Jogo 8: Casinhas Amigas (${idx + 1} de ${desafios.length})`,
+        '🦉 A Multiplicação junta grupos iguais, e a Divisão separa de volta! Use a pista da casinha vizinha!'
       );
 
-      const decoracoesHTML = missoes
-        .map(
-          (item, i) => `
-          <span class="f20-festa-deco ${i < idx ? 'acesa' : i === idx ? 'proxima' : ''}">
-            ${item.decoracao}
-          </span>
-        `
-        )
-        .join('');
-
       palco.innerHTML = `
-        <div class="f20-festa-arena">
-          <div class="f20-festa-decoracoes">${decoracoesHTML}</div>
-
-          <div class="f20-festa-missao-card">
-            <div class="f20-festa-missao-titulo">${m.titulo}</div>
-            <div class="f20-festa-missao-texto">${m.enunciado}</div>
-            <div class="f20-festa-operacao">${m.operacao}</div>
-            <div class="f20-opcoes-grid">
-              ${embaralhar(m.opcoes)
-                .map(
-                  (op) => `<button type="button" class="f20-btn-opcao" data-valor="${op}">${op}</button>`
-                )
-                .join('')}
-            </div>
+        <div class="f20-casinhas-arena">
+          <div class="f20-casinha-card mult">
+            <div class="f20-conceito-titulo">✖️ Casinha da Multiplicação</div>
+            <div class="f20-casinha-conta">${q.mult}</div>
+            <div class="f20-conceito-desc">Juntando os grupos</div>
           </div>
+
+          <div style="font-size:1.5rem;font-weight:900;color:#15803D;">⇄</div>
+
+          <div class="f20-casinha-card div">
+            <div class="f20-conceito-titulo">➗ Casinha da Divisão</div>
+            <div class="f20-casinha-conta">${q.div}</div>
+            <div class="f20-conceito-desc">Repartindo de volta</div>
+          </div>
+        </div>
+
+        <div class="f20-pergunta-texto" style="margin-top:10px;">Qual número completa a Casinha da Divisão?</div>
+        <div class="f20-opcoes-grid">
+          ${opcoesEmb
+            .map((op) => `<button type="button" class="f20-btn-opcao" data-val="${op}">${op}</button>`)
+            .join('')}
         </div>
       `;
 
-      atualizarStatus(status, 'Resolva a missão para iluminar a festa!');
-      falar(
-        idx === 0
-          ? `Chegou o grande dia da festa dos animais! ${m.fala}`
-          : m.fala
-      );
+      atualizarStatus(status, 'Observe a multiplicação ao lado e descubra o resultado da divisão!');
+      falar(`Olhe a casinha amiga: ${q.mult}. Então quanto é ${q.div.replace('?', 'interrogação')}?`);
 
       palco.querySelectorAll('.f20-btn-opcao').forEach((btn) => {
         btn.addEventListener('click', () => {
           if (travado) return;
-          const val = Number(btn.dataset.valor);
-
-          if (val === m.resposta) {
+          const val = Number(btn.dataset.val);
+          if (val === q.correto) {
             travado = true;
             btn.classList.add('correta');
             tocarSomAcerto();
-            const msgAcerto = `Fantástico! Você desbloqueou: ${m.decoracao}!`;
-            atualizarStatus(status, `🎉 ${msgAcerto}`, 'sucesso');
-            falar(msgAcerto, () => {
+            atualizarStatus(status, `🎉 ${q.explicacao}`, 'sucesso');
+            falar(q.explicacao, () => {
               idx++;
-              if (idx < missoes.length) {
-                desenharMissao();
+              if (idx < desafios.length) {
+                desenhar();
               } else {
-                etapaAtual++;
+                etapaAtual = 11;
                 renderizarEtapa();
               }
             });
@@ -2165,68 +1458,286 @@ window.Fases[20] = (function () {
             btn.classList.add('errada');
             btn.disabled = true;
             tocarSomErro();
-            const msgErro = 'Pense com calma e tente outro número para ajudar os animais da festa!';
-            atualizarStatus(status, `💡 ${msgErro}`, 'erro');
-            falar(msgErro);
+            atualizarStatus(status, 'Olhe os três números da casinha da multiplicação ao lado!', 'erro');
+            falar('Olhe os números da casinha da multiplicação ao lado e tente novamente!');
           }
         });
       });
     }
 
-    desenharMissao();
+    desenhar();
+  }
+
+  /* ========================================================================
+     ETAPA 11 (JOGO 9): SAPINHO SALTADOR — DIVISÃO NA RETA NUMÉRICA
+     ======================================================================== */
+  function renderizarEtapa11Jogo9Sapinho() {
+    const rodadas = [
+      { inicio: 6, tamanhoPulo: 2, pulosEsperados: 3 },
+      { inicio: 12, tamanhoPulo: 3, pulosEsperados: 4 },
+      { inicio: 16, tamanhoPulo: 4, pulosEsperados: 4 }
+    ];
+
+    let idx = 0;
+
+    function desenhar() {
+      const r = rodadas[idx];
+      let posicao = r.inicio;
+      let pulosDados = 0;
+      let travado = false;
+
+      const { palco, status } = criarLayoutBase(
+        `🐸 Jogo 9: Sapinho Saltador (${idx + 1} de ${rodadas.length})`,
+        `O sapinho está na pedra <strong>${r.inicio}</strong> e dá pulos de <strong>${r.tamanhoPulo} em ${r.tamanhoPulo}</strong> até o 0! (${r.inicio} ÷ ${r.tamanhoPulo})`
+      );
+
+      function atualizar() {
+        const casas = [];
+        for (let n = 0; n <= r.inicio; n++) {
+          const ehSapo = n === posicao;
+          const passou = n > posicao && n % r.tamanhoPulo === 0;
+          casas.push(`
+            <div class="f20-trilha-casa ${ehSapo ? 'sapo-aqui' : ''} ${passou ? 'visitada' : ''}">
+              <span>${ehSapo ? '🐸' : n === 0 ? '🏁' : '🪨'}</span>
+              <span>${n}</span>
+            </div>
+          `);
+        }
+
+        palco.innerHTML = `
+          <div class="f20-sapo-painel">
+            <span>📍 Pedra atual: <strong>${posicao}</strong></span>
+            <span>🦘 Tamanho do pulo: <strong>-${r.tamanhoPulo}</strong></span>
+            <span>🔢 Pulos dados: <strong>${pulosDados}</strong></span>
+          </div>
+
+          <div class="f20-trilha-sapo">${casas.join('')}</div>
+
+          <div class="f20-sapo-controles">
+            <button type="button" class="f20-btn-pular" id="f20-btn-pular" ${posicao === 0 ? 'disabled' : ''}>
+              🦘 Dar 1 Pulo (-${r.tamanhoPulo})
+            </button>
+          </div>
+        `;
+
+        const btnPular = palco.querySelector('#f20-btn-pular');
+        if (btnPular) {
+          btnPular.addEventListener('click', () => {
+            if (travado || posicao <= 0) return;
+            posicao = Math.max(0, posicao - r.tamanhoPulo);
+            pulosDados++;
+            atualizar();
+
+            if (posicao === 0) {
+              travado = true;
+              tocarSomAcerto();
+              const msg = `Chegou no zero! De ${r.inicio} pulando de ${r.tamanhoPulo} em ${r.tamanhoPulo}, foram ${pulosDados} pulos! ${r.inicio} dividido por ${r.tamanhoPulo} é igual a ${pulosDados}!`;
+              atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
+              falar(msg, () => {
+                idx++;
+                if (idx < rodadas.length) {
+                  desenhar();
+                } else {
+                  etapaAtual = 12;
+                  renderizarEtapa();
+                }
+              });
+            } else {
+              atualizarStatus(status, `Boa! Já foram ${pulosDados} pulos. Continue até chegar na pedra 0!`);
+            }
+          });
+        }
+      }
+
+      atualizar();
+      atualizarStatus(status, `Toque em "Dar 1 Pulo" até o sapinho chegar na pedra 0!`);
+      falar(
+        `O sapinho está na pedra ${r.inicio} e pula de ${r.tamanhoPulo} em ${r.tamanhoPulo} para trás até o zero. Quantos pulos ele vai dar?`
+      );
+    }
+
+    desenhar();
+  }
+
+  /* ========================================================================
+     ETAPA 12 (JOGO 10): GRANDE FESTA FINAL DA FLORESTA (CHEFE FINAL)
+     ======================================================================== */
+  function renderizarEtapa12Jogo10FestaFinal() {
+    const missoes = [
+      {
+        titulo: '🎈 Missão 1: Balões da Entrada',
+        texto: 'Temos 12 balões coloridos para amarrar igualmente em 3 árvores.',
+        operacao: '12 ÷ 3 = ?',
+        fala: 'Missão 1: temos 12 balões coloridos para amarrar igualmente em 3 árvores. 12 dividido por 3. Quantos balões em cada árvore?',
+        correto: 4,
+        opcoes: [3, 4, 6]
+      },
+      {
+        titulo: '🍰 Missão 2: Metade dos Bolos',
+        texto: 'A Dona Ursa assou 16 bolinhos e vai colocar a METADE na mesa principal.',
+        operacao: 'Metade de 16 (16 ÷ 2 = ?)',
+        fala: 'Missão 2: a Dona Ursa assou 16 bolinhos e vai colocar a metade na mesa principal. Qual é a metade de 16?',
+        correto: 8,
+        opcoes: [6, 8, 10]
+      },
+      {
+        titulo: '🪑 Missão 3: Mesas dos Convidados',
+        texto: 'Chegaram 20 convidados e cabem 4 bichinhos em cada mesa.',
+        operacao: '20 ÷ 4 = ?',
+        fala: 'Missão 3: chegaram 20 convidados e cabem 4 bichinhos em cada mesa. 20 dividido por 4. De quantas mesas precisamos?',
+        correto: 5,
+        opcoes: [4, 5, 6]
+      },
+      {
+        titulo: '🍓 Missão 4: Terça Parte dos Morangos',
+        texto: 'Temos 15 morangos docinhos. A TERÇA PARTE vai para o bolo da festa.',
+        operacao: 'Terça parte de 15 (15 ÷ 3 = ?)',
+        fala: 'Missão 4: temos 15 morangos docinhos. A terça parte vai para o bolo da festa. Qual é a terça parte de 15?',
+        correto: 5,
+        opcoes: [3, 5, 6]
+      },
+      {
+        titulo: '🎁 Missão 5: Lembrancinhas da Festa',
+        texto: 'Sabemos que 4 × 6 = 24. Vamos repartir 24 lembrancinhas igualmente entre 4 grupos!',
+        operacao: '24 ÷ 4 = ?',
+        fala: 'Missão final: sabemos que 4 vezes 6 é 24. Vamos repartir 24 lembrancinhas igualmente entre 4 grupos! Quanto é 24 dividido por 4?',
+        correto: 6,
+        opcoes: [4, 6, 8]
+      }
+    ];
+
+    let idx = 0;
+
+    function desenhar() {
+      const m = missoes[idx];
+      const opcoesEmb = embaralhar(m.opcoes);
+      let travado = false;
+
+      const { palco, status } = criarLayoutBase(
+        `🎪 Jogo 10: Grande Festa Final (${idx + 1} de ${missoes.length})`,
+        '🦉 Complete as 5 missões da festa para conquistar a medalha da Floresta da Divisão!'
+      );
+
+      palco.innerHTML = `
+        <div class="f20-festa-decoracoes">
+          ${missoes
+            .map(
+              (_, i) =>
+                `<span class="f20-festa-deco ${i < idx ? 'ok' : ''}">${i < idx ? '✅' : '🎈'} Missão ${i + 1}</span>`
+            )
+            .join('')}
+        </div>
+
+        <div class="f20-festa-missao-card">
+          <div class="f20-conceito-titulo">${m.titulo}</div>
+          <p class="f20-festa-missao-texto">${m.texto}</p>
+          <div class="f20-festa-operacao">${m.operacao}</div>
+          <div class="f20-opcoes-grid">
+            ${opcoesEmb
+              .map((op) => `<button type="button" class="f20-btn-opcao" data-val="${op}">${op}</button>`)
+              .join('')}
+          </div>
+        </div>
+      `;
+
+      atualizarStatus(status, 'Escolha a resposta certa para concluir esta missão da festa!');
+      falar(m.fala);
+
+      palco.querySelectorAll('.f20-btn-opcao').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (travado) return;
+          const val = Number(btn.dataset.val);
+          if (val === m.correto) {
+            travado = true;
+            btn.classList.add('correta');
+            tocarSomAcerto();
+            const msg = `Incrível! Resposta ${m.correto} correta!`;
+            atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
+            falar(msg, () => {
+              idx++;
+              if (idx < missoes.length) {
+                desenhar();
+              } else {
+                etapaAtual = 13;
+                renderizarEtapa();
+              }
+            });
+          } else {
+            btn.classList.add('errada');
+            btn.disabled = true;
+            tocarSomErro();
+            atualizarStatus(status, 'Quase lá! Pense na divisão em partes iguais e tente outro número!', 'erro');
+            falar('Quase lá! Pense na divisão em partes iguais e tente outro número!');
+          }
+        });
+      });
+    }
+
+    desenhar();
   }
 
   /* ========================================================================
      ETAPA 13: REVISÃO DA PARTE 2
      ======================================================================== */
   function renderizarEtapa13Revisao2() {
-    const todas =
-      revisadasParte2.has('terca') &&
-      revisadasParte2.has('quarta') &&
-      revisadasParte2.has('inversa');
+    const cartazes = [
+      {
+        titulo: '1️⃣ Terça Parte (÷ 3)',
+        conta: '15 ÷ 3 = 5',
+        texto: 'Dividimos em 3 partes iguais. A terça parte de 15 é 5.',
+        fala: 'Terça parte: dividimos em 3 partes iguais. A terça parte de 15 é 5.'
+      },
+      {
+        titulo: '2️⃣ Quarta Parte (÷ 4)',
+        conta: '16 ÷ 4 = 4',
+        texto: 'Dividimos em 4 partes iguais (metade da metade). A quarta parte de 16 é 4.',
+        fala: 'Quarta parte: dividimos em 4 partes iguais. A quarta parte de 16 é 4.'
+      },
+      {
+        titulo: '3️⃣ Multiplicação e Divisão',
+        conta: '4 × 6 = 24  ⇄  24 ÷ 4 = 6',
+        texto: 'São operações amigas: uma junta grupos iguais e a outra reparte de volta!',
+        fala: 'Multiplicação e divisão são amigas: 4 vezes 6 é 24, e 24 dividido por 4 é 6.'
+      }
+    ];
 
     const { palco, status } = criarLayoutBase(
-      '📙 Revisão da Parte 2 (Antes de Concluir)',
-      todas
-        ? '🦉 Você revisou toda a Parte 2! Vamos celebrar na Grande Festa!'
-        : '🦉 Toque em cada quadro para revisar a Parte 2!'
+      '📚 Revisão da Parte 2 — Você dominou a Divisão!',
+      '🦉 Toque nos cartazes para relembrar antes de receber seu prêmio!'
     );
 
     palco.innerHTML = `
       <div class="f20-revisao-grid">
-        <button type="button" class="f20-rev-card ${revisadasParte2.has('terca') ? 'revisada' : ''}" data-chave="terca">
-          <strong>1️⃣ Terça Parte (÷ 3) ${revisadasParte2.has('terca') ? '✅' : '🔍'}</strong>
-          <span>Dividir em 3 partes iguais.<br>Ex.: <em>12 ÷ 3 = 4</em></span>
-        </button>
-
-        <button type="button" class="f20-rev-card ${revisadasParte2.has('quarta') ? 'revisada' : ''}" data-chave="quarta">
-          <strong>2️⃣ Quarta Parte (÷ 4) ${revisadasParte2.has('quarta') ? '✅' : '🔍'}</strong>
-          <span>Metade da metade.<br>Ex.: <em>20 ÷ 4 = 5</em></span>
-        </button>
-
-        <button type="button" class="f20-rev-card ${revisadasParte2.has('inversa') ? 'revisada' : ''}" data-chave="inversa">
-          <strong>3️⃣ × e ÷ Amigas ${revisadasParte2.has('inversa') ? '✅' : '🔍'}</strong>
-          <span>3 × 4 = 12 ↔ 12 ÷ 3 = 4<br><em>Operações inversas</em></span>
+        ${cartazes
+          .map(
+            (c, i) => `
+          <button type="button" class="f20-cartaz-rev-box ${revisadasParte2.has(i) ? 'lido' : ''}" data-rev="${i}">
+            <div>
+              <div class="f20-conceito-titulo">${c.titulo}</div>
+              <div class="f20-festa-operacao" style="margin:4px 0;">${c.conta}</div>
+              <div class="f20-conceito-desc">${c.texto}</div>
+            </div>
+          </button>
+        `
+          )
+          .join('')}
+      </div>
+      <div class="f20-acoes-rodada">
+        <button type="button" class="f20-btn-acao-primaria" id="f20-btn-ir-conclusao">
+          🏆 Receber Medalha da Fase 20!
         </button>
       </div>
-
-      <button type="button" class="f20-btn-acao-primaria" id="f20-btn-ir-conclusao">
-        🏆 Concluir a Fase 20!
-      </button>
     `;
 
-    atualizarStatus(status, 'Revise os quadros ou toque em Concluir a Fase 20!');
-    falar(
-      todas
-        ? 'Excelente! Você revisou tudo! Toque no botão para concluir a Fase 20!'
-        : 'Toque nos quadros para relembrar a terça parte, a quarta parte e como a multiplicação e a divisão trabalham juntas!'
-    );
+    atualizarStatus(status, 'Toque nos cartazes ou avance para receber sua medalha!');
+    falar('Fantástico! Você completou todas as missões da festa! Toque nos cartazes para revisar ou avance para receber sua medalha!');
 
-    palco.querySelectorAll('.f20-rev-card').forEach((card) => {
-      card.addEventListener('click', () => {
-        const chave = card.dataset.chave;
-        revisadasParte2.add(chave);
-        abrirCartazRevisaoF20(chave, renderizarEtapa13Revisao2);
+    palco.querySelectorAll('.f20-cartaz-rev-box').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.rev);
+        revisadasParte2.add(i);
+        btn.classList.add('lido');
+        falar(cartazes[i].fala);
       });
     });
 
@@ -2238,7 +1749,7 @@ window.Fases[20] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 14: CONCLUSÃO DA FASE 20
+     ETAPA 14: CONCLUSÃO DA FASE 20 (CHAMA Jogo.concluirFase() AUTOMATICAMENTE)
      ======================================================================== */
   function renderizarEtapa14Conclusao() {
     limparCheckpoint();
@@ -2263,40 +1774,71 @@ window.Fases[20] = (function () {
             </div>
           </div>
         </div>
+      </div>
+    `;
 
+    tocarSomAcerto();
+    atualizarStatus(status, 'Fase 20 concluída com sucesso!', 'sucesso');
+    falar(
+      'Parabéns, pequeno matemático! Você aprendeu a repartir igualmente, formar grupos, encontrar a metade, a terça parte e a quarta parte! E descobriu que a multiplicação e a divisão podem trabalhar juntas! Agora você está pronto para novas aventuras matemáticas!',
+      () => {
+        encerrarTudoAoSair();
+        if (typeof Jogo !== 'undefined' && typeof Jogo.concluirFase === 'function') {
+          Jogo.concluirFase();
+        } else {
+          const btnMapa = document.querySelector('#btn-mapa');
+          if (btnMapa) btnMapa.click();
+        }
+      }
+    );
+  }
+
+  /* ========================================================================
+     TELA DE ESCOLHA AO REJOGAR A FASE 20 (INÍCIO OU 2ª PARTE)
+     ======================================================================== */
+  function renderizarEscolhaInicioOuParte2() {
+    const { palco, status } = criarLayoutBase(
+      '⭐ A Floresta da Divisão — Onde você quer começar?',
+      '🦉 Você já alcançou a 2ª Parte desta fase! Escolha como deseja jogar:'
+    );
+
+    palco.innerHTML = `
+      <div class="f20-checkpoint-card">
+        <div class="f20-checkpoint-badge">🦉🗺️</div>
+        <p class="f20-checkpoint-texto">
+          Você pode jogar tudo desde o começo ou ir direto para a <strong>2ª Parte (Terça Parte, Quarta Parte e Festa Final)</strong>!
+        </p>
         <div class="f20-conclusao-acoes">
-          <button type="button" class="f20-btn-secundario" id="f20-btn-jogar-novamente">
-            🔄 Jogar Novamente
+          <button type="button" class="f20-btn-secundario" id="f20-btn-ir-inicio">
+            🔄 Voltar ao Início (Parte 1)
           </button>
-          <button type="button" class="f20-btn-acao-primaria" id="f20-btn-concluir-fase">
-            ✅ Concluir Fase 20
+          <button type="button" class="f20-btn-acao-primaria" id="f20-btn-ir-parte2">
+            🚀 A partir da 2ª Parte
           </button>
         </div>
       </div>
     `;
 
-    tocarSomAcerto();
-    atualizarStatus(status, 'Fase 20 concluída com sucesso!');
-    falar(
-      'Parabéns, pequeno matemático! Você aprendeu a repartir igualmente, formar grupos, encontrar a metade, a terça parte e a quarta parte! E descobriu que a multiplicação e a divisão podem trabalhar juntas! Agora você está pronto para novas aventuras matemáticas!'
-    );
+    atualizarStatus(status, 'Toque em uma das opções para continuar!');
+    falar('Você já desbloqueou a segunda parte desta fase! Quer voltar ao início ou começar a partir da segunda parte?');
 
-    palco.querySelector('#f20-btn-jogar-novamente').addEventListener('click', () => {
+    palco.querySelector('#f20-btn-ir-inicio').addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
       pararFala();
+      limparCheckpoint();
       revisadasParte1.clear();
       revisadasParte2.clear();
       etapaAtual = 0;
       renderizarEtapa();
     });
 
-    palco.querySelector('#f20-btn-concluir-fase').addEventListener('click', () => {
-      encerrarTudoAoSair();
-      if (typeof Jogo !== 'undefined' && typeof Jogo.concluirFase === 'function') {
-        Jogo.concluirFase();
-      } else {
-        const btnMapa = document.querySelector('#btn-mapa');
-        if (btnMapa) btnMapa.click();
-      }
+    palco.querySelector('#f20-btn-ir-parte2').addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      pararFala();
+      etapaAtual = 8;
+      renderizarEtapa();
     });
   }
 
@@ -2308,18 +1850,18 @@ window.Fases[20] = (function () {
 
     switch (etapaAtual) {
       case 0: renderizarEtapa0Abertura(); break;
-      case 1: renderizarJogo1Coelhinhos(); break;
-      case 2: renderizarJogo2Pizzaria(); break;
-      case 3: renderizarJogo3Trenzinho(); break;
-      case 4: renderizarJogo4Fabrica(); break;
-      case 5: renderizarJogo5Metades(); break;
+      case 1: renderizarEtapa1Jogo1Coelhos(); break;
+      case 2: renderizarEtapa2Jogo2Pizzaria(); break;
+      case 3: renderizarEtapa3Jogo3Trem(); break;
+      case 4: renderizarEtapa4Jogo4Fabrica(); break;
+      case 5: renderizarEtapa5Jogo5Metades(); break;
       case 6: renderizarEtapa6Revisao1(); break;
       case 7: renderizarEtapa7Checkpoint(); break;
-      case 8: renderizarJogo6TercaParte(); break;
-      case 9: renderizarJogo7QuartaParte(); break;
-      case 10: renderizarJogo8Casinhas(); break;
-      case 11: renderizarJogo9Sapinho(); break;
-      case 12: renderizarJogo10FestaFinal(); break;
+      case 8: renderizarEtapa8Jogo6TercaParte(); break;
+      case 9: renderizarEtapa9Jogo7QuartaParte(); break;
+      case 10: renderizarEtapa10Jogo8Casinhas(); break;
+      case 11: renderizarEtapa11Jogo9Sapinho(); break;
+      case 12: renderizarEtapa12Jogo10FestaFinal(); break;
       case 13: renderizarEtapa13Revisao2(); break;
       case 14: renderizarEtapa14Conclusao(); break;
       default:
@@ -2352,11 +1894,22 @@ window.Fases[20] = (function () {
 
     if (typeof opcoes.etapaInicial === 'number') {
       etapaAtual = opcoes.etapaInicial;
-    } else {
-      etapaAtual = 0;
+      renderizarEtapa();
+      return;
     }
 
-    renderizarEtapa();
+    const ck = lerCheckpoint();
+    const fase20JaConcluida =
+      typeof Jogo !== 'undefined' &&
+      Array.isArray(Jogo.fasesConcluidas) &&
+      Jogo.fasesConcluidas.includes(20);
+
+    if (fase20JaConcluida || (ck && ck.concluidoParte1)) {
+      renderizarEscolhaInicioOuParte2();
+    } else {
+      etapaAtual = 0;
+      renderizarEtapa();
+    }
   }
 
   return {

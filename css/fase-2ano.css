@@ -6502,3 +6502,14 @@ body.f20-coruja-falando .f20-coruja-bico {
     font-size: 0.8rem;
   }
 }
+
+.f20-wrapper,
+.f20-cartao,
+.f20-abertura-cartaz,
+.f20-abertura-acoes,
+.f20-abertura-acoes button,
+.f20-conclusao-acoes button {
+  position: relative !important;
+  z-index: 30 !important;
+  pointer-events: auto !important;
+}

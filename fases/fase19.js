@@ -1993,16 +1993,16 @@ window.Fases[19] = (function () {
     });
   }
 
-  /* ========================================================================
+/* ========================================================================
      ETAPA 14: CHEFE FINAL — TORRE DA MULTIPLICAÇÃO
      ======================================================================== */
   function renderizarEtapa14ChefeFinal() {
     const desafiosChefe = [
-      { texto: 'Qual é o DOBRO de 9? (2 × 9)', correto: 18, opcoes: [18, 16, 20] },
-      { texto: 'Qual é o TRIPLO de 8? (3 × 8)', correto: 24, opcoes: [24, 21, 27] },
-      { texto: '4 caixas com 6 brinquedos cada (4 × 6)', correto: 24, opcoes: [24, 20, 28] },
-      { texto: 'Qual é o QUÍNTUPLO de 7? (5 × 7)', correto: 35, opcoes: [35, 30, 40] },
-      { texto: '9 pacotes com 5 figurinhas cada (9 × 5)', correto: 45, opcoes: [45, 40, 50] }
+      { texto: 'Qual é o DOBRO de 9? (2 × 9)', falaTexto: 'Qual é o DOBRO de 9? 2 vezes 9', correto: 18, opcoes: [18, 16, 20] },
+      { texto: 'Qual é o TRIPLO de 8? (3 × 8)', falaTexto: 'Qual é o TRIPLO de 8? 3 vezes 8', correto: 24, opcoes: [24, 21, 27] },
+      { texto: '4 caixas com 6 brinquedos cada (4 × 6)', falaTexto: '4 caixas com 6 brinquedos cada. 4 vezes 6', correto: 24, opcoes: [24, 20, 28] },
+      { texto: 'Qual é o QUÍNTUPLO de 7? (5 × 7)', falaTexto: 'Qual é o QUÍNTUPLO de 7? 5 vezes 7', correto: 35, opcoes: [35, 30, 40] },
+      { texto: '9 pacotes com 5 figurinhas cada (9 × 5)', falaTexto: '9 pacotes com 5 figurinhas cada. 9 vezes 5', correto: 45, opcoes: [45, 40, 50] }
     ];
 
     let idx = 0;
@@ -2038,7 +2038,7 @@ window.Fases[19] = (function () {
       `;
 
       atualizarStatus(status, 'Derrote o desafio escolhendo o resultado certo!');
-      falar(`Desafio final ${idx + 1}: ${q.texto}`);
+      falar(`Desafio final ${idx + 1}: ${q.falaTexto}`);
 
       let travado = false;
       palco.querySelectorAll('.f19-btn-opcao').forEach((btn) => {
@@ -2074,8 +2074,8 @@ window.Fases[19] = (function () {
     desenharChefe();
   }
 
-/* ========================================================================
-     TELA FINAL DE VITÓRIA
+  /* ========================================================================
+     TELA FINAL DE VITÓRIA (CHAMA Jogo.concluirFase() AUTOMATICAMENTE)
      ======================================================================== */
   function renderizarVitoriaFinal() {
     limparCheckpoint();
@@ -2092,21 +2092,14 @@ window.Fases[19] = (function () {
         <p class="f19-vitoria-resumo">
           Agora você já sabe calcular <strong>Dobro (×2)</strong>, <strong>Triplo (×3)</strong>, <strong>Tabuada do 4 (×4)</strong> e <strong>Quíntuplo (×5)</strong>!
         </p>
-        <button type="button" class="f19-btn-acao-primaria" id="f19-btn-concluir-fase" data-f19-acao="concluir-fase">
-          🗺️ Voltar ao Mapa do 2º Ano
-        </button>
       </div>
     `;
 
     atualizarStatus(status, 'Fase 19 concluída com sucesso!', 'sucesso');
-    falar('Parabéns! Você venceu a Torre da Multiplicação e conquistou a medalha da Cidade dos Agrupamentos!');
 
-    const btnConcluir = palco.querySelector('#f19-btn-concluir-fase');
-    if (btnConcluir) {
-      btnConcluir.addEventListener('click', () => {
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-        }
+    falar(
+      'Parabéns! Você venceu a Torre da Multiplicação e conquistou a medalha da Cidade dos Agrupamentos!',
+      () => {
         document.body.classList.remove('f19-fundo-2ano');
         const mascoteFase = document.getElementById('mascote-fase');
         if (mascoteFase) mascoteFase.classList.remove('falando');
@@ -2117,10 +2110,53 @@ window.Fases[19] = (function () {
           const btnMapa = document.querySelector('#btn-mapa');
           if (btnMapa) btnMapa.click();
         }
-      });
-    }
+      }
+    );
   }
-  
+
+  /* ========================================================================
+     TELA DE ESCOLHA AO REJOGAR A FASE 19 (INÍCIO OU 2ª PARTE)
+     ======================================================================== */
+  function renderizarEscolhaInicioOuParte2() {
+    const { palco, status } = criarLayoutBase(
+      '⭐ Cidade dos Agrupamentos — Onde você quer começar?',
+      'Você já alcançou a 2ª Parte desta fase! Escolha como deseja jogar:'
+    );
+
+    palco.innerHTML = `
+      <div class="f19-vitoria-box" style="gap: 12px;">
+        <div class="f19-medalha">🦉🗺️</div>
+        <p class="f19-vitoria-resumo">
+          Você pode jogar tudo desde o começo ou ir direto para a <strong>2ª Parte (Tabuadas do 4 e 5)</strong>!
+        </p>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+          <button type="button" class="f19-btn-acao-primaria" id="f19-btn-ir-inicio" style="background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); box-shadow: 0 4px 0 #0369a1;">
+            🔄 Voltar ao Início (Parte 1)
+          </button>
+          <button type="button" class="f19-btn-acao-primaria" id="f19-btn-ir-parte2">
+            🚀 A partir da 2ª Parte
+          </button>
+        </div>
+      </div>
+    `;
+
+    atualizarStatus(status, 'Toque em uma das opções para continuar!');
+    falar('Você já desbloqueou a segunda parte desta fase! Quer voltar ao início ou começar a partir da segunda parte?');
+
+    palco.querySelector('#f19-btn-ir-inicio').addEventListener('click', () => {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      limparCheckpoint();
+      etapaAtual = 0;
+      renderizarEtapa();
+    });
+
+    palco.querySelector('#f19-btn-ir-parte2').addEventListener('click', () => {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      etapaAtual = typeof ETAPA_CHECKPOINT === 'number' ? ETAPA_CHECKPOINT : 8;
+      renderizarEtapa();
+    });
+  }
+
   /* ========================================================================
      ROTEADOR E INICIALIZAÇÃO
      ======================================================================== */
@@ -2184,9 +2220,19 @@ window.Fases[19] = (function () {
       document.getElementById('jogo-container') ||
       document.body;
     document.body.classList.add('f19-fundo-2ano');
+
     const etapaSalva = lerCheckpoint();
-    etapaAtual = etapaSalva >= ETAPA_CHECKPOINT ? etapaSalva : 0;
-    renderizarEtapa();
+    const fase19JaConcluida =
+      typeof Jogo !== 'undefined' &&
+      Array.isArray(Jogo.fasesConcluidas) &&
+      Jogo.fasesConcluidas.includes(19);
+
+    if (fase19JaConcluida || etapaSalva >= ETAPA_CHECKPOINT) {
+      renderizarEscolhaInicioOuParte2();
+    } else {
+      etapaAtual = 0;
+      renderizarEtapa();
+    }
   }
 
   return {

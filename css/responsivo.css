@@ -2283,6 +2283,15 @@
 /* ==========================================================================
    FASE 20 (INTRODUÇÃO À DIVISÃO) - RESPONSIVO MOBILE
    ========================================================================== */
+   
+.f20-wrapper,
+.f20-cartao,
+.f20-cartao button {
+  position: relative;
+  z-index: 25;
+  pointer-events: auto !important;
+}
+
 @media (orientation: portrait) {
   .f20-wrapper {
     padding-top: 62px !important;
