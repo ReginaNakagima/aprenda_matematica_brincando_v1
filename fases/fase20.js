@@ -575,6 +575,84 @@ window.Fases[20] = (function () {
     desenharRodada();
   }
 
+/* ========================================================================
+     AUXILIARES VISUAIS DO JOGO 2 (RAPOSINHAS E FATIAS NAS PATAS)
+     ======================================================================== */
+  function renderizarFatiaRaposaSVG(totalFatias = 2, qtdFatiasNaMao = 1) {
+    // Desenha 1 fatia triangular (ou 2 fatias lado a lado na rodada 8 ÷ 4)
+    const desenharUmaFatia = (offsetX = 0, rotacao = 0) => `
+      <g transform="translate(${offsetX}, 0) rotate(${rotacao}, 50, 32)">
+        <path d="M 18 14 Q 50 2 82 14 L 50 44 Z" fill="#facc15" stroke="#9a3412" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M 18 14 Q 50 2 82 14" fill="none" stroke="#ea580c" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="40" cy="18" r="4.2" fill="#dc2626"/>
+        <circle cx="60" cy="18" r="4.2" fill="#dc2626"/>
+        ${totalFatias <= 3 ? '<circle cx="50" cy="29" r="3.8" fill="#dc2626"/>' : ''}
+      </g>
+    `;
+
+    return `
+      <svg viewBox="0 0 100 48" class="f20-fatia-raposa-svg" aria-hidden="true">
+        ${
+          qtdFatiasNaMao === 2
+            ? desenharUmaFatia(-15, -10) + desenharUmaFatia(15, 10)
+            : desenharUmaFatia(0, 0)
+        }
+      </svg>
+    `;
+  }
+
+  function renderizarRaposaSVG(comFatia = false, totalFatias = 2, qtdFatiasNaMao = 1) {
+    return `
+      <div class="f20-raposa-boneco ${comFatia ? 'f20-raposa-comendo' : ''}">
+        <svg viewBox="0 0 140 135" class="f20-raposa-svg" aria-hidden="true">
+          <!-- Rabo fofo -->
+          <path d="M 96 98 C 128 84, 134 56, 118 48 C 106 42, 96 62, 92 84 Z" fill="#ea580c" stroke="#7c2d12" stroke-width="3"/>
+          <path d="M 118 48 C 128 52, 130 66, 118 74 C 112 66, 112 56, 118 48 Z" fill="#fff7ed"/>
+
+          <!-- Orelhas -->
+          <path d="M 32 52 L 24 14 L 56 32 Z" fill="#ea580c" stroke="#7c2d12" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M 35 46 L 30 22 L 50 34 Z" fill="#fda4af"/>
+          <path d="M 108 52 L 116 14 L 84 32 Z" fill="#ea580c" stroke="#7c2d12" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M 105 46 L 110 22 L 90 34 Z" fill="#fda4af"/>
+
+          <!-- Corpinho e peito branco -->
+          <ellipse cx="70" cy="100" rx="28" ry="26" fill="#ea580c" stroke="#7c2d12" stroke-width="3"/>
+          <path d="M 52 84 Q 70 118 88 84 Q 70 92 52 84 Z" fill="#fff7ed"/>
+
+          <!-- Patinhas inferiores -->
+          <ellipse cx="55" cy="123" rx="10" ry="6" fill="#431407"/>
+          <ellipse cx="85" cy="123" rx="10" ry="6" fill="#431407"/>
+
+          <!-- Cabeça -->
+          <path d="M 26 56 C 26 30, 114 30, 114 56 C 114 78, 92 88, 70 88 C 48 88, 26 78, 26 56 Z" fill="#f97316" stroke="#7c2d12" stroke-width="3"/>
+          <!-- Bochechas brancas -->
+          <path d="M 27 58 C 36 56, 52 66, 70 87 C 46 87, 28 76, 27 58 Z" fill="#fff7ed"/>
+          <path d="M 113 58 C 104 56, 88 66, 70 87 C 94 87, 112 76, 113 58 Z" fill="#fff7ed"/>
+
+          <!-- Olhos brilhantes -->
+          <circle cx="51" cy="55" r="7.5" fill="#1c1917"/>
+          <circle cx="48.5" cy="52.5" r="2.6" fill="#ffffff"/>
+          <circle cx="89" cy="55" r="7.5" fill="#1c1917"/>
+          <circle cx="86.5" cy="52.5" r="2.6" fill="#ffffff"/>
+
+          <!-- Bochechas rosadas -->
+          <ellipse cx="40" cy="66" rx="5.5" ry="3.2" fill="#fda4af" opacity="0.8"/>
+          <ellipse cx="100" cy="66" rx="5.5" ry="3.2" fill="#fda4af" opacity="0.8"/>
+
+          <!-- Focinho e sorriso -->
+          <ellipse cx="70" cy="68" rx="6" ry="4.2" fill="#1c1917"/>
+          <path d="M 60 74 Q 70 84 80 74 Z" fill="#dc2626" stroke="#7c2d12" stroke-width="2"/>
+          <path d="M 65 78 Q 70 82 75 78" fill="#fca5a5"/>
+        </svg>
+
+        <!-- Fatia entregue nas patinhas quando acerta -->
+        <div class="f20-raposa-fatia-slot">
+          ${comFatia ? renderizarFatiaRaposaSVG(totalFatias, qtdFatiasNaMao) : ''}
+        </div>
+      </div>
+    `;
+  }
+
   /* ========================================================================
      ETAPA 2 (JOGO 2): PIZZARIA DA RAPOSA — PARTES IGUAIS
      ======================================================================== */
@@ -583,6 +661,8 @@ window.Fases[20] = (function () {
       {
         enunciado: 'A Raposa quer dividir 1 pizza igualmente entre 2 amigos (Metade). Qual pizza tem 2 fatias iguais?',
         fala: 'A Raposa quer dividir uma pizza igualmente entre 2 amigos. Qual pizza tem 2 fatias iguais?',
+        qtdRaposas: 2,
+        totalFatias: 2,
         opcoes: [
           { fatias: 2, legenda: '2 fatias iguais', correta: true },
           { fatias: 3, legenda: '3 fatias iguais', correta: false },
@@ -592,6 +672,8 @@ window.Fases[20] = (function () {
       {
         enunciado: 'Agora chegaram 4 amigos na pizzaria! Qual pizza está dividida em 4 partes iguais?',
         fala: 'Agora chegaram 4 amigos na pizzaria! Qual pizza está dividida em 4 partes iguais?',
+        qtdRaposas: 4,
+        totalFatias: 4,
         opcoes: [
           { fatias: 2, legenda: '2 fatias iguais', correta: false },
           { fatias: 4, legenda: '4 fatias iguais', correta: true },
@@ -599,8 +681,10 @@ window.Fases[20] = (function () {
         ]
       },
       {
-        enunciado: 'Chegaram 3 esquilos para dividir 1 pizza em partes iguais. Qual pizza escolher?',
-        fala: 'Chegaram 3 esquilos para dividir uma pizza em partes iguais. Qual pizza escolher?',
+        enunciado: 'Chegaram 3 amigos para dividir 1 pizza em partes iguais. Qual pizza escolher?',
+        fala: 'Chegaram 3 amigos para dividir uma pizza em partes iguais. Qual pizza escolher?',
+        qtdRaposas: 3,
+        totalFatias: 3,
         opcoes: [
           { fatias: 4, legenda: '4 fatias iguais', correta: false },
           { fatias: 3, legenda: '3 fatias iguais', correta: true },
@@ -610,6 +694,9 @@ window.Fases[20] = (function () {
       {
         enunciado: 'A Raposa tem 8 fatias de pizza para dividir igualmente entre 4 amigos (8 ÷ 4). Quantas fatias cada um ganha?',
         fala: 'A Raposa tem 8 fatias de pizza para dividir igualmente entre 4 amigos. 8 dividido por 4. Quantas fatias cada um ganha?',
+        qtdRaposas: 4,
+        totalFatias: 8,
+        qtdFatiasPorRaposa: 2,
         modoNumero: true,
         opcoesNumericas: [2, 3, 4],
         corretaNumero: 2
@@ -627,23 +714,35 @@ window.Fases[20] = (function () {
         '🦊 Dividir em partes iguais garante que cada amigo receba o mesmo tamanho!'
       );
 
+      const renderizarFilaRaposas = (comFatia = false) =>
+        Array.from({ length: q.qtdRaposas })
+          .map(() =>
+            renderizarRaposaSVG(comFatia, q.totalFatias, q.qtdFatiasPorRaposa || 1)
+          )
+          .join('');
+
       if (q.modoNumero) {
         const opcoesEmb = embaralhar(q.opcoesNumericas);
         palco.innerHTML = `
           <div class="f20-pergunta-texto">${q.enunciado}</div>
-          <div class="f20-pizzaria-mesa">
-            <div class="f20-pizza-card" style="cursor:default;">
-              ${renderizarPizzaSVG(8)}
-              <div class="f20-pizza-legenda">8 fatias ÷ 4 amigos</div>
+          <div class="f20-pizzaria-palco-duplo">
+            <div class="f20-pizzaria-coluna-esq">
+              <div class="f20-pizza-card f20-pizza-card-fixo" id="f20-pizza-mesa-8">
+                ${renderizarPizzaSVG(8)}
+                <div class="f20-pizza-legenda">8 fatias ÷ 4 amigos</div>
+              </div>
+              <div class="f20-opcoes-grid f20-opcoes-pizzaria-num">
+                ${opcoesEmb
+                  .map(
+                    (num) =>
+                      `<button type="button" class="f20-btn-opcao" data-num="${num}">${num} fatias</button>`
+                  )
+                  .join('')}
+              </div>
             </div>
-          </div>
-          <div class="f20-opcoes-grid">
-            ${opcoesEmb
-              .map(
-                (num) =>
-                  `<button type="button" class="f20-btn-opcao" data-num="${num}">${num} fatias</button>`
-              )
-              .join('')}
+            <div class="f20-pizzaria-coluna-dir f20-raposas-grid-${q.qtdRaposas}" id="f20-raposas-area">
+              ${renderizarFilaRaposas(false)}
+            </div>
           </div>
         `;
 
@@ -655,6 +754,13 @@ window.Fases[20] = (function () {
               travado = true;
               btn.classList.add('correta');
               tocarSomAcerto();
+
+              // Esvazia a pizza da mesa e entrega 2 fatias para cada raposinha
+              const card8 = document.getElementById('f20-pizza-mesa-8');
+              if (card8) card8.classList.add('f20-pizza-vazia');
+              const raposasArea = document.getElementById('f20-raposas-area');
+              if (raposasArea) raposasArea.innerHTML = renderizarFilaRaposas(true);
+
               const msg = 'Isso mesmo! 8 dividido por 4 é igual a 2 fatias para cada amigo!';
               atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
               falar(msg, () => {
@@ -674,17 +780,24 @@ window.Fases[20] = (function () {
         const opcoesEmb = embaralhar(q.opcoes);
         palco.innerHTML = `
           <div class="f20-pergunta-texto">${q.enunciado}</div>
-          <div class="f20-pizzaria-mesa">
-            ${opcoesEmb
-              .map(
-                (op, i) => `
-              <button type="button" class="f20-pizza-card" data-idx="${i}" data-correta="${op.correta}">
-                ${renderizarPizzaSVG(op.fatias)}
-                <div class="f20-pizza-legenda">${op.legenda}</div>
-              </button>
-            `
-              )
-              .join('')}
+          <div class="f20-pizzaria-palco-duplo">
+            <div class="f20-pizzaria-coluna-esq">
+              ${opcoesEmb
+                .map(
+                  (op, i) => `
+                <button type="button" class="f20-pizza-card f20-pizza-card-lateral" data-idx="${i}" data-correta="${op.correta}">
+                  <div class="f20-pizza-card-conteudo">
+                    ${renderizarPizzaSVG(op.fatias)}
+                    <div class="f20-pizza-legenda">${op.legenda}</div>
+                  </div>
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+            <div class="f20-pizzaria-coluna-dir f20-raposas-grid-${q.qtdRaposas}" id="f20-raposas-area">
+              ${renderizarFilaRaposas(false)}
+            </div>
           </div>
         `;
 
@@ -694,9 +807,16 @@ window.Fases[20] = (function () {
             const ok = card.dataset.correta === 'true';
             if (ok) {
               travado = true;
-              card.classList.add('correta');
+              card.classList.add('correta', 'f20-pizza-vazia');
               tocarSomAcerto();
-              const msg = 'Muito bem! Você escolheu a pizza dividida na quantidade exata de partes iguais!';
+
+              // Distribui as fatias nas patinhas de cada raposa!
+              const raposasArea = document.getElementById('f20-raposas-area');
+              if (raposasArea) {
+                raposasArea.innerHTML = renderizarFilaRaposas(true);
+              }
+
+              const msg = 'Muito bem! Cada amigo recebeu uma fatia igual da pizza!';
               atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
               falar(msg, () => {
                 idx++;
@@ -718,7 +838,7 @@ window.Fases[20] = (function () {
         });
       }
 
-      atualizarStatus(status, 'Toque na opção correta!');
+      atualizarStatus(status, 'Toque na pizza correta para dividir entre os amigos!');
       falar(q.fala);
     }
 

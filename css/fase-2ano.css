@@ -5774,6 +5774,181 @@ body.f20-coruja-falando .f20-coruja-bico {
   color: #7c2d12;
 }
 
+/* ========== LAYOUT PIZZARIA DA RAPOSA (DUAS COLUNAS + ANIMAÇÃO) ========== */
+      .f20-pizzaria-palco-duplo {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        width: 100%;
+        margin-top: 4px;
+      }
+
+      .f20-pizzaria-coluna-esq {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 0 0 auto;
+        min-width: 155px;
+      }
+
+      .f20-pizza-card-lateral {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-height: 92px !important;
+        padding: 6px 12px !important;
+        border: 3px solid #fb923c !important;
+        border-radius: 16px !important;
+        background: #ffffff !important;
+        transition: transform 0.2s ease, background-color 0.25s ease !important;
+      }
+
+      .f20-pizza-card-lateral svg {
+        width: 56px !important;
+        height: 56px !important;
+      }
+
+      .f20-pizza-card-conteudo {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+
+      /* Quando a pizza é distribuída, o cartão esvazia como no exemplo */
+      .f20-pizza-vazia .f20-pizza-card-conteudo,
+      .f20-pizza-vazia svg,
+      .f20-pizza-vazia .f20-pizza-legenda {
+        opacity: 0 !important;
+        transform: scale(0.7);
+      }
+
+      .f20-pizzaria-coluna-dir {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      /* Quando houver 3 ou 4 raposas, organiza em grade 2x2 para não estourar a altura */
+      .f20-raposas-grid-3,
+      .f20-raposas-grid-4 {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(95px, 130px)) !important;
+        justify-content: center !important;
+        gap: 6px 14px !important;
+      }
+
+      .f20-raposa-boneco {
+        position: relative;
+        width: 112px;
+        height: 108px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .f20-raposa-svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+
+      .f20-raposa-fatia-slot {
+        position: absolute;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 78px;
+        pointer-events: none;
+      }
+
+      .f20-fatia-raposa-svg {
+        width: 100%;
+        height: auto;
+        animation: f20FatiaChegando 0.45s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+      }
+
+      .f20-raposa-comendo {
+        animation: f20RaposaPulinho 0.45s ease;
+      }
+
+      @keyframes f20FatiaChegando {
+        0% {
+          opacity: 0;
+          transform: translateX(-110px) translateY(-20px) scale(0.4) rotate(-25deg);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0) translateY(0) scale(1) rotate(0deg);
+        }
+      }
+
+      @keyframes f20RaposaPulinho {
+        0%, 100% { transform: translateY(0); }
+        45% { transform: translateY(-8px); }
+      }
+
+      .f20-opcoes-pizzaria-num {
+        flex-direction: column !important;
+        gap: 6px !important;
+      }
+
+      /* Mobile retrato: mantém lado a lado compacto */
+      @media screen and (max-width: 767px) and (orientation: portrait) {
+        .f20-pizzaria-palco-duplo {
+          gap: 8px !important;
+        }
+        .f20-pizzaria-coluna-esq {
+          min-width: 120px !important;
+        }
+        .f20-pizza-card-lateral {
+          min-height: 76px !important;
+          padding: 4px 8px !important;
+        }
+        .f20-pizza-card-lateral svg {
+          width: 44px !important;
+          height: 44px !important;
+        }
+        .f20-raposa-boneco {
+          width: 84px !important;
+          height: 80px !important;
+        }
+        .f20-raposa-fatia-slot {
+          width: 58px !important;
+          bottom: 8px !important;
+        }
+      }
+
+      /* Mobile paisagem: opções em linha ou bem compactas para caber sem scroll */
+      @media screen and (max-height: 500px) and (orientation: landscape) {
+        .f20-pizzaria-coluna-esq {
+          flex-direction: row !important;
+          min-width: auto !important;
+        }
+        .f20-pizza-card-lateral {
+          min-height: 72px !important;
+          padding: 4px 6px !important;
+        }
+        .f20-pizza-card-lateral svg {
+          width: 40px !important;
+          height: 40px !important;
+        }
+        .f20-raposa-boneco {
+          width: 72px !important;
+          height: 68px !important;
+        }
+        .f20-raposa-fatia-slot {
+          width: 50px !important;
+          bottom: 6px !important;
+        }
+      }
+
 /* Jogo 3: Trenzinho dos Passageiros */
 .f20-estacao-box,
 .f20-esteira-box {
