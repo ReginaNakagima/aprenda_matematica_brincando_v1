@@ -14,6 +14,7 @@ window.Fases[20] = (function () {
   let timerAvancoAtual = null;
   let timerDemoAtual = null;
   let textoFalaAtual = '';
+  let ultimaFala = '';
   let demoEmAndamento = false;
 
   const revisadasParte1 = new Set();
@@ -34,18 +35,6 @@ window.Fases[20] = (function () {
     demoEmAndamento = false;
   }
 
-  function pararFala() {
-    falaIdAtual++;
-    limparTimers();
-    if ('speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch (e) {}
-    }
-    const mascote = document.getElementById('mascote-fase');
-    if (mascote) mascote.classList.remove('falando');
-  }
-
   function prepararTextoFala(texto) {
     return String(texto || '')
       .replace(/÷/g, ' dividido por ')
@@ -55,52 +44,101 @@ window.Fases[20] = (function () {
       .trim();
   }
 
-  function falar(texto, aoTerminar) {
-    textoFalaAtual = texto;
-    const idLocal = ++falaIdAtual;
-    const textoLimpo = prepararTextoFala(texto);
-
+  function pararFala() {
+    falaIdAtual++;
+    limparTimers();
+    const mascoteFase = document.getElementById('mascote-fase');
+    if (mascoteFase) mascoteFase.classList.remove('falando');
     if ('speechSynthesis' in window) {
       try {
         window.speechSynthesis.cancel();
-      } catch (e) {}
+      } catch (_) {}
+    }
+  }
+
+  function falar(texto, aoTerminar) {
+    if (!texto) return;
+
+    const textoFalado = prepararTextoFala(texto);
+    textoFalaAtual = textoFalado;
+    ultimaFala = textoFalado;
+
+    if (typeof Jogo !== 'undefined') {
+      Jogo.instrucaoAtual = textoFalado;
     }
 
-    const mascote = document.getElementById('mascote-fase');
-    if (mascote) mascote.classList.add('falando');
+    const meuId = ++falaIdAtual;
+    const mascoteFase = document.getElementById('mascote-fase');
 
-    if (!('speechSynthesis' in window) || !textoLimpo) {
-      if (mascote) mascote.classList.remove('falando');
+    if (!('speechSynthesis' in window)) {
+      if (mascoteFase) mascoteFase.classList.add('falando');
       if (typeof aoTerminar === 'function') {
-        timerAvancoAtual = setTimeout(() => {
-          if (idLocal === falaIdAtual) aoTerminar();
-        }, 900);
+        setTimeout(() => {
+          if (meuId !== falaIdAtual) return;
+          if (mascoteFase) mascoteFase.classList.remove('falando');
+          aoTerminar();
+        }, 1800);
       }
       return;
     }
 
-    const utter = new SpeechSynthesisUtterance(textoLimpo);
-    utter.lang = 'pt-BR';
-    utter.rate = 0.96;
-    utter.pitch = 1.08;
-
-    let finalizado = false;
-    const concluir = () => {
-      if (finalizado) return;
-      finalizado = true;
-      if (mascote) mascote.classList.remove('falando');
-      if (idLocal === falaIdAtual && typeof aoTerminar === 'function') {
-        aoTerminar();
-      }
-    };
-
-    utter.onend = concluir;
-    utter.onerror = concluir;
-
     try {
-      window.speechSynthesis.speak(utter);
-    } catch (e) {
-      concluir();
+      window.speechSynthesis.cancel();
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
+      if (mascoteFase) mascoteFase.classList.remove('falando');
+
+      let finalizado = false;
+      let timerSeguranca = null;
+
+      const concluir = () => {
+        if (finalizado || meuId !== falaIdAtual) return;
+        finalizado = true;
+
+        if (timerSeguranca) clearTimeout(timerSeguranca);
+        const mascoteAtual = document.getElementById('mascote-fase');
+        if (mascoteAtual) mascoteAtual.classList.remove('falando');
+
+        if (typeof aoTerminar === 'function') {
+          aoTerminar();
+        }
+      };
+
+      const tempoSeguranca = Math.min(22000, Math.max(4500, textoFalado.length * 130));
+      timerSeguranca = setTimeout(concluir, tempoSeguranca);
+
+      setTimeout(() => {
+        if (meuId !== falaIdAtual) return;
+
+        const fala = new SpeechSynthesisUtterance(textoFalado);
+        fala.lang = 'pt-BR';
+        fala.rate = 0.96;
+        fala.pitch = 1.08;
+
+        // Mantém referência global para o navegador não descartar o onstart/onend
+        window._utteranceAtiva = fala;
+
+        fala.onstart = () => {
+          if (meuId === falaIdAtual) {
+            const mascoteAtual = document.getElementById('mascote-fase');
+            if (mascoteAtual) mascoteAtual.classList.add('falando');
+          }
+        };
+
+        fala.onend = concluir;
+        fala.onerror = concluir;
+
+        window.speechSynthesis.speak(fala);
+      }, 50);
+    } catch (erro) {
+      const mascoteAtual = document.getElementById('mascote-fase');
+      if (mascoteAtual) mascoteAtual.classList.remove('falando');
+      if (typeof aoTerminar === 'function' && meuId === falaIdAtual) {
+        setTimeout(() => {
+          aoTerminar();
+        }, 1800);
+      }
     }
   }
 
@@ -326,6 +364,11 @@ window.Fases[20] = (function () {
   function renderizarEtapa0Abertura() {
     const ck = lerCheckpoint();
     const { palco, status } = criarLayoutBase('', '', false, 'f20-tela-intro-subida');
+    // Texto da abertura (garanta que ultimaFalaF20 receba esse texto)
+    const textoAbertura =
+      'Bem-vindo à Floresta da Divisão! Vamos ajudar os animais a organizar a grande festa repartindo tudo com justiça! ' +
+      'Você vai aprender a repartir em partes iguais e a formar grupos iguais. Toque em Começar a Aventura para iniciar!';
+    ultimaFalaF20 = textoAbertura;
 
     palco.innerHTML = `
       <div class="f20-abertura-cartaz">
