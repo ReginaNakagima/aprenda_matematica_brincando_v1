@@ -623,6 +623,31 @@ window.Fases[20] = (function () {
           <ellipse cx="55" cy="123" rx="10" ry="6" fill="#431407"/>
           <ellipse cx="85" cy="123" rx="10" ry="6" fill="#431407"/>
 
+          <!-- Bracinhos (abertos esperando ou dobrados segurando a pizza) -->
+          ${
+            comFatia
+              ? `
+                <!-- Braço esquerdo dobrado segurando a fatia -->
+                <path d="M 43 88 C 32 94, 34 106, 48 105" fill="none" stroke="#ea580c" stroke-width="9" stroke-linecap="round"/>
+                <path d="M 43 88 C 32 94, 34 106, 48 105" fill="none" stroke="#7c2d12" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="49" cy="105" r="5" fill="#431407"/>
+                <!-- Braço direito dobrado segurando a fatia -->
+                <path d="M 97 88 C 108 94, 106 106, 92 105" fill="none" stroke="#ea580c" stroke-width="9" stroke-linecap="round"/>
+                <path d="M 97 88 C 108 94, 106 106, 92 105" fill="none" stroke="#7c2d12" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="91" cy="105" r="5" fill="#431407"/>
+              `
+              : `
+                <!-- Braço esquerdo ao lado do corpo -->
+                <path d="M 44 88 C 33 96, 33 108, 42 112" fill="none" stroke="#ea580c" stroke-width="9" stroke-linecap="round"/>
+                <path d="M 44 88 C 33 96, 33 108, 42 112" fill="none" stroke="#7c2d12" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="42" cy="112" r="4.8" fill="#431407"/>
+                <!-- Braço direito ao lado do corpo -->
+                <path d="M 96 88 C 107 96, 107 108, 98 112" fill="none" stroke="#ea580c" stroke-width="9" stroke-linecap="round"/>
+                <path d="M 96 88 C 107 96, 107 108, 98 112" fill="none" stroke="#7c2d12" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="98" cy="112" r="4.8" fill="#431407"/>
+              `
+          }
+
           <!-- Cabeça -->
           <path d="M 26 56 C 26 30, 114 30, 114 56 C 114 78, 92 88, 70 88 C 48 88, 26 78, 26 56 Z" fill="#f97316" stroke="#7c2d12" stroke-width="3"/>
           <!-- Bochechas brancas -->
@@ -2115,6 +2140,50 @@ window.Fases[20] = (function () {
 
         body.f20-fundo-2ano .f20-pizza-legenda {
           font-size: 1rem !important;
+        }
+
+        .f20-pizzaria-palco-duplo {
+          align-items: center !important;
+          justify-content: space-around !important;
+          gap: 24px !important;
+          margin-top: 2px !important;
+        }
+
+        .f20-pizzaria-coluna-esq {
+          gap: 6px !important;
+          min-width: 170px !important;
+        }
+
+        .f20-pizza-card-lateral {
+          min-height: 70px !important;
+          padding: 4px 14px !important;
+          border-radius: 14px !important;
+          border-width: 2.5px !important;
+        }
+
+        .f20-pizza-card-lateral svg {
+          width: 44px !important;
+          height: 44px !important;
+        }
+
+        .f20-pizza-card-lateral .f20-pizza-legenda {
+          font-size: 0.84rem !important;
+          line-height: 1.1 !important;
+          margin-top: 2px !important;
+        }
+
+        .f20-pizzaria-coluna-dir {
+          gap: 4px !important;
+        }
+
+        .f20-raposa-boneco {
+          width: 104px !important;
+          height: 100px !important;
+        }
+
+        .f20-raposa-fatia-slot {
+          bottom: 10px !important;
+          width: 72px !important;
         }
 
         body.f20-fundo-2ano .f20-vagao,
