@@ -2279,3 +2279,571 @@
     display: none !important;
   }
 }
+
+/* ==========================================================================
+   FASE 20 (INTRODUÇÃO À DIVISÃO) - RESPONSIVO MOBILE (ALTA ESPECIFICIDADE)
+   ========================================================================== */
+body.f20-fundo-2ano .f20-wrapper,
+body.f20-fundo-2ano .f20-cartao,
+body.f20-fundo-2ano .f20-cartao button {
+  position: relative;
+  z-index: 25;
+  pointer-events: auto !important;
+}
+
+/* ---------- CELULAR EM PÉ (PORTRAIT) ---------- */
+@media (orientation: portrait) and (max-width: 900px) {
+  body.f20-fundo-2ano #cabecalho-jogo,
+  body.f20-fundo-2ano .placa-ano,
+  body.f20-fundo-2ano .titulo-ano {
+    transform: scale(0.72) !important;
+    transform-origin: top center !important;
+    margin-top: -12px !important;
+    pointer-events: none !important;
+  }
+
+  body.f20-fundo-2ano #mascote-fase {
+    transform: scale(0.6) !important;
+    transform-origin: top center !important;
+    margin-top: -32px !important;
+    pointer-events: none !important;
+  }
+
+  body.f20-fundo-2ano .f20-wrapper {
+    padding-top: 86px !important;
+    padding-bottom: 6px !important;
+    align-items: flex-start !important;
+    min-height: 100dvh !important;
+    height: 100dvh !important;
+    box-sizing: border-box !important;
+  }
+
+  body.f20-fundo-2ano .f20-cartao {
+    width: 96vw !important;
+    max-height: calc(100dvh - 92px) !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 5px 8px 8px 8px !important;
+    border-radius: 14px !important;
+    box-sizing: border-box !important;
+  }
+
+  body.f20-fundo-2ano .f20-topo {
+    margin-bottom: 2px !important;
+  }
+
+  body.f20-fundo-2ano .f20-badge-parte,
+  body.f20-fundo-2ano .f20-btn-topo {
+    font-size: 0.7rem !important;
+    padding: 2px 7px !important;
+  }
+
+  body.f20-fundo-2ano .f20-titulo-etapa {
+    font-size: 0.85rem !important;
+    line-height: 1.12 !important;
+    margin: 2px 0 !important;
+  }
+
+  body.f20-fundo-2ano .f20-dica-coruja {
+    font-size: 0.72rem !important;
+    line-height: 1.15 !important;
+    padding: 3px 7px !important;
+    margin-bottom: 4px !important;
+  }
+
+  body.f20-fundo-2ano .f20-abertura-conceitos,
+  body.f20-fundo-2ano .f20-revisao-grid {
+    grid-template-columns: 1fr !important;
+    gap: 4px !important;
+  }
+
+  /* Jogo 1: Coelhos em grade 2x2 compacta */
+  body.f20-fundo-2ano .f20-coelhos-fila {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 4px !important;
+  }
+
+  body.f20-fundo-2ano .f20-coelho-box {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 3px 5px !important;
+    border-radius: 10px !important;
+    margin: 0 !important;
+  }
+
+  body.f20-fundo-2ano .f20-coelho-svg {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  body.f20-fundo-2ano .f20-coelho-nome {
+    font-size: 0.72rem !important;
+    line-height: 1.1 !important;
+  }
+
+  body.f20-fundo-2ano .f20-prato-coelho {
+    min-height: 20px !important;
+    margin: 2px 0 !important;
+    padding: 1px 4px !important;
+  }
+
+  body.f20-fundo-2ano .f20-cenoura-svg {
+    width: 15px !important;
+    height: 15px !important;
+  }
+
+  body.f20-fundo-2ano .f20-prato-qtd {
+    font-size: 0.68rem !important;
+    line-height: 1.1 !important;
+  }
+
+  body.f20-fundo-2ano .f20-cesta-area {
+    padding: 3px 6px !important;
+    margin-top: 4px !important;
+  }
+
+  body.f20-fundo-2ano .f20-cesta-header {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 5px !important;
+    font-size: 0.74rem !important;
+    white-space: nowrap !important;
+  }
+
+  body.f20-fundo-2ano .f20-cesta-itens {
+    min-height: 18px !important;
+    margin-top: 2px !important;
+  }
+
+  /* Demais jogos no portrait */
+  body.f20-fundo-2ano .f20-pizza-svg {
+    width: 56px !important;
+    height: 56px !important;
+  }
+
+  body.f20-fundo-2ano .f20-pizza-card {
+    padding: 5px 8px !important;
+    min-width: 96px !important;
+  }
+
+  body.f20-fundo-2ano .f20-frac-cestos {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 4px !important;
+  }
+
+  body.f20-fundo-2ano .f20-frac-cesto {
+    padding: 4px 5px !important;
+  }
+
+  body.f20-fundo-2ano .f20-trilha-casa {
+    width: 38px !important;
+    height: 40px !important;
+  }
+
+  body.f20-fundo-2ano .f20-btn-opcao {
+    min-width: 60px !important;
+    padding: 5px 10px !important;
+    font-size: 0.84rem !important;
+  }
+
+  body.f20-fundo-2ano .f20-acoes-rodada {
+    margin-top: 5px !important;
+    padding-right: 44px !important;
+    gap: 6px !important;
+    flex-wrap: wrap !important;
+  }
+
+  body.f20-fundo-2ano .f20-btn-limpar,
+  body.f20-fundo-2ano .f20-btn-conferir,
+  body.f20-fundo-2ano .f20-btn-acao-primaria,
+  body.f20-fundo-2ano .f20-btn-secundario {
+    padding: 5px 10px !important;
+    font-size: 0.76rem !important;
+  }
+
+  body.f20-fundo-2ano .f20-cartaz-rev-box,
+  body.f20-fundo-2ano .f20-conclusao-corpo {
+    flex-direction: column !important;
+    text-align: center !important;
+  }
+
+  body.f20-fundo-2ano .f20-status {
+    font-size: 0.7rem !important;
+    padding: 3px 38px 3px 6px !important;
+    margin-top: 4px !important;
+  }
+}
+
+/* ---------- CELULAR DEITADO (LANDSCAPE) ---------- */
+@media (orientation: landscape) and (max-height: 680px), (orientation: landscape) and (pointer: coarse) {
+  body.f20-fundo-2ano #cabecalho-jogo,
+  body.f20-fundo-2ano .placa-ano,
+  body.f20-fundo-2ano .titulo-ano,
+  body.f20-fundo-2ano #mascote-fase {
+    transform: scale(0.56) !important;
+    transform-origin: top center !important;
+    margin-top: -17px !important;
+    pointer-events: none !important;
+  }
+
+  body.f20-fundo-2ano #area-jogo:has(.f20-wrapper) {
+    max-height: 100dvh !important;
+    overflow-y: auto !important;
+    align-items: flex-start !important;
+  }
+
+  body.f20-fundo-2ano .f20-wrapper {
+    padding-top: 24px !important;
+    padding-bottom: 2px !important;
+    align-items: flex-start !important;
+    min-height: 100dvh !important;
+    height: 100dvh !important;
+    box-sizing: border-box !important;
+  }
+
+  body.f20-fundo-2ano .f20-cartao {
+    width: 94vw !important;
+    max-width: 900px !important;
+    max-height: calc(100dvh - 28px) !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 3px 8px 4px 8px !important;
+    border-radius: 12px !important;
+    border-width: 2.5px !important;
+    box-sizing: border-box !important;
+  }
+
+  body.f20-fundo-2ano .f20-topo {
+    margin-bottom: 1px !important;
+  }
+
+  body.f20-fundo-2ano .f20-badge-parte {
+    font-size: 0.65rem !important;
+    padding: 1px 7px !important;
+  }
+
+  body.f20-fundo-2ano .f20-ponto {
+    width: 7px !important;
+    height: 7px !important;
+  }
+
+  body.f20-fundo-2ano .f20-btn-topo {
+    padding: 1px 8px !important;
+    font-size: 0.68rem !important;
+  }
+
+  body.f20-fundo-2ano .f20-titulo-etapa {
+    font-size: 0.78rem !important;
+    line-height: 1.05 !important;
+    margin: 1px 0 !important;
+  }
+
+  body.f20-fundo-2ano .f20-dica-coruja {
+    font-size: 0.68rem !important;
+    line-height: 1.08 !important;
+    padding: 2px 6px !important;
+    margin-bottom: 2px !important;
+    border-width: 1.5px !important;
+  }
+
+  body.f20-fundo-2ano .f20-coruja-svg {
+    width: 30px !important;
+    height: 32px !important;
+  }
+
+  /* Abertura */
+  body.f20-fundo-2ano .f20-abertura-cartaz {
+    gap: 4px !important;
+  }
+
+  body.f20-fundo-2ano .f20-abertura-header {
+    padding: 3px 8px !important;
+  }
+
+  body.f20-fundo-2ano .f20-abertura-badge {
+    font-size: 0.86rem !important;
+  }
+
+  body.f20-fundo-2ano .f20-abertura-sub {
+    font-size: 0.7rem !important;
+  }
+
+  body.f20-fundo-2ano .f20-conceito-card {
+    padding: 3px 6px !important;
+  }
+
+  body.f20-fundo-2ano .f20-conceito-titulo {
+    font-size: 0.74rem !important;
+  }
+
+  body.f20-fundo-2ano .f20-conceito-visual {
+    padding: 2px !important;
+    font-size: 0.76rem !important;
+  }
+
+  body.f20-fundo-2ano .f20-conceito-desc {
+    font-size: 0.68rem !important;
+  }
+
+  /* Jogo 1: Todos os coelhos na mesma linha sem quebrar */
+  body.f20-fundo-2ano .f20-coelhos-fila {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    align-items: stretch !important;
+    gap: 5px !important;
+  }
+
+  body.f20-fundo-2ano .f20-coelho-box {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    max-width: 165px !important;
+    padding: 2px 4px !important;
+    border-radius: 8px !important;
+    margin: 0 !important;
+  }
+
+  body.f20-fundo-2ano .f20-coelho-svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  body.f20-fundo-2ano .f20-coelho-nome {
+    font-size: 0.68rem !important;
+    line-height: 1.05 !important;
+  }
+
+  body.f20-fundo-2ano .f20-prato-coelho {
+    min-height: 18px !important;
+    margin: 1px 0 !important;
+    padding: 1px 3px !important;
+  }
+
+  body.f20-fundo-2ano .f20-cenoura-svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+
+  body.f20-fundo-2ano .f20-prato-qtd {
+    font-size: 0.64rem !important;
+    line-height: 1.05 !important;
+  }
+
+  body.f20-fundo-2ano .f20-cesta-area {
+    padding: 2px 8px !important;
+    margin-top: 2px !important;
+  }
+
+  body.f20-fundo-2ano .f20-cesta-header {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 5px !important;
+    font-size: 0.7rem !important;
+    white-space: nowrap !important;
+  }
+
+  body.f20-fundo-2ano .f20-cesta-itens {
+    min-height: 15px !important;
+    margin-top: 1px !important;
+  }
+
+  /* Jogo 2: Pizzaria */
+  body.f20-fundo-2ano .f20-pergunta-texto {
+    font-size: 0.76rem !important;
+    margin-bottom: 2px !important;
+  }
+
+  body.f20-fundo-2ano .f20-pizza-svg {
+    width: 46px !important;
+    height: 46px !important;
+  }
+
+  body.f20-fundo-2ano .f20-pizza-card {
+    padding: 3px 8px !important;
+    min-width: 90px !important;
+    gap: 2px !important;
+  }
+
+  body.f20-fundo-2ano .f20-pizza-legenda {
+    font-size: 0.7rem !important;
+  }
+
+  /* Jogos 3 e 4: Trem e Fábrica */
+  body.f20-fundo-2ano .f20-estacao-box,
+  body.f20-fundo-2ano .f20-esteira-box {
+    padding: 2px 8px !important;
+    margin-bottom: 2px !important;
+  }
+
+  body.f20-fundo-2ano .f20-estacao-topo,
+  body.f20-fundo-2ano .f20-esteira-topo {
+    font-size: 0.7rem !important;
+  }
+
+  body.f20-fundo-2ano .f20-estacao-fila,
+  body.f20-fundo-2ano .f20-esteira-fila {
+    min-height: 16px !important;
+    font-size: 0.86rem !important;
+    margin-top: 1px !important;
+  }
+
+  body.f20-fundo-2ano .f20-trilho-trem,
+  body.f20-fundo-2ano .f20-caixas-grid {
+    margin-bottom: 2px !important;
+    gap: 4px !important;
+  }
+
+  body.f20-fundo-2ano .f20-locomotiva {
+    font-size: 1.3rem !important;
+  }
+
+  body.f20-fundo-2ano .f20-vagao,
+  body.f20-fundo-2ano .f20-caixa-emb {
+    padding: 2px 5px !important;
+    min-width: 60px !important;
+  }
+
+  body.f20-fundo-2ano .f20-vagao-assentos,
+  body.f20-fundo-2ano .f20-caixa-conteudo {
+    font-size: 0.74rem !important;
+  }
+
+  /* Jogos 5, 6 e 7: Metade, Terça e Quarta */
+  body.f20-fundo-2ano .f20-frac-pergunta {
+    font-size: 0.76rem !important;
+    margin-bottom: 2px !important;
+  }
+
+  body.f20-fundo-2ano .f20-frac-cesto {
+    padding: 3px 5px !important;
+  }
+
+  body.f20-fundo-2ano .f20-frac-cesto-itens {
+    min-height: 19px !important;
+    padding: 1px !important;
+  }
+
+  body.f20-fundo-2ano .f20-frac-item-no-cesto {
+    font-size: 0.85rem !important;
+  }
+
+  body.f20-fundo-2ano .f20-frac-monte-box {
+    padding: 2px 8px !important;
+    margin-top: 2px !important;
+    font-size: 0.7rem !important;
+  }
+
+  body.f20-fundo-2ano .f20-frac-monte-itens {
+    min-height: 16px !important;
+    font-size: 0.85rem !important;
+  }
+
+  body.f20-fundo-2ano .f20-dica-extra-box {
+    padding: 1px 6px !important;
+    margin-top: 2px !important;
+    font-size: 0.68rem !important;
+  }
+
+  /* Jogo 8: Casinhas */
+  body.f20-fundo-2ano .f20-casinhas-arena {
+    gap: 4px !important;
+  }
+
+  body.f20-fundo-2ano .f20-casinha-card {
+    padding: 3px 8px !important;
+  }
+
+  body.f20-fundo-2ano .f20-casinha-conta {
+    font-size: 1rem !important;
+    margin: 1px 0 !important;
+  }
+
+  /* Jogo 9: Sapinho */
+  body.f20-fundo-2ano .f20-sapo-painel {
+    padding: 2px 8px !important;
+    font-size: 0.7rem !important;
+    margin-bottom: 2px !important;
+  }
+
+  body.f20-fundo-2ano .f20-trilha-sapo {
+    margin-bottom: 2px !important;
+    gap: 3px !important;
+  }
+
+  body.f20-fundo-2ano .f20-trilha-casa {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  body.f20-fundo-2ano .f20-sapo-controles {
+    margin-bottom: 2px !important;
+  }
+
+  body.f20-fundo-2ano .f20-btn-pular {
+    padding: 3px 12px !important;
+    font-size: 0.74rem !important;
+  }
+
+  /* Jogo 10: Festa Final */
+  body.f20-fundo-2ano .f20-festa-decoracoes {
+    margin-bottom: 2px !important;
+    gap: 3px !important;
+  }
+
+  body.f20-fundo-2ano .f20-festa-deco {
+    font-size: 0.65rem !important;
+    padding: 1px 5px !important;
+  }
+
+  body.f20-fundo-2ano .f20-festa-missao-card {
+    padding: 3px 8px !important;
+  }
+
+  body.f20-fundo-2ano .f20-festa-missao-texto {
+    font-size: 0.76rem !important;
+    margin: 2px 0 !important;
+  }
+
+  body.f20-fundo-2ano .f20-festa-operacao {
+    font-size: 0.9rem !important;
+    padding: 1px 8px !important;
+    margin-bottom: 2px !important;
+  }
+
+  /* Botões e Rodapé sempre visíveis sem precisar rolar */
+  body.f20-fundo-2ano .f20-acoes-rodada {
+    margin-top: 2px !important;
+    padding-right: 40px !important;
+    gap: 6px !important;
+  }
+
+  body.f20-fundo-2ano .f20-btn-mostre,
+  body.f20-fundo-2ano .f20-btn-limpar,
+  body.f20-fundo-2ano .f20-btn-conferir,
+  body.f20-fundo-2ano .f20-btn-acao-primaria,
+  body.f20-fundo-2ano .f20-btn-secundario {
+    padding: 3px 10px !important;
+    font-size: 0.72rem !important;
+  }
+
+  body.f20-fundo-2ano .f20-btn-opcao {
+    min-width: 48px !important;
+    padding: 3px 10px !important;
+    font-size: 0.78rem !important;
+    border-radius: 9px !important;
+  }
+
+  body.f20-fundo-2ano .f20-cartaz-rev-box {
+    padding: 4px 10px !important;
+    gap: 8px !important;
+  }
+
+  body.f20-fundo-2ano .f20-status {
+    display: none !important;
+  }
+}
