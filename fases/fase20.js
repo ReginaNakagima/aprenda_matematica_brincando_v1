@@ -1875,21 +1875,28 @@ window.Fases[20] = (function () {
         pointer-events: auto !important;
       }
 
-      /* ========== NOTEBOOK / DESKTOP (SUBINDO ATÉ O PÉ DA CORUJA) ========== */
+      /* ========== NOTEBOOK / DESKTOP (ENCOSTANDO NO PÉ DA CORUJA) ========== */
       @media screen and (min-width: 1025px) {
+        body.f20-fundo-2ano #area-jogo,
+        body.f20-fundo-2ano #conteudo-fase {
+          padding-top: 0 !important;
+          margin-top: 0 !important;
+        }
+
         body.f20-fundo-2ano .f20-wrapper {
-          padding-top: 122px !important;
+          padding-top: 185px !important;
           padding-bottom: 10px !important;
+          margin-top: -105px !important;
           align-items: flex-start !important;
-          height: 100dvh !important;
-          min-height: 100dvh !important;
+          height: auto !important;
+          min-height: 0 !important;
           box-sizing: border-box !important;
         }
 
         body.f20-fundo-2ano .f20-cartao {
           width: min(92vw, 880px) !important;
           max-width: 880px !important;
-          max-height: calc(100dvh - 134px) !important;
+          max-height: calc(100dvh - 105px) !important;
           overflow-y: auto !important;
           padding: 12px 24px 14px 24px !important;
           border-radius: 22px !important;
