@@ -1901,7 +1901,7 @@ window.Fases[20] = (function () {
           border-radius: 22px !important;
           border-width: 4px !important;
           margin-top: 0 !important;
-          transform: translateY(-95px) !important;
+          transform: translateY(-35px) !important;
           box-sizing: border-box !important;
         }
 
