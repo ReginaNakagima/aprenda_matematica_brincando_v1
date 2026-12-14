@@ -1478,9 +1478,9 @@ window.Fases[20] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 5: REVISÃO DA PARTE 1 — CARTAZES COM DEMONSTRAÇÃO ANIMADA
+     ETAPA 6: REVISÃO DA PARTE 1 — CARTAZES COM DEMONSTRAÇÃO ANIMADA
      ======================================================================== */
-  function renderizarEtapa5RevisaoParte1() {
+  function renderizarEtapa6RevisaoParte1() {
     const cartazes = [
       {
         id: 'repartir',
