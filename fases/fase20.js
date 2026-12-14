@@ -1832,193 +1832,10 @@ window.Fases[20] = (function () {
         pointer-events: auto !important;
       }
 
-      /* ========== NOTEBOOK / DESKTOP (TELAS GRANDES) ========== */
+      /* ========== NOTEBOOK / DESKTOP (SUBINDO ATÉ O PÉ DA CORUJA) ========== */
       @media screen and (min-width: 1025px) {
         body.f20-fundo-2ano .f20-wrapper {
-          padding-top: 155px !important;
-          padding-bottom: 24px !important;
-          align-items: flex-start !important;
-        }
-
-        body.f20-fundo-2ano .f20-cartao {
-          width: min(92vw, 880px) !important;
-          max-width: 880px !important;
-          padding: 18px 28px 22px 28px !important;
-          border-radius: 24px !important;
-          border-width: 4px !important;
-        }
-
-        body.f20-fundo-2ano .f20-topo {
-          margin-bottom: 10px !important;
-        }
-
-        body.f20-fundo-2ano .f20-badge-parte,
-        body.f20-fundo-2ano .f20-btn-topo {
-          font-size: 0.96rem !important;
-          padding: 6px 16px !important;
-        }
-
-        body.f20-fundo-2ano .f20-titulo-etapa {
-          font-size: 1.38rem !important;
-          margin: 6px 0 10px 0 !important;
-        }
-
-        body.f20-fundo-2ano .f20-dica-coruja {
-          font-size: 1.08rem !important;
-          padding: 10px 18px !important;
-          margin-bottom: 16px !important;
-        }
-
-        /* Jogo 1 no Notebook: Coelhos e cenouras maiores */
-        body.f20-fundo-2ano .f20-coelhos-fila {
-          gap: 16px !important;
-        }
-
-        body.f20-fundo-2ano .f20-coelho-box {
-          padding: 14px 16px !important;
-          border-radius: 18px !important;
-        }
-
-        body.f20-fundo-2ano .f20-coelho-svg {
-          width: 58px !important;
-          height: 58px !important;
-        }
-
-        body.f20-fundo-2ano .f20-coelho-nome {
-          font-size: 1.15rem !important;
-          margin: 4px 0 !important;
-        }
-
-        body.f20-fundo-2ano .f20-prato-coelho {
-          min-height: 44px !important;
-          padding: 6px 10px !important;
-          margin: 8px 0 !important;
-        }
-
-        body.f20-fundo-2ano .f20-cenoura-svg {
-          width: 26px !important;
-          height: 26px !important;
-        }
-
-        body.f20-fundo-2ano .f20-prato-qtd {
-          font-size: 1rem !important;
-        }
-
-        body.f20-fundo-2ano .f20-cesta-area {
-          padding: 12px 18px !important;
-          margin-top: 14px !important;
-          border-radius: 16px !important;
-        }
-
-        body.f20-fundo-2ano .f20-cesta-header {
-          font-size: 1.08rem !important;
-        }
-
-        body.f20-fundo-2ano .f20-cesta-itens {
-          min-height: 32px !important;
-          margin-top: 6px !important;
-        }
-
-        /* Demais jogos no Notebook */
-        body.f20-fundo-2ano .f20-pergunta-texto,
-        body.f20-fundo-2ano .f20-frac-pergunta {
-          font-size: 1.18rem !important;
-          margin-bottom: 12px !important;
-        }
-
-        body.f20-fundo-2ano .f20-pizza-svg {
-          width: 112px !important;
-          height: 112px !important;
-        }
-
-        body.f20-fundo-2ano .f20-pizza-card {
-          padding: 14px 20px !important;
-          min-width: 165px !important;
-        }
-
-        body.f20-fundo-2ano .f20-pizza-legenda {
-          font-size: 1.05rem !important;
-        }
-
-        body.f20-fundo-2ano .f20-vagao,
-        body.f20-fundo-2ano .f20-caixa-emb {
-          padding: 10px 14px !important;
-          min-width: 115px !important;
-        }
-
-        body.f20-fundo-2ano .f20-frac-cesto {
-          padding: 12px 14px !important;
-        }
-
-        body.f20-fundo-2ano .f20-frac-cesto-itens {
-          min-height: 48px !important;
-        }
-
-        body.f20-fundo-2ano .f20-frac-item-no-cesto,
-        body.f20-fundo-2ano .f20-frac-monte-itens {
-          font-size: 1.45rem !important;
-        }
-
-        body.f20-fundo-2ano .f20-casinha-card {
-          padding: 14px 20px !important;
-        }
-
-        body.f20-fundo-2ano .f20-casinha-conta {
-          font-size: 1.65rem !important;
-        }
-
-        body.f20-fundo-2ano .f20-trilha-casa {
-          width: 56px !important;
-          height: 58px !important;
-          font-size: 1.05rem !important;
-        }
-
-        body.f20-fundo-2ano .f20-btn-opcao {
-          min-width: 92px !important;
-          padding: 11px 22px !important;
-          font-size: 1.2rem !important;
-        }
-
-        body.f20-fundo-2ano .f20-acoes-rodada {
-          margin-top: 16px !important;
-          gap: 14px !important;
-        }
-
-        body.f20-fundo-2ano .f20-btn-limpar,
-        body.f20-fundo-2ano .f20-btn-conferir,
-        body.f20-fundo-2ano .f20-btn-acao-primaria,
-        body.f20-fundo-2ano .f20-btn-secundario {
-          padding: 11px 24px !important;
-          font-size: 1.08rem !important;
-          border-radius: 14px !important;
-        }
-
-        body.f20-fundo-2ano .f20-status {
-          font-size: 1rem !important;
-          margin-top: 12px !important;
-        }
-      }
-
-      /* ========== CELULAR EM PÉ (PORTRAIT - MAIOR E CONFORTÁVEL) ========== */
-      @media screen and (orientation: portrait) and (max-width: 900px) {
-        body.f20-fundo-2ano #cabecalho-jogo,
-        body.f20-fundo-2ano .placa-ano,
-        body.f20-fundo-2ano .titulo-ano {
-          transform: scale(0.76) !important;
-          transform-origin: top center !important;
-          margin-top: -10px !important;
-          pointer-events: none !important;
-        }
-
-        body.f20-fundo-2ano #mascote-fase {
-          transform: scale(0.62) !important;
-          transform-origin: top center !important;
-          margin-top: -28px !important;
-          pointer-events: none !important;
-        }
-
-        body.f20-fundo-2ano .f20-wrapper {
-          padding-top: 90px !important;
+          padding-top: 122px !important;
           padding-bottom: 10px !important;
           align-items: flex-start !important;
           height: 100dvh !important;
@@ -2027,38 +1844,228 @@ window.Fases[20] = (function () {
         }
 
         body.f20-fundo-2ano .f20-cartao {
-          width: 96vw !important;
-          max-height: calc(100dvh - 102px) !important;
+          width: min(92vw, 880px) !important;
+          max-width: 880px !important;
+          max-height: calc(100dvh - 134px) !important;
           overflow-y: auto !important;
-          -webkit-overflow-scrolling: touch !important;
-          padding: 12px 12px 14px 12px !important;
-          border-radius: 18px !important;
+          padding: 12px 24px 14px 24px !important;
+          border-radius: 22px !important;
+          border-width: 4px !important;
           margin-top: 0 !important;
           box-sizing: border-box !important;
         }
 
-        body.f20-fundo-2ano .f20-topo { margin-bottom: 6px !important; }
+        body.f20-fundo-2ano .f20-topo {
+          margin-bottom: 6px !important;
+        }
+
         body.f20-fundo-2ano .f20-badge-parte,
-        body.f20-fundo-2ano .f20-btn-topo { font-size: 0.82rem !important; padding: 4px 11px !important; }
-        body.f20-fundo-2ano .f20-titulo-etapa { font-size: 1.05rem !important; line-height: 1.2 !important; margin: 4px 0 6px 0 !important; }
-        body.f20-fundo-2ano .f20-dica-coruja { font-size: 0.88rem !important; line-height: 1.25 !important; padding: 7px 10px !important; margin-bottom: 10px !important; }
+        body.f20-fundo-2ano .f20-btn-topo {
+          font-size: 0.92rem !important;
+          padding: 5px 14px !important;
+        }
+
+        body.f20-fundo-2ano .f20-titulo-etapa {
+          font-size: 1.28rem !important;
+          margin: 4px 0 6px 0 !important;
+        }
+
+        body.f20-fundo-2ano .f20-dica-coruja {
+          font-size: 1.02rem !important;
+          padding: 7px 14px !important;
+          margin-bottom: 10px !important;
+        }
+
+        /* Jogo 1 no Notebook: Coelhos e cenouras grandes, tudo visível sem rolar */
+        body.f20-fundo-2ano .f20-coelhos-fila {
+          gap: 14px !important;
+        }
+
+        body.f20-fundo-2ano .f20-coelho-box {
+          padding: 10px 14px !important;
+          border-radius: 16px !important;
+        }
+
+        body.f20-fundo-2ano .f20-coelho-svg {
+          width: 48px !important;
+          height: 48px !important;
+        }
+
+        body.f20-fundo-2ano .f20-coelho-nome {
+          font-size: 1.1rem !important;
+          margin: 2px 0 !important;
+        }
+
+        body.f20-fundo-2ano .f20-prato-coelho {
+          min-height: 36px !important;
+          padding: 4px 8px !important;
+          margin: 5px 0 !important;
+        }
+
+        body.f20-fundo-2ano .f20-cenoura-svg {
+          width: 22px !important;
+          height: 22px !important;
+        }
+
+        body.f20-fundo-2ano .f20-prato-qtd {
+          font-size: 0.95rem !important;
+        }
+
+        body.f20-fundo-2ano .f20-cesta-area {
+          padding: 8px 16px !important;
+          margin-top: 10px !important;
+          border-radius: 14px !important;
+        }
+
+        body.f20-fundo-2ano .f20-cesta-header {
+          font-size: 1.02rem !important;
+        }
+
+        body.f20-fundo-2ano .f20-cesta-itens {
+          min-height: 26px !important;
+          margin-top: 4px !important;
+        }
+
+        /* Demais jogos no Notebook */
+        body.f20-fundo-2ano .f20-pergunta-texto,
+        body.f20-fundo-2ano .f20-frac-pergunta {
+          font-size: 1.12rem !important;
+          margin-bottom: 8px !important;
+        }
+
+        body.f20-fundo-2ano .f20-pizza-svg {
+          width: 98px !important;
+          height: 98px !important;
+        }
+
+        body.f20-fundo-2ano .f20-pizza-card {
+          padding: 10px 16px !important;
+          min-width: 150px !important;
+        }
+
+        body.f20-fundo-2ano .f20-pizza-legenda {
+          font-size: 1rem !important;
+        }
+
+        body.f20-fundo-2ano .f20-vagao,
+        body.f20-fundo-2ano .f20-caixa-emb {
+          padding: 8px 12px !important;
+          min-width: 110px !important;
+        }
+
+        body.f20-fundo-2ano .f20-frac-cesto {
+          padding: 8px 12px !important;
+        }
+
+        body.f20-fundo-2ano .f20-frac-cesto-itens {
+          min-height: 40px !important;
+        }
+
+        body.f20-fundo-2ano .f20-frac-item-no-cesto,
+        body.f20-fundo-2ano .f20-frac-monte-itens {
+          font-size: 1.35rem !important;
+        }
+
+        body.f20-fundo-2ano .f20-casinha-card {
+          padding: 10px 16px !important;
+        }
+
+        body.f20-fundo-2ano .f20-casinha-conta {
+          font-size: 1.5rem !important;
+        }
+
+        body.f20-fundo-2ano .f20-trilha-casa {
+          width: 50px !important;
+          height: 52px !important;
+          font-size: 1rem !important;
+        }
+
+        body.f20-fundo-2ano .f20-btn-opcao {
+          min-width: 88px !important;
+          padding: 9px 20px !important;
+          font-size: 1.15rem !important;
+        }
+
+        body.f20-fundo-2ano .f20-acoes-rodada {
+          margin-top: 10px !important;
+          gap: 12px !important;
+        }
+
+        body.f20-fundo-2ano .f20-btn-limpar,
+        body.f20-fundo-2ano .f20-btn-conferir,
+        body.f20-fundo-2ano .f20-btn-acao-primaria,
+        body.f20-fundo-2ano .f20-btn-secundario {
+          padding: 9px 20px !important;
+          font-size: 1.02rem !important;
+          border-radius: 13px !important;
+        }
+
+        body.f20-fundo-2ano .f20-status {
+          font-size: 0.94rem !important;
+          margin-top: 8px !important;
+        }
+      }
+
+      /* ========== CELULAR EM PÉ (PORTRAIT - SUBINDO ATÉ O PÉ DA CORUJA) ========== */
+      @media screen and (orientation: portrait) and (max-width: 900px) {
+        body.f20-fundo-2ano #cabecalho-jogo,
+        body.f20-fundo-2ano .placa-ano,
+        body.f20-fundo-2ano .titulo-ano {
+          transform: scale(0.74) !important;
+          transform-origin: top center !important;
+          margin-top: -12px !important;
+          pointer-events: none !important;
+        }
+
+        body.f20-fundo-2ano #mascote-fase {
+          transform: scale(0.6) !important;
+          transform-origin: top center !important;
+          margin-top: -32px !important;
+          pointer-events: none !important;
+        }
+
+        body.f20-fundo-2ano .f20-wrapper {
+          padding-top: 76px !important;
+          padding-bottom: 6px !important;
+          align-items: flex-start !important;
+          height: 100dvh !important;
+          min-height: 100dvh !important;
+          box-sizing: border-box !important;
+        }
+
+        body.f20-fundo-2ano .f20-cartao {
+          width: 96vw !important;
+          max-height: calc(100dvh - 84px) !important;
+          overflow-y: auto !important;
+          -webkit-overflow-scrolling: touch !important;
+          padding: 8px 10px 10px 10px !important;
+          border-radius: 16px !important;
+          margin-top: 0 !important;
+          box-sizing: border-box !important;
+        }
+
+        body.f20-fundo-2ano .f20-topo { margin-bottom: 4px !important; }
+        body.f20-fundo-2ano .f20-badge-parte,
+        body.f20-fundo-2ano .f20-btn-topo { font-size: 0.78rem !important; padding: 3px 9px !important; }
+        body.f20-fundo-2ano .f20-titulo-etapa { font-size: 0.96rem !important; line-height: 1.15 !important; margin: 3px 0 4px 0 !important; }
+        body.f20-fundo-2ano .f20-dica-coruja { font-size: 0.82rem !important; line-height: 1.18 !important; padding: 5px 8px !important; margin-bottom: 6px !important; }
 
         body.f20-fundo-2ano .f20-abertura-conceitos,
         body.f20-fundo-2ano .f20-revisao-grid {
           grid-template-columns: 1fr !important;
-          gap: 8px !important;
+          gap: 6px !important;
         }
 
         /* 2 ou 3 coelhos na mesma linha; 4 coelhos em 2x2 */
         body.f20-fundo-2ano .f20-coelhos-fila {
           display: flex !important;
           flex-wrap: nowrap !important;
-          gap: 8px !important;
+          gap: 6px !important;
         }
         body.f20-fundo-2ano .f20-coelhos-fila:has(> :nth-child(4)) {
           display: grid !important;
           grid-template-columns: repeat(2, 1fr) !important;
-          gap: 8px !important;
+          gap: 6px !important;
         }
 
         body.f20-fundo-2ano .f20-coelho-box {
@@ -2066,39 +2073,39 @@ window.Fases[20] = (function () {
           min-width: 0 !important;
           width: 100% !important;
           max-width: 100% !important;
-          padding: 10px 8px !important;
-          border-radius: 14px !important;
+          padding: 6px 6px !important;
+          border-radius: 12px !important;
           margin: 0 !important;
         }
-        body.f20-fundo-2ano .f20-coelho-svg { width: 42px !important; height: 42px !important; }
-        body.f20-fundo-2ano .f20-coelho-nome { font-size: 0.94rem !important; line-height: 1.15 !important; margin: 3px 0 !important; }
-        body.f20-fundo-2ano .f20-prato-coelho { min-height: 32px !important; margin: 5px 0 !important; padding: 3px 6px !important; }
-        body.f20-fundo-2ano .f20-cenoura-svg { width: 20px !important; height: 20px !important; }
-        body.f20-fundo-2ano .f20-prato-qtd { font-size: 0.84rem !important; line-height: 1.15 !important; }
+        body.f20-fundo-2ano .f20-coelho-svg { width: 32px !important; height: 32px !important; }
+        body.f20-fundo-2ano .f20-coelho-nome { font-size: 0.86rem !important; line-height: 1.1 !important; margin: 2px 0 !important; }
+        body.f20-fundo-2ano .f20-prato-coelho { min-height: 24px !important; margin: 3px 0 !important; padding: 2px 5px !important; }
+        body.f20-fundo-2ano .f20-cenoura-svg { width: 17px !important; height: 17px !important; }
+        body.f20-fundo-2ano .f20-prato-qtd { font-size: 0.78rem !important; line-height: 1.1 !important; }
 
-        body.f20-fundo-2ano .f20-cesta-area { padding: 8px 10px !important; margin-top: 10px !important; border-radius: 14px !important; }
+        body.f20-fundo-2ano .f20-cesta-area { padding: 6px 8px !important; margin-top: 6px !important; border-radius: 12px !important; }
         body.f20-fundo-2ano .f20-cesta-header {
           display: flex !important;
           justify-content: center !important;
           align-items: center !important;
-          gap: 6px !important;
-          font-size: 0.9rem !important;
+          gap: 5px !important;
+          font-size: 0.82rem !important;
           white-space: nowrap !important;
         }
-        body.f20-fundo-2ano .f20-cesta-itens { min-height: 24px !important; margin-top: 4px !important; }
+        body.f20-fundo-2ano .f20-cesta-itens { min-height: 20px !important; margin-top: 3px !important; }
 
         body.f20-fundo-2ano .f20-pergunta-texto,
-        body.f20-fundo-2ano .f20-frac-pergunta { font-size: 0.96rem !important; margin-bottom: 8px !important; }
-        body.f20-fundo-2ano .f20-pizza-svg { width: 76px !important; height: 76px !important; }
-        body.f20-fundo-2ano .f20-pizza-card { padding: 10px 12px !important; min-width: 112px !important; }
-        body.f20-fundo-2ano .f20-frac-cestos { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
-        body.f20-fundo-2ano .f20-frac-cesto { padding: 8px 8px !important; }
-        body.f20-fundo-2ano .f20-frac-cesto-itens { min-height: 36px !important; }
-        body.f20-fundo-2ano .f20-trilha-casa { width: 44px !important; height: 46px !important; }
-        body.f20-fundo-2ano .f20-btn-opcao { min-width: 72px !important; padding: 9px 14px !important; font-size: 1rem !important; }
+        body.f20-fundo-2ano .f20-frac-pergunta { font-size: 0.9rem !important; margin-bottom: 6px !important; }
+        body.f20-fundo-2ano .f20-pizza-svg { width: 68px !important; height: 68px !important; }
+        body.f20-fundo-2ano .f20-pizza-card { padding: 8px 10px !important; min-width: 104px !important; }
+        body.f20-fundo-2ano .f20-frac-cestos { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 6px !important; }
+        body.f20-fundo-2ano .f20-frac-cesto { padding: 6px 6px !important; }
+        body.f20-fundo-2ano .f20-frac-cesto-itens { min-height: 30px !important; }
+        body.f20-fundo-2ano .f20-trilha-casa { width: 40px !important; height: 42px !important; }
+        body.f20-fundo-2ano .f20-btn-opcao { min-width: 68px !important; padding: 8px 12px !important; font-size: 0.95rem !important; }
 
         body.f20-fundo-2ano .f20-acoes-rodada {
-          margin-top: 12px !important;
+          margin-top: 8px !important;
           padding-right: 44px !important;
           gap: 8px !important;
           flex-wrap: wrap !important;
@@ -2107,20 +2114,16 @@ window.Fases[20] = (function () {
         body.f20-fundo-2ano .f20-btn-conferir,
         body.f20-fundo-2ano .f20-btn-acao-primaria,
         body.f20-fundo-2ano .f20-btn-secundario {
-          padding: 9px 14px !important;
-          font-size: 0.9rem !important;
-          border-radius: 12px !important;
+          padding: 7px 12px !important;
+          font-size: 0.84rem !important;
+          border-radius: 11px !important;
         }
         body.f20-fundo-2ano .f20-cartaz-rev-box,
         body.f20-fundo-2ano .f20-conclusao-corpo {
           flex-direction: column !important;
           text-align: center !important;
         }
-        body.f20-fundo-2ano .f20-status {
-          font-size: 0.82rem !important;
-          padding: 4px 36px 4px 6px !important;
-          margin-top: 8px !important;
-        }
+        body.f20-fundo-2ano .f20-status { display: none !important; }
       }
 
       /* ========== CELULAR DEITADO (LANDSCAPE - MANTIDO PERFEITO) ========== */
