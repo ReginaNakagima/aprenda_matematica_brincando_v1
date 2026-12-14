@@ -1051,7 +1051,7 @@ window.Fases[20] = (function () {
             <div class="f20-estacao-fila">${filaPlataformaHTML}</div>
           </div>
 
-          <div class="f20-trilho-trem-wrap">
+          <div class="f20-trilho-trem-wrap" id="f20-trilho-scroll">
             <div class="f20-trilho-trem" id="f20-trem-conjunto">
               ${renderizarLocomotivaSVG()}
               ${
@@ -1068,6 +1068,17 @@ window.Fases[20] = (function () {
             <button type="button" class="f20-btn-conferir" id="f20-btn-partir">🚦 Partir Trem!</button>
           </div>
         `;
+
+        // Rola automaticamente para mostrar o último vagão engatado, permitindo arrastar para ver o resto
+        const trilhoScroll = palco.querySelector('#f20-trilho-scroll');
+        if (trilhoScroll && vagoesCriados > 0) {
+          requestAnimationFrame(() => {
+            trilhoScroll.scrollTo({
+              left: trilhoScroll.scrollWidth,
+              behavior: 'smooth'
+            });
+          });
+        }
 
         palco.querySelector('#f20-btn-add-vagao').addEventListener('click', () => {
           if (travado) return;
@@ -2342,7 +2353,7 @@ window.Fases[20] = (function () {
           font-size: 1rem !important;
         }
 
-        
+
 
         body.f20-fundo-2ano .f20-vagao,
         body.f20-fundo-2ano .f20-caixa-emb {
