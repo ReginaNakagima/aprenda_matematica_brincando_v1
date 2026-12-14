@@ -2121,6 +2121,60 @@ window.Fases[20] = (function () {
           margin-top: 4px !important;
         }
 
+        /* Ajuste da Pizzaria da Raposa no Notebook/Desktop (3 pizzas lado a lado à esquerda + raposas à direita) */
+        .f20-pizzaria-palco-duplo {
+          display: flex !important;
+          flex-direction: row !important;
+          align-items: center !important;
+          justify-content: space-around !important;
+          gap: 28px !important;
+          margin-top: 8px !important;
+          padding: 6px 0 !important;
+        }
+
+        .f20-pizzaria-coluna-esq {
+          display: flex !important;
+          flex-direction: row !important;
+          align-items: center !important;
+          justify-content: center !important;
+          gap: 12px !important;
+          min-width: auto !important;
+        }
+
+        .f20-pizza-card-lateral {
+          width: 125px !important;
+          min-height: 125px !important;
+          padding: 10px 8px !important;
+          border-radius: 18px !important;
+          border-width: 3px !important;
+        }
+
+        .f20-pizza-card-lateral svg {
+          width: 66px !important;
+          height: 66px !important;
+        }
+
+        .f20-pizza-card-lateral .f20-pizza-legenda {
+          font-size: 0.9rem !important;
+          line-height: 1.15 !important;
+          margin-top: 6px !important;
+        }
+
+        .f20-pizzaria-coluna-dir {
+          flex: 0 0 auto !important;
+          gap: 8px !important;
+        }
+
+        .f20-raposa-boneco {
+          width: 108px !important;
+          height: 104px !important;
+        }
+
+        .f20-raposa-fatia-slot {
+          bottom: 10px !important;
+          width: 74px !important;
+        }
+
         /* Demais jogos no Notebook */
         body.f20-fundo-2ano .f20-pergunta-texto,
         body.f20-fundo-2ano .f20-frac-pergunta {
@@ -2140,50 +2194,6 @@ window.Fases[20] = (function () {
 
         body.f20-fundo-2ano .f20-pizza-legenda {
           font-size: 1rem !important;
-        }
-
-        .f20-pizzaria-palco-duplo {
-          align-items: center !important;
-          justify-content: space-around !important;
-          gap: 24px !important;
-          margin-top: 2px !important;
-        }
-
-        .f20-pizzaria-coluna-esq {
-          gap: 6px !important;
-          min-width: 170px !important;
-        }
-
-        .f20-pizza-card-lateral {
-          min-height: 70px !important;
-          padding: 4px 14px !important;
-          border-radius: 14px !important;
-          border-width: 2.5px !important;
-        }
-
-        .f20-pizza-card-lateral svg {
-          width: 44px !important;
-          height: 44px !important;
-        }
-
-        .f20-pizza-card-lateral .f20-pizza-legenda {
-          font-size: 0.84rem !important;
-          line-height: 1.1 !important;
-          margin-top: 2px !important;
-        }
-
-        .f20-pizzaria-coluna-dir {
-          gap: 4px !important;
-        }
-
-        .f20-raposa-boneco {
-          width: 104px !important;
-          height: 100px !important;
-        }
-
-        .f20-raposa-fatia-slot {
-          bottom: 10px !important;
-          width: 72px !important;
         }
 
         body.f20-fundo-2ano .f20-vagao,
