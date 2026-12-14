@@ -1470,75 +1470,281 @@ window.Fases[20] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 6: REVISÃO DA PARTE 1
+     ETAPA 5: REVISÃO DA PARTE 1 — CARTAZES COM DEMONSTRAÇÃO ANIMADA
      ======================================================================== */
-  function renderizarEtapa6Revisao1() {
+  function renderizarEtapa5RevisaoParte1() {
     const cartazes = [
       {
-        titulo: '1️⃣ Repartir Igualmente',
+        id: 'repartir',
+        numero: '1️⃣',
+        titulo: 'Repartir Igualmente',
         conta: '12 ÷ 4 = 3',
-        texto: 'Dividir é repartir uma quantidade em partes iguais, sem deixar ninguém com menos.',
-        fala: 'Repartir igualmente: 12 dividido por 4 é igual a 3 para cada um.'
+        descricao: 'Dividir é repartir uma quantidade em partes iguais, sem deixar ninguém com menos.',
+        fala: 'Repartir igualmente: 12 dividido por 4 é igual a 3. Repartimos 12 morangos em 4 cestas iguais, e cada cesta recebe 3 morangos!'
       },
       {
-        titulo: '2️⃣ Formar Grupos Iguais',
+        id: 'grupos',
+        numero: '2️⃣',
+        titulo: 'Formar Grupos Iguais',
         conta: '10 ÷ 2 = 5',
-        texto: 'Quando agrupamos de 2 em 2, descobrimos quantos grupos iguais conseguimos formar.',
-        fala: 'Formar grupos iguais: 10 dividido em grupos de 2 forma 5 grupos.'
+        descricao: 'Quando agrupamos de 2 em 2, descobrimos quantos grupos iguais conseguimos formar.',
+        fala: 'Formar grupos iguais: 10 dividido por 2 é igual a 5. Juntando 10 estrelas de 2 em 2, formamos 5 grupos iguais!'
       },
       {
-        titulo: '3️⃣ Metade (÷ 2)',
+        id: 'metade',
+        numero: '3️⃣',
+        titulo: 'Metade (÷ 2)',
         conta: 'Metade de 14 = 7',
-        texto: 'Para achar a metade de um número, dividimos por 2 em duas partes iguais.',
-        fala: 'Metade: para encontrar a metade, dividimos por 2. A metade de 14 é 7.'
+        descricao: 'Para achar a metade de um número, dividimos por 2 em duas partes iguais.',
+        fala: 'Metade: metade de 14 é igual a 7. Dividimos 14 bolinhas ao meio, ficando 7 de cada lado!'
       }
     ];
 
+    let timerAnimacao = null;
+
     const { palco, status } = criarLayoutBase(
-      '📚 Revisão da Parte 1 — O que já aprendemos!',
-      '🦉 Toque em cada cartaz para ouvir a revisão antes do Checkpoint!'
+      '📚 Revisão da Parte 1 – O que já aprendemos!',
+      '🦉 Toque em cada cartaz para ver a demonstração animada e ouvir antes do Checkpoint!'
     );
 
     palco.innerHTML = `
-      <div class="f20-revisao-grid">
+      <div class="f20-revisao-cards-grid">
         ${cartazes
           .map(
-            (c, i) => `
-          <button type="button" class="f20-cartaz-rev-box ${revisadasParte1.has(i) ? 'lido' : ''}" data-rev="${i}">
-            <div>
-              <div class="f20-conceito-titulo">${c.titulo}</div>
-              <div class="f20-festa-operacao" style="margin:4px 0;">${c.conta}</div>
-              <div class="f20-conceito-desc">${c.texto}</div>
-            </div>
+            (c) => `
+          <button type="button" class="f20-revisao-card" data-card-id="${c.id}">
+            <div class="f20-revisao-card-titulo">${c.numero} ${c.titulo}</div>
+            <div class="f20-revisao-card-pill">${c.conta}</div>
+            <div class="f20-revisao-card-desc">${c.descricao}</div>
+            <div class="f20-revisao-card-acao">▶ Ver demonstração</div>
           </button>
         `
           )
           .join('')}
       </div>
-      <div class="f20-acoes-rodada">
-        <button type="button" class="f20-btn-acao-primaria" id="f20-btn-ir-checkpoint">
+
+      <!-- Palco interativo onde roda a animação do cartaz clicado -->
+      <div class="f20-revisao-demo-box" id="f20-revisao-demo" aria-live="polite">
+        <div class="f20-revisao-demo-vazio">
+          👆 Toque em um dos <strong>3 cartazes acima</strong> para assistir à animação da divisão!
+        </div>
+      </div>
+
+      <div class="f20-acoes-rodada" style="margin-top: 6px;">
+        <button type="button" class="f20-btn-conferir" id="f20-btn-ir-checkpoint">
           🏅 Ir para o Checkpoint!
         </button>
       </div>
     `;
 
-    atualizarStatus(status, 'Toque nos cartazes para revisar ou avance para o Checkpoint!');
-    falar('Muito bem! Você completou a primeira parte da Floresta da Divisão! Toque nos cartazes para revisar ou avance para o Checkpoint!');
+    atualizarStatus(status, 'Toque nos cartazes para revisar com animação ou avance para o Checkpoint!');
+    falar('Revisão da Parte 1! Toque em cada cartaz para ver a demonstração animada e ouvir antes do Checkpoint!');
 
-    palco.querySelectorAll('.f20-cartaz-rev-box').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const i = Number(btn.dataset.rev);
-        revisadasParte1.add(i);
-        btn.classList.add('lido');
-        falar(cartazes[i].fala);
+    const demoBox = palco.querySelector('#f20-revisao-demo');
+
+    function limparTimer() {
+      if (timerAnimacao) {
+        clearInterval(timerAnimacao);
+        timerAnimacao = null;
+      }
+    }
+
+    function executarDemoRepartir() {
+      limparTimer();
+      let distribuidos = 0;
+      const total = 12;
+      const cestas = 4;
+
+      function renderFrame() {
+        const restantes = total - distribuidos;
+        const filaMorangos =
+          restantes > 0
+            ? Array.from({ length: restantes })
+                .map(() => '<span class="f20-demo-item">🍓</span>')
+                .join('')
+            : '<span class="f20-demo-concluido">✨ Todos os 12 morangos foram repartidos igualmente!</span>';
+
+        const cestasHTML = Array.from({ length: cestas })
+          .map((_, cIdx) => {
+            // Distribuição 1 a 1 (round-robin)
+            let qtdNaCesta = Math.floor(distribuidos / cestas);
+            if (cIdx < distribuidos % cestas) qtdNaCesta++;
+
+            const itensCesta = Array.from({ length: qtdNaCesta })
+              .map((__, iIdx) => {
+                const recemChegou =
+                  distribuidos > 0 &&
+                  (distribuidos - 1) % cestas === cIdx &&
+                  iIdx === qtdNaCesta - 1;
+                return `<span class="f20-demo-item ${recemChegou ? 'pop' : ''}">🍓</span>`;
+              })
+              .join('');
+
+            return `
+              <div class="f20-demo-cesta">
+                <div class="f20-demo-cesta-titulo">Cesta ${cIdx + 1}</div>
+                <div class="f20-demo-cesta-itens">${itensCesta || '<span class="f20-demo-vazio-slot">...</span>'}</div>
+                <div class="f20-demo-cesta-contagem">${qtdNaCesta}</div>
+              </div>
+            `;
+          })
+          .join('');
+
+        demoBox.innerHTML = `
+          <div class="f20-demo-cabecalho">
+            <span>🍓 <strong>Repartindo 12 morangos em 4 cestas iguais (12 ÷ 4 = 3)</strong></span>
+            <button type="button" class="f20-demo-replay-btn" id="f20-demo-replay">↻ Repetir</button>
+          </div>
+          <div class="f20-demo-monte">${filaMorangos}</div>
+          <div class="f20-demo-cestas-grid">${cestasHTML}</div>
+        `;
+
+        const btnReplay = demoBox.querySelector('#f20-demo-replay');
+        if (btnReplay) btnReplay.onclick = executarDemoRepartir;
+      }
+
+      renderFrame();
+      timerAnimacao = setInterval(() => {
+        if (distribuidos < total) {
+          distribuidos++;
+          renderFrame();
+        } else {
+          limparTimer();
+        }
+      }, 240);
+    }
+
+    function executarDemoGrupos() {
+      limparTimer();
+      let gruposFormados = 0;
+      const totalGrupos = 5;
+
+      function renderFrame() {
+        const estrelasSoltas = (totalGrupos - gruposFormados) * 2;
+        const soltasHTML =
+          estrelasSoltas > 0
+            ? `<div class="f20-demo-monte">${Array.from({ length: estrelasSoltas })
+                .map(() => '<span class="f20-demo-item">⭐</span>')
+                .join('')}</div>`
+            : '<div class="f20-demo-monte"><span class="f20-demo-concluido">✨ Formamos 5 grupos iguais de 2 estrelas!</span></div>';
+
+        const gruposHTML = Array.from({ length: totalGrupos })
+          .map((_, gIdx) => {
+            const ativo = gIdx < gruposFormados;
+            const ultimo = gIdx === gruposFormados - 1;
+            return `
+              <div class="f20-demo-grupo-pill ${ativo ? 'ativo' : ''} ${ultimo ? 'pop' : ''}">
+                <span class="f20-demo-grupo-num">Grupo ${gIdx + 1}</span>
+                <div class="f20-demo-grupo-par">${ativo ? '⭐⭐' : '• •'}</div>
+              </div>
+            `;
+          })
+          .join('');
+
+        demoBox.innerHTML = `
+          <div class="f20-demo-cabecalho">
+            <span>⭐ <strong>Agrupando 10 estrelas de 2 em 2 (10 ÷ 2 = 5 grupos)</strong></span>
+            <button type="button" class="f20-demo-replay-btn" id="f20-demo-replay">↻ Repetir</button>
+          </div>
+          ${soltasHTML}
+          <div class="f20-demo-grupos-grid">${gruposHTML}</div>
+        `;
+
+        const btnReplay = demoBox.querySelector('#f20-demo-replay');
+        if (btnReplay) btnReplay.onclick = executarDemoGrupos;
+      }
+
+      renderFrame();
+      timerAnimacao = setInterval(() => {
+        if (gruposFormados < totalGrupos) {
+          gruposFormados++;
+          renderFrame();
+        } else {
+          limparTimer();
+        }
+      }, 420);
+    }
+
+    function executarDemoMetade() {
+      limparTimer();
+      let passo = 0; // 0 = todas juntas (14), 1..7 = separando 1 par por vez para cada metade
+
+      function renderFrame() {
+        const restantes = 14 - passo * 2;
+        const topoHTML =
+          restantes > 0
+            ? `<div class="f20-demo-monte">${Array.from({ length: restantes })
+                .map(() => '<span class="f20-demo-bolinha">🔵</span>')
+                .join('')}</div>`
+            : '<div class="f20-demo-monte"><span class="f20-demo-concluido">✨ Metade de 14 é 7! (7 de cada lado)</span></div>';
+
+        const ladoEsq = Array.from({ length: passo })
+          .map((_, i) => `<span class="f20-demo-bolinha ${i === passo - 1 ? 'pop' : ''}">🔵</span>`)
+          .join('');
+        const ladoDir = Array.from({ length: passo })
+          .map((_, i) => `<span class="f20-demo-bolinha ${i === passo - 1 ? 'pop' : ''}">🟠</span>`)
+          .join('');
+
+        demoBox.innerHTML = `
+          <div class="f20-demo-cabecalho">
+            <span>🌗 <strong>Dividindo 14 bolinhas ao meio (14 ÷ 2 = 7)</strong></span>
+            <button type="button" class="f20-demo-replay-btn" id="f20-demo-replay">↻ Repetir</button>
+          </div>
+          ${topoHTML}
+          <div class="f20-demo-metade-wrap">
+            <div class="f20-demo-metade-lado">
+              <div class="f20-demo-metade-titulo">1ª Metade: <strong>${passo}</strong></div>
+              <div class="f20-demo-metade-itens">${ladoEsq || '<span class="f20-demo-vazio-slot">...</span>'}</div>
+            </div>
+            <div class="f20-demo-metade-divisor">÷ 2</div>
+            <div class="f20-demo-metade-lado">
+              <div class="f20-demo-metade-titulo">2ª Metade: <strong>${passo}</strong></div>
+              <div class="f20-demo-metade-itens">${ladoDir || '<span class="f20-demo-vazio-slot">...</span>'}</div>
+            </div>
+          </div>
+        `;
+
+        const btnReplay = demoBox.querySelector('#f20-demo-replay');
+        if (btnReplay) btnReplay.onclick = executarDemoMetade;
+      }
+
+      renderFrame();
+      timerAnimacao = setInterval(() => {
+        if (passo < 7) {
+          passo++;
+          renderFrame();
+        } else {
+          limparTimer();
+        }
+      }, 320);
+    }
+
+    palco.querySelectorAll('.f20-revisao-card').forEach((cardEl) => {
+      cardEl.addEventListener('click', () => {
+        const id = cardEl.dataset.cardId;
+        const info = cartazes.find((c) => c.id === id);
+        if (!info) return;
+
+        palco.querySelectorAll('.f20-revisao-card').forEach((c) => c.classList.remove('ativo'));
+        cardEl.classList.add('ativo');
+
+        atualizarStatus(status, `👀 Observando: ${info.titulo} (${info.conta})`);
+        falar(info.fala);
+
+        if (id === 'repartir') executarDemoRepartir();
+        else if (id === 'grupos') executarDemoGrupos();
+        else if (id === 'metade') executarDemoMetade();
       });
     });
 
-    palco.querySelector('#f20-btn-ir-checkpoint').addEventListener('click', () => {
-      pararFala();
-      etapaAtual = 7;
-      renderizarEtapa();
-    });
+    const btnCheckpoint = palco.querySelector('#f20-btn-ir-checkpoint');
+    if (btnCheckpoint) {
+      btnCheckpoint.addEventListener('click', () => {
+        limparTimer();
+        etapaAtual = 6;
+        renderizarEtapa();
+      });
+    }
   }
 
   /* ========================================================================
