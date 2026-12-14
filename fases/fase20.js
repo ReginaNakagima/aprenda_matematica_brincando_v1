@@ -871,6 +871,139 @@ window.Fases[20] = (function () {
   }
 
   /* ========================================================================
+     AUXILIARES VISUAIS DO JOGO 3 (CARNEIRINHOS, LOCOMOTIVA E VAGÕES SVG)
+     ======================================================================== */
+  function renderizarCarneirinhoSVG(tamanho = 36) {
+    return `
+      <svg viewBox="0 0 64 60" width="${tamanho}" height="${tamanho}" class="f20-carneirinho-svg" aria-hidden="true">
+        <!-- Orelhinhas -->
+        <ellipse cx="14" cy="27" rx="7" ry="4.2" transform="rotate(-18 14 27)" fill="#f5d0a9" stroke="#78350f" stroke-width="2.2"/>
+        <ellipse cx="50" cy="27" rx="7" ry="4.2" transform="rotate(18 50 27)" fill="#f5d0a9" stroke="#78350f" stroke-width="2.2"/>
+
+        <!-- Lã fofinha em volta da cabeça -->
+        <circle cx="22" cy="15" r="8.5" fill="#fffbeb" stroke="#78350f" stroke-width="2.2"/>
+        <circle cx="32" cy="12" r="9.5" fill="#fffbeb" stroke="#78350f" stroke-width="2.2"/>
+        <circle cx="42" cy="15" r="8.5" fill="#fffbeb" stroke="#78350f" stroke-width="2.2"/>
+        <circle cx="17" cy="24" r="7.5" fill="#fffbeb" stroke="#78350f" stroke-width="2.2"/>
+        <circle cx="47" cy="24" r="7.5" fill="#fffbeb" stroke="#78350f" stroke-width="2.2"/>
+        <circle cx="18" cy="36" r="7.5" fill="#fffbeb" stroke="#78350f" stroke-width="2.2"/>
+        <circle cx="46" cy="36" r="7.5" fill="#fffbeb" stroke="#78350f" stroke-width="2.2"/>
+
+        <!-- Rostinho bege -->
+        <ellipse cx="32" cy="30" rx="14.5" ry="13.5" fill="#fde68a" stroke="#78350f" stroke-width="2.2"/>
+
+        <!-- Topete de lã no topo da testa -->
+        <circle cx="26" cy="17" r="5.5" fill="#fffbeb" stroke="#78350f" stroke-width="1.8"/>
+        <circle cx="32" cy="16" r="6" fill="#fffbeb" stroke="#78350f" stroke-width="1.8"/>
+        <circle cx="38" cy="17" r="5.5" fill="#fffbeb" stroke="#78350f" stroke-width="1.8"/>
+
+        <!-- Olhinhos -->
+        <circle cx="26.5" cy="28" r="2.5" fill="#1c1917"/>
+        <circle cx="25.7" cy="27.2" r="0.9" fill="#ffffff"/>
+        <circle cx="37.5" cy="28" r="2.5" fill="#1c1917"/>
+        <circle cx="36.7" cy="27.2" r="0.9" fill="#ffffff"/>
+
+        <!-- Bochechas rosadas -->
+        <ellipse cx="22.5" cy="33" rx="2.8" ry="1.7" fill="#fca5a5" opacity="0.85"/>
+        <ellipse cx="41.5" cy="33" rx="2.8" ry="1.7" fill="#fca5a5" opacity="0.85"/>
+
+        <!-- Focinho e sorrisinho -->
+        <path d="M 29.5 33.5 L 34.5 33.5 L 32 36.2 Z" fill="#f472b6"/>
+        <path d="M 28.5 37.5 Q 32 40.5 35.5 37.5" fill="none" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- Patinhas apoiadas na janela -->
+        <rect x="21" y="42" width="7" height="6" rx="3.2" fill="#f5d0a9" stroke="#78350f" stroke-width="2"/>
+        <rect x="36" y="42" width="7" height="6" rx="3.2" fill="#f5d0a9" stroke="#78350f" stroke-width="2"/>
+      </svg>
+    `;
+  }
+
+  function renderizarLocomotivaSVG() {
+    return `
+      <div class="f20-locomotiva-svg-wrap" aria-hidden="true">
+        <svg viewBox="0 0 135 96" class="f20-locomotiva-svg">
+          <!-- Fumacinha animada -->
+          <circle cx="34" cy="14" r="6" fill="#e2e8f0" opacity="0.85" class="f20-fumaca-1"/>
+          <circle cx="46" cy="8" r="8" fill="#cbd5e1" opacity="0.7" class="f20-fumaca-2"/>
+
+          <!-- Chaminé -->
+          <path d="M 26 42 L 23 22 L 41 22 L 38 42 Z" fill="#334155" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+          <rect x="21" y="19" width="22" height="5" rx="2.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/>
+
+          <!-- Farol frontal -->
+          <rect x="11" y="47" width="8" height="12" rx="2" fill="#fbbf24" stroke="#0f172a" stroke-width="2"/>
+
+          <!-- Caldeira preta com faixas douradas -->
+          <rect x="18" y="40" width="54" height="32" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+          <rect x="34" y="40" width="4" height="32" fill="#f59e0b"/>
+          <rect x="54" y="40" width="4" height="32" fill="#f59e0b"/>
+
+          <!-- Cabine vermelha do maquinista -->
+          <rect x="70" y="24" width="46" height="48" rx="4" fill="#ef4444" stroke="#0f172a" stroke-width="2.5"/>
+          <path d="M 65 24 L 121 24 L 117 17 L 69 17 Z" fill="#b91c1c" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+          <!-- Janela da cabine -->
+          <rect x="79" y="31" width="28" height="20" rx="3" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.2"/>
+
+          <!-- Limpa-trilhos frontal (vermelho) -->
+          <path d="M 18 72 L 5 84 L 22 84 Z" fill="#dc2626" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+
+          <!-- Chassi e engate traseiro -->
+          <rect x="16" y="71" width="104" height="8" rx="3" fill="#475569" stroke="#0f172a" stroke-width="2.2"/>
+          <rect x="120" y="72" width="11" height="5" rx="2" fill="#64748b" stroke="#0f172a" stroke-width="2"/>
+
+          <!-- Rodas -->
+          <circle cx="33" cy="82" r="9.5" fill="#334155" stroke="#0f172a" stroke-width="2.5"/>
+          <circle cx="33" cy="82" r="4" fill="#f59e0b"/>
+          <circle cx="57" cy="82" r="9.5" fill="#334155" stroke="#0f172a" stroke-width="2.5"/>
+          <circle cx="57" cy="82" r="4" fill="#f59e0b"/>
+          <circle cx="93" cy="80" r="11.5" fill="#334155" stroke="#0f172a" stroke-width="2.5"/>
+          <circle cx="93" cy="80" r="5" fill="#f59e0b"/>
+          <!-- Biela conectando as rodas -->
+          <rect x="31" y="80" width="64" height="4" rx="2" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
+        </svg>
+      </div>
+    `;
+  }
+
+  function renderizarVagaoSVG(numero, qtdOcupados, capacidade) {
+    const paletas = [
+      { corpo: '#38bdf8', teto: '#0284c7', faixa: '#bae6fd' }, // Azul (Vagão 1)
+      { corpo: '#facc15', teto: '#ca8a04', faixa: '#fef08a' }, // Amarelo (Vagão 2)
+      { corpo: '#fb923c', teto: '#ea580c', faixa: '#fed7aa' }, // Laranja (Vagão 3)
+      { corpo: '#4ade80', teto: '#16a34a', faixa: '#bbf7d0' }, // Verde (Vagão 4)
+      { corpo: '#c084fc', teto: '#9333ea', faixa: '#e9d5ff' }  // Roxo (Vagão 5)
+    ];
+    const cor = paletas[(numero - 1) % paletas.length];
+    const tamCarneiro = capacidade > 2 ? 28 : 36;
+
+    const assentosHTML = Array.from({ length: capacidade })
+      .map((_, i) =>
+        i < qtdOcupados
+          ? `<div class="f20-vagao-slot cheio">${renderizarCarneirinhoSVG(tamCarneiro)}</div>`
+          : `<div class="f20-vagao-slot vazio" title="Assento livre"></div>`
+      )
+      .join('');
+
+    return `
+      <div class="f20-vagao-ilustrado ${capacidade > 2 ? 'f20-vagao-largo' : ''}" style="--vagao-corpo:${cor.corpo}; --vagao-teto:${cor.teto}; --vagao-faixa:${cor.faixa};">
+        <div class="f20-vagao-engate-esq"></div>
+        <div class="f20-vagao-teto"></div>
+        <div class="f20-vagao-caixa">
+          <div class="f20-vagao-titulo-placa">Vagão ${numero}</div>
+          <div class="f20-vagao-janela">
+            ${assentosHTML}
+          </div>
+        </div>
+        <div class="f20-vagao-chassi">
+          <span class="f20-vagao-roda"></span>
+          <span class="f20-vagao-roda"></span>
+        </div>
+        <div class="f20-vagao-engate-dir"></div>
+      </div>
+    `;
+  }
+
+  /* ========================================================================
      ETAPA 3 (JOGO 3): TRENZINHO DA FLORESTA — AGRUPAMENTO (MEDIDA)
      ======================================================================== */
   function renderizarEtapa3Jogo3Trem() {
@@ -899,13 +1032,15 @@ window.Fases[20] = (function () {
         let vagoesHTML = '';
         for (let v = 0; v < vagoesCriados; v++) {
           const qtdNeste = Math.min(r.porVagao, Math.max(0, r.totalPassageiros - v * r.porVagao));
-          vagoesHTML += `
-            <div class="f20-vagao">
-              <div class="f20-vagao-num">Vagão ${v + 1}</div>
-              <div class="f20-vagao-assentos">${'🐾'.repeat(qtdNeste)}${'▫️'.repeat(Math.max(0, r.porVagao - qtdNeste))}</div>
-            </div>
-          `;
+          vagoesHTML += renderizarVagaoSVG(v + 1, qtdNeste, r.porVagao);
         }
+
+        const filaPlataformaHTML =
+          esperando > 0
+            ? Array.from({ length: esperando })
+                .map(() => `<span class="f20-plataforma-bichinho">${renderizarCarneirinhoSVG(32)}</span>`)
+                .join('')
+            : '<span class="f20-todos-embarcaram">✨ Todos embarcaram!</span>';
 
         palco.innerHTML = `
           <div class="f20-estacao-box">
@@ -913,12 +1048,18 @@ window.Fases[20] = (function () {
               <span>🚉 Na plataforma: <strong>${esperando}</strong> ${esperando === 1 ? 'bichinho' : 'bichinhos'}</span>
               <span>💺 Capacidade: <strong>${r.porVagao} por vagão</strong></span>
             </div>
-            <div class="f20-estacao-fila">${esperando > 0 ? '🐾 '.repeat(esperando) : '✨ Todos embarcaram!'}</div>
+            <div class="f20-estacao-fila">${filaPlataformaHTML}</div>
           </div>
 
-          <div class="f20-trilho-trem">
-            <div class="f20-locomotiva">🚂</div>
-            ${vagoesHTML || '<div class="f20-vagao" style="opacity:0.65;"><div class="f20-vagao-num">Nenhum vagão</div><div class="f20-vagao-assentos">Adicione abaixo</div></div>'}
+          <div class="f20-trilho-trem-wrap">
+            <div class="f20-trilho-trem" id="f20-trem-conjunto">
+              ${renderizarLocomotivaSVG()}
+              ${
+                vagoesHTML ||
+                '<div class="f20-vagao-placeholder">Clique em <strong>+ Engatar 1 Vagão</strong></div>'
+              }
+            </div>
+            <div class="f20-trilho-linha"></div>
           </div>
 
           <div class="f20-acoes-rodada">
@@ -930,7 +1071,7 @@ window.Fases[20] = (function () {
 
         palco.querySelector('#f20-btn-add-vagao').addEventListener('click', () => {
           if (travado) return;
-          if (vagoesCriados < 7) {
+          if (vagoesCriados < 6) {
             vagoesCriados++;
             atualizar();
           }
@@ -949,6 +1090,11 @@ window.Fases[20] = (function () {
           if (vagoesCriados === r.vagoesEsperados) {
             travado = true;
             tocarSomAcerto();
+
+            // Anima o trem partindo pelos trilhos!
+            const tremEl = document.getElementById('f20-trem-conjunto');
+            if (tremEl) tremEl.classList.add('f20-trem-partindo');
+
             const msg = `Excelente! ${r.totalPassageiros} dividido em grupos de ${r.porVagao} dá ${r.vagoesEsperados} vagões cheios!`;
             atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
             falar(msg, () => {
@@ -2195,6 +2341,8 @@ window.Fases[20] = (function () {
         body.f20-fundo-2ano .f20-pizza-legenda {
           font-size: 1rem !important;
         }
+
+        
 
         body.f20-fundo-2ano .f20-vagao,
         body.f20-fundo-2ano .f20-caixa-emb {
