@@ -36,13 +36,13 @@ window.Fases[20] = (function () {
   }
 
   function prepararTextoFala(texto) {
-    return String(texto || '')
-      .replace(/÷/g, ' dividido por ')
-      .replace(/×/g, ' vezes ')
-      .replace(/=/g, ' igual a ')
-      .replace(/\s+/g, ' ')
-      .trim();
-  }
+  return String(texto || '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\b1\s+(fatia|caixa|cesta|parte|bolinha|pizza|estrela)\b/gi, 'uma $1')
+    .replace(/\b2\s+(fatias|caixas|cestas|partes|bolinhas|pizzas|estrelas)\b/gi, 'duas $1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
   function pararFala() {
     falaIdAtual++;
@@ -1741,7 +1741,7 @@ window.Fases[20] = (function () {
     if (btnCheckpoint) {
       btnCheckpoint.addEventListener('click', () => {
         limparTimer();
-        etapaAtual = 6;
+        etapaAtual = 7;
         renderizarEtapa();
       });
     }
@@ -3027,8 +3027,9 @@ window.Fases[20] = (function () {
       case 3: renderizarEtapa3Jogo3Trem(); break;
       case 4: renderizarEtapa4Jogo4Fabrica(); break;
       case 5: renderizarEtapa5Jogo5Metades(); break;
-      case 6: renderizarEtapa6Revisao1(); break;
-      case 7: renderizarEtapa7Checkpoint(); break;
+      case 6: renderizarEtapa6RevisaoParte1(); break;
+      case 7: renderizarEtapa7Checkpoint(); // (mantenha o nome que já está no seu case 7)
+        break;
       case 8: renderizarEtapa8Jogo6TercaParte(); break;
       case 9: renderizarEtapa9Jogo7QuartaParte(); break;
       case 10: renderizarEtapa10Jogo8Casinhas(); break;
