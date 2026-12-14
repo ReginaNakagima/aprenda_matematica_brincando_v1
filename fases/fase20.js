@@ -1140,13 +1140,101 @@ window.Fases[20] = (function () {
   }
 
   /* ========================================================================
+     AUXILIARES VISUAIS DO JOGO 4 (BRINQUEDOS SVG E ESTEIRA INDUSTRIAL)
+     ======================================================================== */
+  function renderizarBrinquedoFabricaSVG(tipo, indice = 0, tamanho = 34) {
+    if (tipo === 'urso') {
+      return `
+        <svg viewBox="0 0 64 64" width="${tamanho}" height="${tamanho}" class="f20-brinquedo-svg" aria-hidden="true">
+          <!-- Orelhas -->
+          <circle cx="18" cy="16" r="8" fill="#b45309" stroke="#451a03" stroke-width="2.4"/>
+          <circle cx="18" cy="16" r="4" fill="#fcd34d"/>
+          <circle cx="46" cy="16" r="8" fill="#b45309" stroke="#451a03" stroke-width="2.4"/>
+          <circle cx="46" cy="16" r="4" fill="#fcd34d"/>
+          <!-- Corpinho e patas -->
+          <ellipse cx="32" cy="44" rx="14" ry="13" fill="#d97706" stroke="#451a03" stroke-width="2.4"/>
+          <ellipse cx="32" cy="45" rx="8" ry="8" fill="#fde68a"/>
+          <circle cx="17" cy="40" r="5" fill="#b45309" stroke="#451a03" stroke-width="2"/>
+          <circle cx="47" cy="40" r="5" fill="#b45309" stroke="#451a03" stroke-width="2"/>
+          <ellipse cx="22" cy="54" rx="6" ry="4.5" fill="#b45309" stroke="#451a03" stroke-width="2"/>
+          <ellipse cx="42" cy="54" rx="6" ry="4.5" fill="#b45309" stroke="#451a03" stroke-width="2"/>
+          <!-- Cabeça -->
+          <circle cx="32" cy="24" r="14" fill="#d97706" stroke="#451a03" stroke-width="2.4"/>
+          <ellipse cx="32" cy="28" rx="7" ry="5.5" fill="#fef3c7"/>
+          <!-- Olhos e focinho -->
+          <circle cx="27" cy="21" r="2.2" fill="#1c1917"/>
+          <circle cx="37" cy="21" r="2.2" fill="#1c1917"/>
+          <ellipse cx="32" cy="25.5" rx="2.6" ry="1.8" fill="#451a03"/>
+          <path d="M 29 29 Q 32 31.5 35 29" fill="none" stroke="#451a03" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    if (tipo === 'carro') {
+      const amarelo = indice % 2 === 1;
+      const corLataria = amarelo ? '#facc15' : '#ef4444';
+      const corTeto = amarelo ? '#fef08a' : '#fca5a5';
+      return `
+        <svg viewBox="0 0 72 52" width="${tamanho + 4}" height="${tamanho}" class="f20-brinquedo-svg" aria-hidden="true">
+          <!-- Teto / Cabine -->
+          <path d="M 18 24 L 25 11 L 47 11 L 55 24 Z" fill="${corTeto}" stroke="#1e293b" stroke-width="2.4" stroke-linejoin="round"/>
+          <!-- Vidros -->
+          <path d="M 22 23 L 27 14 L 35 14 L 35 23 Z" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.8"/>
+          <path d="M 38 23 L 38 14 L 45 14 L 51 23 Z" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.8"/>
+          <!-- Lataria -->
+          <rect x="8" y="23" width="56" height="15" rx="6" fill="${corLataria}" stroke="#1e293b" stroke-width="2.4"/>
+          <!-- Farol -->
+          <circle cx="12" cy="30" r="2.5" fill="#fef08a"/>
+          <!-- Rodas -->
+          <circle cx="21" cy="39" r="7" fill="#334155" stroke="#0f172a" stroke-width="2.2"/>
+          <circle cx="21" cy="39" r="3" fill="#cbd5e1"/>
+          <circle cx="51" cy="39" r="7" fill="#334155" stroke="#0f172a" stroke-width="2.2"/>
+          <circle cx="51" cy="39" r="3" fill="#cbd5e1"/>
+        </svg>
+      `;
+    }
+
+    // Bola de futebol (clássica branca/preta e colorida laranja/azul/amarela alternadas)
+    const modo = indice % 3;
+    const c1 = modo === 0 ? '#1e293b' : modo === 1 ? '#ea580c' : '#0284c7';
+    const c2 = modo === 0 ? '#ffffff' : modo === 1 ? '#fde047' : '#fb923c';
+    return `
+      <svg viewBox="0 0 60 60" width="${tamanho}" height="${tamanho}" class="f20-brinquedo-svg" aria-hidden="true">
+        <circle cx="30" cy="30" r="24" fill="${c2}" stroke="#1e293b" stroke-width="2.6"/>
+        <polygon points="30,19 39,26 36,36 24,36 21,26" fill="${c1}" stroke="#1e293b" stroke-width="1.6"/>
+        <polygon points="30,6 37,11 30,15 23,11" fill="${c1}"/>
+        <polygon points="52,22 49,31 42,27 45,19" fill="${c1}"/>
+        <polygon points="8,22 15,19 18,27 11,31" fill="${c1}"/>
+        <polygon points="16,49 14,40 22,39 24,47" fill="${c1}"/>
+        <polygon points="44,49 36,47 38,39 46,40" fill="${c1}"/>
+      </svg>
+    `;
+  }
+
+  function renderizarEsteiraSVG() {
+    return `
+      <div class="f20-esteira-mecanica-wrap" aria-hidden="true">
+        <div class="f20-esteira-perna esq"></div>
+        <div class="f20-esteira-corpo">
+          <span class="f20-engrenagem">⚙</span>
+          <span class="f20-engrenagem">⚙</span>
+          <span class="f20-esteira-trilho-central"></span>
+          <span class="f20-engrenagem">⚙</span>
+          <span class="f20-engrenagem">⚙</span>
+        </div>
+        <div class="f20-esteira-perna dir"></div>
+      </div>
+    `;
+  }
+
+  /* ========================================================================
      ETAPA 4 (JOGO 4): FÁBRICA DE BRINQUEDOS — QUANTAS CAIXAS?
      ======================================================================== */
   function renderizarEtapa4Jogo4Fabrica() {
     const rodadas = [
-      { totalBrinquedos: 8, porCaixa: 2, caixasCorretas: 4, opcoes: [3, 4, 5], emoji: '🧸' },
-      { totalBrinquedos: 9, porCaixa: 3, caixasCorretas: 3, opcoes: [2, 3, 4], emoji: '🚗' },
-      { totalBrinquedos: 12, porCaixa: 4, caixasCorretas: 3, opcoes: [3, 4, 6], emoji: '⚽' }
+      { totalBrinquedos: 8, porCaixa: 2, caixasCorretas: 4, caixasVaziasPreview: 5, opcoes: [5, 4, 3], tipo: 'urso' },
+      { totalBrinquedos: 9, porCaixa: 3, caixasCorretas: 3, caixasVaziasPreview: 4, opcoes: [3, 4, 2], tipo: 'carro' },
+      { totalBrinquedos: 12, porCaixa: 4, caixasCorretas: 3, caixasVaziasPreview: 6, opcoes: [4, 3, 6], tipo: 'bola' }
     ];
 
     let idx = 0;
@@ -1161,26 +1249,57 @@ window.Fases[20] = (function () {
         `Embale <strong>${r.totalBrinquedos} brinquedos</strong> colocando <strong>${r.porCaixa} em cada caixa</strong>! (${r.totalBrinquedos} ÷ ${r.porCaixa})`
       );
 
-      let gruposHTML = '';
-      for (let c = 0; c < r.caixasCorretas; c++) {
-        gruposHTML += `
-          <div class="f20-caixa-emb">
-            <div class="f20-caixa-titulo">Caixa ?</div>
-            <div class="f20-caixa-conteudo">${r.emoji.repeat(r.porCaixa)}</div>
-          </div>
-        `;
-      }
+      const renderizarCaixasHTML = (embalado = false) => {
+        if (!embalado) {
+          return Array.from({ length: r.caixasVaziasPreview })
+            .map(
+              () => `
+              <div class="f20-caixa-plastica vazia">
+                <div class="f20-caixa-plastica-borda"></div>
+                <div class="f20-caixa-plastica-corpo">
+                  <span class="f20-caixa-interrogacao">Caixa ?</span>
+                </div>
+              </div>
+            `
+            )
+            .join('');
+        }
+
+        // Quando acerta: exibe exatamente as caixas corretas com os brinquedos dentro
+        return Array.from({ length: r.caixasCorretas })
+          .map((_, cIdx) => {
+            const brinquedosDentro = Array.from({ length: r.porCaixa })
+              .map((__, bIdx) =>
+                renderizarBrinquedoFabricaSVG(r.tipo, cIdx * r.porCaixa + bIdx, r.porCaixa >= 4 ? 26 : 30)
+              )
+              .join('');
+
+            return `
+              <div class="f20-caixa-plastica cheia">
+                <div class="f20-caixa-plastica-borda">Caixa ${cIdx + 1}</div>
+                <div class="f20-caixa-plastica-corpo">
+                  <div class="f20-caixa-itens-dentro">${brinquedosDentro}</div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      };
+
+      const brinquedosEsteiraHTML = Array.from({ length: r.totalBrinquedos })
+        .map((_, i) => renderizarBrinquedoFabricaSVG(r.tipo, i, r.totalBrinquedos >= 12 ? 28 : 34))
+        .join('');
 
       palco.innerHTML = `
-        <div class="f20-esteira-box">
-          <div class="f20-esteira-topo">
-            <span>📦 Total na esteira: <strong>${r.totalBrinquedos}</strong></span>
-            <span>🎁 Cada caixa leva: <strong>${r.porCaixa}</strong></span>
+        <div class="f20-fabrica-palco">
+          <div class="f20-esteira-brinquedos-fila" id="f20-esteira-fila">
+            ${brinquedosEsteiraHTML}
           </div>
-          <div class="f20-esteira-fila">${(r.emoji + ' ').repeat(r.totalBrinquedos)}</div>
+          ${renderizarEsteiraSVG()}
+          <div class="f20-caixas-esteira-fila" id="f20-caixas-fila">
+            ${renderizarCaixasHTML(false)}
+          </div>
         </div>
-
-        <div class="f20-caixas-grid">${gruposHTML}</div>
 
         <div class="f20-pergunta-texto">De quantas caixas iguais vamos precisar?</div>
         <div class="f20-opcoes-grid">
@@ -1206,6 +1325,14 @@ window.Fases[20] = (function () {
             travado = true;
             btn.classList.add('correta');
             tocarSomAcerto();
+
+            // Esvazia a esteira e mostra as caixas cheias com os brinquedos embalados!
+            const esteiraEl = document.getElementById('f20-esteira-fila');
+            if (esteiraEl) esteiraEl.classList.add('f20-esteira-embalada');
+
+            const caixasEl = document.getElementById('f20-caixas-fila');
+            if (caixasEl) caixasEl.innerHTML = renderizarCaixasHTML(true);
+
             const msg = `Isso aí! ${r.totalBrinquedos} dividido por ${r.porCaixa} é igual a ${r.caixasCorretas} caixas!`;
             atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
             falar(msg, () => {
