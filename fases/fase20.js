@@ -1444,7 +1444,11 @@ window.Fases[20] = (function () {
             tocarSomAcerto();
             const msg = `Parabéns! A metade de ${r.total} é ${metade}, porque ${r.total} dividido por 2 é igual a ${metade}!`;
             atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
-            falar(msg, () => {
+
+            let avancou = false;
+            const irParaProxima = () => {
+              if (avancou) return;
+              avancou = true;
               idx++;
               if (idx < rodadas.length) {
                 desenhar();
@@ -1452,11 +1456,11 @@ window.Fases[20] = (function () {
                 etapaAtual = 6;
                 renderizarEtapa();
               }
-            });
-          } else {
-            tocarSomErro();
-            atualizarStatus(status, 'Os 2 cestos precisam ter a mesma quantidade! Zere e tente de novo.', 'erro');
-            falar('Os dois cestos precisam ter a mesma quantidade!');
+            };
+
+            falar(msg, irParaProxima);
+            // Segurança caso o navegador não dispare o evento onend da voz
+            setTimeout(irParaProxima, 4500);
           }
         });
       }
