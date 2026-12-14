@@ -1446,9 +1446,13 @@ window.Fases[20] = (function () {
             atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
 
             let avancou = false;
+            let timerSeguranca = null;
+
             const irParaProxima = () => {
               if (avancou) return;
               avancou = true;
+              if (timerSeguranca) clearTimeout(timerSeguranca);
+
               idx++;
               if (idx < rodadas.length) {
                 desenhar();
@@ -1459,8 +1463,8 @@ window.Fases[20] = (function () {
             };
 
             falar(msg, irParaProxima);
-            // Segurança caso o navegador não dispare o evento onend da voz
-            setTimeout(irParaProxima, 4500);
+            // Segurança longa (8s): deixa a voz terminar inteira e só atua se o navegador não disparar onend
+            timerSeguranca = setTimeout(irParaProxima, 8000);
           }
         });
       }
