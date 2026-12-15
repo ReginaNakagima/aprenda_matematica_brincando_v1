@@ -6948,7 +6948,7 @@ body.f20-coruja-falando .f20-coruja-bico {
 }
 
 /* ==========================================================================
-   JOGO 6: ATELIÊ DE PINTURA — PALETA, PINCEL FINO/GROSSO E BARRA DE BLOCOS
+   JOGO 6: ATELIÊ DE PINTURA — GATINHO PINTOR, PINCEL FINO/GROSSO E BLOCOS
    ========================================================================== */
 .f20-atelie-palco {
   width: 100%;
@@ -6970,24 +6970,29 @@ body.f20-coruja-falando .f20-coruja-bico {
   padding: 8px 12px;
 }
 
-/* Paleta de pintor oval com as 5 cores */
-.f20-paleta-box {
+/* Gatinho Pintor de Boina + Bandeja de Tintas */
+.f20-gatinho-pintor-box {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   background: #ffffff;
-  border: 2.5px solid #94a3b8;
-  border-radius: 50% 45% 48% 52% / 55% 50% 45% 50%;
-  padding: 8px 12px;
+  border: 2.5px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 4px 10px 7px;
   box-shadow: 0 3px 0 #cbd5e1;
+}
+
+.f20-gatinho-svg {
+  display: block;
+  margin-bottom: 2px;
 }
 
 .f20-paleta-tintas-row {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
 .f20-tinta-gota {
@@ -7008,25 +7013,6 @@ body.f20-coruja-falando .f20-coruja-bico {
 .f20-tinta-gota.selecionada {
   transform: scale(1.2);
   box-shadow: 0 0 0 3px #0f172a;
-}
-
-.f20-paleta-rosto-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.f20-paleta-carinha {
-  font-size: 1.15rem;
-  line-height: 1;
-}
-
-.f20-paleta-furo {
-  width: 18px;
-  height: 14px;
-  border-radius: 50%;
-  background: #334155;
-  border: 2px solid #94a3b8;
 }
 
 /* Botões de Pincel Fino e Pincel Grosso */
@@ -7103,7 +7089,7 @@ body.f20-coruja-falando .f20-coruja-bico {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
-/* Linha divisória pontilhada entre blocos (área de toque generosa) */
+/* Linha divisória pontilhada entre blocos (área de toque generosa no Passo 1) */
 .f20-barra-pontilhado {
   position: relative;
   width: 14px;
@@ -7116,6 +7102,11 @@ body.f20-coruja-falando .f20-coruja-bico {
   display: flex;
   align-items: stretch;
   justify-content: center;
+}
+
+/* No Passo 2 (pintar), a linha divisória continua visível mas não bloqueia o toque nos blocos! */
+.f20-barra-pontilhado.somente-visual {
+  pointer-events: none;
 }
 
 .f20-pontilhado-traco {
@@ -7172,6 +7163,10 @@ body.f20-coruja-falando .f20-coruja-bico {
     padding: 5px 8px !important;
     gap: 8px !important;
   }
+  .f20-gatinho-svg {
+    width: 58px !important;
+    height: 50px !important;
+  }
   .f20-tinta-gota {
     width: 20px !important;
     height: 20px !important;
@@ -7190,6 +7185,10 @@ body.f20-coruja-falando .f20-coruja-bico {
   .f20-atelie-palco {
     flex-wrap: nowrap !important;
     gap: 10px !important;
+  }
+  .f20-gatinho-svg {
+    width: 54px !important;
+    height: 46px !important;
   }
   .f20-barra-bloco {
     width: 28px !important;

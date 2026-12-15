@@ -1810,7 +1810,7 @@ window.Fases[20] = (function () {
   }
 
 /* ========================================================================
-     AUXILIARES VISUAIS DO JOGO 6 (PALETA SORRIDENTE E PINCÉIS SVG)
+     AUXILIARES VISUAIS DO JOGO 6 (GATINHO PINTOR SVG + TINTAS + PINCÉIS)
      ======================================================================== */
   function renderizarPaletaEPinceisHTML(cores, corAtiva, modoPincel) {
     const botoesTintas = cores
@@ -1830,14 +1830,45 @@ window.Fases[20] = (function () {
 
     return `
       <div class="f20-atelie-ferramentas">
-        <!-- Paleta de pintor com rostinho simpático -->
-        <div class="f20-paleta-box">
-          <div class="f20-paleta-tintas-row">
+        <!-- Gatinho Pintor de Boina Vermelha + Bandeja de Tintas -->
+        <div class="f20-gatinho-pintor-box">
+          <svg class="f20-gatinho-svg" viewBox="0 0 140 120" width="74" height="64" aria-hidden="true">
+            <!-- Orelha esquerda (atrás da boina) -->
+            <path d="M 30 46 L 26 22 L 46 34 Z" fill="#fffdf9" stroke="#3b322c" stroke-width="3.2" stroke-linejoin="round"/>
+            <!-- Orelha direita -->
+            <path d="M 92 34 L 114 18 L 112 52 Z" fill="#fffdf9" stroke="#3b322c" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M 96 35 L 109 25 L 108 47 Z" fill="#fbcfe8"/>
+
+            <!-- Cabeça fofa do gatinho -->
+            <path d="M 28 62 C 24 42, 44 28, 70 28 C 96 28, 116 42, 112 62 C 118 68, 116 74, 111 76 C 115 82, 112 86, 107 87 C 102 102, 86 108, 70 108 C 54 108, 38 102, 33 87 C 28 86, 25 82, 29 76 C 24 74, 22 68, 28 62 Z" fill="#fffdf9" stroke="#3b322c" stroke-width="3.2" stroke-linejoin="round"/>
+
+            <!-- Boina vermelha francesa -->
+            <path d="M 22 56 C 16 40, 44 18, 78 20 C 98 21, 106 31, 102 39 C 80 38, 45 48, 26 62 Z" fill="#ef4444" stroke="#3b322c" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M 25 57 C 46 44, 78 36, 101 38 L 100 44 C 78 42, 46 50, 27 62 Z" fill="#dc2626" stroke="#3b322c" stroke-width="2.6" stroke-linejoin="round"/>
+            <!-- Cabinho da boina -->
+            <path d="M 52 21 C 50 14, 55 11, 59 13 C 60 16, 58 19, 57 20" fill="#ef4444" stroke="#3b322c" stroke-width="2.8" stroke-linecap="round"/>
+
+            <!-- Olhos brilhantes -->
+            <circle cx="51" cy="70" r="7.5" fill="#292524"/>
+            <circle cx="48.5" cy="67.5" r="2.6" fill="#ffffff"/>
+            <circle cx="89" cy="70" r="7.5" fill="#292524"/>
+            <circle cx="86.5" cy="67.5" r="2.6" fill="#ffffff"/>
+
+            <!-- Bochechas rosadas -->
+            <ellipse cx="42" cy="82" rx="6" ry="3.4" fill="#fda4af" opacity="0.75"/>
+            <ellipse cx="98" cy="82" rx="6" ry="3.4" fill="#fda4af" opacity="0.75"/>
+
+            <!-- Narizinho e boquinha -->
+            <path d="M 66 78 Q 70 76 74 78 Q 72 82 70 83 Q 68 82 66 78 Z" fill="#f472b6" stroke="#3b322c" stroke-width="2"/>
+            <path d="M 70 83 L 70 87 M 61 87 Q 65.5 92 70 87 Q 74.5 92 79 87" fill="none" stroke="#3b322c" stroke-width="2.6" stroke-linecap="round"/>
+
+            <!-- Bigodinhos -->
+            <path d="M 31 75 L 14 72 M 30 81 L 13 82 M 32 87 L 16 91" stroke="#3b322c" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M 109 75 L 126 72 M 110 81 L 127 82 M 108 87 L 124 91" stroke="#3b322c" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+
+          <div class="f20-paleta-tintas-row" aria-label="Escolha uma cor">
             ${botoesTintas}
-          </div>
-          <div class="f20-paleta-rosto-row">
-            <span class="f20-paleta-carinha" aria-hidden="true">😊</span>
-            <span class="f20-paleta-furo" aria-hidden="true"></span>
           </div>
         </div>
 
@@ -1848,7 +1879,7 @@ window.Fases[20] = (function () {
             class="f20-btn-pincel ${modoPincel === 'fino' ? 'ativo' : ''}"
             data-pincel="fino"
           >
-            <svg viewBox="0 0 110 24" width="76" height="18" aria-hidden="true">
+            <svg viewBox="0 0 110 24" width="68" height="16" aria-hidden="true">
               <path d="M 4 12 Q 28 8 68 9 L 68 15 Q 28 16 4 12 Z" fill="#d97706" stroke="#451a03" stroke-width="1.8"/>
               <rect x="68" y="8.5" width="12" height="7" rx="1.5" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
               <path d="M 80 9 Q 96 7 106 12 Q 96 17 80 15 Z" fill="${corAtiva}" stroke="#1e293b" stroke-width="1.6"/>
@@ -1861,7 +1892,7 @@ window.Fases[20] = (function () {
             class="f20-btn-pincel ${modoPincel === 'grosso' ? 'ativo' : ''}"
             data-pincel="grosso"
           >
-            <svg viewBox="0 0 110 28" width="76" height="20" aria-hidden="true">
+            <svg viewBox="0 0 110 28" width="68" height="18" aria-hidden="true">
               <path d="M 4 14 Q 30 7 64 8 L 64 20 Q 30 21 4 14 Z" fill="#b45309" stroke="#451a03" stroke-width="1.8"/>
               <rect x="64" y="7" width="14" height="14" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="1.6"/>
               <path d="M 78 6 L 104 5 Q 108 14 104 23 L 78 22 Z" fill="${corAtiva}" stroke="#1e293b" stroke-width="1.6"/>
@@ -1895,15 +1926,16 @@ window.Fases[20] = (function () {
 
     function desenhar() {
       const r = rodadas[idx];
-      const terca = r.total / 3; // 2, 3 ou 4 blocos
-      const cortesCorretos = [terca, terca * 2]; // índices de fronteira (após bloco 2 e 4, etc.)
+      const terca = r.total / 3;
+      const cortesCorretos = [terca, terca * 2];
 
       let etapaPintura = 'contornar'; // 'contornar' -> 'pintar'
       let modoPincel = 'fino';
-      let corSelecionada = coresPaleta[3].hex; // Azul por padrão
-      const cortesFeitos = {}; // ex: { 2: '#3b82f6', 4: '#ef4444' }
+      let corSelecionada = coresPaleta[3].hex;
+      const cortesFeitos = {};
       const blocosPintados = new Array(r.total).fill(null);
       let arrastando = false;
+      let ultimoAlvoArrasto = null;
       let travado = false;
 
       const { palco, status } = criarLayoutBase(
@@ -1917,7 +1949,6 @@ window.Fases[20] = (function () {
             ? `🖌️ Passo 1: Use o <strong>Pincel Fino</strong> para dividir a barra em <strong>3 partes iguais</strong>!`
             : `🧹 Passo 2: Agora com o <strong>Pincel Grosso</strong>, pinte a <strong>TERÇA PARTE</strong> de ${r.total}! (${r.total} ÷ 3)`;
 
-        // Monta os blocos com as linhas pontilhadas / contornadas entre eles
         let blocosHTML = '';
         for (let i = 0; i < r.total; i++) {
           const corBloco = blocosPintados[i];
@@ -1935,20 +1966,18 @@ window.Fases[20] = (function () {
             </div>
           `;
 
-          // Linha divisória pontilhada entre o bloco i e i+1
           if (i < r.total - 1) {
             const indiceCorte = i + 1;
             const corCorte = cortesFeitos[indiceCorte];
             blocosHTML += `
-              <button
-                type="button"
-                class="f20-barra-pontilhado ${corCorte ? 'contornado' : ''}"
+              <div
+                class="f20-barra-pontilhado ${corCorte ? 'contornado' : ''} ${etapaPintura === 'pintar' ? 'somente-visual' : ''}"
                 data-corte="${indiceCorte}"
                 style="${corCorte ? `--cor-corte: ${corCorte};` : ''}"
                 aria-label="Linha divisória ${indiceCorte}"
               >
                 <span class="f20-pontilhado-traco"></span>
-              </button>
+              </div>
             `;
           }
         }
@@ -1968,8 +1997,8 @@ window.Fases[20] = (function () {
               <div class="f20-barra-legenda">
                 ${
                   etapaPintura === 'contornar'
-                    ? `Divisões feitas: <strong>${Object.keys(cortesFeitos).length} de 2</strong> (toque ou passe o pincel fino nos pontilhados)`
-                    : `Blocos pintados: <strong>${qtdPintada}</strong> (toque ou passe o pincel grosso em 1 das 3 partes)`
+                    ? `Divisões feitas: <strong>${Object.keys(cortesFeitos).length} de 2</strong> (toque ou passe o dedo nos pontilhados)`
+                    : `Blocos pintados: <strong>${qtdPintada}</strong> (toque ou passe o dedo em 1 das 3 partes)`
                 }
               </div>
             </div>
@@ -1996,7 +2025,7 @@ window.Fases[20] = (function () {
           });
         });
 
-        // 2. Seleção manual de pincel (respeitando o passo atual)
+        // 2. Seleção manual de pincel
         palco.querySelectorAll('.f20-btn-pincel').forEach((btnPincel) => {
           btnPincel.addEventListener('click', () => {
             if (travado) return;
@@ -2011,7 +2040,7 @@ window.Fases[20] = (function () {
           });
         });
 
-        // Função de aplicar traço no pontilhado (Passo 1)
+        // Ação no Passo 1 (Contornar linha)
         const tentarContornarLinha = (indiceCorte, elLinha) => {
           if (travado || etapaPintura !== 'contornar') return;
           if (modoPincel !== 'fino') {
@@ -2025,10 +2054,10 @@ window.Fases[20] = (function () {
             cortesFeitos[indiceCorte] = corSelecionada;
             tocarSomAcerto();
 
-            // Se completou as 2 divisões que separam em 3 partes iguais, avança automaticamente para pintar!
             if (Object.keys(cortesFeitos).length === 2) {
               etapaPintura = 'pintar';
               modoPincel = 'grosso';
+              arrastando = false;
               const perguntaFala = `Muito bem! Você dividiu em 3 partes iguais! Agora pegue o pincel grosso, escolha uma cor e pinte a terça parte de ${r.total}. Qual é a terça parte de ${r.total}?`;
               atualizarStatus(status, `✨ Ótimo! Agora pinte 1 das 3 partes com o Pincel Grosso!`, 'sucesso');
               falar(perguntaFala);
@@ -2046,53 +2075,73 @@ window.Fases[20] = (function () {
           }
         };
 
-        // Função de pintar bloco (Passo 2)
-        const pintarBloco = (indiceBloco) => {
+        // Ação no Passo 2 (Pintar / alternar bloco sem re-renderizar o container inteiro durante o toque)
+        const aplicarPinturaNoBloco = (elBloco, alternarSeMesmaCor) => {
           if (travado || etapaPintura !== 'pintar') return;
           if (modoPincel !== 'grosso') {
             tocarSomErro();
             atualizarStatus(status, 'Selecione o Pincel Grosso para pintar os blocos!', 'erro');
             return;
           }
-          blocosPintados[indiceBloco] = corSelecionada;
-          atualizar();
+          const indiceBloco = Number(elBloco.dataset.bloco);
+          if (alternarSeMesmaCor && blocosPintados[indiceBloco] === corSelecionada) {
+            blocosPintados[indiceBloco] = null;
+          } else {
+            blocosPintados[indiceBloco] = corSelecionada;
+          }
+
+          // Atualiza visualmente na hora sem destruir os elementos sob o dedo!
+          elBloco.style.backgroundColor = blocosPintados[indiceBloco] || '#ffffff';
+          elBloco.classList.toggle('pintado', Boolean(blocosPintados[indiceBloco]));
+          const legenda = palco.querySelector('.f20-barra-legenda');
+          if (legenda) {
+            const qtd = blocosPintados.filter(Boolean).length;
+            legenda.innerHTML = `Blocos pintados: <strong>${qtd}</strong> (toque ou passe o dedo em 1 das 3 partes)`;
+          }
         };
 
-        // Eventos de clique e arrasto (mouse e toque) nos pontilhados e blocos
-        palco.querySelectorAll('.f20-barra-pontilhado').forEach((elLinha) => {
-          const indiceCorte = Number(elLinha.dataset.corte);
-          elLinha.addEventListener('pointerdown', (e) => {
-            e.preventDefault();
-            arrastando = true;
-            tentarContornarLinha(indiceCorte, elLinha);
-          });
-          elLinha.addEventListener('pointerenter', () => {
-            if (arrastando) tentarContornarLinha(indiceCorte, elLinha);
-          });
-        });
+        const barraContainer = palco.querySelector('#f20-barra-container');
+        if (barraContainer) {
+          const processarPonto = (clientX, clientY, ehToqueInicial) => {
+            const alvo = document.elementFromPoint(clientX, clientY);
+            if (!alvo) return;
 
-        palco.querySelectorAll('.f20-barra-bloco').forEach((elBloco) => {
-          const indiceBloco = Number(elBloco.dataset.bloco);
-          elBloco.addEventListener('pointerdown', (e) => {
-            e.preventDefault();
-            arrastando = true;
-            // Se clicar em um bloco já pintado com a mesma cor, permite apagar; senão pinta
-            if (etapaPintura === 'pintar' && modoPincel === 'grosso') {
-              if (blocosPintados[indiceBloco] === corSelecionada) {
-                blocosPintados[indiceBloco] = null;
-                atualizar();
-              } else {
-                pintarBloco(indiceBloco);
+            if (etapaPintura === 'contornar') {
+              const linha = alvo.closest('.f20-barra-pontilhado');
+              if (linha && linha !== ultimoAlvoArrasto) {
+                ultimoAlvoArrasto = linha;
+                tentarContornarLinha(Number(linha.dataset.corte), linha);
+              }
+            } else if (etapaPintura === 'pintar') {
+              const bloco = alvo.closest('.f20-barra-bloco');
+              if (bloco && (ehToqueInicial || bloco !== ultimoAlvoArrasto)) {
+                ultimoAlvoArrasto = bloco;
+                aplicarPinturaNoBloco(bloco, ehToqueInicial);
               }
             }
+          };
+
+          barraContainer.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            arrastando = true;
+            ultimoAlvoArrasto = null;
+            processarPonto(e.clientX, e.clientY, true);
           });
-          elBloco.addEventListener('pointerenter', () => {
-            if (arrastando) pintarBloco(indiceBloco);
+
+          barraContainer.addEventListener('pointermove', (e) => {
+            if (!arrastando) return;
+            e.preventDefault();
+            processarPonto(e.clientX, e.clientY, false);
           });
-        });
+        }
 
         window.onpointerup = () => {
           arrastando = false;
+          ultimoAlvoArrasto = null;
+        };
+        window.onpointercancel = () => {
+          arrastando = false;
+          ultimoAlvoArrasto = null;
         };
 
         // Botões do Passo 2
@@ -2110,13 +2159,11 @@ window.Fases[20] = (function () {
           btnConferir.addEventListener('click', () => {
             if (travado) return;
 
-            // Verifica qual das 3 partes (grupo 0: 0..terca-1, grupo 1: terca..2*terca-1, grupo 2: 2*terca..total-1) foi pintada
             const parte1 = blocosPintados.slice(0, terca).every(Boolean);
             const parte2 = blocosPintados.slice(terca, terca * 2).every(Boolean);
             const parte3 = blocosPintados.slice(terca * 2, r.total).every(Boolean);
             const totalPintados = blocosPintados.filter(Boolean).length;
 
-            // Aceita pintar exatamente uma das 3 partes separadas (2 primeiros, 2 do meio ou 2 finais)
             if (totalPintados === terca && (parte1 || parte2 || parte3)) {
               travado = true;
               tocarSomAcerto();
