@@ -6947,6 +6947,256 @@ body.f20-coruja-falando .f20-coruja-bico {
   }
 }
 
+/* ==========================================================================
+   JOGO 6: ATELIÊ DE PINTURA — PALETA, PINCEL FINO/GROSSO E BARRA DE BLOCOS
+   ========================================================================== */
+.f20-atelie-palco {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 6px 0;
+  flex-wrap: wrap;
+}
+
+.f20-atelie-ferramentas {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-radius: 18px;
+  padding: 8px 12px;
+}
+
+/* Paleta de pintor oval com as 5 cores */
+.f20-paleta-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 2.5px solid #94a3b8;
+  border-radius: 50% 45% 48% 52% / 55% 50% 45% 50%;
+  padding: 8px 12px;
+  box-shadow: 0 3px 0 #cbd5e1;
+}
+
+.f20-paleta-tintas-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.f20-tinta-gota {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--cor-tinta);
+  border: 2.5px solid var(--cor-borda);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  padding: 0;
+}
+
+.f20-tinta-gota:hover {
+  transform: scale(1.12);
+}
+
+.f20-tinta-gota.selecionada {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 3px #0f172a;
+}
+
+.f20-paleta-rosto-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.f20-paleta-carinha {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.f20-paleta-furo {
+  width: 18px;
+  height: 14px;
+  border-radius: 50%;
+  background: #334155;
+  border: 2px solid #94a3b8;
+}
+
+/* Botões de Pincel Fino e Pincel Grosso */
+.f20-pinceis-coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.f20-btn-pincel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.f20-btn-pincel.ativo {
+  background: #fef9c3;
+  border-color: #eab308;
+  color: #854d0e;
+  box-shadow: 0 2px 0 #eab308;
+  transform: scale(1.03);
+}
+
+/* Barra de blocos com pontilhados interativos */
+.f20-barra-canvas-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.f20-barra-blocos-container {
+  display: inline-flex;
+  align-items: stretch;
+  border: 3px solid #334155;
+  border-radius: 10px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
+  touch-action: none; /* Permite deslizar o dedo sem rolar a tela */
+  user-select: none;
+}
+
+.f20-barra-bloco {
+  width: 46px;
+  height: 76px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4px;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+  box-sizing: border-box;
+}
+
+.f20-barra-bloco-num {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: rgba(15, 23, 42, 0.45);
+  pointer-events: none;
+}
+
+.f20-barra-bloco.pintado .f20-barra-bloco-num {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+/* Linha divisória pontilhada entre blocos (área de toque generosa) */
+.f20-barra-pontilhado {
+  position: relative;
+  width: 14px;
+  margin: 0 -6px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 3;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.f20-pontilhado-traco {
+  width: 0;
+  height: 100%;
+  border-left: 2.5px dashed #94a3b8;
+  transition: all 0.18s ease;
+}
+
+.f20-barra-pontilhado:hover .f20-pontilhado-traco {
+  border-left-color: #475569;
+  border-left-width: 3px;
+}
+
+/* Quando o aluno contorna com o pincel fino, a linha vira um traço sólido colorido! */
+.f20-barra-pontilhado.contornado .f20-pontilhado-traco {
+  border-left: 5px solid var(--cor-corte, #2563eb);
+  box-shadow: 0 0 6px var(--cor-corte, #2563eb);
+}
+
+.f20-barra-pontilhado.erro-corte .f20-pontilhado-traco {
+  border-left: 4px solid #ef4444;
+  animation: f20ShakeCorte 0.35s ease;
+}
+
+.f20-barra-legenda {
+  font-size: 0.8rem;
+  color: #475569;
+  text-align: center;
+}
+
+.f20-dica-passo1 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0369a1;
+  background: #e0f2fe;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+@keyframes f20ShakeCorte {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+/* Responsividade Mobile (Retrato e Paisagem) */
+@media screen and (max-width: 767px) {
+  .f20-atelie-palco {
+    gap: 8px !important;
+    margin: 4px 0 !important;
+  }
+  .f20-atelie-ferramentas {
+    padding: 5px 8px !important;
+    gap: 8px !important;
+  }
+  .f20-tinta-gota {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  .f20-btn-pincel svg {
+    width: 48px !important;
+    height: 14px !important;
+  }
+  .f20-barra-bloco {
+    width: 26px !important;
+    height: 54px !important;
+  }
+}
+
+@media screen and (max-height: 500px) and (orientation: landscape) {
+  .f20-atelie-palco {
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+  }
+  .f20-barra-bloco {
+    width: 28px !important;
+    height: 50px !important;
+  }
+}
+
 /* Jogos 5, 6 e 7: Metade, Terça Parte e Quarta Parte */
 .f20-frac-pergunta {
   text-align: center;

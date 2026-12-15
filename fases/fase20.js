@@ -1809,111 +1809,363 @@ window.Fases[20] = (function () {
     });
   }
 
+/* ========================================================================
+     AUXILIARES VISUAIS DO JOGO 6 (PALETA SORRIDENTE E PINCÉIS SVG)
+     ======================================================================== */
+  function renderizarPaletaEPinceisHTML(cores, corAtiva, modoPincel) {
+    const botoesTintas = cores
+      .map(
+        (c) => `
+        <button
+          type="button"
+          class="f20-tinta-gota ${corAtiva === c.hex ? 'selecionada' : ''}"
+          data-cor="${c.hex}"
+          style="--cor-tinta: ${c.hex}; --cor-borda: ${c.borda};"
+          aria-label="Cor ${c.nome}"
+          title="${c.nome}"
+        ></button>
+      `
+      )
+      .join('');
+
+    return `
+      <div class="f20-atelie-ferramentas">
+        <!-- Paleta de pintor com rostinho simpático -->
+        <div class="f20-paleta-box">
+          <div class="f20-paleta-tintas-row">
+            ${botoesTintas}
+          </div>
+          <div class="f20-paleta-rosto-row">
+            <span class="f20-paleta-carinha" aria-hidden="true">😊</span>
+            <span class="f20-paleta-furo" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- Pincel Fino (Contornar) e Pincel Grosso (Pintar) -->
+        <div class="f20-pinceis-coluna">
+          <button
+            type="button"
+            class="f20-btn-pincel ${modoPincel === 'fino' ? 'ativo' : ''}"
+            data-pincel="fino"
+          >
+            <svg viewBox="0 0 110 24" width="76" height="18" aria-hidden="true">
+              <path d="M 4 12 Q 28 8 68 9 L 68 15 Q 28 16 4 12 Z" fill="#d97706" stroke="#451a03" stroke-width="1.8"/>
+              <rect x="68" y="8.5" width="12" height="7" rx="1.5" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
+              <path d="M 80 9 Q 96 7 106 12 Q 96 17 80 15 Z" fill="${corAtiva}" stroke="#1e293b" stroke-width="1.6"/>
+            </svg>
+            <span>Pincel Fino</span>
+          </button>
+
+          <button
+            type="button"
+            class="f20-btn-pincel ${modoPincel === 'grosso' ? 'ativo' : ''}"
+            data-pincel="grosso"
+          >
+            <svg viewBox="0 0 110 28" width="76" height="20" aria-hidden="true">
+              <path d="M 4 14 Q 30 7 64 8 L 64 20 Q 30 21 4 14 Z" fill="#b45309" stroke="#451a03" stroke-width="1.8"/>
+              <rect x="64" y="7" width="14" height="14" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="1.6"/>
+              <path d="M 78 6 L 104 5 Q 108 14 104 23 L 78 22 Z" fill="${corAtiva}" stroke="#1e293b" stroke-width="1.6"/>
+            </svg>
+            <span>Pincel Grosso</span>
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
   /* ========================================================================
-     ETAPA 8 (JOGO 6): TERÇA PARTE (÷ 3) — TRÊS CESTOS IGUAIS
+     ETAPA 8 (JOGO 6): TERÇA PARTE (÷ 3) — CONTORNAR E PINTAR BLOCOS
      ======================================================================== */
   function renderizarEtapa8Jogo6TercaParte() {
     const rodadas = [
-      { total: 6, emoji: '🍌', itemNome: 'bananas' },
-      { total: 9, emoji: '🍊', itemNome: 'laranjas' },
-      { total: 12, emoji: '🍇', itemNome: 'cachos de uva' }
+      { total: 6 },
+      { total: 9 },
+      { total: 12 }
+    ];
+
+    const coresPaleta = [
+      { nome: 'Amarelo', hex: '#facc15', borda: '#ca8a04' },
+      { nome: 'Laranja', hex: '#fb923c', borda: '#c2410c' },
+      { nome: 'Vermelho', hex: '#ef4444', borda: '#b91c1c' },
+      { nome: 'Azul', hex: '#3b82f6', borda: '#1d4ed8' },
+      { nome: 'Verde', hex: '#22c55e', borda: '#15803d' }
     ];
 
     let idx = 0;
 
     function desenhar() {
       const r = rodadas[idx];
-      const terca = r.total / 3;
-      const cestos = [0, 0, 0];
-      let monte = r.total;
+      const terca = r.total / 3; // 2, 3 ou 4 blocos
+      const cortesCorretos = [terca, terca * 2]; // índices de fronteira (após bloco 2 e 4, etc.)
+
+      let etapaPintura = 'contornar'; // 'contornar' -> 'pintar'
+      let modoPincel = 'fino';
+      let corSelecionada = coresPaleta[3].hex; // Azul por padrão
+      const cortesFeitos = {}; // ex: { 2: '#3b82f6', 4: '#ef4444' }
+      const blocosPintados = new Array(r.total).fill(null);
+      let arrastando = false;
       let travado = false;
 
       const { palco, status } = criarLayoutBase(
-        `🧺 Jogo 6: Descobrindo a Terça Parte (${idx + 1} de ${rodadas.length})`,
-        `A <strong>TERÇA PARTE</strong> é dividir em <strong>3 partes iguais (÷ 3)</strong>! Encontre a terça parte de <strong>${r.total}</strong>.`
+        `🎨 Jogo 6: Descobrindo a Terça Parte (${idx + 1} de ${rodadas.length})`,
+        `1º) Com o <strong>Pincel Fino</strong>, contorne os pontilhados para dividir os <strong>${r.total} blocos em 3 partes iguais</strong>!`
       );
 
       function atualizar() {
-        palco.innerHTML = `
-          <div class="f20-frac-pergunta">Qual é a TERÇA PARTE de ${r.total}? (${r.total} ÷ 3)</div>
-          <div class="f20-frac-cestos">
-            ${[0, 1, 2]
-              .map(
-                (i) => `
-              <button type="button" class="f20-frac-cesto" data-cesto="${i}">
-                <div class="f20-frac-cesto-titulo">🧺 Cesto ${i + 1}</div>
-                <div class="f20-frac-cesto-itens">
-                  ${Array.from({ length: cestos[i] }, () => `<span class="f20-frac-item-no-cesto">${r.emoji}</span>`).join('')}
-                </div>
-                <div class="f20-prato-qtd">${cestos[i]} ${r.itemNome}</div>
-              </button>
-            `
-              )
-              .join('')}
-          </div>
+        const enunciadoTopo =
+          etapaPintura === 'contornar'
+            ? `🖌️ Passo 1: Use o <strong>Pincel Fino</strong> para dividir a barra em <strong>3 partes iguais</strong>!`
+            : `🧹 Passo 2: Agora com o <strong>Pincel Grosso</strong>, pinte a <strong>TERÇA PARTE</strong> de ${r.total}! (${r.total} ÷ 3)`;
 
-          <div class="f20-frac-monte-box">
-            <div>Monte central: <strong>${monte}</strong> restantes</div>
-            <div class="f20-frac-monte-itens">${(r.emoji + ' ').repeat(monte)}</div>
+        // Monta os blocos com as linhas pontilhadas / contornadas entre eles
+        let blocosHTML = '';
+        for (let i = 0; i < r.total; i++) {
+          const corBloco = blocosPintados[i];
+          const estiloPreenchimento = corBloco
+            ? `background-color: ${corBloco};`
+            : `background-color: #ffffff;`;
+
+          blocosHTML += `
+            <div
+              class="f20-barra-bloco ${corBloco ? 'pintado' : ''}"
+              data-bloco="${i}"
+              style="${estiloPreenchimento}"
+            >
+              <span class="f20-barra-bloco-num">${i + 1}</span>
+            </div>
+          `;
+
+          // Linha divisória pontilhada entre o bloco i e i+1
+          if (i < r.total - 1) {
+            const indiceCorte = i + 1;
+            const corCorte = cortesFeitos[indiceCorte];
+            blocosHTML += `
+              <button
+                type="button"
+                class="f20-barra-pontilhado ${corCorte ? 'contornado' : ''}"
+                data-corte="${indiceCorte}"
+                style="${corCorte ? `--cor-corte: ${corCorte};` : ''}"
+                aria-label="Linha divisória ${indiceCorte}"
+              >
+                <span class="f20-pontilhado-traco"></span>
+              </button>
+            `;
+          }
+        }
+
+        const qtdPintada = blocosPintados.filter(Boolean).length;
+
+        palco.innerHTML = `
+          <div class="f20-frac-pergunta">${enunciadoTopo}</div>
+
+          <div class="f20-atelie-palco">
+            ${renderizarPaletaEPinceisHTML(coresPaleta, corSelecionada, modoPincel)}
+
+            <div class="f20-barra-canvas-wrap">
+              <div class="f20-barra-blocos-container" id="f20-barra-container">
+                ${blocosHTML}
+              </div>
+              <div class="f20-barra-legenda">
+                ${
+                  etapaPintura === 'contornar'
+                    ? `Divisões feitas: <strong>${Object.keys(cortesFeitos).length} de 2</strong> (toque ou passe o pincel fino nos pontilhados)`
+                    : `Blocos pintados: <strong>${qtdPintada}</strong> (toque ou passe o pincel grosso em 1 das 3 partes)`
+                }
+              </div>
+            </div>
           </div>
 
           <div class="f20-acoes-rodada">
-            <button type="button" class="f20-btn-limpar" id="f20-btn-zerar-terca">🔄 Zerar cestos</button>
-            <button type="button" class="f20-btn-conferir" id="f20-btn-conf-terca">✅ Conferir Terça Parte</button>
+            ${
+              etapaPintura === 'pintar'
+                ? `
+              <button type="button" class="f20-btn-limpar" id="f20-btn-limpar-pintura">🧽 Limpar pintura</button>
+              <button type="button" class="f20-btn-conferir" id="f20-btn-conf-terca">✅ Conferir Terça Parte</button>
+            `
+                : `<div class="f20-dica-passo1">💡 Dica: Conte ${terca} blocos e marque a linha!</div>`
+            }
           </div>
         `;
 
-        palco.querySelectorAll('.f20-frac-cesto').forEach((btn) => {
-          btn.addEventListener('click', () => {
+        // 1. Seleção de cor na paleta
+        palco.querySelectorAll('.f20-tinta-gota').forEach((btnCor) => {
+          btnCor.addEventListener('click', () => {
             if (travado) return;
-            const c = Number(btn.dataset.cesto);
-            if (monte > 0) {
-              cestos[c]++;
-              monte--;
-              atualizar();
-            }
+            corSelecionada = btnCor.dataset.cor;
+            atualizar();
           });
         });
 
-        palco.querySelector('#f20-btn-zerar-terca').addEventListener('click', () => {
-          if (travado) return;
-          cestos.fill(0);
-          monte = r.total;
-          atualizar();
+        // 2. Seleção manual de pincel (respeitando o passo atual)
+        palco.querySelectorAll('.f20-btn-pincel').forEach((btnPincel) => {
+          btnPincel.addEventListener('click', () => {
+            if (travado) return;
+            const escolhido = btnPincel.dataset.pincel;
+            if (etapaPintura === 'contornar' && escolhido === 'grosso') {
+              tocarSomErro();
+              atualizarStatus(status, 'Primeiro use o Pincel Fino para dividir os blocos em 3 partes iguais!', 'erro');
+              return;
+            }
+            modoPincel = escolhido;
+            atualizar();
+          });
         });
 
-        palco.querySelector('#f20-btn-conf-terca').addEventListener('click', () => {
-          if (travado) return;
-          if (monte > 0) {
+        // Função de aplicar traço no pontilhado (Passo 1)
+        const tentarContornarLinha = (indiceCorte, elLinha) => {
+          if (travado || etapaPintura !== 'contornar') return;
+          if (modoPincel !== 'fino') {
             tocarSomErro();
-            atualizarStatus(status, `Distribua todos os ${r.total} itens nos 3 cestos!`, 'erro');
+            atualizarStatus(status, 'Selecione o Pincel Fino para contornar os pontilhados!', 'erro');
             return;
           }
-          if (cestos.every((v) => v === terca)) {
-            travado = true;
+          if (cortesFeitos[indiceCorte]) return;
+
+          if (cortesCorretos.includes(indiceCorte)) {
+            cortesFeitos[indiceCorte] = corSelecionada;
             tocarSomAcerto();
-            const msg = `Excelente! A terça parte de ${r.total} é ${terca}, pois ${r.total} dividido por 3 é igual a ${terca}!`;
-            atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
-            falar(msg, () => {
-              idx++;
-              if (idx < rodadas.length) {
-                desenhar();
-              } else {
-                etapaAtual = 9;
-                renderizarEtapa();
-              }
-            });
+
+            // Se completou as 2 divisões que separam em 3 partes iguais, avança automaticamente para pintar!
+            if (Object.keys(cortesFeitos).length === 2) {
+              etapaPintura = 'pintar';
+              modoPincel = 'grosso';
+              const perguntaFala = `Muito bem! Você dividiu em 3 partes iguais! Agora pegue o pincel grosso, escolha uma cor e pinte a terça parte de ${r.total}. Qual é a terça parte de ${r.total}?`;
+              atualizarStatus(status, `✨ Ótimo! Agora pinte 1 das 3 partes com o Pincel Grosso!`, 'sucesso');
+              falar(perguntaFala);
+            } else {
+              atualizarStatus(status, `👍 Primeira linha marcada! Falta marcar a outra divisão para formar 3 partes iguais.`);
+            }
+            atualizar();
           } else {
             tocarSomErro();
-            atualizarStatus(status, 'Os 3 cestos precisam ficar com quantidades iguais!', 'erro');
-            falar('Os três cestos precisam ficar com quantidades iguais!');
+            if (elLinha) {
+              elLinha.classList.add('erro-corte');
+              setTimeout(() => elLinha.classList.remove('erro-corte'), 450);
+            }
+            atualizarStatus(status, `Ops! Essa linha não deixa as 3 partes com o mesmo tamanho. Conte ${terca} blocos para cada parte!`, 'erro');
           }
+        };
+
+        // Função de pintar bloco (Passo 2)
+        const pintarBloco = (indiceBloco) => {
+          if (travado || etapaPintura !== 'pintar') return;
+          if (modoPincel !== 'grosso') {
+            tocarSomErro();
+            atualizarStatus(status, 'Selecione o Pincel Grosso para pintar os blocos!', 'erro');
+            return;
+          }
+          blocosPintados[indiceBloco] = corSelecionada;
+          atualizar();
+        };
+
+        // Eventos de clique e arrasto (mouse e toque) nos pontilhados e blocos
+        palco.querySelectorAll('.f20-barra-pontilhado').forEach((elLinha) => {
+          const indiceCorte = Number(elLinha.dataset.corte);
+          elLinha.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            arrastando = true;
+            tentarContornarLinha(indiceCorte, elLinha);
+          });
+          elLinha.addEventListener('pointerenter', () => {
+            if (arrastando) tentarContornarLinha(indiceCorte, elLinha);
+          });
         });
+
+        palco.querySelectorAll('.f20-barra-bloco').forEach((elBloco) => {
+          const indiceBloco = Number(elBloco.dataset.bloco);
+          elBloco.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            arrastando = true;
+            // Se clicar em um bloco já pintado com a mesma cor, permite apagar; senão pinta
+            if (etapaPintura === 'pintar' && modoPincel === 'grosso') {
+              if (blocosPintados[indiceBloco] === corSelecionada) {
+                blocosPintados[indiceBloco] = null;
+                atualizar();
+              } else {
+                pintarBloco(indiceBloco);
+              }
+            }
+          });
+          elBloco.addEventListener('pointerenter', () => {
+            if (arrastando) pintarBloco(indiceBloco);
+          });
+        });
+
+        window.onpointerup = () => {
+          arrastando = false;
+        };
+
+        // Botões do Passo 2
+        const btnLimpar = palco.querySelector('#f20-btn-limpar-pintura');
+        if (btnLimpar) {
+          btnLimpar.addEventListener('click', () => {
+            if (travado) return;
+            blocosPintados.fill(null);
+            atualizar();
+          });
+        }
+
+        const btnConferir = palco.querySelector('#f20-btn-conf-terca');
+        if (btnConferir) {
+          btnConferir.addEventListener('click', () => {
+            if (travado) return;
+
+            // Verifica qual das 3 partes (grupo 0: 0..terca-1, grupo 1: terca..2*terca-1, grupo 2: 2*terca..total-1) foi pintada
+            const parte1 = blocosPintados.slice(0, terca).every(Boolean);
+            const parte2 = blocosPintados.slice(terca, terca * 2).every(Boolean);
+            const parte3 = blocosPintados.slice(terca * 2, r.total).every(Boolean);
+            const totalPintados = blocosPintados.filter(Boolean).length;
+
+            // Aceita pintar exatamente uma das 3 partes separadas (2 primeiros, 2 do meio ou 2 finais)
+            if (totalPintados === terca && (parte1 || parte2 || parte3)) {
+              travado = true;
+              tocarSomAcerto();
+              const msg = `Excelente! Você pintou ${terca} blocos! A terça parte de ${r.total} é ${terca}, pois ${r.total} dividido por 3 é igual a ${terca}!`;
+              atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
+
+              let avancou = false;
+              let timerSeg = null;
+              const avancar = () => {
+                if (avancou) return;
+                avancou = true;
+                if (timerSeg) clearTimeout(timerSeg);
+                idx++;
+                if (idx < rodadas.length) {
+                  desenhar();
+                } else {
+                  etapaAtual = 9;
+                  renderizarEtapa();
+                }
+              };
+
+              falar(msg, avancar);
+              timerSeg = setTimeout(avancar, 8500);
+            } else if (totalPintados === terca) {
+              tocarSomErro();
+              atualizarStatus(
+                status,
+                `Você pintou ${terca} blocos, mas misturou as partes! Pinte juntas as ${terca} casinhas de UMA das 3 partes que você separou.`,
+                'erro'
+              );
+              falar(`Pinte juntas as ${terca} partes de um mesmo grupo que você separou!`);
+            } else {
+              tocarSomErro();
+              atualizarStatus(
+                status,
+                `Pinte apenas UMA das 3 partes iguais (ou seja, ${terca} blocos)! Você pintou ${totalPintados}.`,
+                'erro'
+              );
+              falar(`Pinte apenas uma das três partes iguais!`);
+            }
+          });
+        }
       }
 
       atualizar();
-      atualizarStatus(status, 'Distribua igualmente entre os 3 cestos para achar a terça parte!');
-      falar(`Divida ${r.total} ${r.itemNome} igualmente nos três cestos para descobrir a terça parte de ${r.total}!`);
+      atualizarStatus(status, 'Escolha uma cor, pegue o Pincel Fino e contorne os pontilhados para formar 3 partes iguais!');
+      falar(
+        `Vamos descobrir a terça parte de ${r.total}! Primeiro, pegue o pincel fino, escolha uma cor e contorne os pontilhados para dividir os ${r.total} blocos em três partes iguais!`
+      );
     }
 
     desenhar();
