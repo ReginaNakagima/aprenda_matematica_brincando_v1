@@ -7606,26 +7606,85 @@ body.f20-coruja-falando .f20-coruja-bico {
 }
 
 /* ==========================================================================
-   JOGO 9: SAPINHO SALTADOR LÚDICO (PEDRAS NO RIO + ANIMAÇÃO DO PULO)
+   FRAME PRINCIPAL NO NOTEBOOK / DESKTOP (MAIS LARGO PARA NADA SAIR DA BORDA)
+   ========================================================================== */
+@media screen and (min-width: 900px) {
+  .f20-container,
+  .fase-container,
+  #tela-jogo .container-jogo {
+    max-width: 960px !important;
+    width: 92% !important;
+  }
+}
+
+/* ==========================================================================
+   JOGO 9: SAPINHO SALTADOR LÚDICO (TRILHA RETA E TRILHA EM VOLTINHA/CURVA)
    ========================================================================== */
 .f20-rio-palco {
   width: 100%;
   display: flex;
   justify-content: center;
-  align-items: flex-end;
-  margin: 14px 0 8px;
-  padding: 28px 6px 4px;
+  align-items: center;
+  margin: 10px 0 8px;
+  padding: 26px 8px 6px;
   box-sizing: border-box;
-  overflow-x: auto;
 }
 
 .f20-trilha-rio {
   position: relative;
   display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 860px;
+}
+
+.f20-trilha-reta {
+  display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   padding: 6px 8px 4px;
+}
+
+/* Layout em voltinha / serpentina (para 12 e 16 pedras) */
+.f20-trilha-serpentina {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 4px 12px;
+  box-sizing: border-box;
+}
+
+.f20-serpentina-topo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 92%;
+  gap: 4px;
+}
+
+.f20-serpentina-curva-dir {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: -8px;
+  margin-bottom: -6px;
+  padding-right: 2px;
+  box-sizing: border-box;
+}
+
+.f20-serpentina-base {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  width: 92%;
+  gap: 14px;
+  padding-right: 10px;
+  box-sizing: border-box;
 }
 
 .f20-rio-pedra {
@@ -7639,9 +7698,9 @@ body.f20-coruja-falando .f20-coruja-bico {
   transition: transform 0.25s ease;
 }
 
-.f20-rio-pedra.compacta {
-  width: 42px;
-  height: 36px;
+.f20-rio-pedra.na-curva {
+  width: 56px;
+  height: 42px;
 }
 
 .f20-pedra-svg {
@@ -7676,11 +7735,10 @@ body.f20-coruja-falando .f20-coruja-bico {
   100% { transform: scale(1); }
 }
 
-/* Número em destaque na frente da pedra */
 .f20-pedra-numero {
   position: absolute;
   bottom: 2px;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 900;
   color: #ffffff;
   text-shadow:
@@ -7693,11 +7751,10 @@ body.f20-coruja-falando .f20-coruja-bico {
   pointer-events: none;
 }
 
-.f20-rio-pedra.compacta .f20-pedra-numero {
-  font-size: 0.92rem;
+.f20-rio-pedra.na-curva .f20-pedra-numero {
+  font-size: 1rem;
 }
 
-/* Matinho decorativo atrás de algumas pedras */
 .f20-pedra-mato {
   position: absolute;
   top: -10px;
@@ -7706,7 +7763,6 @@ body.f20-coruja-falando .f20-coruja-bico {
   pointer-events: none;
 }
 
-/* Bandeira quadriculada na pedra 0 */
 .f20-pedra-bandeira {
   position: absolute;
   top: -28px;
@@ -7717,7 +7773,6 @@ body.f20-coruja-falando .f20-coruja-bico {
   transform-origin: bottom center;
 }
 
-/* Bandeira vibrando de um lado para o outro quando o sapinho chega no 0 */
 .f20-pedra-bandeira.vibrando {
   animation: f20BandeiraVibrar 0.55s ease-in-out infinite;
 }
@@ -7738,15 +7793,15 @@ body.f20-coruja-falando .f20-coruja-bico {
   100% { transform: skewY(5deg) scaleX(1.03); }
 }
 
-/* Sapinho SVG animado sobre a trilha */
+/* Sapinho SVG animado em X e Y sobre a trilha */
 .f20-sapo-personagem {
   position: absolute;
-  bottom: 22px;
+  top: 0;
   left: 0;
   transform: translateX(-50%);
   z-index: 6;
   pointer-events: none;
-  transition: left 0.48s cubic-bezier(0.25, 0.8, 0.35, 1);
+  transition: left 0.48s cubic-bezier(0.25, 0.8, 0.35, 1), top 0.48s cubic-bezier(0.25, 0.8, 0.35, 1);
   filter: drop-shadow(0 4px 5px rgba(15, 23, 42, 0.22));
 }
 
@@ -7756,13 +7811,13 @@ body.f20-coruja-falando .f20-coruja-bico {
 
 @keyframes f20SapoArcoPulo {
   0%   { transform: translateY(0) scale(1, 1); }
-  15%  { transform: translateY(4px) scale(1.14, 0.84); } /* agacha para impulsionar */
-  50%  { transform: translateY(-42px) scale(0.92, 1.12) rotate(-8deg); } /* ponto mais alto do salto */
-  85%  { transform: translateY(2px) scale(1.12, 0.88); } /* aterrissa na pedra */
+  15%  { transform: translateY(4px) scale(1.14, 0.84); }
+  50%  { transform: translateY(-38px) scale(0.92, 1.12) rotate(-8deg); }
+  85%  { transform: translateY(2px) scale(1.12, 0.88); }
   100% { transform: translateY(0) scale(1, 1); }
 }
 
-/* Botões coloridos das opções de pulo (Azul, Verde e Laranja) */
+/* Botões coloridos das opções de pulo */
 .f20-sapo-opcoes-wrap {
   display: flex;
   flex-wrap: wrap;
@@ -7822,53 +7877,80 @@ body.f20-coruja-falando .f20-coruja-bico {
   cursor: not-allowed;
 }
 
-/* Responsividade Mobile (Retrato e Paisagem) */
-@media screen and (max-width: 767px) {
+/* ==========================================================================
+   RESPONSIVIDADE MOBILE: CELULAR EM PÉ (RETRATO) — VOLTINHA BEM ENCAIXADA
+   ========================================================================== */
+@media screen and (max-width: 767px) and (orientation: portrait) {
   .f20-rio-palco {
-    margin: 8px 0 4px !important;
-    padding-top: 24px !important;
+    margin: 10px 0 6px !important;
+    padding: 24px 2px 4px !important;
   }
-  .f20-trilha-rio {
-    gap: 4px !important;
+  .f20-trilha-reta {
+    gap: 3px !important;
   }
   .f20-rio-pedra {
-    width: 44px !important;
-    height: 34px !important;
+    width: 42px !important;
+    height: 32px !important;
   }
-  .f20-rio-pedra.compacta {
-    width: 24px !important;
+  .f20-trilha-serpentina {
+    padding: 4px 2px !important;
+  }
+  .f20-serpentina-topo {
+    width: 90% !important;
+    gap: 1px !important;
+  }
+  .f20-serpentina-curva-dir {
+    margin-top: 2px !important;
+    margin-bottom: 2px !important;
+    padding-right: 0 !important;
+  }
+  .f20-serpentina-base {
+    width: 90% !important;
+    gap: 5px !important;
+    padding-right: 4px !important;
+  }
+  .f20-rio-pedra.na-curva {
+    width: 26px !important;
     height: 24px !important;
   }
-  .f20-rio-pedra.compacta .f20-pedra-mato {
+  .f20-rio-pedra.na-curva .f20-pedra-mato {
     display: none !important;
   }
   .f20-pedra-numero {
-    font-size: 0.9rem !important;
+    font-size: 0.88rem !important;
   }
-  .f20-rio-pedra.compacta .f20-pedra-numero {
+  .f20-rio-pedra.na-curva .f20-pedra-numero {
     font-size: 0.72rem !important;
-  }
-  .f20-sapo-personagem {
-    bottom: 16px !important;
-  }
-  .f20-sapo-personagem svg {
-    width: 42px !important;
-    height: 40px !important;
-  }
-  .f20-btn-pulo-opcao {
-    padding: 9px 15px !important;
-    font-size: 0.98rem !important;
-  }
-}
-
-@media screen and (max-height: 520px) and (orientation: landscape) {
-  .f20-rio-palco {
-    margin: 4px 0 2px !important;
-    padding-top: 20px !important;
   }
   .f20-sapo-personagem svg {
     width: 38px !important;
     height: 36px !important;
+  }
+  .f20-btn-pulo-opcao {
+    padding: 10px 15px !important;
+    font-size: 0.98rem !important;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE MOBILE: CELULAR DEITADO (LANDSCAPE)
+   ========================================================================== */
+@media screen and (max-height: 520px) and (orientation: landscape) {
+  .f20-rio-palco {
+    margin: 4px 0 2px !important;
+    padding-top: 18px !important;
+  }
+  .f20-rio-pedra.na-curva {
+    width: 42px !important;
+    height: 30px !important;
+  }
+  .f20-serpentina-curva-dir {
+    margin-top: -10px !important;
+    margin-bottom: -8px !important;
+  }
+  .f20-sapo-personagem svg {
+    width: 36px !important;
+    height: 34px !important;
   }
   .f20-btn-pulo-opcao {
     padding: 7px 14px !important;

@@ -2765,7 +2765,7 @@ window.Fases[20] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 11 (JOGO 9): SAPINHO SALTADOR — DIVISÃO NA RETA NUMÉRICA
+     ETAPA 11 (JOGO 9): SAPINHO SALTADOR — DIVISÃO NA RETA / TRILHA EM CURVA
      ======================================================================== */
   function renderizarEtapa11Jogo9Sapinho() {
     const rodadas = [
@@ -2788,12 +2788,13 @@ window.Fases[20] = (function () {
         `O sapinho está na pedra <strong>${r.inicio}</strong> e dá pulos de <strong>${r.tamanhoPulo} em ${r.tamanhoPulo}</strong> até o 0! (${r.inicio} ÷ ${r.tamanhoPulo})`
       );
 
-      // Renderiza a trilha de pedras no rio + sapinho animado que desliza/salta por cima
-      const casasHTML = [];
-      for (let n = 0; n <= r.inicio; n++) {
-        const temMatinho = n === 0 || n === 3 || n === 5 || n === 8 || n === 11 || n === 14;
-        casasHTML.push(`
-          <div class="f20-rio-pedra ${n === r.inicio ? 'visitada origem' : ''} ${r.inicio >= 12 ? 'compacta' : ''}" data-pedra="${n}">
+      // Usa trilha em voltinha (curva) quando há muitas pedras (12 ou 16)
+      const usarCurva = r.inicio >= 12;
+
+      function criarPedraHTML(n) {
+        const temMatinho = [1, 4, 7, 10, 11, 14].includes(n);
+        return `
+          <div class="f20-rio-pedra ${n === r.inicio ? 'visitada origem' : ''} ${usarCurva ? 'na-curva' : ''}" data-pedra="${n}">
             ${temMatinho ? `
               <svg class="f20-pedra-mato" viewBox="0 0 28 24" width="22" height="19" aria-hidden="true">
                 <path d="M 14 22 Q 8 10 4 6 Q 11 11 14 18 Q 15 7 18 3 Q 18 11 17 18 Q 22 10 25 8 Q 21 15 17 22 Z" fill="#4ade80" stroke="#15803d" stroke-width="1.6" stroke-linejoin="round"/>
@@ -2818,7 +2819,6 @@ window.Fases[20] = (function () {
               </div>
             ` : ''}
 
-            <!-- Pedra ilustrada com ondinhas de água -->
             <svg class="f20-pedra-svg" viewBox="0 0 84 54" aria-hidden="true">
               <ellipse cx="42" cy="43" rx="38" ry="8" fill="none" stroke="#bae6fd" stroke-width="2.5"/>
               <path d="M 10 47 Q 42 53 74 47" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round"/>
@@ -2828,7 +2828,49 @@ window.Fases[20] = (function () {
 
             <span class="f20-pedra-numero">${n}</span>
           </div>
-        `);
+        `;
+      }
+
+      let trilhaConteudoHTML = '';
+
+      if (!usarCurva) {
+        // Trilha reta simples (0 a 6)
+        const casas = [];
+        for (let n = 0; n <= r.inicio; n++) {
+          casas.push(criarPedraHTML(n));
+        }
+        trilhaConteudoHTML = `<div class="f20-trilha-reta">${casas.join('')}</div>`;
+      } else {
+        // Trilha em voltinha (curva estilo serpentina)
+        // Linha superior: 0 até 10 (ou 0 até 7 no caso de 12)
+        const pontoCurva = r.inicio === 12 ? 8 : 11;
+        const linhaTopo = [];
+        for (let n = 0; n < pontoCurva; n++) {
+          linhaTopo.push(criarPedraHTML(n));
+        }
+
+        // Pedra da curva à direita (8 ou 11)
+        const pedraCurva = criarPedraHTML(pontoCurva);
+
+        // Linha inferior voltando para a esquerda (ex: 16, 15, 14, 13, 12)
+        const linhaBase = [];
+        for (let n = r.inicio; n > pontoCurva; n--) {
+          linhaBase.push(criarPedraHTML(n));
+        }
+
+        trilhaConteudoHTML = `
+          <div class="f20-trilha-serpentina">
+            <div class="f20-serpentina-topo">
+              ${linhaTopo.join('')}
+            </div>
+            <div class="f20-serpentina-curva-dir">
+              ${pedraCurva}
+            </div>
+            <div class="f20-serpentina-base">
+              ${linhaBase.join('')}
+            </div>
+          </div>
+        `;
       }
 
       const coresBotoes = ['azul', 'verde', 'laranja'];
@@ -2840,36 +2882,29 @@ window.Fases[20] = (function () {
           <span>🔢 Pulos dados: <strong id="f20-sapo-pulos-dados">${pulosDados}</strong></span>
         </div>
 
-        <div class="f20-rio-palco">
-          <div class="f20-trilha-rio" id="f20-trilha-rio">
-            ${casasHTML.join('')}
+        <div class="f20-rio-palco ${usarCurva ? 'modo-curva' : ''}">
+          <div class="f20-trilha-rio ${usarCurva ? 'modo-curva' : ''}" id="f20-trilha-rio">
+            ${trilhaConteudoHTML}
 
-            <!-- Sapinho SVG que salta em arco sobre as pedras -->
+            <!-- Sapinho SVG que salta em arco sobre as pedras (X e Y) -->
             <div class="f20-sapo-personagem" id="f20-sapo-personagem" aria-hidden="true">
-              <svg viewBox="0 0 80 76" width="56" height="54">
-                <!-- Patinhas traseiras -->
+              <svg viewBox="0 0 80 76" width="52" height="50">
                 <ellipse cx="22" cy="58" rx="11" ry="6" fill="#4ade80" stroke="#166534" stroke-width="2.5"/>
                 <ellipse cx="58" cy="58" rx="11" ry="6" fill="#4ade80" stroke="#166534" stroke-width="2.5"/>
-                <!-- Corpo e barriguinha -->
                 <ellipse cx="40" cy="48" rx="21" ry="17" fill="#4ade80" stroke="#166534" stroke-width="2.6"/>
                 <ellipse cx="40" cy="51" rx="13" ry="10" fill="#fef08a"/>
-                <!-- Cabeça -->
                 <ellipse cx="40" cy="29" rx="23" ry="15" fill="#4ade80" stroke="#166534" stroke-width="2.6"/>
-                <!-- Olhos saltados -->
                 <circle cx="28" cy="16" r="8.5" fill="#4ade80" stroke="#166534" stroke-width="2.5"/>
                 <circle cx="28" cy="16" r="5.5" fill="#ffffff"/>
                 <circle cx="29" cy="15" r="3" fill="#0f172a"/>
                 <circle cx="28" cy="14" r="1.1" fill="#ffffff"/>
-
                 <circle cx="52" cy="16" r="8.5" fill="#4ade80" stroke="#166534" stroke-width="2.5"/>
                 <circle cx="52" cy="16" r="5.5" fill="#ffffff"/>
                 <circle cx="51" cy="15" r="3" fill="#0f172a"/>
                 <circle cx="50" cy="14" r="1.1" fill="#ffffff"/>
-                <!-- Bochechas e sorriso -->
                 <ellipse cx="23" cy="31" rx="3.8" ry="2.2" fill="#fda4af" opacity="0.85"/>
                 <ellipse cx="57" cy="31" rx="3.8" ry="2.2" fill="#fda4af" opacity="0.85"/>
                 <path d="M 30 32 Q 40 40 50 32" fill="none" stroke="#166534" stroke-width="2.5" stroke-linecap="round"/>
-                <!-- Patinhas dianteiras -->
                 <ellipse cx="30" cy="61" rx="5.5" ry="4" fill="#86efac" stroke="#166534" stroke-width="2.2"/>
                 <ellipse cx="50" cy="61" rx="5.5" ry="4" fill="#86efac" stroke="#166534" stroke-width="2.2"/>
               </svg>
@@ -2895,7 +2930,7 @@ window.Fases[20] = (function () {
       const pedraAtualEl = palco.querySelector('#f20-sapo-pedra-atual');
       const pulosDadosEl = palco.querySelector('#f20-sapo-pulos-dados');
 
-      // Posiciona o sapinho exatamente em cima da pedra desejada
+      // Posiciona o sapinho em X e Y exatamente em cima da pedra desejada
       function posicionarSapoNaPedra(numPedra, animarSalto = false) {
         if (!trilhaEl || !sapoEl) return;
         const pedraTarget = trilhaEl.querySelector(`.f20-rio-pedra[data-pedra="${numPedra}"]`);
@@ -2904,28 +2939,27 @@ window.Fases[20] = (function () {
         const trilhaRect = trilhaEl.getBoundingClientRect();
         const pedraRect = pedraTarget.getBoundingClientRect();
         const centroX = pedraRect.left - trilhaRect.left + pedraRect.width / 2;
+        const topoY = pedraRect.top - trilhaRect.top - pedraRect.height * 0.55;
 
         sapoEl.style.left = `${centroX}px`;
+        sapoEl.style.top = `${topoY}px`;
 
         if (animarSalto) {
           sapoEl.classList.remove('pulando');
-          void sapoEl.offsetWidth; // reinicia a animação CSS do arco do salto
+          void sapoEl.offsetWidth;
           sapoEl.classList.add('pulando');
         }
       }
 
-      // Posição inicial assim que renderizar (e ao redimensionar a tela)
       requestAnimationFrame(() => posicionarSapoNaPedra(posicao, false));
       const aoRedimensionar = () => posicionarSapoNaPedra(posicao, false);
       window.addEventListener('resize', aoRedimensionar);
 
-      // Executa a sequência animada de saltos até o 0
       function executarSequenciaDePulos(qtdPulos) {
         let passo = 0;
 
         function proximoSalto() {
           if (passo >= qtdPulos) {
-            // Chegou na pedra 0! Vibra a bandeira e comemora
             const bandeiraEl = palco.querySelector('#f20-bandeira-chegada');
             if (bandeiraEl) {
               bandeiraEl.classList.add('vibrando');
@@ -2957,7 +2991,6 @@ window.Fases[20] = (function () {
 
           posicionarSapoNaPedra(posicao, true);
 
-          // No meio/pouso do salto, muda a cor da pedra onde o sapinho caiu!
           setTimeout(() => {
             const pedraEl = trilhaEl.querySelector(`.f20-rio-pedra[data-pedra="${posicao}"]`);
             if (pedraEl && !pedrasVisitadas.has(posicao)) {
