@@ -7208,12 +7208,12 @@ body.f20-coruja-falando .f20-coruja-bico {
 }
 
 /* ==========================================================================
-   JOGO 8: CASINHAS AMIGAS ILUSTRADAS (EMPILHADAS + BICHINHOS NO TELHADO)
+   JOGO 8: CASINHAS AMIGAS ILUSTRADAS (TELHADO COM TÍTULO CENTRALIZADO)
    ========================================================================== */
 .f20-casinhas-pilha {
   width: 100%;
-  max-width: 580px;
-  margin: 4px auto 0;
+  max-width: 560px;
+  margin: 6px auto 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -7223,36 +7223,156 @@ body.f20-coruja-falando .f20-coruja-bico {
 .f20-casinha-ilustrada {
   position: relative;
   width: 100%;
-  min-height: 112px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 28px 64px 10px 118px;
-  box-sizing: border-box;
+  filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.08));
 }
 
-.f20-casinha-bg-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.08));
-}
-
+/* Bichinho apoiado no canto direito do telhado */
 .f20-casinha-bichinho {
   position: absolute;
-  top: -10px;
-  right: 18px;
-  z-index: 3;
+  top: -16px;
+  right: 26px;
+  z-index: 4;
   pointer-events: none;
   animation: f20BichinhoBalanco 2.8s ease-in-out infinite;
 }
 
-.f20-casinha-conteudo {
+/* TELHADO DA CASA (trapézio largo com beiral e título grande centralizado) */
+.f20-casinha-telhado {
   position: relative;
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 56px;
+  box-sizing: border-box;
+  border-radius: 22px 22px 10px 10px;
+  border: 3px solid;
   z-index: 2;
+}
+
+/* Chaminé no canto esquerdo do telhado */
+.f20-casinha-chamine {
+  position: absolute;
+  top: -14px;
+  left: 34px;
+  width: 22px;
+  height: 14px;
+  border-radius: 5px 5px 0 0;
+  border: 3px solid;
+  border-bottom: none;
+}
+
+.f20-casinha-chamine::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -5px;
+  right: -5px;
+  height: 6px;
+  border-radius: 4px;
+  background: #e2e8f0;
+  border: 2.5px solid inherit;
+}
+
+/* Cores do telhado da Multiplicação (Lilás) */
+.f20-casinha-ilustrada.mult .f20-casinha-telhado {
+  background: linear-gradient(180deg, #c7d2fe 0%, #a5b4fc 100%);
+  border-color: #6366f1;
+}
+.f20-casinha-ilustrada.mult .f20-casinha-chamine {
+  background: #cbd5e1;
+  border-color: #6366f1;
+}
+
+/* Cores do telhado da Divisão (Azul Celeste) */
+.f20-casinha-ilustrada.div .f20-casinha-telhado {
+  background: linear-gradient(180deg, #bae6fd 0%, #7dd3fc 100%);
+  border-color: #0284c7;
+}
+.f20-casinha-ilustrada.div .f20-casinha-chamine {
+  background: #cbd5e1;
+  border-color: #0284c7;
+}
+
+/* Título grande e centralizado dentro do telhado */
+.f20-casinha-header-linha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  text-align: center;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.f20-casinha-ilustrada.mult .f20-casinha-header-linha {
+  color: #312e81;
+}
+
+.f20-casinha-ilustrada.div .f20-casinha-header-linha {
+  color: #0c4a6e;
+}
+
+/* CORPO DA CASA (paredes logo abaixo do telhado, com a conta mais baixa) */
+.f20-casinha-corpo {
+  position: relative;
+  width: 92%;
+  margin-top: -3px;
+  padding: 14px 20px 10px;
+  box-sizing: border-box;
+  border: 3px solid;
+  border-top: none;
+  border-radius: 0 0 20px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.f20-casinha-ilustrada.mult .f20-casinha-corpo {
+  background: #eef2ff;
+  border-color: #6366f1;
+}
+
+.f20-casinha-ilustrada.div .f20-casinha-corpo {
+  background: #e0f2fe;
+  border-color: #0284c7;
+}
+
+/* Carinha fofa na parede esquerda da casinha */
+.f20-casinha-rosto {
+  position: absolute;
+  left: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 0.85;
+}
+
+.f20-casinha-rosto .olho {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #334155;
+}
+
+.f20-casinha-rosto .boca {
+  width: 10px;
+  height: 5px;
+  border-bottom: 2.5px solid #334155;
+  border-radius: 0 0 10px 10px;
+  margin-top: 3px;
+}
+
+.f20-casinha-conteudo {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -7261,32 +7381,17 @@ body.f20-coruja-falando .f20-coruja-bico {
   line-height: 1.15;
 }
 
-.f20-casinha-header-linha {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.9rem;
-  font-weight: 800;
-}
-
-.f20-casinha-ilustrada.mult .f20-casinha-header-linha {
-  color: #4338ca;
-}
-
-.f20-casinha-ilustrada.div .f20-casinha-header-linha {
-  color: #0369a1;
-}
-
+/* Conta posicionada mais para baixo dentro do corpo da casa */
 .f20-casinha-conta-valor {
-  font-size: 1.55rem;
+  font-size: 1.7rem;
   font-weight: 900;
   color: #1e293b;
-  margin: 2px 0;
-  letter-spacing: 0.5px;
+  margin: 2px 0 3px;
+  letter-spacing: 0.6px;
 }
 
 .f20-casinha-subtitulo {
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: #475569;
 }
@@ -7295,7 +7400,7 @@ body.f20-coruja-falando .f20-coruja-bico {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: -2px 0;
+  margin: 1px 0;
   z-index: 2;
 }
 
@@ -7306,24 +7411,39 @@ body.f20-coruja-falando .f20-coruja-bico {
 
 /* Responsividade Mobile (Retrato e Paisagem) */
 @media screen and (max-width: 767px) {
-  .f20-casinha-ilustrada {
-    min-height: 92px !important;
-    padding: 22px 44px 8px 82px !important;
+  .f20-casinha-telhado {
+    min-height: 36px !important;
+    padding: 4px 42px !important;
+    border-radius: 18px 18px 8px 8px !important;
+  }
+  .f20-casinha-chamine {
+    left: 20px !important;
+    width: 16px !important;
+    height: 10px !important;
+    top: -10px !important;
   }
   .f20-casinha-bichinho {
-    width: 44px !important;
-    height: 40px !important;
-    top: -8px !important;
-    right: 8px !important;
+    width: 42px !important;
+    height: 38px !important;
+    top: -12px !important;
+    right: 12px !important;
   }
   .f20-casinha-header-linha {
-    font-size: 0.78rem !important;
+    font-size: 0.94rem !important;
+    gap: 5px !important;
+  }
+  .f20-casinha-corpo {
+    padding: 10px 14px 8px !important;
+  }
+  .f20-casinha-rosto {
+    left: 12px !important;
+    transform: translateY(-50%) scale(0.82) !important;
   }
   .f20-casinha-conta-valor {
-    font-size: 1.28rem !important;
+    font-size: 1.38rem !important;
   }
   .f20-casinha-subtitulo {
-    font-size: 0.7rem !important;
+    font-size: 0.72rem !important;
   }
   .f20-casinhas-setas-meio svg {
     width: 34px !important;
@@ -7334,22 +7454,29 @@ body.f20-coruja-falando .f20-coruja-bico {
 @media screen and (max-height: 500px) and (orientation: landscape) {
   .f20-casinhas-pilha {
     max-width: 500px !important;
+    margin-top: 4px !important;
   }
-  .f20-casinha-ilustrada {
-    min-height: 76px !important;
-    padding: 17px 46px 5px 86px !important;
+  .f20-casinha-telhado {
+    min-height: 30px !important;
+    padding: 3px 44px !important;
+  }
+  .f20-casinha-chamine {
+    display: none !important;
   }
   .f20-casinha-bichinho {
-    width: 38px !important;
-    height: 34px !important;
-    top: -8px !important;
-    right: 10px !important;
+    width: 36px !important;
+    height: 32px !important;
+    top: -10px !important;
+    right: 14px !important;
   }
   .f20-casinha-header-linha {
-    font-size: 0.74rem !important;
+    font-size: 0.88rem !important;
+  }
+  .f20-casinha-corpo {
+    padding: 7px 14px 5px !important;
   }
   .f20-casinha-conta-valor {
-    font-size: 1.15rem !important;
+    font-size: 1.2rem !important;
     margin: 0 !important;
   }
   .f20-casinha-subtitulo {

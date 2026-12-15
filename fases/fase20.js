@@ -2605,39 +2605,16 @@ window.Fases[20] = (function () {
 
       palco.innerHTML = `
         <div class="f20-casinhas-pilha">
-          <!-- CASINHA DA MULTIPLICAÇÃO (LILÁS + HAMSTER) -->
+          <!-- CASINHA DA MULTIPLICAÇÃO (LILÁS + TELHADO COM TÍTULO + HAMSTER) -->
           <div class="f20-casinha-ilustrada mult">
-            <svg class="f20-casinha-bg-svg" viewBox="0 0 600 132" preserveAspectRatio="none" aria-hidden="true">
-              <!-- Chaminé -->
-              <rect x="44" y="18" width="22" height="28" rx="4" fill="#cbd5e1" stroke="#6366f1" stroke-width="3.2"/>
-              <rect x="40" y="14" width="30" height="8" rx="3" fill="#e2e8f0" stroke="#6366f1" stroke-width="3"/>
-              <!-- Corpo principal da casinha -->
-              <path d="M 32 54 L 84 20 L 136 54 L 552 54 Q 568 54 568 70 L 568 110 Q 568 124 552 124 L 48 124 Q 32 124 32 110 Z" fill="#eef2ff" stroke="#6366f1" stroke-width="3.5" stroke-linejoin="round"/>
-              <!-- Telhado da ala esquerda (triângulo) -->
-              <path d="M 22 60 L 84 18 L 146 60 L 138 68 L 84 31 L 30 68 Z" fill="#a5b4fc" stroke="#6366f1" stroke-width="3.2" stroke-linejoin="round"/>
-              <!-- Telhado longo da ala direita -->
-              <path d="M 134 54 L 558 54 Q 574 54 578 66 L 144 66 Z" fill="#a5b4fc" stroke="#6366f1" stroke-width="3" stroke-linejoin="round"/>
-              <!-- Ondinhas de telhas decorativas -->
-              <path d="M 465 66 Q 475 76 485 66 Q 495 76 505 66 Q 515 76 525 66" fill="none" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round"/>
-              <!-- Carinha sorridente no frontão esquerdo -->
-              <circle cx="71" cy="68" r="3.4" fill="#334155"/>
-              <circle cx="97" cy="68" r="3.4" fill="#334155"/>
-              <ellipse cx="64" cy="73" rx="4" ry="2.2" fill="#fda4af" opacity="0.8"/>
-              <ellipse cx="104" cy="73" rx="4" ry="2.2" fill="#fda4af" opacity="0.8"/>
-              <path d="M 79 70 Q 84 76 89 70" fill="none" stroke="#334155" stroke-width="2.6" stroke-linecap="round"/>
-            </svg>
-
-            <!-- Hamster fofo espiando no telhado direito -->
-            <svg class="f20-casinha-bichinho" viewBox="0 0 80 68" width="58" height="50" aria-hidden="true">
-              <!-- Orelhinhas -->
+            <!-- Hamster fofo apoiado no telhado direito -->
+            <svg class="f20-casinha-bichinho" viewBox="0 0 80 68" width="56" height="48" aria-hidden="true">
               <circle cx="23" cy="20" r="8" fill="#fed7aa" stroke="#7c2d12" stroke-width="2.6"/>
               <circle cx="23" cy="20" r="4" fill="#fda4af"/>
               <circle cx="57" cy="20" r="8" fill="#fed7aa" stroke="#7c2d12" stroke-width="2.6"/>
               <circle cx="57" cy="20" r="4" fill="#fda4af"/>
-              <!-- Cabecinha -->
               <ellipse cx="40" cy="34" rx="22" ry="18" fill="#ffedd5" stroke="#7c2d12" stroke-width="2.6"/>
               <path d="M 24 27 Q 40 16 56 27 Q 48 33 40 31 Q 32 33 24 27 Z" fill="#fdba74"/>
-              <!-- Olhos e nariz -->
               <circle cx="32" cy="33" r="2.8" fill="#1e293b"/>
               <circle cx="31" cy="32" r="1" fill="#ffffff"/>
               <circle cx="48" cy="33" r="2.8" fill="#1e293b"/>
@@ -2646,18 +2623,31 @@ window.Fases[20] = (function () {
               <ellipse cx="54" cy="39" rx="3.8" ry="2.2" fill="#fda4af" opacity="0.8"/>
               <ellipse cx="40" cy="37" rx="2.4" ry="1.8" fill="#f472b6"/>
               <path d="M 36 40 Q 38 43 40 40 Q 42 43 44 40" fill="none" stroke="#7c2d12" stroke-width="2" stroke-linecap="round"/>
-              <!-- Patinhas apoiadas no telhado -->
               <ellipse cx="25" cy="51" rx="6" ry="4" fill="#ffedd5" stroke="#7c2d12" stroke-width="2.4"/>
               <ellipse cx="55" cy="51" rx="6" ry="4" fill="#ffedd5" stroke="#7c2d12" stroke-width="2.4"/>
             </svg>
 
-            <div class="f20-casinha-conteudo">
+            <!-- TELHADO AMPLO DA CASA COM O TÍTULO CENTRALIZADO -->
+            <div class="f20-casinha-telhado">
+              <div class="f20-casinha-chamine"></div>
               <div class="f20-casinha-header-linha">
                 <span class="f20-casinha-icone-op">✖️</span>
                 <span class="f20-casinha-titulo">Casinha da Multiplicação</span>
               </div>
-              <div class="f20-casinha-conta-valor">${q.mult}</div>
-              <div class="f20-casinha-subtitulo">Juntando os grupos</div>
+            </div>
+
+            <!-- CORPO DA CASA COM A CARINHA À ESQUERDA E A CONTA MAIS BAIXA -->
+            <div class="f20-casinha-corpo">
+              <div class="f20-casinha-rosto" aria-hidden="true">
+                <span class="olho"></span>
+                <span class="boca"></span>
+                <span class="olho"></span>
+              </div>
+
+              <div class="f20-casinha-conteudo">
+                <div class="f20-casinha-conta-valor">${q.mult}</div>
+                <div class="f20-casinha-subtitulo">Juntando os grupos</div>
+              </div>
             </div>
           </div>
 
@@ -2669,56 +2659,46 @@ window.Fases[20] = (function () {
             </svg>
           </div>
 
-          <!-- CASINHA DA DIVISÃO (AZUL CLARO + COELHINHO) -->
+          <!-- CASINHA DA DIVISÃO (AZUL + TELHADO COM TÍTULO + COELHINHO) -->
           <div class="f20-casinha-ilustrada div">
-            <svg class="f20-casinha-bg-svg" viewBox="0 0 600 132" preserveAspectRatio="none" aria-hidden="true">
-              <!-- Chaminé -->
-              <rect x="44" y="18" width="22" height="28" rx="4" fill="#cbd5e1" stroke="#0284c7" stroke-width="3.2"/>
-              <rect x="40" y="14" width="30" height="8" rx="3" fill="#e2e8f0" stroke="#0284c7" stroke-width="3"/>
-              <!-- Corpo principal da casinha -->
-              <path d="M 32 54 L 84 20 L 136 54 L 552 54 Q 568 54 568 70 L 568 110 Q 568 124 552 124 L 48 124 Q 32 124 32 110 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="3.5" stroke-linejoin="round"/>
-              <!-- Telhado da ala esquerda (triângulo) -->
-              <path d="M 22 60 L 84 18 L 146 60 L 138 68 L 84 31 L 30 68 Z" fill="#7dd3fc" stroke="#0284c7" stroke-width="3.2" stroke-linejoin="round"/>
-              <!-- Telhado longo da ala direita -->
-              <path d="M 134 54 L 558 54 Q 574 54 578 66 L 144 66 Z" fill="#7dd3fc" stroke="#0284c7" stroke-width="3" stroke-linejoin="round"/>
-              <!-- Ondinhas de telhas decorativas -->
-              <path d="M 465 66 Q 475 76 485 66 Q 495 76 505 66 Q 515 76 525 66" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
-              <!-- Carinha sorridente no frontão esquerdo -->
-              <circle cx="71" cy="68" r="3.4" fill="#334155"/>
-              <circle cx="97" cy="68" r="3.4" fill="#334155"/>
-              <ellipse cx="64" cy="73" rx="4" ry="2.2" fill="#fda4af" opacity="0.8"/>
-              <ellipse cx="104" cy="73" rx="4" ry="2.2" fill="#fda4af" opacity="0.8"/>
-              <path d="M 79 70 Q 84 76 89 70" fill="none" stroke="#334155" stroke-width="2.6" stroke-linecap="round"/>
-            </svg>
-
-            <!-- Coelhinho fofo espiando no telhado direito -->
-            <svg class="f20-casinha-bichinho" viewBox="0 0 80 76" width="58" height="55" aria-hidden="true">
-              <!-- Orelhas compridas -->
+            <!-- Coelhinho fofo apoiado no telhado direito -->
+            <svg class="f20-casinha-bichinho" viewBox="0 0 80 76" width="56" height="53" aria-hidden="true">
               <ellipse cx="30" cy="18" rx="6" ry="15" transform="rotate(-10 30 18)" fill="#fff1f2" stroke="#881337" stroke-width="2.5"/>
               <ellipse cx="30" cy="18" rx="3" ry="10" transform="rotate(-10 30 18)" fill="#fda4af"/>
               <ellipse cx="50" cy="18" rx="6" ry="15" transform="rotate(10 50 18)" fill="#fff1f2" stroke="#881337" stroke-width="2.5"/>
               <ellipse cx="50" cy="18" rx="3" ry="10" transform="rotate(10 50 18)" fill="#fda4af"/>
-              <!-- Cabecinha -->
               <ellipse cx="40" cy="42" rx="20" ry="16" fill="#fff1f2" stroke="#881337" stroke-width="2.5"/>
-              <!-- Olhinhos fechados felizes -->
               <path d="M 29 40 Q 32 36 35 40" fill="none" stroke="#881337" stroke-width="2.4" stroke-linecap="round"/>
               <path d="M 45 40 Q 48 36 51 40" fill="none" stroke="#881337" stroke-width="2.4" stroke-linecap="round"/>
               <ellipse cx="26" cy="45" rx="3.8" ry="2.2" fill="#fda4af" opacity="0.85"/>
               <ellipse cx="54" cy="45" rx="3.8" ry="2.2" fill="#fda4af" opacity="0.85"/>
               <ellipse cx="40" cy="44" rx="2.4" ry="1.8" fill="#fb7185"/>
               <path d="M 36 47 Q 38 50 40 47 Q 42 50 44 47" fill="none" stroke="#881337" stroke-width="2" stroke-linecap="round"/>
-              <!-- Patinhas apoiadas no telhado -->
               <ellipse cx="26" cy="58" rx="6" ry="4" fill="#fff1f2" stroke="#881337" stroke-width="2.3"/>
               <ellipse cx="54" cy="58" rx="6" ry="4" fill="#fff1f2" stroke="#881337" stroke-width="2.3"/>
             </svg>
 
-            <div class="f20-casinha-conteudo">
+            <!-- TELHADO AMPLO DA CASA COM O TÍTULO CENTRALIZADO -->
+            <div class="f20-casinha-telhado">
+              <div class="f20-casinha-chamine"></div>
               <div class="f20-casinha-header-linha">
                 <span class="f20-casinha-icone-op">➗</span>
                 <span class="f20-casinha-titulo">Casinha da Divisão</span>
               </div>
-              <div class="f20-casinha-conta-valor" id="f20-casinha-div-conta">${q.div}</div>
-              <div class="f20-casinha-subtitulo">Repartindo de volta</div>
+            </div>
+
+            <!-- CORPO DA CASA COM A CARINHA À ESQUERDA E A CONTA MAIS BAIXA -->
+            <div class="f20-casinha-corpo">
+              <div class="f20-casinha-rosto" aria-hidden="true">
+                <span class="olho"></span>
+                <span class="boca"></span>
+                <span class="olho"></span>
+              </div>
+
+              <div class="f20-casinha-conteudo">
+                <div class="f20-casinha-conta-valor" id="f20-casinha-div-conta">${q.div}</div>
+                <div class="f20-casinha-subtitulo">Repartindo de volta</div>
+              </div>
             </div>
           </div>
         </div>
@@ -2741,7 +2721,6 @@ window.Fases[20] = (function () {
           if (val === q.correto) {
             travado = true;
             btn.classList.add('correta');
-            // Preenche o "?" da casinha da divisão com o número acertado!
             const contaDivEl = palco.querySelector('#f20-casinha-div-conta');
             if (contaDivEl) {
               contaDivEl.textContent = q.div.replace('?', String(q.correto));
