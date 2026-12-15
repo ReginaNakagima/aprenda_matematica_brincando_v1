@@ -2606,110 +2606,118 @@ window.Fases[20] = (function () {
       );
 
       palco.innerHTML = `
-        <div class="f20-casinhas-pilha">
-          <!-- CASINHA DA MULTIPLICAÇÃO (LILÁS + TELHADO COM TÍTULO + HAMSTER) -->
-          <div class="f20-casinha-ilustrada mult">
-            <!-- Hamster fofo apoiado no telhado direito -->
-            <svg class="f20-casinha-bichinho" viewBox="0 0 80 68" width="56" height="48" aria-hidden="true">
-              <circle cx="23" cy="20" r="8" fill="#fed7aa" stroke="#7c2d12" stroke-width="2.6"/>
-              <circle cx="23" cy="20" r="4" fill="#fda4af"/>
-              <circle cx="57" cy="20" r="8" fill="#fed7aa" stroke="#7c2d12" stroke-width="2.6"/>
-              <circle cx="57" cy="20" r="4" fill="#fda4af"/>
-              <ellipse cx="40" cy="34" rx="22" ry="18" fill="#ffedd5" stroke="#7c2d12" stroke-width="2.6"/>
-              <path d="M 24 27 Q 40 16 56 27 Q 48 33 40 31 Q 32 33 24 27 Z" fill="#fdba74"/>
-              <circle cx="32" cy="33" r="2.8" fill="#1e293b"/>
-              <circle cx="31" cy="32" r="1" fill="#ffffff"/>
-              <circle cx="48" cy="33" r="2.8" fill="#1e293b"/>
-              <circle cx="47" cy="32" r="1" fill="#ffffff"/>
-              <ellipse cx="26" cy="39" rx="3.8" ry="2.2" fill="#fda4af" opacity="0.8"/>
-              <ellipse cx="54" cy="39" rx="3.8" ry="2.2" fill="#fda4af" opacity="0.8"/>
-              <ellipse cx="40" cy="37" rx="2.4" ry="1.8" fill="#f472b6"/>
-              <path d="M 36 40 Q 38 43 40 40 Q 42 43 44 40" fill="none" stroke="#7c2d12" stroke-width="2" stroke-linecap="round"/>
-              <ellipse cx="25" cy="51" rx="6" ry="4" fill="#ffedd5" stroke="#7c2d12" stroke-width="2.4"/>
-              <ellipse cx="55" cy="51" rx="6" ry="4" fill="#ffedd5" stroke="#7c2d12" stroke-width="2.4"/>
-            </svg>
+        <div class="f20-casinhas-layout-split">
+          <!-- COLUNA ESQUERDA: AS DUAS CASINHAS EMPILHADAS -->
+          <div class="f20-casinhas-col-esq">
+            <div class="f20-casinhas-pilha">
+              <!-- CASINHA DA MULTIPLICAÇÃO (LILÁS + TELHADO COM TÍTULO + HAMSTER) -->
+              <div class="f20-casinha-ilustrada mult">
+                <!-- Hamster fofo apoiado no telhado direito -->
+                <svg class="f20-casinha-bichinho" viewBox="0 0 80 68" width="56" height="48" aria-hidden="true">
+                  <circle cx="23" cy="20" r="8" fill="#fed7aa" stroke="#7c2d12" stroke-width="2.6"/>
+                  <circle cx="23" cy="20" r="4" fill="#fda4af"/>
+                  <circle cx="57" cy="20" r="8" fill="#fed7aa" stroke="#7c2d12" stroke-width="2.6"/>
+                  <circle cx="57" cy="20" r="4" fill="#fda4af"/>
+                  <ellipse cx="40" cy="34" rx="22" ry="18" fill="#ffedd5" stroke="#7c2d12" stroke-width="2.6"/>
+                  <path d="M 24 27 Q 40 16 56 27 Q 48 33 40 31 Q 32 33 24 27 Z" fill="#fdba74"/>
+                  <circle cx="32" cy="33" r="2.8" fill="#1e293b"/>
+                  <circle cx="31" cy="32" r="1" fill="#ffffff"/>
+                  <circle cx="48" cy="33" r="2.8" fill="#1e293b"/>
+                  <circle cx="47" cy="32" r="1" fill="#ffffff"/>
+                  <ellipse cx="26" cy="39" rx="3.8" ry="2.2" fill="#fda4af" opacity="0.8"/>
+                  <ellipse cx="54" cy="39" rx="3.8" ry="2.2" fill="#fda4af" opacity="0.8"/>
+                  <ellipse cx="40" cy="37" rx="2.4" ry="1.8" fill="#f472b6"/>
+                  <path d="M 36 40 Q 38 43 40 40 Q 42 43 44 40" fill="none" stroke="#7c2d12" stroke-width="2" stroke-linecap="round"/>
+                  <ellipse cx="25" cy="51" rx="6" ry="4" fill="#ffedd5" stroke="#7c2d12" stroke-width="2.4"/>
+                  <ellipse cx="55" cy="51" rx="6" ry="4" fill="#ffedd5" stroke="#7c2d12" stroke-width="2.4"/>
+                </svg>
 
-            <!-- TELHADO AMPLO DA CASA COM O TÍTULO CENTRALIZADO -->
-            <div class="f20-casinha-telhado">
-              <div class="f20-casinha-chamine"></div>
-              <div class="f20-casinha-header-linha">
-                <span class="f20-casinha-icone-op">✖️</span>
-                <span class="f20-casinha-titulo">Casinha da Multiplicação</span>
+                <!-- TELHADO AMPLO DA CASA COM O TÍTULO CENTRALIZADO -->
+                <div class="f20-casinha-telhado">
+                  <div class="f20-casinha-chamine"></div>
+                  <div class="f20-casinha-header-linha">
+                    <span class="f20-casinha-icone-op">✖️</span>
+                    <span class="f20-casinha-titulo">Casinha da Multiplicação</span>
+                  </div>
+                </div>
+
+                <!-- CORPO DA CASA COM A CARINHA À ESQUERDA E A CONTA MAIS BAIXA -->
+                <div class="f20-casinha-corpo">
+                  <div class="f20-casinha-rosto" aria-hidden="true">
+                    <span class="olho"></span>
+                    <span class="boca"></span>
+                    <span class="olho"></span>
+                  </div>
+
+                  <div class="f20-casinha-conteudo">
+                    <div class="f20-casinha-conta-valor">${q.mult}</div>
+                    <div class="f20-casinha-subtitulo">Juntando os grupos</div>
+                  </div>
+                </div>
               </div>
-            </div>
 
-            <!-- CORPO DA CASA COM A CARINHA À ESQUERDA E A CONTA MAIS BAIXA -->
-            <div class="f20-casinha-corpo">
-              <div class="f20-casinha-rosto" aria-hidden="true">
-                <span class="olho"></span>
-                <span class="boca"></span>
-                <span class="olho"></span>
+              <!-- SETAS VERDES DE IDA E VOLTA ENTRE AS CASINHAS -->
+              <div class="f20-casinhas-setas-meio" aria-hidden="true">
+                <svg viewBox="0 0 64 44" width="44" height="30">
+                  <path d="M 14 15 L 42 15 L 42 9 L 54 18 L 42 27 L 42 21 L 14 21 Z" fill="#86efac" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M 50 29 L 22 29 L 22 23 L 10 32 L 22 41 L 22 35 L 50 35 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round"/>
+                </svg>
               </div>
 
-              <div class="f20-casinha-conteudo">
-                <div class="f20-casinha-conta-valor">${q.mult}</div>
-                <div class="f20-casinha-subtitulo">Juntando os grupos</div>
+              <!-- CASINHA DA DIVISÃO (AZUL + TELHADO COM TÍTULO + COELHINHO) -->
+              <div class="f20-casinha-ilustrada div">
+                <!-- Coelhinho fofo apoiado no telhado direito -->
+                <svg class="f20-casinha-bichinho" viewBox="0 0 80 76" width="56" height="53" aria-hidden="true">
+                  <ellipse cx="30" cy="18" rx="6" ry="15" transform="rotate(-10 30 18)" fill="#fff1f2" stroke="#881337" stroke-width="2.5"/>
+                  <ellipse cx="30" cy="18" rx="3" ry="10" transform="rotate(-10 30 18)" fill="#fda4af"/>
+                  <ellipse cx="50" cy="18" rx="6" ry="15" transform="rotate(10 50 18)" fill="#fff1f2" stroke="#881337" stroke-width="2.5"/>
+                  <ellipse cx="50" cy="18" rx="3" ry="10" transform="rotate(10 50 18)" fill="#fda4af"/>
+                  <ellipse cx="40" cy="42" rx="20" ry="16" fill="#fff1f2" stroke="#881337" stroke-width="2.5"/>
+                  <path d="M 29 40 Q 32 36 35 40" fill="none" stroke="#881337" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M 45 40 Q 48 36 51 40" fill="none" stroke="#881337" stroke-width="2.4" stroke-linecap="round"/>
+                  <ellipse cx="26" cy="45" rx="3.8" ry="2.2" fill="#fda4af" opacity="0.85"/>
+                  <ellipse cx="54" cy="45" rx="3.8" ry="2.2" fill="#fda4af" opacity="0.85"/>
+                  <ellipse cx="40" cy="44" rx="2.4" ry="1.8" fill="#fb7185"/>
+                  <path d="M 36 47 Q 38 50 40 47 Q 42 50 44 47" fill="none" stroke="#881337" stroke-width="2" stroke-linecap="round"/>
+                  <ellipse cx="26" cy="58" rx="6" ry="4" fill="#fff1f2" stroke="#881337" stroke-width="2.3"/>
+                  <ellipse cx="54" cy="58" rx="6" ry="4" fill="#fff1f2" stroke="#881337" stroke-width="2.3"/>
+                </svg>
+
+                <!-- TELHADO AMPLO DA CASA COM O TÍTULO CENTRALIZADO -->
+                <div class="f20-casinha-telhado">
+                  <div class="f20-casinha-chamine"></div>
+                  <div class="f20-casinha-header-linha">
+                    <span class="f20-casinha-icone-op">➗</span>
+                    <span class="f20-casinha-titulo">Casinha da Divisão</span>
+                  </div>
+                </div>
+
+                <!-- CORPO DA CASA COM A CARINHA À ESQUERDA E A CONTA MAIS BAIXA -->
+                <div class="f20-casinha-corpo">
+                  <div class="f20-casinha-rosto" aria-hidden="true">
+                    <span class="olho"></span>
+                    <span class="boca"></span>
+                    <span class="olho"></span>
+                  </div>
+
+                  <div class="f20-casinha-conteudo">
+                    <div class="f20-casinha-conta-valor" id="f20-casinha-div-conta">${q.div}</div>
+                    <div class="f20-casinha-subtitulo">Repartindo de volta</div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- SETAS VERDES DE IDA E VOLTA ENTRE AS CASINHAS -->
-          <div class="f20-casinhas-setas-meio" aria-hidden="true">
-            <svg viewBox="0 0 64 44" width="44" height="30">
-              <path d="M 14 15 L 42 15 L 42 9 L 54 18 L 42 27 L 42 21 L 14 21 Z" fill="#86efac" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round"/>
-              <path d="M 50 29 L 22 29 L 22 23 L 10 32 L 22 41 L 22 35 L 50 35 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round"/>
-            </svg>
-          </div>
-
-          <!-- CASINHA DA DIVISÃO (AZUL + TELHADO COM TÍTULO + COELHINHO) -->
-          <div class="f20-casinha-ilustrada div">
-            <!-- Coelhinho fofo apoiado no telhado direito -->
-            <svg class="f20-casinha-bichinho" viewBox="0 0 80 76" width="56" height="53" aria-hidden="true">
-              <ellipse cx="30" cy="18" rx="6" ry="15" transform="rotate(-10 30 18)" fill="#fff1f2" stroke="#881337" stroke-width="2.5"/>
-              <ellipse cx="30" cy="18" rx="3" ry="10" transform="rotate(-10 30 18)" fill="#fda4af"/>
-              <ellipse cx="50" cy="18" rx="6" ry="15" transform="rotate(10 50 18)" fill="#fff1f2" stroke="#881337" stroke-width="2.5"/>
-              <ellipse cx="50" cy="18" rx="3" ry="10" transform="rotate(10 50 18)" fill="#fda4af"/>
-              <ellipse cx="40" cy="42" rx="20" ry="16" fill="#fff1f2" stroke="#881337" stroke-width="2.5"/>
-              <path d="M 29 40 Q 32 36 35 40" fill="none" stroke="#881337" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M 45 40 Q 48 36 51 40" fill="none" stroke="#881337" stroke-width="2.4" stroke-linecap="round"/>
-              <ellipse cx="26" cy="45" rx="3.8" ry="2.2" fill="#fda4af" opacity="0.85"/>
-              <ellipse cx="54" cy="45" rx="3.8" ry="2.2" fill="#fda4af" opacity="0.85"/>
-              <ellipse cx="40" cy="44" rx="2.4" ry="1.8" fill="#fb7185"/>
-              <path d="M 36 47 Q 38 50 40 47 Q 42 50 44 47" fill="none" stroke="#881337" stroke-width="2" stroke-linecap="round"/>
-              <ellipse cx="26" cy="58" rx="6" ry="4" fill="#fff1f2" stroke="#881337" stroke-width="2.3"/>
-              <ellipse cx="54" cy="58" rx="6" ry="4" fill="#fff1f2" stroke="#881337" stroke-width="2.3"/>
-            </svg>
-
-            <!-- TELHADO AMPLO DA CASA COM O TÍTULO CENTRALIZADO -->
-            <div class="f20-casinha-telhado">
-              <div class="f20-casinha-chamine"></div>
-              <div class="f20-casinha-header-linha">
-                <span class="f20-casinha-icone-op">➗</span>
-                <span class="f20-casinha-titulo">Casinha da Divisão</span>
-              </div>
-            </div>
-
-            <!-- CORPO DA CASA COM A CARINHA À ESQUERDA E A CONTA MAIS BAIXA -->
-            <div class="f20-casinha-corpo">
-              <div class="f20-casinha-rosto" aria-hidden="true">
-                <span class="olho"></span>
-                <span class="boca"></span>
-                <span class="olho"></span>
-              </div>
-
-              <div class="f20-casinha-conteudo">
-                <div class="f20-casinha-conta-valor" id="f20-casinha-div-conta">${q.div}</div>
-                <div class="f20-casinha-subtitulo">Repartindo de volta</div>
-              </div>
+          <!-- COLUNA DIREITA: PERGUNTA E BOTÕES DE RESPOSTA -->
+          <div class="f20-casinhas-col-dir">
+            <div class="f20-pergunta-texto f20-casinhas-pergunta">Qual número completa a Casinha da Divisão?</div>
+            <div class="f20-opcoes-grid f20-casinhas-opcoes">
+              ${opcoesEmb
+                .map((op) => `<button type="button" class="f20-btn-opcao" data-val="${op}">${op}</button>`)
+                .join('')}
             </div>
           </div>
-        </div>
-
-        <div class="f20-pergunta-texto" style="margin-top:8px;">Qual número completa a Casinha da Divisão?</div>
-        <div class="f20-opcoes-grid">
-          ${opcoesEmb
-            .map((op) => `<button type="button" class="f20-btn-opcao" data-val="${op}">${op}</button>`)
-            .join('')}
         </div>
       `;
 

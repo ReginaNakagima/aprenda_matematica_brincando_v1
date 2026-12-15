@@ -7210,6 +7210,25 @@ body.f20-coruja-falando .f20-coruja-bico {
 /* ==========================================================================
    JOGO 8: CASINHAS AMIGAS ILUSTRADAS (TELHADO COM TÍTULO CENTRALIZADO)
    ========================================================================== */
+.f20-casinhas-layout-split {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.f20-casinhas-col-esq,
+.f20-casinhas-col-dir {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.f20-casinhas-pergunta {
+  margin-top: 8px;
+}
+
 .f20-casinhas-pilha {
   width: 100%;
   max-width: 560px;
@@ -7409,8 +7428,10 @@ body.f20-coruja-falando .f20-coruja-bico {
   50% { transform: translateY(-2px) rotate(2deg); }
 }
 
-/* Responsividade Mobile (Retrato e Paisagem) */
-@media screen and (max-width: 767px) {
+/* ==========================================================================
+   RESPONSIVIDADE MOBILE: CELULAR EM PÉ (RETRATO)
+   ========================================================================== */
+@media screen and (max-width: 767px) and (orientation: portrait) {
   .f20-casinha-telhado {
     min-height: 36px !important;
     padding: 4px 42px !important;
@@ -7451,40 +7472,113 @@ body.f20-coruja-falando .f20-coruja-bico {
   }
 }
 
-@media screen and (max-height: 500px) and (orientation: landscape) {
+/* ==========================================================================
+   RESPONSIVIDADE MOBILE: CELULAR DEITADO (LANDSCAPE)
+   Casinhas à esquerda + Pergunta e Opções à direita
+   ========================================================================== */
+@media screen and (max-height: 520px) and (orientation: landscape) {
+  .f20-casinhas-layout-split {
+    display: grid !important;
+    grid-template-columns: 1.25fr 0.95fr !important;
+    align-items: center !important;
+    gap: 14px !important;
+    max-width: 780px !important;
+    margin: 2px auto 0 !important;
+    padding: 0 8px !important;
+    box-sizing: border-box !important;
+  }
+
   .f20-casinhas-pilha {
-    max-width: 500px !important;
-    margin-top: 4px !important;
+    max-width: 100% !important;
+    margin: 4px 0 0 !important;
+    gap: 1px !important;
   }
+
   .f20-casinha-telhado {
-    min-height: 30px !important;
-    padding: 3px 44px !important;
+    min-height: 28px !important;
+    padding: 2px 38px !important;
+    border-radius: 14px 14px 6px 6px !important;
+    border-width: 2.5px !important;
   }
+
   .f20-casinha-chamine {
     display: none !important;
   }
+
   .f20-casinha-bichinho {
-    width: 36px !important;
-    height: 32px !important;
+    width: 34px !important;
+    height: 30px !important;
     top: -10px !important;
-    right: 14px !important;
+    right: 10px !important;
   }
+
   .f20-casinha-header-linha {
-    font-size: 0.88rem !important;
+    font-size: 0.82rem !important;
+    gap: 4px !important;
   }
+
   .f20-casinha-corpo {
-    padding: 7px 14px 5px !important;
+    width: 94% !important;
+    padding: 5px 10px 4px !important;
+    border-width: 2.5px !important;
+    border-radius: 0 0 14px 14px !important;
   }
+
+  .f20-casinha-rosto {
+    left: 10px !important;
+    transform: translateY(-50%) scale(0.72) !important;
+  }
+
   .f20-casinha-conta-valor {
-    font-size: 1.2rem !important;
+    font-size: 1.15rem !important;
     margin: 0 !important;
+    line-height: 1.1 !important;
   }
+
   .f20-casinha-subtitulo {
-    font-size: 0.66rem !important;
+    font-size: 0.64rem !important;
+    line-height: 1.05 !important;
   }
+
+  .f20-casinhas-setas-meio {
+    margin: -1px 0 !important;
+  }
+
   .f20-casinhas-setas-meio svg {
-    width: 28px !important;
-    height: 20px !important;
+    width: 26px !important;
+    height: 18px !important;
+  }
+
+  /* Coluna direita: pergunta centralizada + botões grandes e fáceis de tocar */
+  .f20-casinhas-col-dir {
+    justify-content: center !important;
+    background: rgba(248, 250, 252, 0.85) !important;
+    border: 2px dashed #cbd5e1 !important;
+    border-radius: 16px !important;
+    padding: 10px 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  .f20-casinhas-pergunta {
+    margin-top: 0 !important;
+    margin-bottom: 10px !important;
+    font-size: 0.92rem !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
+  }
+
+  .f20-casinhas-opcoes {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  .f20-casinhas-opcoes .f20-btn-opcao {
+    min-width: 58px !important;
+    padding: 10px 14px !important;
+    font-size: 1.25rem !important;
   }
 }
 
