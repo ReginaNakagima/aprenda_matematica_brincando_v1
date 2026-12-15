@@ -41,6 +41,8 @@ window.Fases[20] = (function () {
     .replace(/\b1\s+(fatia|caixa|cesta|parte|bolinha|pizza|estrela)\b/gi, 'uma $1')
     .replace(/\b2\s+(fatias|caixas|cestas|partes|bolinhas|pizzas|estrelas)\b/gi, 'duas $1')
     .replace(/\s+/g, ' ')
+    .replace(/×/g, ' vezes ')
+    .replace(/÷/g, ' dividido por ')
     .trim();
 }
 
@@ -2712,7 +2714,11 @@ window.Fases[20] = (function () {
       `;
 
       atualizarStatus(status, 'Observe a multiplicação acima e descubra o resultado da divisão!');
-      falar(`Olhe a casinha amiga: ${q.mult}. Então quanto é ${q.div.replace('?', 'interrogação')}?`);
+
+      const multFalada = q.mult.replace('×', 'vezes').replace('=', 'é igual a');
+      const divFalada = q.div.replace('÷', 'dividido por').replace(/\s*=\s*\?/, '');
+
+      falar(`Olha a casinha da Multiplicação! ${multFalada}, agora na casinha da Divisão, quanto será ${divFalada}?`);
 
       palco.querySelectorAll('.f20-btn-opcao').forEach((btn) => {
         btn.addEventListener('click', () => {
