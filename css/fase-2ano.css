@@ -6948,7 +6948,7 @@ body.f20-coruja-falando .f20-coruja-bico {
 }
 
 /* ==========================================================================
-   JOGO 6: ATELIÊ DE PINTURA — GATINHO PINTOR, PINCEL FINO/GROSSO E BLOCOS
+   JOGOS 6 e 7: ATELIÊ DE PINTURA — GATINHO PINTOR, PINCEL FINO/GROSSO E BLOCOS
    ========================================================================== */
 .f20-atelie-palco {
   width: 100%;
@@ -7204,6 +7204,160 @@ body.f20-coruja-falando .f20-coruja-bico {
   }
   .f20-barra-bloco.compacto-16 .f20-barra-bloco-num {
     font-size: 0.62rem !important;
+  }
+}
+
+/* ==========================================================================
+   JOGO 8: CASINHAS AMIGAS ILUSTRADAS (EMPILHADAS + BICHINHOS NO TELHADO)
+   ========================================================================== */
+.f20-casinhas-pilha {
+  width: 100%;
+  max-width: 580px;
+  margin: 4px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.f20-casinha-ilustrada {
+  position: relative;
+  width: 100%;
+  min-height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 64px 10px 118px;
+  box-sizing: border-box;
+}
+
+.f20-casinha-bg-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.08));
+}
+
+.f20-casinha-bichinho {
+  position: absolute;
+  top: -10px;
+  right: 18px;
+  z-index: 3;
+  pointer-events: none;
+  animation: f20BichinhoBalanco 2.8s ease-in-out infinite;
+}
+
+.f20-casinha-conteudo {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.f20-casinha-header-linha {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.f20-casinha-ilustrada.mult .f20-casinha-header-linha {
+  color: #4338ca;
+}
+
+.f20-casinha-ilustrada.div .f20-casinha-header-linha {
+  color: #0369a1;
+}
+
+.f20-casinha-conta-valor {
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: #1e293b;
+  margin: 2px 0;
+  letter-spacing: 0.5px;
+}
+
+.f20-casinha-subtitulo {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.f20-casinhas-setas-meio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: -2px 0;
+  z-index: 2;
+}
+
+@keyframes f20BichinhoBalanco {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-2px) rotate(2deg); }
+}
+
+/* Responsividade Mobile (Retrato e Paisagem) */
+@media screen and (max-width: 767px) {
+  .f20-casinha-ilustrada {
+    min-height: 92px !important;
+    padding: 22px 44px 8px 82px !important;
+  }
+  .f20-casinha-bichinho {
+    width: 44px !important;
+    height: 40px !important;
+    top: -8px !important;
+    right: 8px !important;
+  }
+  .f20-casinha-header-linha {
+    font-size: 0.78rem !important;
+  }
+  .f20-casinha-conta-valor {
+    font-size: 1.28rem !important;
+  }
+  .f20-casinha-subtitulo {
+    font-size: 0.7rem !important;
+  }
+  .f20-casinhas-setas-meio svg {
+    width: 34px !important;
+    height: 24px !important;
+  }
+}
+
+@media screen and (max-height: 500px) and (orientation: landscape) {
+  .f20-casinhas-pilha {
+    max-width: 500px !important;
+  }
+  .f20-casinha-ilustrada {
+    min-height: 76px !important;
+    padding: 17px 46px 5px 86px !important;
+  }
+  .f20-casinha-bichinho {
+    width: 38px !important;
+    height: 34px !important;
+    top: -8px !important;
+    right: 10px !important;
+  }
+  .f20-casinha-header-linha {
+    font-size: 0.74rem !important;
+  }
+  .f20-casinha-conta-valor {
+    font-size: 1.15rem !important;
+    margin: 0 !important;
+  }
+  .f20-casinha-subtitulo {
+    font-size: 0.66rem !important;
+  }
+  .f20-casinhas-setas-meio svg {
+    width: 28px !important;
+    height: 20px !important;
   }
 }
 
