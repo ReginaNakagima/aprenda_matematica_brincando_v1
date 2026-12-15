@@ -7582,6 +7582,277 @@ body.f20-coruja-falando .f20-coruja-bico {
   }
 }
 
+/* ==========================================================================
+   JOGO 9: SAPINHO SALTADOR LÚDICO (PEDRAS NO RIO + ANIMAÇÃO DO PULO)
+   ========================================================================== */
+.f20-rio-palco {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin: 14px 0 8px;
+  padding: 28px 6px 4px;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+
+.f20-trilha-rio {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 8px 4px;
+}
+
+.f20-rio-pedra {
+  position: relative;
+  width: 64px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.f20-rio-pedra.compacta {
+  width: 42px;
+  height: 36px;
+}
+
+.f20-pedra-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 4px rgba(15, 23, 42, 0.14));
+}
+
+.f20-pedra-corpo,
+.f20-pedra-brilho {
+  transition: fill 0.35s ease, stroke 0.35s ease;
+}
+
+/* Pedra muda de cor quando o sapinho pula nela! */
+.f20-rio-pedra.visitada .f20-pedra-corpo {
+  fill: #34d399;
+  stroke: #065f46;
+}
+
+.f20-rio-pedra.visitada .f20-pedra-brilho {
+  stroke: #a7f3d0;
+}
+
+.f20-rio-pedra.acabou-de-pousar {
+  animation: f20PedraImpacto 0.42s ease;
+}
+
+@keyframes f20PedraImpacto {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.18) translateY(3px); }
+  100% { transform: scale(1); }
+}
+
+/* Número em destaque na frente da pedra */
+.f20-pedra-numero {
+  position: absolute;
+  bottom: 2px;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow:
+    -1.5px -1.5px 0 #0f172a,
+     1.5px -1.5px 0 #0f172a,
+    -1.5px  1.5px 0 #0f172a,
+     1.5px  1.5px 0 #0f172a,
+     0      2px   3px rgba(0, 0, 0, 0.45);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.f20-rio-pedra.compacta .f20-pedra-numero {
+  font-size: 0.92rem;
+}
+
+/* Matinho decorativo atrás de algumas pedras */
+.f20-pedra-mato {
+  position: absolute;
+  top: -10px;
+  left: -4px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Bandeira quadriculada na pedra 0 */
+.f20-pedra-bandeira {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-35%);
+  z-index: 4;
+  pointer-events: none;
+  transform-origin: bottom center;
+}
+
+/* Bandeira vibrando de um lado para o outro quando o sapinho chega no 0 */
+.f20-pedra-bandeira.vibrando {
+  animation: f20BandeiraVibrar 0.55s ease-in-out infinite;
+}
+
+.f20-pedra-bandeira.vibrando .f20-bandeira-pano {
+  animation: f20BandeiraTremular 0.35s ease-in-out infinite alternate;
+  transform-origin: 9.5px 14px;
+}
+
+@keyframes f20BandeiraVibrar {
+  0%, 100% { transform: translateX(-35%) rotate(0deg) scale(1.08); }
+  25% { transform: translateX(-35%) rotate(-14deg) scale(1.12); }
+  75% { transform: translateX(-35%) rotate(14deg) scale(1.12); }
+}
+
+@keyframes f20BandeiraTremular {
+  0% { transform: skewY(-4deg) scaleX(0.96); }
+  100% { transform: skewY(5deg) scaleX(1.03); }
+}
+
+/* Sapinho SVG animado sobre a trilha */
+.f20-sapo-personagem {
+  position: absolute;
+  bottom: 22px;
+  left: 0;
+  transform: translateX(-50%);
+  z-index: 6;
+  pointer-events: none;
+  transition: left 0.48s cubic-bezier(0.25, 0.8, 0.35, 1);
+  filter: drop-shadow(0 4px 5px rgba(15, 23, 42, 0.22));
+}
+
+.f20-sapo-personagem.pulando svg {
+  animation: f20SapoArcoPulo 0.48s ease-in-out;
+}
+
+@keyframes f20SapoArcoPulo {
+  0%   { transform: translateY(0) scale(1, 1); }
+  15%  { transform: translateY(4px) scale(1.14, 0.84); } /* agacha para impulsionar */
+  50%  { transform: translateY(-42px) scale(0.92, 1.12) rotate(-8deg); } /* ponto mais alto do salto */
+  85%  { transform: translateY(2px) scale(1.12, 0.88); } /* aterrissa na pedra */
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+/* Botões coloridos das opções de pulo (Azul, Verde e Laranja) */
+.f20-sapo-opcoes-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.f20-btn-pulo-opcao {
+  border: none;
+  border-radius: 16px;
+  padding: 12px 24px;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.2s ease;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.f20-btn-pulo-opcao.azul {
+  background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+  box-shadow: 0 5px 0 #1d4ed8;
+}
+
+.f20-btn-pulo-opcao.verde {
+  background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+  box-shadow: 0 5px 0 #15803d;
+}
+
+.f20-btn-pulo-opcao.laranja {
+  background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+  box-shadow: 0 5px 0 #b45309;
+}
+
+.f20-btn-pulo-opcao:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.f20-btn-pulo-opcao:active:not(:disabled) {
+  transform: translateY(3px);
+}
+
+.f20-btn-pulo-opcao.correta {
+  ring: 4px solid #fef08a;
+  box-shadow: 0 0 0 4px #facc15, 0 5px 0 #15803d;
+  transform: scale(1.05);
+}
+
+.f20-btn-pulo-opcao.errada {
+  opacity: 0.45;
+  filter: grayscale(0.6);
+  cursor: not-allowed;
+}
+
+/* Responsividade Mobile (Retrato e Paisagem) */
+@media screen and (max-width: 767px) {
+  .f20-rio-palco {
+    margin: 8px 0 4px !important;
+    padding-top: 24px !important;
+  }
+  .f20-trilha-rio {
+    gap: 4px !important;
+  }
+  .f20-rio-pedra {
+    width: 44px !important;
+    height: 34px !important;
+  }
+  .f20-rio-pedra.compacta {
+    width: 24px !important;
+    height: 24px !important;
+  }
+  .f20-rio-pedra.compacta .f20-pedra-mato {
+    display: none !important;
+  }
+  .f20-pedra-numero {
+    font-size: 0.9rem !important;
+  }
+  .f20-rio-pedra.compacta .f20-pedra-numero {
+    font-size: 0.72rem !important;
+  }
+  .f20-sapo-personagem {
+    bottom: 16px !important;
+  }
+  .f20-sapo-personagem svg {
+    width: 42px !important;
+    height: 40px !important;
+  }
+  .f20-btn-pulo-opcao {
+    padding: 9px 15px !important;
+    font-size: 0.98rem !important;
+  }
+}
+
+@media screen and (max-height: 520px) and (orientation: landscape) {
+  .f20-rio-palco {
+    margin: 4px 0 2px !important;
+    padding-top: 20px !important;
+  }
+  .f20-sapo-personagem svg {
+    width: 38px !important;
+    height: 36px !important;
+  }
+  .f20-btn-pulo-opcao {
+    padding: 7px 14px !important;
+    font-size: 0.92rem !important;
+  }
+}
+
 /* Jogos 5, 6 e 7: Metade, Terça Parte e Quarta Parte */
 .f20-frac-pergunta {
   text-align: center;

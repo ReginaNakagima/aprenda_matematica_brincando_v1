@@ -2769,9 +2769,9 @@ window.Fases[20] = (function () {
      ======================================================================== */
   function renderizarEtapa11Jogo9Sapinho() {
     const rodadas = [
-      { inicio: 6, tamanhoPulo: 2, pulosEsperados: 3 },
-      { inicio: 12, tamanhoPulo: 3, pulosEsperados: 4 },
-      { inicio: 16, tamanhoPulo: 4, pulosEsperados: 4 }
+      { inicio: 6, tamanhoPulo: 2, pulosEsperados: 3, opcoes: [1, 2, 3] },
+      { inicio: 12, tamanhoPulo: 3, pulosEsperados: 4, opcoes: [3, 4, 6] },
+      { inicio: 16, tamanhoPulo: 4, pulosEsperados: 4, opcoes: [2, 4, 8] }
     ];
 
     let idx = 0;
@@ -2780,6 +2780,7 @@ window.Fases[20] = (function () {
       const r = rodadas[idx];
       let posicao = r.inicio;
       let pulosDados = 0;
+      const pedrasVisitadas = new Set([r.inicio]);
       let travado = false;
 
       const { palco, status } = criarLayoutBase(
@@ -2787,66 +2788,221 @@ window.Fases[20] = (function () {
         `O sapinho está na pedra <strong>${r.inicio}</strong> e dá pulos de <strong>${r.tamanhoPulo} em ${r.tamanhoPulo}</strong> até o 0! (${r.inicio} ÷ ${r.tamanhoPulo})`
       );
 
-      function atualizar() {
-        const casas = [];
-        for (let n = 0; n <= r.inicio; n++) {
-          const ehSapo = n === posicao;
-          const passou = n > posicao && n % r.tamanhoPulo === 0;
-          casas.push(`
-            <div class="f20-trilha-casa ${ehSapo ? 'sapo-aqui' : ''} ${passou ? 'visitada' : ''}">
-              <span>${ehSapo ? '🐸' : n === 0 ? '🏁' : '🪨'}</span>
-              <span>${n}</span>
+      // Renderiza a trilha de pedras no rio + sapinho animado que desliza/salta por cima
+      const casasHTML = [];
+      for (let n = 0; n <= r.inicio; n++) {
+        const temMatinho = n === 0 || n === 3 || n === 5 || n === 8 || n === 11 || n === 14;
+        casasHTML.push(`
+          <div class="f20-rio-pedra ${n === r.inicio ? 'visitada origem' : ''} ${r.inicio >= 12 ? 'compacta' : ''}" data-pedra="${n}">
+            ${temMatinho ? `
+              <svg class="f20-pedra-mato" viewBox="0 0 28 24" width="22" height="19" aria-hidden="true">
+                <path d="M 14 22 Q 8 10 4 6 Q 11 11 14 18 Q 15 7 18 3 Q 18 11 17 18 Q 22 10 25 8 Q 21 15 17 22 Z" fill="#4ade80" stroke="#15803d" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+            ` : ''}
+
+            ${n === 0 ? `
+              <div class="f20-pedra-bandeira" id="f20-bandeira-chegada" aria-hidden="true">
+                <svg viewBox="0 0 42 46" width="34" height="38">
+                  <rect x="6" y="4" width="3.5" height="38" rx="1.5" fill="#475569"/>
+                  <circle cx="7.8" cy="4" r="2.6" fill="#facc15" stroke="#854d0e" stroke-width="1.2"/>
+                  <g class="f20-bandeira-pano">
+                    <rect x="9.5" y="6" width="26" height="17" rx="2" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+                    <rect x="9.5" y="6" width="6.5" height="5.6" fill="#1e293b"/>
+                    <rect x="22.5" y="6" width="6.5" height="5.6" fill="#1e293b"/>
+                    <rect x="16" y="11.6" width="6.5" height="5.6" fill="#1e293b"/>
+                    <rect x="29" y="11.6" width="6.5" height="5.6" fill="#1e293b"/>
+                    <rect x="9.5" y="17.2" width="6.5" height="5.6" fill="#1e293b"/>
+                    <rect x="22.5" y="17.2" width="6.5" height="5.6" fill="#1e293b"/>
+                  </g>
+                </svg>
+              </div>
+            ` : ''}
+
+            <!-- Pedra ilustrada com ondinhas de água -->
+            <svg class="f20-pedra-svg" viewBox="0 0 84 54" aria-hidden="true">
+              <ellipse cx="42" cy="43" rx="38" ry="8" fill="none" stroke="#bae6fd" stroke-width="2.5"/>
+              <path d="M 10 47 Q 42 53 74 47" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round"/>
+              <path class="f20-pedra-corpo" d="M 12 37 Q 10 21 26 15 Q 43 9 61 16 Q 74 22 72 37 Q 69 44 42 44 Q 15 44 12 37 Z" fill="#94a3b8" stroke="#475569" stroke-width="2.6"/>
+              <path class="f20-pedra-brilho" d="M 22 20 Q 38 14 54 19" fill="none" stroke="#cbd5e1" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+
+            <span class="f20-pedra-numero">${n}</span>
+          </div>
+        `);
+      }
+
+      const coresBotoes = ['azul', 'verde', 'laranja'];
+
+      palco.innerHTML = `
+        <div class="f20-sapo-painel">
+          <span>📍 Pedra atual: <strong id="f20-sapo-pedra-atual">${posicao}</strong></span>
+          <span>🦘 Tamanho do pulo: <strong>-${r.tamanhoPulo}</strong></span>
+          <span>🔢 Pulos dados: <strong id="f20-sapo-pulos-dados">${pulosDados}</strong></span>
+        </div>
+
+        <div class="f20-rio-palco">
+          <div class="f20-trilha-rio" id="f20-trilha-rio">
+            ${casasHTML.join('')}
+
+            <!-- Sapinho SVG que salta em arco sobre as pedras -->
+            <div class="f20-sapo-personagem" id="f20-sapo-personagem" aria-hidden="true">
+              <svg viewBox="0 0 80 76" width="56" height="54">
+                <!-- Patinhas traseiras -->
+                <ellipse cx="22" cy="58" rx="11" ry="6" fill="#4ade80" stroke="#166534" stroke-width="2.5"/>
+                <ellipse cx="58" cy="58" rx="11" ry="6" fill="#4ade80" stroke="#166534" stroke-width="2.5"/>
+                <!-- Corpo e barriguinha -->
+                <ellipse cx="40" cy="48" rx="21" ry="17" fill="#4ade80" stroke="#166534" stroke-width="2.6"/>
+                <ellipse cx="40" cy="51" rx="13" ry="10" fill="#fef08a"/>
+                <!-- Cabeça -->
+                <ellipse cx="40" cy="29" rx="23" ry="15" fill="#4ade80" stroke="#166534" stroke-width="2.6"/>
+                <!-- Olhos saltados -->
+                <circle cx="28" cy="16" r="8.5" fill="#4ade80" stroke="#166534" stroke-width="2.5"/>
+                <circle cx="28" cy="16" r="5.5" fill="#ffffff"/>
+                <circle cx="29" cy="15" r="3" fill="#0f172a"/>
+                <circle cx="28" cy="14" r="1.1" fill="#ffffff"/>
+
+                <circle cx="52" cy="16" r="8.5" fill="#4ade80" stroke="#166534" stroke-width="2.5"/>
+                <circle cx="52" cy="16" r="5.5" fill="#ffffff"/>
+                <circle cx="51" cy="15" r="3" fill="#0f172a"/>
+                <circle cx="50" cy="14" r="1.1" fill="#ffffff"/>
+                <!-- Bochechas e sorriso -->
+                <ellipse cx="23" cy="31" rx="3.8" ry="2.2" fill="#fda4af" opacity="0.85"/>
+                <ellipse cx="57" cy="31" rx="3.8" ry="2.2" fill="#fda4af" opacity="0.85"/>
+                <path d="M 30 32 Q 40 40 50 32" fill="none" stroke="#166534" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Patinhas dianteiras -->
+                <ellipse cx="30" cy="61" rx="5.5" ry="4" fill="#86efac" stroke="#166534" stroke-width="2.2"/>
+                <ellipse cx="50" cy="61" rx="5.5" ry="4" fill="#86efac" stroke="#166534" stroke-width="2.2"/>
+              </svg>
             </div>
-          `);
-        }
-
-        palco.innerHTML = `
-          <div class="f20-sapo-painel">
-            <span>📍 Pedra atual: <strong>${posicao}</strong></span>
-            <span>🦘 Tamanho do pulo: <strong>-${r.tamanhoPulo}</strong></span>
-            <span>🔢 Pulos dados: <strong>${pulosDados}</strong></span>
           </div>
+        </div>
 
-          <div class="f20-trilha-sapo">${casas.join('')}</div>
-
-          <div class="f20-sapo-controles">
-            <button type="button" class="f20-btn-pular" id="f20-btn-pular" ${posicao === 0 ? 'disabled' : ''}>
-              🦘 Dar 1 Pulo (-${r.tamanhoPulo})
+        <div class="f20-sapo-opcoes-wrap">
+          ${r.opcoes
+            .map(
+              (op, i) => `
+            <button type="button" class="f20-btn-pulo-opcao ${coresBotoes[i % coresBotoes.length]}" data-pulos="${op}">
+              🦘 ${op} ${op === 1 ? 'Pulo' : 'Pulos'}
             </button>
-          </div>
-        `;
+          `
+            )
+            .join('')}
+        </div>
+      `;
 
-        const btnPular = palco.querySelector('#f20-btn-pular');
-        if (btnPular) {
-          btnPular.addEventListener('click', () => {
-            if (travado || posicao <= 0) return;
-            posicao = Math.max(0, posicao - r.tamanhoPulo);
-            pulosDados++;
-            atualizar();
+      const trilhaEl = palco.querySelector('#f20-trilha-rio');
+      const sapoEl = palco.querySelector('#f20-sapo-personagem');
+      const pedraAtualEl = palco.querySelector('#f20-sapo-pedra-atual');
+      const pulosDadosEl = palco.querySelector('#f20-sapo-pulos-dados');
 
-            if (posicao === 0) {
-              travado = true;
-              tocarSomAcerto();
-              const msg = `Chegou no zero! De ${r.inicio} pulando de ${r.tamanhoPulo} em ${r.tamanhoPulo}, foram ${pulosDados} pulos! ${r.inicio} dividido por ${r.tamanhoPulo} é igual a ${pulosDados}!`;
-              atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
-              falar(msg, () => {
-                idx++;
-                if (idx < rodadas.length) {
-                  desenhar();
-                } else {
-                  etapaAtual = 12;
-                  renderizarEtapa();
-                }
-              });
-            } else {
-              atualizarStatus(status, `Boa! Já foram ${pulosDados} pulos. Continue até chegar na pedra 0!`);
-            }
-          });
+      // Posiciona o sapinho exatamente em cima da pedra desejada
+      function posicionarSapoNaPedra(numPedra, animarSalto = false) {
+        if (!trilhaEl || !sapoEl) return;
+        const pedraTarget = trilhaEl.querySelector(`.f20-rio-pedra[data-pedra="${numPedra}"]`);
+        if (!pedraTarget) return;
+
+        const trilhaRect = trilhaEl.getBoundingClientRect();
+        const pedraRect = pedraTarget.getBoundingClientRect();
+        const centroX = pedraRect.left - trilhaRect.left + pedraRect.width / 2;
+
+        sapoEl.style.left = `${centroX}px`;
+
+        if (animarSalto) {
+          sapoEl.classList.remove('pulando');
+          void sapoEl.offsetWidth; // reinicia a animação CSS do arco do salto
+          sapoEl.classList.add('pulando');
         }
       }
 
-      atualizar();
-      atualizarStatus(status, `Toque em "Dar 1 Pulo" até o sapinho chegar na pedra 0!`);
+      // Posição inicial assim que renderizar (e ao redimensionar a tela)
+      requestAnimationFrame(() => posicionarSapoNaPedra(posicao, false));
+      const aoRedimensionar = () => posicionarSapoNaPedra(posicao, false);
+      window.addEventListener('resize', aoRedimensionar);
+
+      // Executa a sequência animada de saltos até o 0
+      function executarSequenciaDePulos(qtdPulos) {
+        let passo = 0;
+
+        function proximoSalto() {
+          if (passo >= qtdPulos) {
+            // Chegou na pedra 0! Vibra a bandeira e comemora
+            const bandeiraEl = palco.querySelector('#f20-bandeira-chegada');
+            if (bandeiraEl) {
+              bandeiraEl.classList.add('vibrando');
+            }
+
+            tocarSomAcerto();
+            const msg = `Chegou no zero! De ${r.inicio} pulando de ${r.tamanhoPulo} em ${r.tamanhoPulo}, foram ${r.pulosEsperados} pulos! ${r.inicio} dividido por ${r.tamanhoPulo} é igual a ${r.pulosEsperados}!`;
+            atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
+
+            falar(msg, () => {
+              window.removeEventListener('resize', aoRedimensionar);
+              idx++;
+              if (idx < rodadas.length) {
+                desenhar();
+              } else {
+                etapaAtual = 12;
+                renderizarEtapa();
+              }
+            });
+            return;
+          }
+
+          passo++;
+          posicao = Math.max(0, posicao - r.tamanhoPulo);
+          pulosDados = passo;
+
+          if (pedraAtualEl) pedraAtualEl.textContent = String(posicao);
+          if (pulosDadosEl) pulosDadosEl.textContent = String(pulosDados);
+
+          posicionarSapoNaPedra(posicao, true);
+
+          // No meio/pouso do salto, muda a cor da pedra onde o sapinho caiu!
+          setTimeout(() => {
+            const pedraEl = trilhaEl.querySelector(`.f20-rio-pedra[data-pedra="${posicao}"]`);
+            if (pedraEl && !pedrasVisitadas.has(posicao)) {
+              pedrasVisitadas.add(posicao);
+              pedraEl.classList.add('visitada', 'acabou-de-pousar');
+              setTimeout(() => pedraEl.classList.remove('acabou-de-pousar'), 450);
+            }
+          }, 260);
+
+          setTimeout(proximoSalto, 560);
+        }
+
+        proximoSalto();
+      }
+
+      palco.querySelectorAll('.f20-btn-pulo-opcao').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (travado) return;
+          const escolhido = Number(btn.dataset.pulos);
+
+          if (escolhido === r.pulosEsperados) {
+            travado = true;
+            btn.classList.add('correta');
+            palco.querySelectorAll('.f20-btn-pulo-opcao').forEach((b) => {
+              if (b !== btn) b.disabled = true;
+            });
+
+            atualizarStatus(status, `🦘 Muito bem! Veja o sapinho dando ${r.pulosEsperados} pulos até o 0!`);
+            executarSequenciaDePulos(r.pulosEsperados);
+          } else {
+            btn.classList.add('errada');
+            btn.disabled = true;
+            tocarSomErro();
+            const destinoTeste = Math.max(0, r.inicio - escolhido * r.tamanhoPulo);
+            atualizarStatus(
+              status,
+              `Com ${escolhido} ${escolhido === 1 ? 'pulo' : 'pulos'} de -${r.tamanhoPulo}, ele pararia na pedra ${destinoTeste}, e não no 0! Tente outro botão!`,
+              'erro'
+            );
+            falar(`Com ${escolhido} ${escolhido === 1 ? 'pulo' : 'pulos'}, ele pararia na pedra ${destinoTeste}. Tente novamente!`);
+          }
+        });
+      });
+
+      atualizarStatus(status, `Toque no botão da quantidade de pulo(s) para o sapinho chegar na pedra 0!`);
       falar(
         `O sapinho está na pedra ${r.inicio} e pula de ${r.tamanhoPulo} em ${r.tamanhoPulo} para trás até o zero. Quantos pulos ele vai dar?`
       );
