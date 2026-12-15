@@ -7196,6 +7196,17 @@ body.f20-coruja-falando .f20-coruja-bico {
   }
 }
 
+/* Ajuste da barra de 16 blocos (Jogo 7 - Rodada 3) no celular em pé */
+@media screen and (max-width: 767px) {
+  .f20-barra-bloco.compacto-16 {
+    width: 19.5px !important;
+    height: 52px !important;
+  }
+  .f20-barra-bloco.compacto-16 .f20-barra-bloco-num {
+    font-size: 0.62rem !important;
+  }
+}
+
 /* Jogos 5, 6 e 7: Metade, Terça Parte e Quarta Parte */
 .f20-frac-pergunta {
   text-align: center;

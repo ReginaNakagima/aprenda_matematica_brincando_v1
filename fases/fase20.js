@@ -2240,115 +2240,317 @@ window.Fases[20] = (function () {
     desenhar();
   }
 
-  /* ========================================================================
-     ETAPA 9 (JOGO 7): QUARTA PARTE (÷ 4) — QUATRO CESTOS IGUAIS
+/* ========================================================================
+     ETAPA 9 (JOGO 7): QUARTA PARTE (÷ 4) — CONTORNAR E PINTAR BLOCOS
      ======================================================================== */
   function renderizarEtapa9Jogo7QuartaParte() {
     const rodadas = [
-      { total: 8, emoji: '🧁', itemNome: 'bolinhos' },
-      { total: 12, emoji: '🍬', itemNome: 'balas' },
-      { total: 16, emoji: '🍒', itemNome: 'cerejas' }
+      { total: 8 },
+      { total: 12 },
+      { total: 16 }
+    ];
+
+    const coresPaleta = [
+      { nome: 'Amarelo', hex: '#facc15', borda: '#ca8a04' },
+      { nome: 'Laranja', hex: '#fb923c', borda: '#c2410c' },
+      { nome: 'Vermelho', hex: '#ef4444', borda: '#b91c1c' },
+      { nome: 'Azul', hex: '#3b82f6', borda: '#1d4ed8' },
+      { nome: 'Verde', hex: '#22c55e', borda: '#15803d' }
     ];
 
     let idx = 0;
 
     function desenhar() {
       const r = rodadas[idx];
-      const quarta = r.total / 4;
-      const cestos = [0, 0, 0, 0];
-      let monte = r.total;
+      const quarta = r.total / 4; // 2, 3 ou 4 blocos
+      const cortesCorretos = [quarta, quarta * 2, quarta * 3]; // 3 divisões para formar 4 partes iguais
+
+      let etapaPintura = 'contornar'; // 'contornar' -> 'pintar'
+      let modoPincel = 'fino';
+      let corSelecionada = coresPaleta[2].hex; // Vermelho por padrão para variar do azul da terça parte
+      const cortesFeitos = {};
+      const blocosPintados = new Array(r.total).fill(null);
+      let arrastando = false;
+      let ultimoAlvoArrasto = null;
       let travado = false;
 
       const { palco, status } = criarLayoutBase(
-        `🧺 Jogo 7: Descobrindo a Quarta Parte (${idx + 1} de ${rodadas.length})`,
-        `A <strong>QUARTA PARTE</strong> é dividir em <strong>4 partes iguais (÷ 4)</strong>! Encontre a quarta parte de <strong>${r.total}</strong>.`
+        `🎨 Jogo 7: Descobrindo a Quarta Parte (${idx + 1} de ${rodadas.length})`,
+        `1º) Com o <strong>Pincel Fino</strong>, contorne os pontilhados para dividir os <strong>${r.total} blocos em 4 partes iguais</strong>!`
       );
 
       function atualizar() {
+        const enunciadoTopo =
+          etapaPintura === 'contornar'
+            ? `🖌️ Passo 1: Use o <strong>Pincel Fino</strong> para dividir a barra em <strong>4 partes iguais</strong>!`
+            : `🧹 Passo 2: Agora com o <strong>Pincel Grosso</strong>, pinte a <strong>QUARTA PARTE</strong> de ${r.total}! (${r.total} ÷ 4)`;
+
+        let blocosHTML = '';
+        for (let i = 0; i < r.total; i++) {
+          const corBloco = blocosPintados[i];
+          const estiloPreenchimento = corBloco
+            ? `background-color: ${corBloco};`
+            : `background-color: #ffffff;`;
+
+          blocosHTML += `
+            <div
+              class="f20-barra-bloco ${r.total >= 16 ? 'compacto-16' : ''} ${corBloco ? 'pintado' : ''}"
+              data-bloco="${i}"
+              style="${estiloPreenchimento}"
+            >
+              <span class="f20-barra-bloco-num">${i + 1}</span>
+            </div>
+          `;
+
+          if (i < r.total - 1) {
+            const indiceCorte = i + 1;
+            const corCorte = cortesFeitos[indiceCorte];
+            blocosHTML += `
+              <div
+                class="f20-barra-pontilhado ${corCorte ? 'contornado' : ''} ${etapaPintura === 'pintar' ? 'somente-visual' : ''}"
+                data-corte="${indiceCorte}"
+                style="${corCorte ? `--cor-corte: ${corCorte};` : ''}"
+                aria-label="Linha divisória ${indiceCorte}"
+              >
+                <span class="f20-pontilhado-traco"></span>
+              </div>
+            `;
+          }
+        }
+
+        const qtdPintada = blocosPintados.filter(Boolean).length;
+
         palco.innerHTML = `
-          <div class="f20-frac-pergunta">Qual é a QUARTA PARTE de ${r.total}? (${r.total} ÷ 4)</div>
-          <div class="f20-frac-cestos">
-            ${[0, 1, 2, 3]
-              .map(
-                (i) => `
-              <button type="button" class="f20-frac-cesto" data-cesto="${i}">
-                <div class="f20-frac-cesto-titulo">🧺 Cesto ${i + 1}</div>
-                <div class="f20-frac-cesto-itens">
-                  ${Array.from({ length: cestos[i] }, () => `<span class="f20-frac-item-no-cesto">${r.emoji}</span>`).join('')}
-                </div>
-                <div class="f20-prato-qtd">${cestos[i]} ${r.itemNome}</div>
-              </button>
-            `
-              )
-              .join('')}
-          </div>
+          <div class="f20-frac-pergunta">${enunciadoTopo}</div>
 
-          <div class="f20-frac-monte-box">
-            <div>Monte central: <strong>${monte}</strong> restantes</div>
-            <div class="f20-frac-monte-itens">${(r.emoji + ' ').repeat(monte)}</div>
-          </div>
+          <div class="f20-atelie-palco">
+            ${renderizarPaletaEPinceisHTML(coresPaleta, corSelecionada, modoPincel)}
 
-          <div class="f20-dica-extra-box">
-            💡 Dica da Coruja: A quarta parte é a <strong>metade da metade</strong>!
+            <div class="f20-barra-canvas-wrap">
+              <div class="f20-barra-blocos-container" id="f20-barra-container-quarta">
+                ${blocosHTML}
+              </div>
+              <div class="f20-barra-legenda">
+                ${
+                  etapaPintura === 'contornar'
+                    ? `Divisões feitas: <strong>${Object.keys(cortesFeitos).length} de 3</strong> (toque ou passe o dedo nos pontilhados)`
+                    : `Blocos pintados: <strong>${qtdPintada}</strong> (toque ou passe o dedo em 1 das 4 partes)`
+                }
+              </div>
+            </div>
           </div>
 
           <div class="f20-acoes-rodada">
-            <button type="button" class="f20-btn-limpar" id="f20-btn-zerar-quarta">🔄 Zerar cestos</button>
-            <button type="button" class="f20-btn-conferir" id="f20-btn-conf-quarta">✅ Conferir Quarta Parte</button>
+            ${
+              etapaPintura === 'pintar'
+                ? `
+              <button type="button" class="f20-btn-limpar" id="f20-btn-limpar-quarta">🧽 Limpar pintura</button>
+              <button type="button" class="f20-btn-conferir" id="f20-btn-conf-quarta">✅ Conferir Quarta Parte</button>
+            `
+                : `<div class="f20-dica-passo1">💡 Dica da Coruja: A quarta parte é a <strong>metade da metade</strong> (${quarta} blocos em cada parte)!</div>`
+            }
           </div>
         `;
 
-        palco.querySelectorAll('.f20-frac-cesto').forEach((btn) => {
-          btn.addEventListener('click', () => {
+        // 1. Seleção de cor na paleta
+        palco.querySelectorAll('.f20-tinta-gota').forEach((btnCor) => {
+          btnCor.addEventListener('click', () => {
             if (travado) return;
-            const c = Number(btn.dataset.cesto);
-            if (monte > 0) {
-              cestos[c]++;
-              monte--;
-              atualizar();
-            }
+            corSelecionada = btnCor.dataset.cor;
+            atualizar();
           });
         });
 
-        palco.querySelector('#f20-btn-zerar-quarta').addEventListener('click', () => {
-          if (travado) return;
-          cestos.fill(0);
-          monte = r.total;
-          atualizar();
+        // 2. Seleção manual de pincel
+        palco.querySelectorAll('.f20-btn-pincel').forEach((btnPincel) => {
+          btnPincel.addEventListener('click', () => {
+            if (travado) return;
+            const escolhido = btnPincel.dataset.pincel;
+            if (etapaPintura === 'contornar' && escolhido === 'grosso') {
+              tocarSomErro();
+              atualizarStatus(status, 'Primeiro use o Pincel Fino para dividir os blocos em 4 partes iguais!', 'erro');
+              return;
+            }
+            modoPincel = escolhido;
+            atualizar();
+          });
         });
 
-        palco.querySelector('#f20-btn-conf-quarta').addEventListener('click', () => {
-          if (travado) return;
-          if (monte > 0) {
+        // Ação no Passo 1 (Contornar linha para formar 4 partes iguais)
+        const tentarContornarLinha = (indiceCorte, elLinha) => {
+          if (travado || etapaPintura !== 'contornar') return;
+          if (modoPincel !== 'fino') {
             tocarSomErro();
-            atualizarStatus(status, `Distribua todos os ${r.total} itens nos 4 cestos!`, 'erro');
+            atualizarStatus(status, 'Selecione o Pincel Fino para contornar os pontilhados!', 'erro');
             return;
           }
-          if (cestos.every((v) => v === quarta)) {
-            travado = true;
+          if (cortesFeitos[indiceCorte]) return;
+
+          if (cortesCorretos.includes(indiceCorte)) {
+            cortesFeitos[indiceCorte] = corSelecionada;
             tocarSomAcerto();
-            const msg = `Mandou bem! A quarta parte de ${r.total} é ${quarta}, porque ${r.total} dividido por 4 é igual a ${quarta}!`;
-            atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
-            falar(msg, () => {
-              idx++;
-              if (idx < rodadas.length) {
-                desenhar();
-              } else {
-                etapaAtual = 10;
-                renderizarEtapa();
-              }
-            });
+
+            const totalCortes = Object.keys(cortesFeitos).length;
+            if (totalCortes === 3) {
+              etapaPintura = 'pintar';
+              modoPincel = 'grosso';
+              arrastando = false;
+              const perguntaFala = `Muito bem! Você dividiu em 4 partes iguais! Agora pegue o pincel grosso, escolha uma cor e pinte a quarta parte de ${r.total}. Qual é a quarta parte de ${r.total}?`;
+              atualizarStatus(status, `✨ Ótimo! Agora pinte 1 das 4 partes com o Pincel Grosso!`, 'sucesso');
+              falar(perguntaFala);
+            } else {
+              const faltam = 3 - totalCortes;
+              atualizarStatus(
+                status,
+                `👍 Linha marcada! ${faltam === 1 ? 'Falta só 1 divisão' : 'Faltam 2 divisões'} para formar 4 partes iguais.`
+              );
+            }
+            atualizar();
           } else {
             tocarSomErro();
-            atualizarStatus(status, 'Os 4 cestos precisam ficar com quantidades iguais!', 'erro');
-            falar('Os quatro cestos precisam ficar com quantidades iguais!');
+            if (elLinha) {
+              elLinha.classList.add('erro-corte');
+              setTimeout(() => elLinha.classList.remove('erro-corte'), 450);
+            }
+            atualizarStatus(
+              status,
+              `Ops! Essa linha não deixa as 4 partes iguais. Conte ${quarta} blocos para cada parte!`,
+              'erro'
+            );
           }
-        });
+        };
+
+        // Ação no Passo 2 (Pintar / alternar bloco sem reconstruir o DOM durante o toque)
+        const aplicarPinturaNoBloco = (elBloco, alternarSeMesmaCor) => {
+          if (travado || etapaPintura !== 'pintar') return;
+          if (modoPincel !== 'grosso') {
+            tocarSomErro();
+            atualizarStatus(status, 'Selecione o Pincel Grosso para pintar os blocos!', 'erro');
+            return;
+          }
+          const indiceBloco = Number(elBloco.dataset.bloco);
+          if (alternarSeMesmaCor && blocosPintados[indiceBloco] === corSelecionada) {
+            blocosPintados[indiceBloco] = null;
+          } else {
+            blocosPintados[indiceBloco] = corSelecionada;
+          }
+
+          elBloco.style.backgroundColor = blocosPintados[indiceBloco] || '#ffffff';
+          elBloco.classList.toggle('pintado', Boolean(blocosPintados[indiceBloco]));
+          const legenda = palco.querySelector('.f20-barra-legenda');
+          if (legenda) {
+            const qtd = blocosPintados.filter(Boolean).length;
+            legenda.innerHTML = `Blocos pintados: <strong>${qtd}</strong> (toque ou passe o dedo em 1 das 4 partes)`;
+          }
+        };
+
+        const barraContainer = palco.querySelector('#f20-barra-container-quarta');
+        if (barraContainer) {
+          const processarPonto = (clientX, clientY, ehToqueInicial) => {
+            const alvo = document.elementFromPoint(clientX, clientY);
+            if (!alvo) return;
+
+            if (etapaPintura === 'contornar') {
+              const linha = alvo.closest('.f20-barra-pontilhado');
+              if (linha && linha !== ultimoAlvoArrasto) {
+                ultimoAlvoArrasto = linha;
+                tentarContornarLinha(Number(linha.dataset.corte), linha);
+              }
+            } else if (etapaPintura === 'pintar') {
+              const bloco = alvo.closest('.f20-barra-bloco');
+              if (bloco && (ehToqueInicial || bloco !== ultimoAlvoArrasto)) {
+                ultimoAlvoArrasto = bloco;
+                aplicarPinturaNoBloco(bloco, ehToqueInicial);
+              }
+            }
+          };
+
+          barraContainer.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            arrastando = true;
+            ultimoAlvoArrasto = null;
+            processarPonto(e.clientX, e.clientY, true);
+          });
+
+          barraContainer.addEventListener('pointermove', (e) => {
+            if (!arrastando) return;
+            e.preventDefault();
+            processarPonto(e.clientX, e.clientY, false);
+          });
+        }
+
+        window.onpointerup = () => {
+          arrastando = false;
+          ultimoAlvoArrasto = null;
+        };
+        window.onpointercancel = () => {
+          arrastando = false;
+          ultimoAlvoArrasto = null;
+        };
+
+        // Botões do Passo 2
+        const btnLimpar = palco.querySelector('#f20-btn-limpar-quarta');
+        if (btnLimpar) {
+          btnLimpar.addEventListener('click', () => {
+            if (travado) return;
+            blocosPintados.fill(null);
+            atualizar();
+          });
+        }
+
+        const btnConferir = palco.querySelector('#f20-btn-conf-quarta');
+        if (btnConferir) {
+          btnConferir.addEventListener('click', () => {
+            if (travado) return;
+
+            // Verifica qual das 4 partes iguais foi pintada
+            const parte1 = blocosPintados.slice(0, quarta).every(Boolean);
+            const parte2 = blocosPintados.slice(quarta, quarta * 2).every(Boolean);
+            const parte3 = blocosPintados.slice(quarta * 2, quarta * 3).every(Boolean);
+            const parte4 = blocosPintados.slice(quarta * 3, r.total).every(Boolean);
+            const totalPintados = blocosPintados.filter(Boolean).length;
+
+            if (totalPintados === quarta && (parte1 || parte2 || parte3 || parte4)) {
+              travado = true;
+              tocarSomAcerto();
+              const msg = `Mandou bem! Você pintou ${quarta} blocos! A quarta parte de ${r.total} é ${quarta}, porque ${r.total} dividido por 4 é igual a ${quarta}!`;
+              atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
+
+              falar(msg, () => {
+                idx++;
+                if (idx < rodadas.length) {
+                  desenhar();
+                } else {
+                  etapaAtual = 10;
+                  renderizarEtapa();
+                }
+              });
+            } else if (totalPintados === quarta) {
+              tocarSomErro();
+              atualizarStatus(
+                status,
+                `Você pintou ${quarta} blocos, mas misturou as partes! Pinte juntas as ${quarta} casinhas de UMA das 4 partes que você separou.`,
+                'erro'
+              );
+              falar(`Pinte juntas as ${quarta} partes de um mesmo grupo que você separou!`);
+            } else {
+              tocarSomErro();
+              atualizarStatus(
+                status,
+                `Pinte apenas UMA das 4 partes iguais (ou seja, ${quarta} blocos)! Você pintou ${totalPintados}.`,
+                'erro'
+              );
+              falar(`Pinte apenas uma das quatro partes iguais!`);
+            }
+          });
+        }
       }
 
       atualizar();
-      atualizarStatus(status, 'Divida igualmente entre os 4 cestos para achar a quarta parte!');
-      falar(`Divida ${r.total} ${r.itemNome} igualmente nos quatro cestos para encontrar a quarta parte de ${r.total}!`);
+      atualizarStatus(status, 'Escolha uma cor, pegue o Pincel Fino e contorne os pontilhados para formar 4 partes iguais!');
+      falar(
+        `Vamos descobrir a quarta parte de ${r.total}! Primeiro, pegue o pincel fino, escolha uma cor e contorne os pontilhados para dividir os ${r.total} blocos em quatro partes iguais!`
+      );
     }
 
     desenhar();
