@@ -3045,11 +3045,12 @@ window.Fases[20] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 12 (JOGO 10): GRANDE FESTA FINAL DA FLORESTA (CHEFE FINAL)
+     ETAPA 12 (JOGO 10): GRANDE FESTA FINAL DA FLORESTA (CHEFE FINAL LÚDICO)
      ======================================================================== */
   function renderizarEtapa12Jogo10FestaFinal() {
     const missoes = [
       {
+        tipo: 'arvores-baloes',
         titulo: '🎈 Missão 1: Balões da Entrada',
         texto: 'Temos 12 balões coloridos para amarrar igualmente em 3 árvores.',
         operacao: '12 ÷ 3 = ?',
@@ -3058,6 +3059,7 @@ window.Fases[20] = (function () {
         opcoes: [3, 4, 6]
       },
       {
+        tipo: 'bolos-mesa',
         titulo: '🍰 Missão 2: Metade dos Bolos',
         texto: 'A Dona Ursa assou 16 bolinhos e vai colocar a METADE na mesa principal.',
         operacao: 'Metade de 16 (16 ÷ 2 = ?)',
@@ -3066,6 +3068,7 @@ window.Fases[20] = (function () {
         opcoes: [6, 8, 10]
       },
       {
+        tipo: 'mesas-convidados',
         titulo: '🪑 Missão 3: Mesas dos Convidados',
         texto: 'Chegaram 20 convidados e cabem 4 bichinhos em cada mesa.',
         operacao: '20 ÷ 4 = ?',
@@ -3074,6 +3077,7 @@ window.Fases[20] = (function () {
         opcoes: [4, 5, 6]
       },
       {
+        tipo: 'morangos-bolo',
         titulo: '🍓 Missão 4: Terça Parte dos Morangos',
         texto: 'Temos 15 morangos docinhos. A TERÇA PARTE vai para o bolo da festa.',
         operacao: 'Terça parte de 15 (15 ÷ 3 = ?)',
@@ -3082,6 +3086,7 @@ window.Fases[20] = (function () {
         opcoes: [3, 5, 6]
       },
       {
+        tipo: 'lembrancinhas-grupos',
         titulo: '🎁 Missão 5: Lembrancinhas da Festa',
         texto: 'Sabemos que 4 × 6 = 24. Vamos repartir 24 lembrancinhas igualmente entre 4 grupos!',
         operacao: '24 ÷ 4 = ?',
@@ -3092,6 +3097,226 @@ window.Fases[20] = (function () {
     ];
 
     let idx = 0;
+
+    // Gera o SVG ilustrado de cada missão (antes e depois de acertar)
+    function gerarCenarioFestaHTML(tipo) {
+      if (tipo === 'arvores-baloes') {
+        const cores = ['#ef4444', '#3b82f6', '#facc15', '#a855f7', '#fb923c', '#22c55e'];
+        // Posições iniciais na grama (2 cachos de 6 balões) -> posições finais (4 balões em cada uma das 3 árvores)
+        const baloes = [
+          // Árvore 1 (x ≈ 68)
+          { c: cores[0], x0: 112, y0: 132, x1: 42, y1: 68 },
+          { c: cores[1], x0: 128, y0: 124, x1: 58, y1: 54 },
+          { c: cores[2], x0: 144, y0: 132, x1: 78, y1: 56 },
+          { c: cores[3], x0: 115, y0: 148, x1: 94, y1: 72 },
+          // Árvore 2 (x ≈ 175)
+          { c: cores[4], x0: 128, y0: 145, x1: 148, y1: 64 },
+          { c: cores[5], x0: 142, y0: 148, x1: 166, y1: 48 },
+          { c: cores[0], x0: 214, y0: 132, x1: 186, y1: 50 },
+          { c: cores[1], x0: 230, y0: 124, x1: 204, y1: 66 },
+          // Árvore 3 (x ≈ 282)
+          { c: cores[2], x0: 246, y0: 132, x1: 256, y1: 68 },
+          { c: cores[3], x0: 216, y0: 148, x1: 274, y1: 54 },
+          { c: cores[4], x0: 230, y0: 145, x1: 292, y1: 56 },
+          { c: cores[5], x0: 244, y0: 148, x1: 308, y1: 72 }
+        ];
+
+        const arvoresX = [68, 175, 282];
+
+        return `
+          <svg class="f20-festa-svg" id="f20-festa-cenario-svg" viewBox="0 0 350 220" aria-hidden="true">
+            <!-- Gramado oval com florzinhas -->
+            <ellipse cx="175" cy="192" rx="164" ry="22" fill="#86efac" stroke="#22c55e" stroke-width="2"/>
+            <ellipse cx="175" cy="189" rx="146" ry="15" fill="#bbf7d0" opacity="0.6"/>
+            <circle cx="44" cy="196" r="3" fill="#ffffff"/>
+            <circle cx="44" cy="196" r="1.2" fill="#facc15"/>
+            <circle cx="306" cy="195" r="3" fill="#ffffff"/>
+            <circle cx="306" cy="195" r="1.2" fill="#facc15"/>
+            <circle cx="175" cy="204" r="3" fill="#ffffff"/>
+            <circle cx="175" cy="204" r="1.2" fill="#facc15"/>
+
+            <!-- 3 Árvores da clareira -->
+            ${arvoresX
+              .map(
+                (ax) => `
+              <g class="f20-arvore-grupo">
+                <!-- Tronco -->
+                <path d="M ${ax - 9} 188 Q ${ax - 7} 145 ${ax - 14} 118 L ${ax - 6} 115 L ${ax} 126 L ${ax + 7} 114 L ${ax + 15} 118 Q ${ax + 7} 145 ${ax + 9} 188 Z" fill="#92400e" stroke="#451a03" stroke-width="2.2" stroke-linejoin="round"/>
+                <ellipse cx="${ax}" cy="154" rx="3.2" ry="5.5" fill="#451a03"/>
+                <!-- Copa frondosa -->
+                <path d="M ${ax - 44} 102 C ${ax - 54} 84, ${ax - 42} 58, ${ax - 24} 54 C ${ax - 20} 34, ${ax + 20} 34, ${ax + 24} 54 C ${ax + 44} 58, ${ax + 54} 84, ${ax + 42} 104 C ${ax + 34} 122, ${ax - 34} 122, ${ax - 44} 102 Z" fill="#4ade80" stroke="#166534" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M ${ax - 28} 66 Q ${ax - 18} 58 ${ax - 10} 66 M ${ax + 10} 64 Q ${ax + 20} 56 ${ax + 28} 65 M ${ax - 12} 96 Q ${ax} 88 ${ax + 12} 96" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+              </g>
+            `
+              )
+              .join('')}
+
+            <!-- Fitas na grama (visíveis antes de subir) -->
+            <g class="f20-cachos-chao">
+              <line x1="128" y1="158" x2="128" y2="188" stroke="#7c3aed" stroke-width="2"/>
+              <path d="M 122 184 Q 128 188 134 184" fill="none" stroke="#7c3aed" stroke-width="2"/>
+              <line x1="230" y1="158" x2="230" y2="188" stroke="#7c3aed" stroke-width="2"/>
+              <path d="M 224 184 Q 230 188 236 184" fill="none" stroke="#7c3aed" stroke-width="2"/>
+            </g>
+
+            <!-- 12 Balões animados que voam para as árvores -->
+            ${baloes
+              .map(
+                (b, idxB) => `
+              <g class="f20-balao-item" style="--x0:${b.x0}px; --y0:${b.y0}px; --x1:${b.x1}px; --y1:${b.y1}px; transition-delay:${(idxB % 4) * 90}ms;">
+                <line x1="0" y1="12" x2="0" y2="25" stroke="#475569" stroke-width="1.5"/>
+                <ellipse cx="0" cy="0" rx="9.5" ry="12" fill="${b.c}" stroke="#1e293b" stroke-width="1.6"/>
+                <ellipse cx="-3" cy="-4" rx="2.4" ry="4" fill="#ffffff" opacity="0.55"/>
+                <polygon points="-2,12 2,12 0,15" fill="${b.c}"/>
+              </g>
+            `
+              )
+              .join('')}
+          </svg>
+        `;
+      }
+
+      if (tipo === 'bolos-mesa') {
+        // 16 bolinhos (8 vão para a mesa principal em destaque, 8 ficam na bandeja da Dona Ursa)
+        const bolinhos = Array.from({ length: 16 }, (_, i) => {
+          const vaiParaMesa = i < 8;
+          const col0 = i % 8;
+          const row0 = Math.floor(i / 8);
+          const x0 = 56 + col0 * 33;
+          const y0 = 62 + row0 * 32;
+          const x1 = vaiParaMesa ? 64 + i * 31 : 78 + (i - 8) * 27;
+          const y1 = vaiParaMesa ? 148 : 54;
+          return { x0, y0, x1, y1, vaiParaMesa };
+        });
+
+        return `
+          <svg class="f20-festa-svg" id="f20-festa-cenario-svg" viewBox="0 0 350 220" aria-hidden="true">
+            <!-- Bandeja superior (16 bolinhos iniciais) -->
+            <rect x="34" y="42" width="282" height="66" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+            <text x="175" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">Bandeja da Dona Ursa (16 bolinhos)</text>
+
+            <!-- Mesa principal da festa -->
+            <rect x="38" y="160" width="274" height="16" rx="6" fill="#f87171" stroke="#991b1b" stroke-width="2.2"/>
+            <rect x="54" y="176" width="12" height="32" fill="#92400e"/>
+            <rect x="284" y="176" width="12" height="32" fill="#92400e"/>
+            <text x="175" y="196" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">Mesa Principal (Metade)</text>
+
+            ${bolinhos
+              .map(
+                (b, idxB) => `
+              <g class="f20-balao-item" style="--x0:${b.x0}px; --y0:${b.y0}px; --x1:${b.x1}px; --y1:${b.y1}px; transition-delay:${(idxB % 8) * 60}ms;">
+                <polygon points="-9,2 9,2 7,12 -7,12" fill="#fbbf24" stroke="#92400e" stroke-width="1.5"/>
+                <path d="M -10 2 Q -10 -7 0 -7 Q 10 -7 10 2 Z" fill="#f472b6" stroke="#9d174d" stroke-width="1.5"/>
+                <circle cx="0" cy="-8" r="2.8" fill="#ef4444"/>
+              </g>
+            `
+              )
+              .join('')}
+          </svg>
+        `;
+      }
+
+      if (tipo === 'mesas-convidados') {
+        const mesasX = [42, 108, 175, 242, 308];
+        return `
+          <svg class="f20-festa-svg" id="f20-festa-cenario-svg" viewBox="0 0 350 220" aria-hidden="true">
+            <ellipse cx="175" cy="194" rx="164" ry="20" fill="#86efac" stroke="#22c55e" stroke-width="2"/>
+            <text x="175" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">20 Convidados • 4 por mesa</text>
+
+            ${mesasX
+              .map(
+                (mx, mIdx) => `
+              <g class="f20-mesa-grupo" style="transition-delay:${mIdx * 100}ms;">
+                <!-- 4 bichinhos ao redor da mesa -->
+                <circle cx="${mx - 15}" cy="112" r="8" fill="#fed7aa" stroke="#7c2d12" stroke-width="1.8"/>
+                <circle cx="${mx + 15}" cy="112" r="8" fill="#fde68a" stroke="#78350f" stroke-width="1.8"/>
+                <circle cx="${mx - 15}" cy="134" r="8" fill="#fbcfe8" stroke="#831843" stroke-width="1.8"/>
+                <circle cx="${mx + 15}" cy="134" r="8" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="1.8"/>
+                <!-- Mesa redonda -->
+                <ellipse cx="${mx}" cy="126" rx="18" ry="11" fill="#f97316" stroke="#7c2d12" stroke-width="2"/>
+                <rect x="${mx - 3}" y="137" width="6" height="24" fill="#7c2d12"/>
+                <text x="${mx}" y="178" text-anchor="middle" font-size="11" font-weight="900" fill="#1e293b">Mesa ${mIdx + 1}</text>
+              </g>
+            `
+              )
+              .join('')}
+          </svg>
+        `;
+      }
+
+      if (tipo === 'morangos-bolo') {
+        const morangos = Array.from({ length: 15 }, (_, i) => {
+          const vaiNoBolo = i < 5;
+          const x0 = 36 + (i % 5) * 32;
+          const y0 = 66 + Math.floor(i / 5) * 34;
+          const x1 = vaiNoBolo ? 216 + i * 22 : x0;
+          const y1 = vaiNoBolo ? 82 : y0;
+          return { x0, y0, x1, y1 };
+        });
+
+        return `
+          <svg class="f20-festa-svg" id="f20-festa-cenario-svg" viewBox="0 0 350 220" aria-hidden="true">
+            <!-- Cesta com 15 morangos -->
+            <rect x="20" y="46" width="160" height="122" rx="16" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+            <text x="100" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">15 Morangos</text>
+
+            <!-- Grande Bolo da Festa à direita -->
+            <rect x="204" y="132" width="112" height="44" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="2.2"/>
+            <rect x="214" y="94" width="92" height="38" rx="8" fill="#fbcfe8" stroke="#be185d" stroke-width="2.2"/>
+            <text x="260" y="196" text-anchor="middle" font-size="12" font-weight="800" fill="#831843">Bolo (Terça Parte)</text>
+
+            ${morangos
+              .map(
+                (m, idxM) => `
+              <g class="f20-balao-item" style="--x0:${m.x0}px; --y0:${m.y0}px; --x1:${m.x1}px; --y1:${m.y1}px; transition-delay:${(idxM % 5) * 80}ms;">
+                <path d="M -7 -3 Q 0 -7 7 -3 Q 6 8 0 11 Q -6 8 -7 -3 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
+                <path d="M -5 -4 L 0 -8 L 5 -4 Z" fill="#22c55e"/>
+              </g>
+            `
+              )
+              .join('')}
+          </svg>
+        `;
+      }
+
+      // Missão 5: 24 lembrancinhas em 4 grupos de 6
+      const coresPres = ['#3b82f6', '#ec4899', '#f59e0b', '#10b981'];
+      const presentes = Array.from({ length: 24 }, (_, i) => {
+        const grupo = Math.floor(i / 6);
+        const itemNoGrupo = i % 6;
+        const x0 = 42 + (i % 8) * 38;
+        const y0 = 44 + Math.floor(i / 8) * 24;
+        const baseGrupoX = 48 + grupo * 84;
+        const x1 = baseGrupoX + (itemNoGrupo % 2) * 24 - 12;
+        const y1 = 136 + Math.floor(itemNoGrupo / 2) * 20;
+        return { x0, y0, x1, y1, cor: coresPres[grupo] };
+      });
+
+      return `
+        <svg class="f20-festa-svg" id="f20-festa-cenario-svg" viewBox="0 0 350 220" aria-hidden="true">
+          ${[0, 1, 2, 3]
+            .map(
+              (g) => `
+            <rect x="${14 + g * 84}" y="120" width="70" height="82" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="${49 + g * 84}" y="214" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">Grupo ${g + 1}</text>
+          `
+            )
+            .join('')}
+
+          ${presentes
+            .map(
+              (p, idxP) => `
+            <g class="f20-balao-item" style="--x0:${p.x0}px; --y0:${p.y0}px; --x1:${p.x1}px; --y1:${p.y1}px; transition-delay:${(idxP % 6) * 55}ms;">
+              <rect x="-8" y="-7" width="16" height="14" rx="2.5" fill="${p.cor}" stroke="#1e293b" stroke-width="1.4"/>
+              <line x1="0" y1="-7" x2="0" y2="7" stroke="#fef08a" stroke-width="2.5"/>
+              <line x1="-8" y1="0" x2="8" y2="0" stroke="#fef08a" stroke-width="2.5"/>
+            </g>
+          `
+            )
+            .join('')}
+        </svg>
+      `;
+    }
 
     function desenhar() {
       const m = missoes[idx];
@@ -3108,19 +3333,27 @@ window.Fases[20] = (function () {
           ${missoes
             .map(
               (_, i) =>
-                `<span class="f20-festa-deco ${i < idx ? 'ok' : ''}">${i < idx ? '✅' : '🎈'} Missão ${i + 1}</span>`
+                `<span class="f20-festa-deco ${i < idx ? 'ok' : ''} ${i === idx ? 'atual' : ''}">${i < idx ? '✅' : '🎈'} Missão ${i + 1}</span>`
             )
             .join('')}
         </div>
 
-        <div class="f20-festa-missao-card">
-          <div class="f20-conceito-titulo">${m.titulo}</div>
-          <p class="f20-festa-missao-texto">${m.texto}</p>
-          <div class="f20-festa-operacao">${m.operacao}</div>
-          <div class="f20-opcoes-grid">
-            ${opcoesEmb
-              .map((op) => `<button type="button" class="f20-btn-opcao" data-val="${op}">${op}</button>`)
-              .join('')}
+        <div class="f20-festa-layout-split">
+          <!-- COLUNA ESQUERDA: CENÁRIO ILUSTRADO INTERATIVO -->
+          <div class="f20-festa-cenario-box" id="f20-festa-cenario-box">
+            ${gerarCenarioFestaHTML(m.tipo)}
+          </div>
+
+          <!-- COLUNA DIREITA: CARTÃO DA MISSÃO E OPÇÕES -->
+          <div class="f20-festa-missao-card">
+            <div class="f20-conceito-titulo">${m.titulo}</div>
+            <p class="f20-festa-missao-texto">${m.texto}</p>
+            <div class="f20-festa-operacao">${m.operacao}</div>
+            <div class="f20-opcoes-grid">
+              ${opcoesEmb
+                .map((op) => `<button type="button" class="f20-btn-opcao" data-val="${op}">${op}</button>`)
+                .join('')}
+            </div>
           </div>
         </div>
       `;
@@ -3135,6 +3368,16 @@ window.Fases[20] = (function () {
           if (val === m.correto) {
             travado = true;
             btn.classList.add('correta');
+            palco.querySelectorAll('.f20-btn-opcao').forEach((b) => {
+              if (b !== btn) b.disabled = true;
+            });
+
+            // Ativa a animação dos balões / itens sendo distribuídos no cenário!
+            const cenarioBox = palco.querySelector('#f20-festa-cenario-box');
+            if (cenarioBox) {
+              cenarioBox.classList.add('distribuido');
+            }
+
             tocarSomAcerto();
             const msg = `Incrível! Resposta ${m.correto} correta!`;
             atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
@@ -3160,7 +3403,7 @@ window.Fases[20] = (function () {
 
     desenhar();
   }
-
+  
   /* ========================================================================
      ETAPA 13: REVISÃO DA PARTE 2
      ======================================================================== */

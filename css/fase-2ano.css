@@ -7958,244 +7958,130 @@ body.f20-coruja-falando .f20-coruja-bico {
   }
 }
 
-/* Jogos 5, 6 e 7: Metade, Terça Parte e Quarta Parte */
-.f20-frac-pergunta {
-  text-align: center;
-  font-size: 1rem;
-  color: #1e293b;
-  margin-bottom: 8px;
+/* ==========================================================================
+   JOGO 10: GRANDE FESTA FINAL (CENÁRIO ILUSTRADO + BALÕES NAS ÁRVORES)
+   ========================================================================== */
+.f20-festa-deco.atual {
+  border: 2px solid #2563eb !important;
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+  font-weight: 900 !important;
 }
 
-.f20-frac-cestos-grid {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.f20-frac-cesto {
-  flex: 1 1 130px;
-  max-width: 210px;
-  background: #ffffff;
-  border: 2.5px solid #60a5fa;
-  border-radius: 14px;
-  padding: 6px 8px;
-  cursor: pointer;
-}
-
-.f20-frac-cesto.acertou {
-  border-color: #16a34a;
-  background: #dcfce7;
-}
-
-.f20-frac-cesto-topo {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.84rem;
-  font-weight: 800;
-  color: #1e3a8a;
-}
-
-.f20-frac-cesto-itens {
-  min-height: 36px;
-  background: #f0f9ff;
-  border-radius: 10px;
-  margin-top: 4px;
-  padding: 4px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px;
-  justify-content: center;
-}
-
-.f20-frac-item-no-cesto {
-  background: transparent;
-  border: none;
-  font-size: 1.15rem;
-  padding: 0;
-  cursor: pointer;
-}
-
-.f20-frac-monte-box {
-  background: #f8fafc;
-  border: 2px solid #cbd5e1;
-  border-radius: 12px;
-  padding: 6px 10px;
-  margin-top: 8px;
-}
-
-.f20-frac-monte-topo {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  font-size: 0.86rem;
-}
-
-.f20-frac-monte-itens {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px;
-  min-height: 26px;
-  margin-top: 4px;
-  font-size: 1.15rem;
-}
-
-.f20-dica-extra-box {
-  background: #fef3c7;
-  border: 1.5px solid #fbbf24;
-  border-radius: 10px;
-  padding: 4px 10px;
-  margin-top: 6px;
-  text-align: center;
-  font-size: 0.85rem;
-  color: #78350f;
-}
-
-/* Jogo 8: Casinhas das Operações */
-.f20-casinhas-arena {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.f20-trio-numeros {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  color: #334155;
-}
-
-.f20-num-pill {
-  background: #e0e7ff;
-  color: #3730a3;
-  border: 2px solid #818cf8;
-  border-radius: 10px;
-  padding: 2px 10px;
-  font-size: 1.05rem;
-}
-
-.f20-casinhas-historico {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.f20-casinha-feito {
-  background: #dcfce7;
-  color: #166534;
-  border-radius: 999px;
-  padding: 2px 10px;
-  font-weight: 800;
-  font-size: 0.84rem;
-}
-
-.f20-casinha-card {
+.f20-festa-layout-split {
   width: 100%;
-  max-width: 440px;
-  border-radius: 18px;
-  padding: 12px;
-  text-align: center;
-  border: 3px solid #60a5fa;
-  background: #eff6ff;
-}
-
-.f20-casinha-card.amarela {
-  border-color: #facc15;
-  background: #fefce8;
-}
-
-.f20-casinha-telhado {
-  font-weight: 800;
-  font-size: 0.92rem;
-  margin-bottom: 4px;
-}
-
-.f20-casinha-conta {
-  font-size: 1.45rem;
-  font-weight: 900;
-  color: #0f172a;
-  margin: 6px 0;
-}
-
-/* Jogo 9: Saltos do Sapinho */
-.f20-sapo-painel {
-  display: flex;
-  justify-content: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  background: #ecfdf5;
-  border: 1.5px solid #6ee7b7;
-  border-radius: 12px;
-  padding: 5px 12px;
-  font-size: 0.9rem;
-  margin-bottom: 8px;
-}
-
-.f20-trilha-sapo {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  cursor: pointer;
-  margin-bottom: 8px;
-}
-
-.f20-trilha-casa {
-  width: 52px;
-  height: 54px;
-  border-radius: 12px;
-  background: #f1f5f9;
-  border: 2px solid #cbd5e1;
-  display: flex;
-  flex-direction: column;
+  max-width: 880px;
+  margin: 10px auto 4px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
   align-items: center;
-  justify-content: space-between;
-  padding: 3px;
+  gap: 18px;
+  box-sizing: border-box;
 }
 
-.f20-trilha-casa.visitada {
-  background: #dcfce7;
-  border-color: #22c55e;
+.f20-festa-cenario-box {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  box-sizing: border-box;
 }
 
-.f20-trilha-casa.alvo {
-  border-color: #f97316;
+.f20-festa-svg {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.08));
 }
 
-.f20-sapo-no-numero {
-  font-size: 1.15rem;
-  line-height: 1.1;
-  min-height: 20px;
+/* Posição inicial vs posição distribuída (quando acerta, voam para as árvores/mesas!) */
+.f20-balao-item {
+  transform: translate(var(--x0), var(--y0));
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.f20-trilha-num {
-  font-weight: 900;
-  font-size: 0.88rem;
-  color: #0f172a;
+.f20-festa-cenario-box.distribuido .f20-balao-item {
+  transform: translate(var(--x1), var(--y1));
 }
 
-.f20-sapo-controles {
-  text-align: center;
-  margin-bottom: 8px;
+.f20-cachos-chao {
+  transition: opacity 0.4s ease;
 }
 
-.f20-btn-pular {
-  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
-  color: #fff;
-  border: none;
-  border-radius: 12px;
-  padding: 8px 18px;
-  font-weight: 800;
-  font-size: 0.96rem;
-  cursor: pointer;
-  box-shadow: 0 3px 0 #047857;
+.f20-festa-cenario-box.distribuido .f20-cachos-chao {
+  opacity: 0;
+}
+
+/* Mesas da Missão 3 surgem suavemente ao acertar */
+.f20-mesa-grupo {
+  opacity: 0.32;
+  transform: scale(0.92);
+  transform-origin: center;
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.f20-festa-cenario-box.distribuido .f20-mesa-grupo {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.f20-festa-missao-card {
+  width: 100%;
+  margin: 0 !important;
+  box-sizing: border-box;
+}
+
+/* Responsividade Mobile: Celular em pé (Retrato) */
+@media screen and (max-width: 767px) and (orientation: portrait) {
+  .f20-festa-layout-split {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    margin-top: 6px !important;
+  }
+  .f20-festa-svg {
+    max-width: 300px !important;
+  }
+  .f20-festa-missao-card {
+    padding: 12px 14px !important;
+  }
+}
+
+/* Responsividade Mobile: Celular deitado (Landscape) */
+@media screen and (max-height: 520px) and (orientation: landscape) {
+  .f20-festa-decoracoes {
+    margin-bottom: 4px !important;
+    gap: 4px !important;
+  }
+  .f20-festa-deco {
+    padding: 2px 8px !important;
+    font-size: 0.72rem !important;
+  }
+  .f20-festa-layout-split {
+    grid-template-columns: 0.95fr 1.15fr !important;
+    gap: 10px !important;
+    margin: 2px auto 0 !important;
+  }
+  .f20-festa-svg {
+    max-width: 240px !important;
+  }
+  .f20-festa-missao-card {
+    padding: 8px 10px !important;
+  }
+  .f20-festa-missao-texto {
+    font-size: 0.84rem !important;
+    margin: 4px 0 !important;
+  }
+  .f20-festa-operacao {
+    font-size: 1rem !important;
+    padding: 4px 12px !important;
+    margin: 4px auto 8px !important;
+  }
+  .f20-festa-missao-card .f20-btn-opcao {
+    padding: 6px 14px !important;
+    font-size: 1.05rem !important;
+  }
 }
 
 /* Jogo 10: Festa dos Animais */
