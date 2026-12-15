@@ -7811,8 +7811,8 @@ body.f20-coruja-falando .f20-coruja-bico {
 }
 
 .f20-btn-pulo-opcao.correta {
-  ring: 4px solid #fef08a;
-  box-shadow: 0 0 0 4px #facc15, 0 5px 0 #15803d;
+  outline: 3px solid #fef08a;
+  box-shadow: 0 0 0 5px #facc15, 0 5px 0 #15803d;
   transform: scale(1.05);
 }
 
