@@ -83,6 +83,13 @@ window.Fases[20] = (function () {
     }
 
     try {
+      // Desvincula eventos da fala anterior antes de cancelar para não disparar onerror/onend fantasma
+      if (window._utteranceAtiva) {
+        window._utteranceAtiva.onstart = null;
+        window._utteranceAtiva.onend = null;
+        window._utteranceAtiva.onerror = null;
+      }
+
       window.speechSynthesis.cancel();
       if (window.speechSynthesis.paused) {
         window.speechSynthesis.resume();
@@ -92,7 +99,7 @@ window.Fases[20] = (function () {
       let finalizado = false;
       let timerSeguranca = null;
 
-      const concluir = () => {
+      const concluir = (comRespiro = false) => {
         if (finalizado || meuId !== falaIdAtual) return;
         finalizado = true;
 
@@ -101,12 +108,19 @@ window.Fases[20] = (function () {
         if (mascoteAtual) mascoteAtual.classList.remove('falando');
 
         if (typeof aoTerminar === 'function') {
-          aoTerminar();
+          if (comRespiro) {
+            setTimeout(() => {
+              if (meuId === falaIdAtual) aoTerminar();
+            }, 450);
+          } else {
+            aoTerminar();
+          }
         }
       };
 
-      const tempoSeguranca = Math.min(22000, Math.max(4500, textoFalado.length * 130));
-      timerSeguranca = setTimeout(concluir, tempoSeguranca);
+      // Tempo de segurança folgado (considerando rate 0.96 + pausas de pontuação no celular)
+      const tempoSeguranca = Math.min(25000, Math.max(7000, textoFalado.length * 145 + 1500));
+      timerSeguranca = setTimeout(() => concluir(false), tempoSeguranca);
 
       setTimeout(() => {
         if (meuId !== falaIdAtual) return;
@@ -126,11 +140,15 @@ window.Fases[20] = (function () {
           }
         };
 
-        fala.onend = concluir;
-        fala.onerror = concluir;
+        fala.onend = () => concluir(true);
+        fala.onerror = (e) => {
+          // Ignora erro causado intencionalmente por cancelamento
+          if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
+          concluir(false);
+        };
 
         window.speechSynthesis.speak(fala);
-      }, 50);
+      }, 90);
     } catch (erro) {
       const mascoteAtual = document.getElementById('mascote-fase');
       if (mascoteAtual) mascoteAtual.classList.remove('falando');
@@ -2185,8 +2203,12 @@ window.Fases[20] = (function () {
                 }
               };
 
-              falar(msg, avancar);
-              timerSeg = setTimeout(avancar, 8500);
+              falar(msg, () => {
+                setTimeout(avancar, 500);
+              });
+
+              const tempoMaxFala = Math.max(10000, msg.length * 100 + 2500);
+              timerSeg = setTimeout(avancar, tempoMaxFala);
             } else if (totalPintados === terca) {
               tocarSomErro();
               atualizarStatus(
