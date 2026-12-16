@@ -3217,25 +3217,84 @@ window.Fases[20] = (function () {
       }
 
       if (tipo === 'mesas-convidados') {
-        const mesasX = [42, 108, 175, 242, 308];
-        return `
-          <svg class="f20-festa-svg" id="f20-festa-cenario-svg" viewBox="0 0 350 220" aria-hidden="true">
-            <ellipse cx="175" cy="194" rx="164" ry="20" fill="#86efac" stroke="#22c55e" stroke-width="2"/>
-            <text x="175" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">20 Convidados • 4 por mesa</text>
+        const configsMesas = [
+          { x: 42, toalha: '#fef08a', bordaToalha: '#ca8a04', band: '#ef4444', b1: '#f97316', b2: '#fde047', b3: '#fb7185', b4: '#fdba74', orelha1: 'urso', orelha2: 'gato' },
+          { x: 108, toalha: '#fdba74', bordaToalha: '#c2410c', band: '#3b82f6', b1: '#93c5fd', b2: '#fed7aa', b3: '#cbd5e1', b4: '#fda4af', orelha1: 'coelho', orelha2: 'urso' },
+          { x: 175, toalha: '#fca5a5', bordaToalha: '#b91c1c', band: '#facc15', b1: '#d97706', b2: '#fed7aa', b3: '#f87171', b4: '#fde68a', orelha1: 'urso', orelha2: 'raposa' },
+          { x: 242, toalha: '#bae6fd', bordaToalha: '#0369a1', band: '#f97316', b1: '#fdba74', b2: '#e2e8f0', b3: '#fde047', b4: '#ddd6fe', orelha1: 'gato', orelha2: 'urso' },
+          { x: 308, toalha: '#f9a8d4', bordaToalha: '#be185d', band: '#22c55e', b1: '#f8fafc', b2: '#fed7aa', b3: '#fde68a', b4: '#fbcfe8', orelha1: 'coelho', orelha2: 'raposa' }
+        ];
 
-            ${mesasX
+        function desenharBichinhoSentado(cx, cy, cor, tipoOrelha) {
+          const orelhas =
+            tipoOrelha === 'coelho'
+              ? `<ellipse cx="${cx - 3.2}" cy="${cy - 11}" rx="2.2" ry="5.5" fill="${cor}" stroke="#451a03" stroke-width="1.2"/>
+                 <ellipse cx="${cx + 3.2}" cy="${cy - 11}" rx="2.2" ry="5.5" fill="${cor}" stroke="#451a03" stroke-width="1.2"/>`
+              : tipoOrelha === 'gato' || tipoOrelha === 'raposa'
+              ? `<polygon points="${cx - 7},${cy - 4} ${cx - 4},${cy - 11} ${cx - 1},${cy - 5}" fill="${cor}" stroke="#451a03" stroke-width="1.2"/>
+                 <polygon points="${cx + 7},${cy - 4} ${cx + 4},${cy - 11} ${cx + 1},${cy - 5}" fill="${cor}" stroke="#451a03" stroke-width="1.2"/>`
+              : `<circle cx="${cx - 5.5}" cy="${cy - 6.5}" r="3" fill="${cor}" stroke="#451a03" stroke-width="1.2"/>
+                 <circle cx="${cx + 5.5}" cy="${cy - 6.5}" r="3" fill="${cor}" stroke="#451a03" stroke-width="1.2"/>`;
+
+          return `
+            <g>
+              ${orelhas}
+              <circle cx="${cx}" cy="${cy}" r="7.2" fill="${cor}" stroke="#451a03" stroke-width="1.4"/>
+              <circle cx="${cx - 2.4}" cy="${cy - 1}" r="1.1" fill="#1e293b"/>
+              <circle cx="${cx + 2.4}" cy="${cy - 1}" r="1.1" fill="#1e293b"/>
+              <ellipse cx="${cx}" cy="${cy + 1.5}" rx="1.6" ry="1.1" fill="#7c2d12"/>
+            </g>
+          `;
+        }
+
+        return `
+          <svg class="f20-festa-svg" id="f20-festa-cenario-svg" viewBox="0 0 350 225" aria-hidden="true">
+            <!-- Gramado oval com florzinhas -->
+            <ellipse cx="175" cy="186" rx="164" ry="28" fill="#86efac" stroke="#22c55e" stroke-width="2"/>
+            <ellipse cx="175" cy="183" rx="146" ry="20" fill="#bbf7d0" opacity="0.55"/>
+            <circle cx="52" cy="176" r="3" fill="#ffffff"/><circle cx="52" cy="176" r="1.2" fill="#facc15"/>
+            <circle cx="96" cy="196" r="3" fill="#ffffff"/><circle cx="96" cy="196" r="1.2" fill="#facc15"/>
+            <circle cx="255" cy="198" r="3" fill="#ffffff"/><circle cx="255" cy="198" r="1.2" fill="#facc15"/>
+            <circle cx="298" cy="178" r="3" fill="#ffffff"/><circle cx="298" cy="178" r="1.2" fill="#facc15"/>
+
+            <text x="175" y="24" text-anchor="middle" font-size="13.5" font-weight="900" fill="#1e293b">20 Convidados • 4 por mesa</text>
+
+            ${configsMesas
               .map(
-                (mx, mIdx) => `
-              <g class="f20-mesa-grupo" style="transition-delay:${mIdx * 100}ms;">
-                <!-- 4 bichinhos ao redor da mesa -->
-                <circle cx="${mx - 15}" cy="112" r="8" fill="#fed7aa" stroke="#7c2d12" stroke-width="1.8"/>
-                <circle cx="${mx + 15}" cy="112" r="8" fill="#fde68a" stroke="#78350f" stroke-width="1.8"/>
-                <circle cx="${mx - 15}" cy="134" r="8" fill="#fbcfe8" stroke="#831843" stroke-width="1.8"/>
-                <circle cx="${mx + 15}" cy="134" r="8" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="1.8"/>
-                <!-- Mesa redonda -->
-                <ellipse cx="${mx}" cy="126" rx="18" ry="11" fill="#f97316" stroke="#7c2d12" stroke-width="2"/>
-                <rect x="${mx - 3}" y="137" width="6" height="24" fill="#7c2d12"/>
-                <text x="${mx}" y="178" text-anchor="middle" font-size="11" font-weight="900" fill="#1e293b">Mesa ${mIdx + 1}</text>
+                (m, mIdx) => `
+              <g class="f20-mesa-grupo" style="transition-delay:${mIdx * 95}ms;">
+                <!-- 2 Bichinhos atrás da mesa -->
+                ${desenharBichinhoSentado(m.x - 13, 66, m.b1, m.orelha1)}
+                ${desenharBichinhoSentado(m.x + 13, 66, m.b2, m.orelha2)}
+
+                <!-- Cadeirinhas laterais -->
+                <rect x="${m.x - 24}" y="94" width="8" height="18" rx="2" fill="#d97706" stroke="#78350f" stroke-width="1.3"/>
+                <rect x="${m.x + 16}" y="94" width="8" height="18" rx="2" fill="#d97706" stroke="#78350f" stroke-width="1.3"/>
+
+                <!-- Toalha e mesa festiva -->
+                <path d="M ${m.x - 20} 82 L ${m.x + 20} 82 L ${m.x + 22} 102 Q ${m.x} 106 ${m.x - 22} 102 Z" fill="${m.toalha}" stroke="${m.bordaToalha}" stroke-width="1.6" stroke-linejoin="round"/>
+                <ellipse cx="${m.x}" cy="82" rx="20" ry="7.5" fill="#fffbeb" stroke="${m.bordaToalha}" stroke-width="1.6"/>
+                <!-- Bandeirinhas na toalha -->
+                <polygon points="${m.x - 16},90 ${m.x - 10},90 ${m.x - 13},97" fill="${m.band}"/>
+                <polygon points="${m.x - 8},91 ${m.x - 2},91 ${m.x - 5},98" fill="#ffffff"/>
+                <polygon points="${m.x + 2},91 ${m.x + 8},91 ${m.x + 5},98" fill="${m.band}"/>
+                <polygon points="${m.x + 10},90 ${m.x + 16},90 ${m.x + 13},97" fill="#ffffff"/>
+                <!-- Pratinhos/docinhos em cima da mesa -->
+                <circle cx="${m.x - 7}" cy="81" r="3" fill="#fde047" stroke="#ca8a04" stroke-width="1"/>
+                <circle cx="${m.x + 7}" cy="81" r="3" fill="#fca5a5" stroke="#dc2626" stroke-width="1"/>
+                <circle cx="${m.x}" cy="79" r="3.5" fill="#93c5fd" stroke="#2563eb" stroke-width="1"/>
+
+                <!-- 2 Bichinhos na frente da mesa -->
+                ${desenharBichinhoSentado(m.x - 14, 102, m.b3, m.orelha2)}
+                ${desenharBichinhoSentado(m.x + 14, 102, m.b4, m.orelha1)}
+
+                <!-- Perninhas das cadeiras -->
+                <line x1="${m.x - 18}" y1="110" x2="${m.x - 18}" y2="118" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+                <line x1="${m.x - 10}" y1="110" x2="${m.x - 10}" y2="118" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+                <line x1="${m.x + 10}" y1="110" x2="${m.x + 10}" y2="118" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+                <line x1="${m.x + 18}" y1="110" x2="${m.x + 18}" y2="118" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+
+                <text x="${m.x}" y="133" text-anchor="middle" font-size="11" font-weight="900" fill="#1e293b">Mesa ${mIdx + 1}</text>
               </g>
             `
               )
@@ -3245,32 +3304,70 @@ window.Fases[20] = (function () {
       }
 
       if (tipo === 'morangos-bolo') {
+        // 15 morangos na bandeja (3 linhas x 5 colunas).
+        // Ao acertar, a fileira de cima (5 morangos = terça parte) voa para o topo do bolo,
+        // deixando exatamente 2 fileiras de 5 morangos na bandeja e os 5 morangos no bolo!
         const morangos = Array.from({ length: 15 }, (_, i) => {
           const vaiNoBolo = i < 5;
-          const x0 = 36 + (i % 5) * 32;
-          const y0 = 66 + Math.floor(i / 5) * 34;
-          const x1 = vaiNoBolo ? 216 + i * 22 : x0;
-          const y1 = vaiNoBolo ? 82 : y0;
+          const col = i % 5;
+          const row = Math.floor(i / 5);
+          const x0 = 36 + col * 32;
+          const y0 = 66 + row * 33;
+          // Posições em arco no topo do bolo rosa
+          const posicoesBoloX = [232, 246, 260, 274, 288];
+          const posicoesBoloY = [78, 74, 73, 74, 78];
+          const x1 = vaiNoBolo ? posicoesBoloX[i] : x0;
+          const y1 = vaiNoBolo ? posicoesBoloY[i] : y0;
           return { x0, y0, x1, y1 };
         });
 
         return `
           <svg class="f20-festa-svg" id="f20-festa-cenario-svg" viewBox="0 0 350 220" aria-hidden="true">
-            <!-- Cesta com 15 morangos -->
-            <rect x="20" y="46" width="160" height="122" rx="16" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
-            <text x="100" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">15 Morangos</text>
+            <!-- Bandeja com 15 morangos -->
+            <rect x="18" y="44" width="164" height="128" rx="16" fill="#ffe4e6" stroke="#f43f5e" stroke-width="2.2"/>
+            <text x="100" y="34" text-anchor="middle" font-size="12.5" font-weight="900" fill="#9f1239">15 Morangos</text>
 
-            <!-- Grande Bolo da Festa à direita -->
-            <rect x="204" y="132" width="112" height="44" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="2.2"/>
-            <rect x="214" y="94" width="92" height="38" rx="8" fill="#fbcfe8" stroke="#be185d" stroke-width="2.2"/>
-            <text x="260" y="196" text-anchor="middle" font-size="12" font-weight="800" fill="#831843">Bolo (Terça Parte)</text>
+            <!-- BOLO FESTIVO DE 2 ANDARES COM COBERTURA ROSA E CHANTILLY -->
+            <g class="f20-bolo-festa-grupo">
+              <!-- Prato/base inferior -->
+              <ellipse cx="260" cy="176" rx="64" ry="11" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <!-- Andar de baixo (creme dourado) -->
+              <path d="M 206 132 L 314 132 L 314 170 Q 260 182 206 170 Z" fill="#fde68a" stroke="#b45309" stroke-width="2.2"/>
+              <!-- Cobertura creme escorrendo no andar de baixo -->
+              <path d="M 206 132 L 314 132 L 314 146 Q 305 154 296 145 Q 287 155 278 145 Q 269 156 260 145 Q 251 156 242 145 Q 233 155 224 145 Q 215 154 206 146 Z" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+              <!-- Babadinhos de chantilly na base -->
+              ${[214, 227, 240, 253, 267, 280, 293, 306]
+                .map((cx) => `<circle cx="${cx}" cy="171" r="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>`)
+                .join('')}
 
+              <!-- Andar de cima (rosa morango) -->
+              <path d="M 220 86 L 300 86 L 300 128 Q 260 138 220 128 Z" fill="#f9a8d4" stroke="#be185d" stroke-width="2.2"/>
+              <!-- Cobertura rosa brilhante escorrendo no topo -->
+              <ellipse cx="260" cy="86" rx="40" ry="12" fill="#fbcfe8" stroke="#be185d" stroke-width="2"/>
+              <path d="M 220 86 L 300 86 L 300 100 Q 292 110 284 100 Q 276 112 268 100 Q 260 113 252 100 Q 244 112 236 100 Q 228 110 220 100 Z" fill="#f472b6" stroke="#be185d" stroke-width="1.6"/>
+              <!-- Babadinhos de chantilly entre os andares -->
+              ${[224, 236, 248, 260, 272, 284, 296]
+                .map((cx) => `<circle cx="${cx}" cy="129" r="5.5" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>`)
+                .join('')}
+            </g>
+
+            <text x="260" y="204" text-anchor="middle" font-size="12.5" font-weight="900" fill="#831843">Bolo (Terça Parte)</text>
+
+            <!-- 15 Morangos detalhados com folhinhas e sementinhas -->
             ${morangos
               .map(
                 (m, idxM) => `
-              <g class="f20-balao-item" style="--x0:${m.x0}px; --y0:${m.y0}px; --x1:${m.x1}px; --y1:${m.y1}px; transition-delay:${(idxM % 5) * 80}ms;">
-                <path d="M -7 -3 Q 0 -7 7 -3 Q 6 8 0 11 Q -6 8 -7 -3 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
-                <path d="M -5 -4 L 0 -8 L 5 -4 Z" fill="#22c55e"/>
+              <g class="f20-balao-item" style="--x0:${m.x0}px; --y0:${m.y0}px; --x1:${m.x1}px; --y1:${m.y1}px; transition-delay:${(idxM % 5) * 85}ms;">
+                <path d="M -8 -4 Q 0 -9 8 -4 Q 7 9 0 13 Q -7 9 -8 -4 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
+                <!-- Sementinhas -->
+                <circle cx="-3" cy="1" r="0.8" fill="#fef08a"/>
+                <circle cx="3" cy="1" r="0.8" fill="#fef08a"/>
+                <circle cx="0" cy="5" r="0.8" fill="#fef08a"/>
+                <circle cx="-2.5" cy="8" r="0.8" fill="#fef08a"/>
+                <circle cx="2.5" cy="8" r="0.8" fill="#fef08a"/>
+                <!-- Folhinhas verdes no topo -->
+                <path d="M -7 -5 Q -3 -10 0 -6 Q 3 -10 7 -5 Q 3 -3 0 -5 Q -3 -3 -7 -5 Z" fill="#22c55e" stroke="#14532d" stroke-width="1.2"/>
+                <path d="M 0 -6 L 0 -10" stroke="#14532d" stroke-width="1.4" stroke-linecap="round"/>
               </g>
             `
               )
@@ -3403,7 +3500,7 @@ window.Fases[20] = (function () {
 
     desenhar();
   }
-  
+
   /* ========================================================================
      ETAPA 13: REVISÃO DA PARTE 2
      ======================================================================== */
