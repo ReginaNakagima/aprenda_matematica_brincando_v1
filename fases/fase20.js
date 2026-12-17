@@ -3099,7 +3099,7 @@ window.Fases[20] = (function () {
     let idx = 0;
 
     // Caminho da pasta onde estão as imagens Preparativo_1..3 e Grande_Festa
-    const pastaImagens = ''; // Ex.: 'assets/' ou 'img/' se estiverem em subpasta
+    const pastaImagens = 'img/'; // Ex.: 'assets/' ou 'img/' se estiverem em subpasta
 
     const preparativos = {
       1: {
