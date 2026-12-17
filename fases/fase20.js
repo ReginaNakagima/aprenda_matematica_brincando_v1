@@ -3044,7 +3044,7 @@ window.Fases[20] = (function () {
     desenhar();
   }
 
-  /* ========================================================================
+/* ========================================================================
      ETAPA 12 (JOGO 10): GRANDE FESTA FINAL DA FLORESTA (CHEFE FINAL LÚDICO)
      ======================================================================== */
   function renderizarEtapa12Jogo10FestaFinal() {
@@ -3098,23 +3098,89 @@ window.Fases[20] = (function () {
 
     let idx = 0;
 
+    // Caminho da pasta onde estão as imagens Preparativo_1..3 e Grande_Festa
+    const pastaImagens = ''; // Ex.: 'assets/' ou 'img/' se estiverem em subpasta
+
+    const preparativos = {
+      1: {
+        img: `${pastaImagens}Preparativo_1.jpeg`,
+        titulo: '🎪 Preparativos da Festa (1 de 3)',
+        texto: 'Olha que lindo! Os 12 balões já estão nas árvores e os 8 bolinhos estão na mesa principal!',
+        fala: 'Olha que lindo como a festa está ficando! Os 12 balões já estão nas árvores e a metade dos bolinhos já está na mesa principal!',
+        textoBotao: 'Ir para a Missão 3 ➜'
+      },
+      2: {
+        img: `${pastaImagens}Preparativo_2.jpeg`,
+        titulo: '🎪 Preparativos da Festa (2 de 3)',
+        texto: 'O bolo de morango chegou no centro da mesa! Agora só falta arrumar os convidados!',
+        fala: 'Que demais! O bolo de morango chegou no centro da mesa! Vamos continuar os preparativos!',
+        textoBotao: 'Ir para a Missão 4 ➜'
+      },
+      3: {
+        img: `${pastaImagens}Preparativo_3.jpeg`,
+        titulo: '🎪 Preparativos da Festa (3 de 3)',
+        texto: 'As 5 mesinhas coloridas já estão prontas! Só falta a última missão: as lembrancinhas!',
+        fala: 'Uau! As 5 mesinhas coloridas já estão prontas! Só falta a missão final das lembrancinhas!',
+        textoBotao: 'Ir para a Missão 5 ➜'
+      },
+      4: {
+        img: `${pastaImagens}Grande_Festa.jpeg`,
+        titulo: '🎉 A GRANDE FESTA DA FLORESTA!',
+        texto: 'Parabéns! Todos os convidados chegaram e a festa ficou maravilhosa graças a você!',
+        fala: 'Parabéns! Você completou todas as missões! Todos os bichinhos chegaram e a Grande Festa da Floresta ficou maravilhosa!',
+        textoBotao: 'Ir para a Revisão ➜'
+      }
+    };
+
+    function mostrarTelaPreparativo(numPrep, aoContinuar) {
+      const p = preparativos[numPrep];
+      const ehFinal = numPrep === 4;
+
+      const { palco, status } = criarLayoutBase(
+        p.titulo,
+        ehFinal ? '🏆 Missões concluídas! Hora de comemorar!' : '✨ Veja como está ficando a nossa festa!'
+      );
+
+      palco.innerHTML = `
+        <div class="f20-prep-card ${ehFinal ? 'final' : ''}">
+          <div class="f20-prep-img-wrap">
+            <img src="${p.img}" alt="${p.titulo}" class="f20-prep-img" />
+          </div>
+          <p class="f20-prep-texto">${p.texto}</p>
+          <button type="button" class="f20-btn-continuar-prep" id="f20-btn-continuar-prep">
+            ${p.textoBotao}
+          </button>
+        </div>
+      `;
+
+      atualizarStatus(
+        status,
+        ehFinal ? '🎉 Tudo pronto para a festa!' : 'Toque no botão para continuar a próxima missão!',
+        'sucesso'
+      );
+      falar(p.fala);
+
+      const btn = palco.querySelector('#f20-btn-continuar-prep');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          aoContinuar();
+        });
+      }
+    }
+
     // Gera o SVG ilustrado de cada missão (antes e depois de acertar)
     function gerarCenarioFestaHTML(tipo) {
       if (tipo === 'arvores-baloes') {
         const cores = ['#ef4444', '#3b82f6', '#facc15', '#a855f7', '#fb923c', '#22c55e'];
-        // Posições iniciais na grama (2 cachos de 6 balões) -> posições finais (4 balões em cada uma das 3 árvores)
         const baloes = [
-          // Árvore 1 (x ≈ 68)
           { c: cores[0], x0: 112, y0: 132, x1: 42, y1: 68 },
           { c: cores[1], x0: 128, y0: 124, x1: 58, y1: 54 },
           { c: cores[2], x0: 144, y0: 132, x1: 78, y1: 56 },
           { c: cores[3], x0: 115, y0: 148, x1: 94, y1: 72 },
-          // Árvore 2 (x ≈ 175)
           { c: cores[4], x0: 128, y0: 145, x1: 148, y1: 64 },
           { c: cores[5], x0: 142, y0: 148, x1: 166, y1: 48 },
           { c: cores[0], x0: 214, y0: 132, x1: 186, y1: 50 },
           { c: cores[1], x0: 230, y0: 124, x1: 204, y1: 66 },
-          // Árvore 3 (x ≈ 282)
           { c: cores[2], x0: 246, y0: 132, x1: 256, y1: 68 },
           { c: cores[3], x0: 216, y0: 148, x1: 274, y1: 54 },
           { c: cores[4], x0: 230, y0: 145, x1: 292, y1: 56 },
@@ -3125,7 +3191,6 @@ window.Fases[20] = (function () {
 
         return `
           <svg class="f20-festa-svg" id="f20-festa-cenario-svg" viewBox="0 0 350 220" aria-hidden="true">
-            <!-- Gramado oval com florzinhas -->
             <ellipse cx="175" cy="192" rx="164" ry="22" fill="#86efac" stroke="#22c55e" stroke-width="2"/>
             <ellipse cx="175" cy="189" rx="146" ry="15" fill="#bbf7d0" opacity="0.6"/>
             <circle cx="44" cy="196" r="3" fill="#ffffff"/>
@@ -3135,15 +3200,12 @@ window.Fases[20] = (function () {
             <circle cx="175" cy="204" r="3" fill="#ffffff"/>
             <circle cx="175" cy="204" r="1.2" fill="#facc15"/>
 
-            <!-- 3 Árvores da clareira -->
             ${arvoresX
               .map(
                 (ax) => `
               <g class="f20-arvore-grupo">
-                <!-- Tronco -->
                 <path d="M ${ax - 9} 188 Q ${ax - 7} 145 ${ax - 14} 118 L ${ax - 6} 115 L ${ax} 126 L ${ax + 7} 114 L ${ax + 15} 118 Q ${ax + 7} 145 ${ax + 9} 188 Z" fill="#92400e" stroke="#451a03" stroke-width="2.2" stroke-linejoin="round"/>
                 <ellipse cx="${ax}" cy="154" rx="3.2" ry="5.5" fill="#451a03"/>
-                <!-- Copa frondosa -->
                 <path d="M ${ax - 44} 102 C ${ax - 54} 84, ${ax - 42} 58, ${ax - 24} 54 C ${ax - 20} 34, ${ax + 20} 34, ${ax + 24} 54 C ${ax + 44} 58, ${ax + 54} 84, ${ax + 42} 104 C ${ax + 34} 122, ${ax - 34} 122, ${ax - 44} 102 Z" fill="#4ade80" stroke="#166534" stroke-width="2.4" stroke-linejoin="round"/>
                 <path d="M ${ax - 28} 66 Q ${ax - 18} 58 ${ax - 10} 66 M ${ax + 10} 64 Q ${ax + 20} 56 ${ax + 28} 65 M ${ax - 12} 96 Q ${ax} 88 ${ax + 12} 96" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
               </g>
@@ -3151,7 +3213,6 @@ window.Fases[20] = (function () {
               )
               .join('')}
 
-            <!-- Fitas na grama (visíveis antes de subir) -->
             <g class="f20-cachos-chao">
               <line x1="128" y1="158" x2="128" y2="188" stroke="#7c3aed" stroke-width="2"/>
               <path d="M 122 184 Q 128 188 134 184" fill="none" stroke="#7c3aed" stroke-width="2"/>
@@ -3159,7 +3220,6 @@ window.Fases[20] = (function () {
               <path d="M 224 184 Q 230 188 236 184" fill="none" stroke="#7c3aed" stroke-width="2"/>
             </g>
 
-            <!-- 12 Balões animados que voam para as árvores -->
             ${baloes
               .map(
                 (b, idxB) => `
@@ -3177,7 +3237,6 @@ window.Fases[20] = (function () {
       }
 
       if (tipo === 'bolos-mesa') {
-        // 16 bolinhos (8 vão para a mesa principal em destaque, 8 ficam na bandeja da Dona Ursa)
         const bolinhos = Array.from({ length: 16 }, (_, i) => {
           const vaiParaMesa = i < 8;
           const col0 = i % 8;
@@ -3191,11 +3250,9 @@ window.Fases[20] = (function () {
 
         return `
           <svg class="f20-festa-svg" id="f20-festa-cenario-svg" viewBox="0 0 350 220" aria-hidden="true">
-            <!-- Bandeja superior (16 bolinhos iniciais) -->
             <rect x="34" y="42" width="282" height="66" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
             <text x="175" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">Bandeja da Dona Ursa (16 bolinhos)</text>
 
-            <!-- Mesa principal da festa -->
             <rect x="38" y="160" width="274" height="16" rx="6" fill="#f87171" stroke="#991b1b" stroke-width="2.2"/>
             <rect x="54" y="176" width="12" height="32" fill="#92400e"/>
             <rect x="284" y="176" width="12" height="32" fill="#92400e"/>
@@ -3223,8 +3280,8 @@ window.Fases[20] = (function () {
             toalha: '#fde047',
             borda: '#ca8a04',
             estiloToalha: 'lisa',
-            cadTE: '#f87171', cadTD: '#fbbf24', // cadeiras traseiras (esq/dir)
-            cadFE: '#f87171', cadFD: '#fb923c', // cadeiras frontais (esq/dir)
+            cadTE: '#f87171', cadTD: '#fbbf24',
+            cadFE: '#f87171', cadFD: '#fb923c',
             centro: 'flor'
           },
           {
@@ -3272,12 +3329,9 @@ window.Fases[20] = (function () {
           const hEncosto = ehFrente ? 13 : 12;
           return `
             <g>
-              <!-- Pernas de madeira -->
               <line x1="${cx - w / 2 + 2}" y1="${cy + 4}" x2="${cx - w / 2 + 1}" y2="${cy + 14}" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
               <line x1="${cx + w / 2 - 2}" y1="${cy + 4}" x2="${cx + w / 2 - 1}" y2="${cy + 14}" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
-              <!-- Assento -->
               <rect x="${cx - w / 2}" y="${cy}" width="${w}" height="6" rx="2" fill="${cor}" stroke="#78350f" stroke-width="1.3"/>
-              <!-- Encosto -->
               <rect x="${cx - w / 2 + 0.5}" y="${cy - hEncosto + 1}" width="${w - 1}" height="${hEncosto}" rx="3.5" fill="${cor}" stroke="#78350f" stroke-width="1.3"/>
               <rect x="${cx - w / 2 + 3}" y="${cy - hEncosto + 4}" width="${w - 6}" height="${hEncosto - 6}" rx="1.5" fill="#ffffff" opacity="0.22"/>
             </g>
@@ -3306,7 +3360,6 @@ window.Fases[20] = (function () {
 
         return `
           <svg class="f20-festa-svg" id="f20-festa-cenario-svg" viewBox="0 0 350 190" aria-hidden="true">
-            <!-- Gramado oval posicionado logo abaixo das mesinhas -->
             <ellipse cx="175" cy="144" rx="164" ry="26" fill="#86efac" stroke="#22c55e" stroke-width="2"/>
             <ellipse cx="175" cy="142" rx="146" ry="18" fill="#bbf7d0" opacity="0.55"/>
             <circle cx="52" cy="158" r="2.8" fill="#ffffff"/><circle cx="52" cy="158" r="1.1" fill="#facc15"/>
@@ -3319,15 +3372,12 @@ window.Fases[20] = (function () {
               .map(
                 (m, mIdx) => `
               <g class="f20-mesa-grupo" style="transition-delay:${mIdx * 90}ms;">
-                <!-- 2 cadeiras de trás -->
                 ${desenharCadeira(m.x - 16, 98, m.cadTE, false)}
                 ${desenharCadeira(m.x + 16, 98, m.cadTD, false)}
 
-                <!-- Pé central da mesa -->
                 <rect x="${m.x - 3}" y="114" width="6" height="16" fill="#92400e"/>
                 <ellipse cx="${m.x}" cy="130" rx="10" ry="3.5" fill="#78350f"/>
 
-                <!-- Toalha redonda da mesa -->
                 <path d="M ${m.x - 21} 96 L ${m.x + 21} 96 L ${m.x + 23} 116 Q ${m.x} 122 ${m.x - 23} 116 Z" fill="${m.toalha}" stroke="${m.borda}" stroke-width="1.6" stroke-linejoin="round"/>
                 <ellipse cx="${m.x}" cy="96" rx="21" ry="8.5" fill="${m.toalha}" stroke="${m.borda}" stroke-width="1.6"/>
                 <ellipse cx="${m.x}" cy="96" rx="18" ry="6.5" fill="#ffffff" opacity="0.25"/>
@@ -3350,14 +3400,12 @@ window.Fases[20] = (function () {
                     : ''
                 }
 
-                <!-- Pratinhos e copinhos sobre a mesa -->
                 <ellipse cx="${m.x - 9}" cy="98" rx="4.5" ry="2.2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
                 <ellipse cx="${m.x + 9}" cy="98" rx="4.5" ry="2.2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
                 <rect x="${m.x - 12}" y="89" width="4" height="6" rx="1" fill="#f472b6"/>
                 <rect x="${m.x + 8}" y="89" width="4" height="6" rx="1" fill="#38bdf8"/>
                 ${desenharCentroMesa(m.x, 96, m.centro)}
 
-                <!-- 2 cadeiras da frente -->
                 ${desenharCadeira(m.x - 16, 121, m.cadFE, true)}
                 ${desenharCadeira(m.x + 16, 121, m.cadFD, true)}
 
@@ -3371,16 +3419,12 @@ window.Fases[20] = (function () {
       }
 
       if (tipo === 'morangos-bolo') {
-        // 15 morangos na bandeja (3 linhas x 5 colunas).
-        // Ao acertar, a fileira de cima (5 morangos = terça parte) voa para o topo do bolo,
-        // deixando exatamente 2 fileiras de 5 morangos na bandeja e os 5 morangos no bolo!
         const morangos = Array.from({ length: 15 }, (_, i) => {
           const vaiNoBolo = i < 5;
           const col = i % 5;
           const row = Math.floor(i / 5);
           const x0 = 36 + col * 32;
           const y0 = 66 + row * 33;
-          // Posições em arco no topo do bolo rosa
           const posicoesBoloX = [232, 246, 260, 274, 288];
           const posicoesBoloY = [78, 74, 73, 74, 78];
           const x1 = vaiNoBolo ? posicoesBoloX[i] : x0;
@@ -3390,29 +3434,20 @@ window.Fases[20] = (function () {
 
         return `
           <svg class="f20-festa-svg" id="f20-festa-cenario-svg" viewBox="0 0 350 220" aria-hidden="true">
-            <!-- Bandeja com 15 morangos -->
             <rect x="18" y="44" width="164" height="128" rx="16" fill="#ffe4e6" stroke="#f43f5e" stroke-width="2.2"/>
             <text x="100" y="34" text-anchor="middle" font-size="12.5" font-weight="900" fill="#9f1239">15 Morangos</text>
 
-            <!-- BOLO FESTIVO DE 2 ANDARES COM COBERTURA ROSA E CHANTILLY -->
             <g class="f20-bolo-festa-grupo">
-              <!-- Prato/base inferior -->
               <ellipse cx="260" cy="176" rx="64" ry="11" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-              <!-- Andar de baixo (creme dourado) -->
               <path d="M 206 132 L 314 132 L 314 170 Q 260 182 206 170 Z" fill="#fde68a" stroke="#b45309" stroke-width="2.2"/>
-              <!-- Cobertura creme escorrendo no andar de baixo -->
               <path d="M 206 132 L 314 132 L 314 146 Q 305 154 296 145 Q 287 155 278 145 Q 269 156 260 145 Q 251 156 242 145 Q 233 155 224 145 Q 215 154 206 146 Z" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
-              <!-- Babadinhos de chantilly na base -->
               ${[214, 227, 240, 253, 267, 280, 293, 306]
                 .map((cx) => `<circle cx="${cx}" cy="171" r="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>`)
                 .join('')}
 
-              <!-- Andar de cima (rosa morango) -->
               <path d="M 220 86 L 300 86 L 300 128 Q 260 138 220 128 Z" fill="#f9a8d4" stroke="#be185d" stroke-width="2.2"/>
-              <!-- Cobertura rosa brilhante escorrendo no topo -->
               <ellipse cx="260" cy="86" rx="40" ry="12" fill="#fbcfe8" stroke="#be185d" stroke-width="2"/>
               <path d="M 220 86 L 300 86 L 300 100 Q 292 110 284 100 Q 276 112 268 100 Q 260 113 252 100 Q 244 112 236 100 Q 228 110 220 100 Z" fill="#f472b6" stroke="#be185d" stroke-width="1.6"/>
-              <!-- Babadinhos de chantilly entre os andares -->
               ${[224, 236, 248, 260, 272, 284, 296]
                 .map((cx) => `<circle cx="${cx}" cy="129" r="5.5" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>`)
                 .join('')}
@@ -3420,19 +3455,16 @@ window.Fases[20] = (function () {
 
             <text x="260" y="204" text-anchor="middle" font-size="12.5" font-weight="900" fill="#831843">Bolo (Terça Parte)</text>
 
-            <!-- 15 Morangos detalhados com folhinhas e sementinhas -->
             ${morangos
               .map(
                 (m, idxM) => `
               <g class="f20-balao-item" style="--x0:${m.x0}px; --y0:${m.y0}px; --x1:${m.x1}px; --y1:${m.y1}px; transition-delay:${(idxM % 5) * 85}ms;">
                 <path d="M -8 -4 Q 0 -9 8 -4 Q 7 9 0 13 Q -7 9 -8 -4 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
-                <!-- Sementinhas -->
                 <circle cx="-3" cy="1" r="0.8" fill="#fef08a"/>
                 <circle cx="3" cy="1" r="0.8" fill="#fef08a"/>
                 <circle cx="0" cy="5" r="0.8" fill="#fef08a"/>
                 <circle cx="-2.5" cy="8" r="0.8" fill="#fef08a"/>
                 <circle cx="2.5" cy="8" r="0.8" fill="#fef08a"/>
-                <!-- Folhinhas verdes no topo -->
                 <path d="M -7 -5 Q -3 -10 0 -6 Q 3 -10 7 -5 Q 3 -3 0 -5 Q -3 -3 -7 -5 Z" fill="#22c55e" stroke="#14532d" stroke-width="1.2"/>
                 <path d="M 0 -6 L 0 -10" stroke="#14532d" stroke-width="1.4" stroke-linecap="round"/>
               </g>
@@ -3443,7 +3475,6 @@ window.Fases[20] = (function () {
         `;
       }
 
-      // Missão 5: 24 lembrancinhas em 4 grupos de 6
       const coresPres = ['#3b82f6', '#ec4899', '#f59e0b', '#10b981'];
       const presentes = Array.from({ length: 24 }, (_, i) => {
         const grupo = Math.floor(i / 6);
@@ -3503,12 +3534,10 @@ window.Fases[20] = (function () {
         </div>
 
         <div class="f20-festa-layout-split">
-          <!-- COLUNA ESQUERDA: CENÁRIO ILUSTRADO INTERATIVO -->
           <div class="f20-festa-cenario-box" id="f20-festa-cenario-box">
             ${gerarCenarioFestaHTML(m.tipo)}
           </div>
 
-          <!-- COLUNA DIREITA: CARTÃO DA MISSÃO E OPÇÕES -->
           <div class="f20-festa-missao-card">
             <div class="f20-conceito-titulo">${m.titulo}</div>
             <p class="f20-festa-missao-texto">${m.texto}</p>
@@ -3536,7 +3565,6 @@ window.Fases[20] = (function () {
               if (b !== btn) b.disabled = true;
             });
 
-            // Ativa a animação dos balões / itens sendo distribuídos no cenário!
             const cenarioBox = palco.querySelector('#f20-festa-cenario-box');
             if (cenarioBox) {
               cenarioBox.classList.add('distribuido');
@@ -3546,12 +3574,31 @@ window.Fases[20] = (function () {
             const msg = `Incrível! Resposta ${m.correto} correta!`;
             atualizarStatus(status, `🎉 ${msg}`, 'sucesso');
             falar(msg, () => {
-              idx++;
-              if (idx < missoes.length) {
-                desenhar();
+              const missaoConcluida = idx + 1;
+
+              if (missaoConcluida === 2) {
+                mostrarTelaPreparativo(1, () => {
+                  idx++;
+                  desenhar();
+                });
+              } else if (missaoConcluida === 3) {
+                mostrarTelaPreparativo(2, () => {
+                  idx++;
+                  desenhar();
+                });
+              } else if (missaoConcluida === 4) {
+                mostrarTelaPreparativo(3, () => {
+                  idx++;
+                  desenhar();
+                });
+              } else if (missaoConcluida === 5) {
+                mostrarTelaPreparativo(4, () => {
+                  etapaAtual = 13;
+                  renderizarEtapa();
+                });
               } else {
-                etapaAtual = 13;
-                renderizarEtapa();
+                idx++;
+                desenhar();
               }
             });
           } else {
