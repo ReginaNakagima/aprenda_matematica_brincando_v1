@@ -8309,6 +8309,78 @@ body.f20-coruja-falando .f20-coruja-bico {
 }
 
 /* ==========================================================================
+   CORREÇÃO DE ESPAÇAMENTO — JOGO 10 NO CELULAR EM PÉ (RETRATO)
+   ========================================================================== */
+@media screen and (max-width: 767px) and (orientation: portrait) {
+  .f20-festa-decoracoes {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    justify-content: flex-start !important;
+    gap: 5px !important;
+    padding: 2px 4px 4px !important;
+    margin-bottom: 4px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .f20-festa-deco {
+    flex-shrink: 0 !important;
+    padding: 3px 8px !important;
+    font-size: 0.7rem !important;
+    white-space: nowrap !important;
+  }
+
+  .f20-festa-layout-split {
+    grid-template-columns: 1fr !important;
+    gap: 6px !important;
+    margin-top: 2px !important;
+  }
+
+  .f20-festa-cenario-box {
+    padding: 0 !important;
+  }
+
+  .f20-festa-svg {
+    max-width: 265px !important;
+    max-height: 165px !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  .f20-festa-missao-card {
+    padding: 10px 12px !important;
+  }
+
+  .f20-festa-missao-card .f20-conceito-titulo {
+    font-size: 0.96rem !important;
+    margin-bottom: 4px !important;
+  }
+
+  .f20-festa-missao-texto {
+    font-size: 0.84rem !important;
+    line-height: 1.25 !important;
+    margin: 2px 0 6px !important;
+  }
+
+  .f20-festa-operacao {
+    font-size: 1rem !important;
+    padding: 4px 12px !important;
+    margin: 0 auto 8px !important;
+  }
+
+  .f20-festa-missao-card .f20-opcoes-grid {
+    gap: 8px !important;
+    margin-top: 2px !important;
+  }
+
+  .f20-festa-missao-card .f20-btn-opcao {
+    padding: 8px 16px !important;
+    font-size: 1.1rem !important;
+  }
+}
+
+/* ==========================================================================
    RESPONSIVIDADE MOBILE (EM PÉ E DEITADO)
    ========================================================================== */
 @media (max-width: 640px) {

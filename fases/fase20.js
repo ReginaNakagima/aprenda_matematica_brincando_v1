@@ -3217,84 +3217,151 @@ window.Fases[20] = (function () {
       }
 
       if (tipo === 'mesas-convidados') {
-        const configsMesas = [
-          { x: 42, toalha: '#fef08a', bordaToalha: '#ca8a04', band: '#ef4444', b1: '#f97316', b2: '#fde047', b3: '#fb7185', b4: '#fdba74', orelha1: 'urso', orelha2: 'gato' },
-          { x: 108, toalha: '#fdba74', bordaToalha: '#c2410c', band: '#3b82f6', b1: '#93c5fd', b2: '#fed7aa', b3: '#cbd5e1', b4: '#fda4af', orelha1: 'coelho', orelha2: 'urso' },
-          { x: 175, toalha: '#fca5a5', bordaToalha: '#b91c1c', band: '#facc15', b1: '#d97706', b2: '#fed7aa', b3: '#f87171', b4: '#fde68a', orelha1: 'urso', orelha2: 'raposa' },
-          { x: 242, toalha: '#bae6fd', bordaToalha: '#0369a1', band: '#f97316', b1: '#fdba74', b2: '#e2e8f0', b3: '#fde047', b4: '#ddd6fe', orelha1: 'gato', orelha2: 'urso' },
-          { x: 308, toalha: '#f9a8d4', bordaToalha: '#be185d', band: '#22c55e', b1: '#f8fafc', b2: '#fed7aa', b3: '#fde68a', b4: '#fbcfe8', orelha1: 'coelho', orelha2: 'raposa' }
+        const mesas = [
+          {
+            x: 42,
+            toalha: '#fde047',
+            borda: '#ca8a04',
+            estiloToalha: 'lisa',
+            cadTE: '#f87171', cadTD: '#fbbf24', // cadeiras traseiras (esq/dir)
+            cadFE: '#f87171', cadFD: '#fb923c', // cadeiras frontais (esq/dir)
+            centro: 'flor'
+          },
+          {
+            x: 108,
+            toalha: '#fb923c',
+            borda: '#c2410c',
+            estiloToalha: 'lisa',
+            cadTE: '#60a5fa', cadTD: '#fb923c',
+            cadFE: '#38bdf8', cadFD: '#38bdf8',
+            centro: 'chapeu-azul'
+          },
+          {
+            x: 175,
+            toalha: '#fef08a',
+            borda: '#ca8a04',
+            estiloToalha: 'bandeirinhas',
+            bandCor1: '#f87171', bandCor2: '#4ade80',
+            cadTE: '#d97706', cadTD: '#d97706',
+            cadFE: '#f43f5e', cadFD: '#f43f5e',
+            centro: 'chapeu-rosa'
+          },
+          {
+            x: 242,
+            toalha: '#7dd3fc',
+            borda: '#0369a1',
+            estiloToalha: 'bandeirinhas',
+            bandCor1: '#f472b6', bandCor2: '#fde047',
+            cadTE: '#fb923c', cadTD: '#94a3b8',
+            cadFE: '#facc15', cadFD: '#c084fc',
+            centro: 'flor'
+          },
+          {
+            x: 308,
+            toalha: '#f87171',
+            borda: '#b91c1c',
+            estiloToalha: 'bolinhas',
+            cadTE: '#fbcfe8', cadTD: '#fbbf24',
+            cadFE: '#fbbf24', cadFD: '#facc15',
+            centro: 'chapeu-laranja'
+          }
         ];
 
-        function desenharBichinhoSentado(cx, cy, cor, tipoOrelha) {
-          const orelhas =
-            tipoOrelha === 'coelho'
-              ? `<ellipse cx="${cx - 3.2}" cy="${cy - 11}" rx="2.2" ry="5.5" fill="${cor}" stroke="#451a03" stroke-width="1.2"/>
-                 <ellipse cx="${cx + 3.2}" cy="${cy - 11}" rx="2.2" ry="5.5" fill="${cor}" stroke="#451a03" stroke-width="1.2"/>`
-              : tipoOrelha === 'gato' || tipoOrelha === 'raposa'
-              ? `<polygon points="${cx - 7},${cy - 4} ${cx - 4},${cy - 11} ${cx - 1},${cy - 5}" fill="${cor}" stroke="#451a03" stroke-width="1.2"/>
-                 <polygon points="${cx + 7},${cy - 4} ${cx + 4},${cy - 11} ${cx + 1},${cy - 5}" fill="${cor}" stroke="#451a03" stroke-width="1.2"/>`
-              : `<circle cx="${cx - 5.5}" cy="${cy - 6.5}" r="3" fill="${cor}" stroke="#451a03" stroke-width="1.2"/>
-                 <circle cx="${cx + 5.5}" cy="${cy - 6.5}" r="3" fill="${cor}" stroke="#451a03" stroke-width="1.2"/>`;
-
+        function desenharCadeira(cx, cy, cor, ehFrente) {
+          const w = ehFrente ? 14 : 13;
+          const hEncosto = ehFrente ? 13 : 12;
           return `
             <g>
-              ${orelhas}
-              <circle cx="${cx}" cy="${cy}" r="7.2" fill="${cor}" stroke="#451a03" stroke-width="1.4"/>
-              <circle cx="${cx - 2.4}" cy="${cy - 1}" r="1.1" fill="#1e293b"/>
-              <circle cx="${cx + 2.4}" cy="${cy - 1}" r="1.1" fill="#1e293b"/>
-              <ellipse cx="${cx}" cy="${cy + 1.5}" rx="1.6" ry="1.1" fill="#7c2d12"/>
+              <!-- Pernas de madeira -->
+              <line x1="${cx - w / 2 + 2}" y1="${cy + 4}" x2="${cx - w / 2 + 1}" y2="${cy + 14}" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+              <line x1="${cx + w / 2 - 2}" y1="${cy + 4}" x2="${cx + w / 2 - 1}" y2="${cy + 14}" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+              <!-- Assento -->
+              <rect x="${cx - w / 2}" y="${cy}" width="${w}" height="6" rx="2" fill="${cor}" stroke="#78350f" stroke-width="1.3"/>
+              <!-- Encosto -->
+              <rect x="${cx - w / 2 + 0.5}" y="${cy - hEncosto + 1}" width="${w - 1}" height="${hEncosto}" rx="3.5" fill="${cor}" stroke="#78350f" stroke-width="1.3"/>
+              <rect x="${cx - w / 2 + 3}" y="${cy - hEncosto + 4}" width="${w - 6}" height="${hEncosto - 6}" rx="1.5" fill="#ffffff" opacity="0.22"/>
+            </g>
+          `;
+        }
+
+        function desenharCentroMesa(cx, cy, tipoCentro) {
+          if (tipoCentro === 'flor') {
+            return `
+              <g>
+                <rect x="${cx - 4}" y="${cy - 8}" width="8" height="7" rx="2" fill="#38bdf8" stroke="#0369a1" stroke-width="1"/>
+                <circle cx="${cx - 3.5}" cy="${cy - 10}" r="2.6" fill="#f472b6"/>
+                <circle cx="${cx + 3.5}" cy="${cy - 10}" r="2.6" fill="#fbbf24"/>
+                <circle cx="${cx}" cy="${cy - 12}" r="2.6" fill="#fb7185"/>
+              </g>
+            `;
+          }
+          const corChap = tipoCentro === 'chapeu-azul' ? '#60a5fa' : tipoCentro === 'chapeu-rosa' ? '#f9a8d4' : '#fdba74';
+          return `
+            <g>
+              <polygon points="${cx - 6},${cy - 2} ${cx + 6},${cy - 2} ${cx},${cy - 14}" fill="${corChap}" stroke="#78350f" stroke-width="1.2" stroke-linejoin="round"/>
+              <circle cx="${cx}" cy="${cy - 14.5}" r="1.8" fill="#fef08a"/>
             </g>
           `;
         }
 
         return `
-          <svg class="f20-festa-svg" id="f20-festa-cenario-svg" viewBox="0 0 350 225" aria-hidden="true">
-            <!-- Gramado oval com florzinhas -->
-            <ellipse cx="175" cy="186" rx="164" ry="28" fill="#86efac" stroke="#22c55e" stroke-width="2"/>
-            <ellipse cx="175" cy="183" rx="146" ry="20" fill="#bbf7d0" opacity="0.55"/>
-            <circle cx="52" cy="176" r="3" fill="#ffffff"/><circle cx="52" cy="176" r="1.2" fill="#facc15"/>
-            <circle cx="96" cy="196" r="3" fill="#ffffff"/><circle cx="96" cy="196" r="1.2" fill="#facc15"/>
-            <circle cx="255" cy="198" r="3" fill="#ffffff"/><circle cx="255" cy="198" r="1.2" fill="#facc15"/>
-            <circle cx="298" cy="178" r="3" fill="#ffffff"/><circle cx="298" cy="178" r="1.2" fill="#facc15"/>
+          <svg class="f20-festa-svg" id="f20-festa-cenario-svg" viewBox="0 0 350 190" aria-hidden="true">
+            <!-- Gramado oval posicionado logo abaixo das mesinhas -->
+            <ellipse cx="175" cy="144" rx="164" ry="26" fill="#86efac" stroke="#22c55e" stroke-width="2"/>
+            <ellipse cx="175" cy="142" rx="146" ry="18" fill="#bbf7d0" opacity="0.55"/>
+            <circle cx="52" cy="158" r="2.8" fill="#ffffff"/><circle cx="52" cy="158" r="1.1" fill="#facc15"/>
+            <circle cx="140" cy="162" r="2.8" fill="#ffffff"/><circle cx="140" cy="162" r="1.1" fill="#facc15"/>
+            <circle cx="298" cy="156" r="2.8" fill="#ffffff"/><circle cx="298" cy="156" r="1.1" fill="#facc15"/>
 
             <text x="175" y="24" text-anchor="middle" font-size="13.5" font-weight="900" fill="#1e293b">20 Convidados • 4 por mesa</text>
 
-            ${configsMesas
+            ${mesas
               .map(
                 (m, mIdx) => `
-              <g class="f20-mesa-grupo" style="transition-delay:${mIdx * 95}ms;">
-                <!-- 2 Bichinhos atrás da mesa -->
-                ${desenharBichinhoSentado(m.x - 13, 66, m.b1, m.orelha1)}
-                ${desenharBichinhoSentado(m.x + 13, 66, m.b2, m.orelha2)}
+              <g class="f20-mesa-grupo" style="transition-delay:${mIdx * 90}ms;">
+                <!-- 2 cadeiras de trás -->
+                ${desenharCadeira(m.x - 16, 98, m.cadTE, false)}
+                ${desenharCadeira(m.x + 16, 98, m.cadTD, false)}
 
-                <!-- Cadeirinhas laterais -->
-                <rect x="${m.x - 24}" y="94" width="8" height="18" rx="2" fill="#d97706" stroke="#78350f" stroke-width="1.3"/>
-                <rect x="${m.x + 16}" y="94" width="8" height="18" rx="2" fill="#d97706" stroke="#78350f" stroke-width="1.3"/>
+                <!-- Pé central da mesa -->
+                <rect x="${m.x - 3}" y="114" width="6" height="16" fill="#92400e"/>
+                <ellipse cx="${m.x}" cy="130" rx="10" ry="3.5" fill="#78350f"/>
 
-                <!-- Toalha e mesa festiva -->
-                <path d="M ${m.x - 20} 82 L ${m.x + 20} 82 L ${m.x + 22} 102 Q ${m.x} 106 ${m.x - 22} 102 Z" fill="${m.toalha}" stroke="${m.bordaToalha}" stroke-width="1.6" stroke-linejoin="round"/>
-                <ellipse cx="${m.x}" cy="82" rx="20" ry="7.5" fill="#fffbeb" stroke="${m.bordaToalha}" stroke-width="1.6"/>
-                <!-- Bandeirinhas na toalha -->
-                <polygon points="${m.x - 16},90 ${m.x - 10},90 ${m.x - 13},97" fill="${m.band}"/>
-                <polygon points="${m.x - 8},91 ${m.x - 2},91 ${m.x - 5},98" fill="#ffffff"/>
-                <polygon points="${m.x + 2},91 ${m.x + 8},91 ${m.x + 5},98" fill="${m.band}"/>
-                <polygon points="${m.x + 10},90 ${m.x + 16},90 ${m.x + 13},97" fill="#ffffff"/>
-                <!-- Pratinhos/docinhos em cima da mesa -->
-                <circle cx="${m.x - 7}" cy="81" r="3" fill="#fde047" stroke="#ca8a04" stroke-width="1"/>
-                <circle cx="${m.x + 7}" cy="81" r="3" fill="#fca5a5" stroke="#dc2626" stroke-width="1"/>
-                <circle cx="${m.x}" cy="79" r="3.5" fill="#93c5fd" stroke="#2563eb" stroke-width="1"/>
+                <!-- Toalha redonda da mesa -->
+                <path d="M ${m.x - 21} 96 L ${m.x + 21} 96 L ${m.x + 23} 116 Q ${m.x} 122 ${m.x - 23} 116 Z" fill="${m.toalha}" stroke="${m.borda}" stroke-width="1.6" stroke-linejoin="round"/>
+                <ellipse cx="${m.x}" cy="96" rx="21" ry="8.5" fill="${m.toalha}" stroke="${m.borda}" stroke-width="1.6"/>
+                <ellipse cx="${m.x}" cy="96" rx="18" ry="6.5" fill="#ffffff" opacity="0.25"/>
 
-                <!-- 2 Bichinhos na frente da mesa -->
-                ${desenharBichinhoSentado(m.x - 14, 102, m.b3, m.orelha2)}
-                ${desenharBichinhoSentado(m.x + 14, 102, m.b4, m.orelha1)}
+                ${
+                  m.estiloToalha === 'bandeirinhas'
+                    ? `
+                  <polygon points="${m.x - 18},105 ${m.x - 10},107 ${m.x - 14},114" fill="${m.bandCor1}"/>
+                  <polygon points="${m.x - 9},107 ${m.x - 1},108 ${m.x - 5},115" fill="${m.bandCor2}"/>
+                  <polygon points="${m.x + 1},108 ${m.x + 9},107 ${m.x + 5},115" fill="${m.bandCor1}"/>
+                  <polygon points="${m.x + 10},107 ${m.x + 18},105 ${m.x + 14},114" fill="${m.bandCor2}"/>
+                `
+                    : m.estiloToalha === 'bolinhas'
+                    ? `
+                  <circle cx="${m.x - 12}" cy="110" r="1.7" fill="#ffffff" opacity="0.85"/>
+                  <circle cx="${m.x - 3}" cy="113" r="1.7" fill="#ffffff" opacity="0.85"/>
+                  <circle cx="${m.x + 6}" cy="111" r="1.7" fill="#ffffff" opacity="0.85"/>
+                  <circle cx="${m.x + 14}" cy="108" r="1.7" fill="#ffffff" opacity="0.85"/>
+                `
+                    : ''
+                }
 
-                <!-- Perninhas das cadeiras -->
-                <line x1="${m.x - 18}" y1="110" x2="${m.x - 18}" y2="118" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
-                <line x1="${m.x - 10}" y1="110" x2="${m.x - 10}" y2="118" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
-                <line x1="${m.x + 10}" y1="110" x2="${m.x + 10}" y2="118" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
-                <line x1="${m.x + 18}" y1="110" x2="${m.x + 18}" y2="118" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+                <!-- Pratinhos e copinhos sobre a mesa -->
+                <ellipse cx="${m.x - 9}" cy="98" rx="4.5" ry="2.2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                <ellipse cx="${m.x + 9}" cy="98" rx="4.5" ry="2.2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                <rect x="${m.x - 12}" y="89" width="4" height="6" rx="1" fill="#f472b6"/>
+                <rect x="${m.x + 8}" y="89" width="4" height="6" rx="1" fill="#38bdf8"/>
+                ${desenharCentroMesa(m.x, 96, m.centro)}
 
-                <text x="${m.x}" y="133" text-anchor="middle" font-size="11" font-weight="900" fill="#1e293b">Mesa ${mIdx + 1}</text>
+                <!-- 2 cadeiras da frente -->
+                ${desenharCadeira(m.x - 16, 121, m.cadFE, true)}
+                ${desenharCadeira(m.x + 16, 121, m.cadFD, true)}
+
+                <text x="${m.x}" y="148" text-anchor="middle" font-size="11" font-weight="900" fill="#1e293b">Mesa ${mIdx + 1}</text>
               </g>
             `
               )
