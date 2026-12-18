@@ -8510,15 +8510,16 @@ body.f20-coruja-falando .f20-coruja-bico {
 
 /* ==========================================================================
    TELAS DE PREPARATIVOS E GRANDE FESTA (JOGO 10)
+   Ajuste para caber TUDO (imagem + texto + botão) sem rolagem
    ========================================================================== */
 .f20-prep-card {
   width: 100%;
   max-width: 720px;
-  margin: 6px auto;
+  margin: 4px auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   box-sizing: border-box;
   animation: f20PrepEntrar 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -8529,46 +8530,51 @@ body.f20-coruja-falando .f20-coruja-bico {
 }
 
 .f20-prep-img-wrap {
-  width: 100%;
-  max-width: 600px;
-  border-radius: 18px;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 16px;
   overflow: hidden;
-  border: 4px solid #fbbf24;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+  border: 3.5px solid #fbbf24;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
   background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .f20-prep-card.final .f20-prep-img-wrap {
   border-color: #22c55e;
-  box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.45), 0 10px 24px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.45), 0 8px 20px rgba(15, 23, 42, 0.18);
 }
 
 .f20-prep-img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: 44vh; /* Garante espaço para o texto e o botão no desktop/notebook */
   height: auto;
   object-fit: contain;
 }
 
 .f20-prep-texto {
-  font-size: 1.05rem;
+  font-size: 0.98rem;
   font-weight: 800;
   color: #1e293b;
   text-align: center;
   margin: 0;
-  max-width: 580px;
-  line-height: 1.35;
+  max-width: 600px;
+  line-height: 1.3;
 }
 
 .f20-btn-continuar-prep {
   border: none;
-  border-radius: 16px;
-  padding: 12px 26px;
-  font-size: 1.08rem;
+  border-radius: 14px;
+  padding: 10px 24px;
+  font-size: 1rem;
   font-weight: 900;
   color: #ffffff;
   background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
-  box-shadow: 0 5px 0 #15803d;
+  box-shadow: 0 4px 0 #15803d;
   cursor: pointer;
   transition: transform 0.15s ease, filter 0.2s ease;
 }
@@ -8579,37 +8585,51 @@ body.f20-coruja-falando .f20-coruja-bico {
 }
 
 .f20-btn-continuar-prep:active {
-  transform: translateY(3px);
+  transform: translateY(2px);
 }
 
-/* Responsividade Mobile (Retrato e Paisagem) */
+/* Celular em pé (retrato) */
 @media screen and (max-width: 767px) and (orientation: portrait) {
-  .f20-prep-img-wrap {
-    max-width: 100% !important;
-    border-width: 3px !important;
+  .f20-prep-img {
+    max-height: 36vh !important;
   }
   .f20-prep-texto {
-    font-size: 0.92rem !important;
+    font-size: 0.9rem !important;
   }
   .f20-btn-continuar-prep {
-    padding: 10px 20px !important;
-    font-size: 0.98rem !important;
+    padding: 9px 20px !important;
+    font-size: 0.96rem !important;
   }
 }
 
+/* Celular deitado (paisagem) */
 @media screen and (max-height: 520px) and (orientation: landscape) {
   .f20-prep-card {
-    gap: 6px !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 14px !important;
     margin: 2px auto !important;
+    max-width: 96% !important;
   }
   .f20-prep-img-wrap {
-    max-width: 360px !important;
+    flex: 0 0 auto !important;
+    border-width: 2.5px !important;
+    border-radius: 12px !important;
+  }
+  .f20-prep-img {
+    max-height: 44vh !important;
+    max-width: 280px !important;
   }
   .f20-prep-texto {
-    font-size: 0.85rem !important;
+    font-size: 0.82rem !important;
+    line-height: 1.25 !important;
+    text-align: left !important;
   }
   .f20-btn-continuar-prep {
-    padding: 7px 18px !important;
-    font-size: 0.92rem !important;
+    padding: 7px 16px !important;
+    font-size: 0.88rem !important;
+    white-space: nowrap !important;
   }
 }
