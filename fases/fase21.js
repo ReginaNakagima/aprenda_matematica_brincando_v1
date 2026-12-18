@@ -39,22 +39,19 @@ window.Fases[21] = (function () {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
+    const mascoteFase = document.getElementById('mascote-fase');
+    if (mascoteFase) mascoteFase.classList.remove('falando');
   }
 
-  function falar(texto) {
-    if (!audioAtivo || !('speechSynthesis' in window)) return;
+  function falar(texto, aoTerminar = null) {
+    if (!audioAtivo) return;
     textoFalaAtual = texto;
     ultimaFala = texto;
-    pararFala();
-    const meuId = ++falaIdAtual;
-    const utter = new SpeechSynthesisUtterance(texto);
-    utter.lang = 'pt-BR';
-    utter.rate = 0.98;
-    utter.pitch = 1.05;
-    utter.onend = () => {
-      if (falaIdAtual === meuId) textoFalaAtual = '';
-    };
-    window.speechSynthesis.speak(utter);
+    if (typeof Jogo !== 'undefined' && typeof Jogo.definirInstrucao === 'function') {
+      Jogo.definirInstrucao(texto, true, aoTerminar);
+    } else if (typeof Jogo !== 'undefined' && typeof Jogo.falar === 'function') {
+      Jogo.falar(texto, aoTerminar);
+    }
   }
 
   function obterContainer() {
@@ -893,8 +890,12 @@ window.Fases[21] = (function () {
     atualizarStatus(status, 'Fase 21 concluída com sucesso!', 'ok');
 
     palco.querySelector('#f21-jogar-novamente').addEventListener('click', () => {
-      etapaAtual = 0;
-      renderizarEtapa();
+      if (typeof Jogo !== 'undefined' && typeof Jogo.concluirFase === 'function') {
+        Jogo.concluirFase();
+      } else {
+        etapaAtual = 0;
+        renderizarEtapa();
+      }
     });
   }
 
