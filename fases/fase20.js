@@ -3613,75 +3613,316 @@ window.Fases[20] = (function () {
   }
 
   /* ========================================================================
-     ETAPA 13: REVISÃO DA PARTE 2
+     ETAPA 13: REVISÃO DA PARTE 2 — CARTAZES + MODAL ANIMADO EM DESTAQUE
+     (Mesmo padrão visual e interativo da Revisão da Parte 1)
      ======================================================================== */
   function renderizarEtapa13Revisao2() {
     const cartazes = [
       {
-        titulo: '1️⃣ Terça Parte (÷ 3)',
+        id: 'terca-parte',
+        numero: '1️⃣',
+        titulo: 'Terça Parte (÷ 3)',
         conta: '15 ÷ 3 = 5',
-        texto: 'Dividimos em 3 partes iguais. A terça parte de 15 é 5.',
-        fala: 'Terça parte: dividimos em 3 partes iguais. A terça parte de 15 é 5.'
+        descricao: 'Para achar a terça parte de um número, dividimos em 3 partes iguais.',
+        fala: 'Terça parte: 15 dividido por 3 é igual a 5. Repartimos 15 morangos em 3 cestas iguais, e cada cesta recebe 5 morangos!'
       },
       {
-        titulo: '2️⃣ Quarta Parte (÷ 4)',
+        id: 'quarta-parte',
+        numero: '2️⃣',
+        titulo: 'Quarta Parte (÷ 4)',
         conta: '16 ÷ 4 = 4',
-        texto: 'Dividimos em 4 partes iguais (metade da metade). A quarta parte de 16 é 4.',
-        fala: 'Quarta parte: dividimos em 4 partes iguais. A quarta parte de 16 é 4.'
+        descricao: 'Para achar a quarta parte, dividimos em 4 partes iguais (metade da metade).',
+        fala: 'Quarta parte: 16 dividido por 4 é igual a 4. Repartimos 16 bolinhas em 4 caixas iguais, e cada caixa fica com 4 bolinhas!'
       },
       {
-        titulo: '3️⃣ Multiplicação e Divisão',
-        conta: '4 × 6 = 24  ⇄  24 ÷ 4 = 6',
-        texto: 'São operações amigas: uma junta grupos iguais e a outra reparte de volta!',
-        fala: 'Multiplicação e divisão são amigas: 4 vezes 6 é 24, e 24 dividido por 4 é 6.'
+        id: 'mult-div',
+        numero: '3️⃣',
+        titulo: 'Multiplicação e Divisão',
+        conta: '4 × 6 = 24 ⇄ 24 ÷ 4 = 6',
+        descricao: 'São operações amigas: uma junta grupos iguais e a outra reparte de volta!',
+        fala: 'Multiplicação e divisão são operações amigas: 4 vezes 6 é igual a 24, e 24 dividido por 4 volta a ser 6!'
       }
     ];
 
+    let timerAnimacao = null;
+
     const { palco, status } = criarLayoutBase(
-      '📚 Revisão da Parte 2 — Você dominou a Divisão!',
-      '🦉 Toque nos cartazes para relembrar antes de receber seu prêmio!'
+      '📚 Revisão da Parte 2 – Você dominou a Divisão!',
+      '🦉 Toque em cada cartaz para abrir a demonstração animada antes de receber sua medalha!'
     );
 
     palco.innerHTML = `
-      <div class="f20-revisao-grid">
+      <div class="f20-revisao-cards-grid">
         ${cartazes
           .map(
             (c, i) => `
-          <button type="button" class="f20-cartaz-rev-box ${revisadasParte2.has(i) ? 'lido' : ''}" data-rev="${i}">
-            <div>
-              <div class="f20-conceito-titulo">${c.titulo}</div>
-              <div class="f20-festa-operacao" style="margin:4px 0;">${c.conta}</div>
-              <div class="f20-conceito-desc">${c.texto}</div>
-            </div>
+          <button type="button" class="f20-revisao-card ${revisadasParte2.has(i) ? 'ativo' : ''}" data-card-id="${c.id}" data-rev="${i}">
+            <div class="f20-revisao-card-titulo">${c.numero} ${c.titulo}</div>
+            <div class="f20-revisao-card-pill">${c.conta}</div>
+            <div class="f20-revisao-card-desc">${c.descricao}</div>
+            <div class="f20-revisao-card-acao">▶ Ver demonstração</div>
           </button>
         `
           )
           .join('')}
       </div>
-      <div class="f20-acoes-rodada">
-        <button type="button" class="f20-btn-acao-primaria" id="f20-btn-ir-conclusao">
+
+      <div class="f20-acoes-rodada" style="margin-top: 10px;">
+        <button type="button" class="f20-btn-conferir" id="f20-btn-ir-conclusao">
           🏆 Receber Medalha da Fase 20!
         </button>
       </div>
     `;
 
-    atualizarStatus(status, 'Toque nos cartazes ou avance para receber sua medalha!');
-    falar('Fantástico! Você completou todas as missões da festa! Toque nos cartazes para revisar ou avance para receber sua medalha!');
+    atualizarStatus(status, 'Toque nos cartazes para assistir à animação ou avance para receber sua medalha!');
+    falar('Revisão da Parte 2! Fantástico! Toque em cada cartaz para ver a demonstração animada antes de receber a sua medalha!');
 
-    palco.querySelectorAll('.f20-cartaz-rev-box').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const i = Number(btn.dataset.rev);
+    function limparTimer() {
+      if (timerAnimacao) {
+        clearInterval(timerAnimacao);
+        timerAnimacao = null;
+      }
+    }
+
+    function fecharModalDemo() {
+      limparTimer();
+      const overlay = document.getElementById('f20-revisao-modal-overlay');
+      if (overlay) overlay.remove();
+    }
+
+    function abrirModalDemo(info) {
+      fecharModalDemo();
+
+      const overlay = document.createElement('div');
+      overlay.id = 'f20-revisao-modal-overlay';
+      overlay.className = 'f20-revisao-modal-overlay';
+      overlay.innerHTML = `
+        <div class="f20-revisao-modal-card" role="dialog" aria-modal="true" aria-label="${info.titulo}">
+          <div class="f20-revisao-modal-topo">
+            <div class="f20-revisao-modal-badge">${info.numero} ${info.titulo} • <strong>${info.conta}</strong></div>
+            <button type="button" class="f20-revisao-modal-fechar" id="f20-modal-fechar" aria-label="Fechar demonstração">✕ Fechar</button>
+          </div>
+
+          <div class="f20-revisao-modal-corpo" id="f20-modal-demo-palco"></div>
+
+          <div class="f20-revisao-modal-rodape">
+            <button type="button" class="f20-demo-replay-btn" id="f20-modal-replay">↻ Ver de novo</button>
+            <button type="button" class="f20-btn-conferir" id="f20-modal-entendi">👍 Entendi!</button>
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(overlay);
+
+      const modalPalco = overlay.querySelector('#f20-modal-demo-palco');
+      const btnReplay = overlay.querySelector('#f20-modal-replay');
+
+      overlay.querySelector('#f20-modal-fechar').addEventListener('click', fecharModalDemo);
+      overlay.querySelector('#f20-modal-entendi').addEventListener('click', fecharModalDemo);
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) fecharModalDemo();
+      });
+
+      // Demo 1: Terça Parte (15 morangos ÷ 3 cestas = 5)
+      function rodarTercaParte() {
+        limparTimer();
+        let distribuidos = 0;
+        const total = 15;
+        const cestas = 3;
+
+        function renderFrame() {
+          const restantes = total - distribuidos;
+          const fila =
+            restantes > 0
+              ? Array.from({ length: restantes })
+                  .map(() => '<span class="f20-demo-item">🍓</span>')
+                  .join('')
+              : '<span class="f20-demo-concluido">✨ Todos os 15 morangos foram repartidos em 3 partes iguais!</span>';
+
+          const cestasHTML = Array.from({ length: cestas })
+            .map((_, cIdx) => {
+              let qtd = Math.floor(distribuidos / cestas);
+              if (cIdx < distribuidos % cestas) qtd++;
+
+              const itens = Array.from({ length: qtd })
+                .map((__, iIdx) => {
+                  const recemChegou =
+                    distribuidos > 0 &&
+                    (distribuidos - 1) % cestas === cIdx &&
+                    iIdx === qtd - 1;
+                  return `<span class="f20-demo-item ${recemChegou ? 'pop' : ''}">🍓</span>`;
+                })
+                .join('');
+
+              return `
+                <div class="f20-demo-cesta">
+                  <div class="f20-demo-cesta-titulo">Parte ${cIdx + 1}</div>
+                  <div class="f20-demo-cesta-itens">${itens || '<span class="f20-demo-vazio-slot">...</span>'}</div>
+                  <div class="f20-demo-cesta-contagem">${qtd}</div>
+                </div>
+              `;
+            })
+            .join('');
+
+          modalPalco.innerHTML = `
+            <p class="f20-modal-explicacao">Repartindo <strong>15 morangos</strong> em <strong>3 partes iguais</strong> (1 para cada por vez):</p>
+            <div class="f20-demo-monte">${fila}</div>
+            <div class="f20-demo-cestas-grid" style="grid-template-columns: repeat(3, 1fr);">${cestasHTML}</div>
+          `;
+        }
+
+        renderFrame();
+        timerAnimacao = setInterval(() => {
+          if (distribuidos < total) {
+            distribuidos++;
+            renderFrame();
+          } else {
+            limparTimer();
+          }
+        }, 230);
+      }
+
+      // Demo 2: Quarta Parte (16 bolinhas ÷ 4 caixas = 4)
+      function rodarQuartaParte() {
+        limparTimer();
+        let distribuidos = 0;
+        const total = 16;
+        const caixas = 4;
+
+        function renderFrame() {
+          const restantes = total - distribuidos;
+          const fila =
+            restantes > 0
+              ? Array.from({ length: restantes })
+                  .map(() => '<span class="f20-demo-bolinha">🔵</span>')
+                  .join('')
+              : '<span class="f20-demo-concluido">✨ Quarta parte de 16 é 4! (4 em cada caixa)</span>';
+
+          const caixasHTML = Array.from({ length: caixas })
+            .map((_, cIdx) => {
+              let qtd = Math.floor(distribuidos / caixas);
+              if (cIdx < distribuidos % caixas) qtd++;
+
+              const itens = Array.from({ length: qtd })
+                .map((__, iIdx) => {
+                  const recemChegou =
+                    distribuidos > 0 &&
+                    (distribuidos - 1) % caixas === cIdx &&
+                    iIdx === qtd - 1;
+                  return `<span class="f20-demo-bolinha ${recemChegou ? 'pop' : ''}">🔵</span>`;
+                })
+                .join('');
+
+              return `
+                <div class="f20-demo-cesta">
+                  <div class="f20-demo-cesta-titulo">Parte ${cIdx + 1}</div>
+                  <div class="f20-demo-cesta-itens">${itens || '<span class="f20-demo-vazio-slot">...</span>'}</div>
+                  <div class="f20-demo-cesta-contagem">${qtd}</div>
+                </div>
+              `;
+            })
+            .join('');
+
+          modalPalco.innerHTML = `
+            <p class="f20-modal-explicacao">Dividindo <strong>16 bolinhas</strong> em <strong>4 partes iguais</strong>:</p>
+            <div class="f20-demo-monte">${fila}</div>
+            <div class="f20-demo-cestas-grid">${caixasHTML}</div>
+          `;
+        }
+
+        renderFrame();
+        timerAnimacao = setInterval(() => {
+          if (distribuidos < total) {
+            distribuidos++;
+            renderFrame();
+          } else {
+            limparTimer();
+          }
+        }, 220);
+      }
+
+      // Demo 3: Multiplicação e Divisão (4 grupos de 6 = 24 ⇄ 24 ÷ 4 = 6)
+      function rodarMultDiv() {
+        limparTimer();
+        let passo = 0; // 0..4 mostra os grupos; 5 mostra o total 24; 6 mostra a volta 24 ÷ 4 = 6
+
+        function renderFrame() {
+          const gruposAtivos = Math.min(passo, 4);
+          const totalAtual = gruposAtivos * 6;
+
+          const gruposHTML = Array.from({ length: 4 })
+            .map((_, gIdx) => {
+              const ativo = gIdx < gruposAtivos;
+              const ultimo = gIdx === gruposAtivos - 1 && passo <= 4;
+              return `
+                <div class="f20-demo-grupo-pill ${ativo ? 'ativo' : ''} ${ultimo ? 'pop' : ''}">
+                  <span class="f20-demo-grupo-num">Grupo ${gIdx + 1}</span>
+                  <div class="f20-demo-grupo-par" style="font-size:0.85rem;">${ativo ? '⭐⭐⭐<br>⭐⭐⭐' : '• • •'}</div>
+                </div>
+              `;
+            })
+            .join('');
+
+          let mensagemTopo = `Juntando <strong>4 grupos de 6 estrelas</strong>: <strong>${totalAtual} estrelas</strong>`;
+          if (passo === 5) {
+            mensagemTopo = `<span class="f20-demo-concluido">✨ Multiplicação: 4 × 6 = 24 estrelas!</span>`;
+          } else if (passo >= 6) {
+            mensagemTopo = `<span class="f20-demo-concluido">🔄 Divisão: 24 ÷ 4 = 6 estrelas em cada grupo!</span>`;
+          }
+
+          modalPalco.innerHTML = `
+            <p class="f20-modal-explicacao">Veja como <strong>multiplicação</strong> e <strong>divisão</strong> são amigas:</p>
+            <div class="f20-demo-monte">${mensagemTopo}</div>
+            <div class="f20-demo-grupos-grid" style="grid-template-columns: repeat(4, 1fr);">${gruposHTML}</div>
+          `;
+        }
+
+        renderFrame();
+        timerAnimacao = setInterval(() => {
+          if (passo < 6) {
+            passo++;
+            renderFrame();
+          } else {
+            limparTimer();
+          }
+        }, 700);
+      }
+
+      const iniciar = () => {
+        falar(info.fala);
+        if (info.id === 'terca-parte') rodarTercaParte();
+        else if (info.id === 'quarta-parte') rodarQuartaParte();
+        else if (info.id === 'mult-div') rodarMultDiv();
+      };
+
+      btnReplay.addEventListener('click', iniciar);
+      iniciar();
+    }
+
+    palco.querySelectorAll('.f20-revisao-card').forEach((cardEl) => {
+      cardEl.addEventListener('click', () => {
+        const id = cardEl.dataset.cardId;
+        const i = Number(cardEl.dataset.rev);
+        const info = cartazes.find((c) => c.id === id);
+        if (!info) return;
+
         revisadasParte2.add(i);
-        btn.classList.add('lido');
-        falar(cartazes[i].fala);
+        palco.querySelectorAll('.f20-revisao-card').forEach((c) => c.classList.remove('ativo'));
+        cardEl.classList.add('ativo');
+        atualizarStatus(status, `👀 Vendo demonstração: ${info.titulo} (${info.conta})`);
+        abrirModalDemo(info);
       });
     });
 
-    palco.querySelector('#f20-btn-ir-conclusao').addEventListener('click', () => {
-      pararFala();
-      etapaAtual = 14;
-      renderizarEtapa();
-    });
+    const btnConclusao = palco.querySelector('#f20-btn-ir-conclusao');
+    if (btnConclusao) {
+      btnConclusao.addEventListener('click', () => {
+        fecharModalDemo();
+        pararFala();
+        etapaAtual = 14;
+        renderizarEtapa();
+      });
+    }
   }
 
   /* ========================================================================
