@@ -3098,33 +3098,30 @@ window.Fases[20] = (function () {
 
     let idx = 0;
 
-    // Caminho da pasta onde estão as imagens Preparativo_1..3 e Grande_Festa
-    const pastaImagens = 'img/'; // Ex.: 'assets/' ou 'img/' se estiverem em subpasta
-
     const preparativos = {
       1: {
-        img: `${pastaImagens}Preparativo_1.jpeg`,
+        img: 'img/Preparativo_1.jpeg',
         titulo: '🎪 Preparativos da Festa (1 de 3)',
         texto: 'Olha que lindo! Os 12 balões já estão nas árvores e os 8 bolinhos estão na mesa principal!',
         fala: 'Olha que lindo como a festa está ficando! Os 12 balões já estão nas árvores e a metade dos bolinhos já está na mesa principal!',
         textoBotao: 'Ir para a Missão 3 ➜'
       },
       2: {
-        img: `${pastaImagens}Preparativo_2.jpeg`,
+        img: 'img/Preparativo_2.jpeg',
         titulo: '🎪 Preparativos da Festa (2 de 3)',
         texto: 'O bolo de morango chegou no centro da mesa! Agora só falta arrumar os convidados!',
         fala: 'Que demais! O bolo de morango chegou no centro da mesa! Vamos continuar os preparativos!',
         textoBotao: 'Ir para a Missão 4 ➜'
       },
       3: {
-        img: `${pastaImagens}Preparativo_3.jpeg`,
+        img: 'img/Preparativo_3.jpeg',
         titulo: '🎪 Preparativos da Festa (3 de 3)',
         texto: 'As 5 mesinhas coloridas já estão prontas! Só falta a última missão: as lembrancinhas!',
         fala: 'Uau! As 5 mesinhas coloridas já estão prontas! Só falta a missão final das lembrancinhas!',
         textoBotao: 'Ir para a Missão 5 ➜'
       },
       4: {
-        img: `${pastaImagens}Grande_Festa.jpeg`,
+        img: 'img/Grande_Festa.jpeg',
         titulo: '🎉 A GRANDE FESTA DA FLORESTA!',
         texto: 'Parabéns! Todos os convidados chegaram e a festa ficou maravilhosa graças a você!',
         fala: 'Parabéns! Você completou todas as missões! Todos os bichinhos chegaram e a Grande Festa da Floresta ficou maravilhosa!',
