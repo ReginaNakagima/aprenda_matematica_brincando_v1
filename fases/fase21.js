@@ -43,6 +43,7 @@ window.Fases[21] = (function () {
     if (mascoteFase) mascoteFase.classList.remove('falando');
   }
 
+  // 1. Sempre usar o Jogo.definirInstrucao do main.js (atualiza o alto-falante do topo + pula a coruja)
   function falar(texto, aoTerminar = null) {
     if (!audioAtivo) return;
     textoFalaAtual = texto;
@@ -52,6 +53,12 @@ window.Fases[21] = (function () {
     } else if (typeof Jogo !== 'undefined' && typeof Jogo.falar === 'function') {
       Jogo.falar(texto, aoTerminar);
     }
+  }
+
+  function pararFala() {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    const mascoteFase = document.getElementById('mascote-fase');
+    if (mascoteFase) mascoteFase.classList.remove('falando');
   }
 
   function obterContainer() {
@@ -902,6 +909,9 @@ window.Fases[21] = (function () {
   return {
     iniciar(container) {
       containerRaiz = container || obterContainer();
+      if (containerRaiz) {
+        containerRaiz.classList.remove('bloqueado');
+      }
       etapaAtual = 0;
       revisadasFase21.clear();
       renderizarEtapa();
