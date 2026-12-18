@@ -3068,22 +3068,22 @@ window.Fases[20] = (function () {
         opcoes: [6, 8, 10]
       },
       {
-        tipo: 'mesas-convidados',
-        titulo: '🪑 Missão 3: Mesas dos Convidados',
-        texto: 'Chegaram 20 convidados e cabem 4 bichinhos em cada mesa.',
-        operacao: '20 ÷ 4 = ?',
-        fala: 'Missão 3: chegaram 20 convidados e cabem 4 bichinhos em cada mesa. 20 dividido por 4. De quantas mesas precisamos?',
-        correto: 5,
-        opcoes: [4, 5, 6]
-      },
-      {
         tipo: 'morangos-bolo',
-        titulo: '🍓 Missão 4: Terça Parte dos Morangos',
+        titulo: '🍓 Missão 3: Terça Parte dos Morangos',
         texto: 'Temos 15 morangos docinhos. A TERÇA PARTE vai para o bolo da festa.',
         operacao: 'Terça parte de 15 (15 ÷ 3 = ?)',
-        fala: 'Missão 4: temos 15 morangos docinhos. A terça parte vai para o bolo da festa. Qual é a terça parte de 15?',
+        fala: 'Missão 3: temos 15 morangos docinhos. A terça parte vai para o bolo da festa. Qual é a terça parte de 15?',
         correto: 5,
         opcoes: [3, 5, 6]
+      },
+      {
+        tipo: 'mesas-convidados',
+        titulo: '🪑 Missão 4: Mesas dos Convidados',
+        texto: 'Chegaram 20 convidados e cabem 4 bichinhos em cada mesa.',
+        operacao: '20 ÷ 4 = ?',
+        fala: 'Missão 4: chegaram 20 convidados e cabem 4 bichinhos em cada mesa. 20 dividido por 4. De quantas mesas precisamos?',
+        correto: 5,
+        opcoes: [4, 5, 6]
       },
       {
         tipo: 'lembrancinhas-grupos',
