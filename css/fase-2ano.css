@@ -8862,21 +8862,23 @@ body.f20-coruja-falando .f20-coruja-bico {
   transform: translateX(-50%) scale(1.05);
 }
 
-/* A lupa arrastável */
+/* Somente a lupa solta e arrastável (sem círculo em volta) */
 .f21-lupa-btn {
   position: absolute;
   right: 8px;
   bottom: -6px;
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background: rgba(224, 242, 254, 0.45);
-  border: 4px solid #0f172a;
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25), inset 0 0 12px rgba(255, 255, 255, 0.7);
+  width: 56px;
+  height: 56px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.6rem;
+  font-size: 3rem;
+  line-height: 1;
+  filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.28));
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -8886,7 +8888,7 @@ body.f20-coruja-falando .f20-coruja-bico {
 
 .f21-lupa-btn:active {
   cursor: grabbing;
-  transform: scale(1.08);
+  transform: scale(1.12);
 }
 
 .f21-lupa-dica {
