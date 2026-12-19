@@ -71,7 +71,7 @@ body {
   transform: translateY(4px);
 }
 
-/* --- TELA INTERNA DA FASE --- */
+/* --- TELA INTERNA DA FASE (ESTRUTURA SANDUÍCHE) --- */
 #tela-fase {
   width: 100vw;
   height: 100dvh;
@@ -79,14 +79,26 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   padding: 15px;
   overflow: hidden;
 }
 
+/* Libera o fundo do <body> nas fases do 2º Ano */
+body.fundo-2ano #tela-fase,
+body.f16-fundo-2ano #tela-fase,
+body.f17-fundo-2ano #tela-fase,
+body.f18-fundo-2ano #tela-fase,
+body.f19-fundo-2ano #tela-fase {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
 #mascote-fase {
-  font-size: 6rem;
-  margin-bottom: 25px;
+  font-size: 4.5rem;
+  margin: 0 auto 12px;
+  text-align: center;
+  align-self: center;
   cursor: pointer;
   line-height: 1;
   flex-shrink: 0;
@@ -95,10 +107,13 @@ body {
 #area-jogo {
   display: flex;
   flex-wrap: wrap;
-  gap: 45px;
+  gap: 24px;
   align-items: center;
   justify-content: center;
+  width: 100%;
   max-width: 92vw;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 /* --- ANIMAÇÕES GERAIS --- */

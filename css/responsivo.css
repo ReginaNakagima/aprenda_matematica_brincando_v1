@@ -12,6 +12,9 @@
   width: 56px !important;
   height: auto !important;
   max-width: 56px !important;
+  font-size: 3.2rem !important; /* Garante o tamanho caso seja emoji */
+  line-height: 1 !important;
+  text-align: center !important;
   margin: 0 !important;
   transform: translateX(-50%); /* SEM !important para não travar a animação */
   z-index: 50 !important;
@@ -22,9 +25,10 @@
 /* Celular em pé (portrait) — tamanho igual ao do mapa */
 @media (orientation: portrait) and (max-width: 768px) {
   #mascote-fase {
-    top: clamp(92px, 13.5vh, 112px) !important;
+    top: clamp(82px, 12vh, 102px) !important;
     width: 44px !important;
     max-width: 44px !important;
+    font-size: 2.4rem !important;
   }
 }
 
@@ -35,6 +39,7 @@
     top: 34px !important;
     width: 36px !important;
     max-width: 36px !important;
+    font-size: 1.9rem !important;
   }
 }
 
@@ -48,7 +53,7 @@ body #mascote-fase.falando {
   animation: corujaFalando 0.45s ease-in-out infinite !important;
 }
 
-/* 2. Estrutura global: Telemóvel em pé (Retrato - largura até 768px) */
+/* 2. Estrutura global: Celular em pé (Retrato - largura até 768px) */
 @media (max-width: 768px) {
   #topo {
     top: 8px;
@@ -100,18 +105,20 @@ body #mascote-fase.falando {
   .btn-navegacao-mapa.dir { right: 6px; }
 
   #tela-fase {
-    padding: 46px 10px 10px 10px;
-    justify-content: center;
+    padding: clamp(132px, 19dvh, 152px) 10px 10px 10px;
+    justify-content: flex-start;
   }
 
   #area-jogo {
     gap: 14px;
     max-width: 96vw;
-    max-height: calc(100dvh - 105px);
+    max-height: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
   }
 }
 
-/* 3. Estrutura global: Telemóvel deitado (Paisagem - altura baixa até 520px) */
+/* 3. Estrutura global: Celular deitado (Paisagem - altura baixa até 520px) */
 @media (max-height: 520px) {
   #topo {
     top: 6px;
@@ -141,879 +148,30 @@ body #mascote-fase.falando {
   #mascote-mapa { font-size: 3.2rem; }
 
   #tela-fase {
-    padding: 6px 12px;
-    justify-content: center;
+    padding: 74px 12px 6px;
+    justify-content: flex-start;
   }
 
   #area-jogo {
     gap: 10px;
     max-width: 96vw;
-    max-height: calc(100dvh - 58px);
+    max-height: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
   }
 }
 
 /* ==========================================================================
-   ESTILOS ESPECÍFICOS POR FASE
+   ANIMAÇÃO DA CORUJA DA FASE 20 (COMPATÍVEL COM .falando)
    ========================================================================== */
-
-/* --- Componentes iniciais (Formas, Cestas, Ligar, Soma, Sequência) - Retrato --- */
-@media (max-width: 768px) {
-  .forma { width: 82px; height: 82px; }
-
-  .triangulo {
-    border-left: 44px solid transparent;
-    border-right: 44px solid transparent;
-    border-bottom: 82px solid #FFD740;
-  }
-
-  .retangulo { width: 135px; height: 75px; }
-  .losango { width: 70px; height: 70px; margin: 0 12px; }
-
-  .cesta {
-    width: 145px;
-    height: 140px;
-    font-size: 2.3rem;
-    padding: 8px;
-  }
-
-  .palco-apresentacao {
-    padding: 12px 14px;
-    gap: 12px;
-    max-width: 95vw;
-    max-height: 74dvh;
-  }
-
-  .numero-gigante {
-    font-size: clamp(3.5rem, 12vw, 4.8rem);
-    min-width: auto;
-  }
-
-  .cesta-apresentacao {
-    width: 220px;
-    min-height: 120px;
-    max-height: 66dvh;
-    padding: 8px;
-    gap: 4px;
-  }
-
-  .item-contagem { margin: 2px 4px; }
-  .numero-topo-maca { font-size: 1.15rem; margin-bottom: 1px; }
-  .item-contagem .maca-icone { font-size: clamp(1.5rem, 4.5dvh, 2.1rem); }
-
-  .container-ligar {
-    height: auto;
-    max-height: 76dvh;
-    gap: 12px;
-  }
-
-  .coluna-ligar {
-    gap: 10px;
-    justify-content: center;
-  }
-
-  .card-ligar {
-    width: 175px;
-    height: auto;
-    min-height: 76px;
-    max-height: 22dvh;
-    padding: 6px 8px;
-    font-size: 1.75rem;
-    gap: 2px;
-    line-height: 1.05;
-  }
-
-  .card-ligar.macas-medias {
-    font-size: clamp(1.1rem, 4.1vw, 1.42rem);
-    gap: 1px;
-  }
-
-  .card-ligar.numero-card {
-    width: 92px;
-    min-height: 76px;
-    font-size: 2.5rem;
-  }
-
-  .palco-soma {
-    padding: 12px 14px;
-    gap: 8px;
-    max-width: 95vw;
-    max-height: 60dvh;
-  }
-
-  .slot-num {
-    min-width: 62px;
-    height: 60px;
-    font-size: 1.9rem;
-  }
-
-  .opcoes-sequencia { gap: 12px; }
-
-  .btn-opcao-num {
-    min-width: 78px;
-    height: 62px;
-    font-size: 2rem;
-  }
+.f20-coruja-svg.falando,
+body.f20-coruja-falando .f20-coruja-svg {
+  animation: corujaFalando 0.45s ease-in-out infinite !important;
+  transform-origin: center bottom;
 }
 
-/* --- Componentes iniciais (Formas, Cestas, Ligar, Soma, Subtração, Ordens) - Paisagem --- */
-@media (max-height: 520px) {
-  .forma { width: 78px; height: 78px; }
-
-  .triangulo {
-    border-left: 42px solid transparent;
-    border-right: 42px solid transparent;
-    border-bottom: 78px solid #FFD740;
-  }
-
-  .retangulo { width: 130px; height: 72px; }
-  .losango { width: 68px; height: 68px; margin: 0 10px; }
-
-  .cesta {
-    width: 175px;
-    height: 145px;
-    font-size: 2.5rem;
-  }
-
-  .palco-apresentacao {
-    padding: 10px 18px;
-    gap: 16px;
-    max-height: 78dvh;
-  }
-
-  .cesta-apresentacao {
-    width: 320px;
-    min-height: 110px;
-    max-height: 70dvh;
-    padding: 6px;
-    gap: 4px;
-  }
-
-  .numero-topo-maca { font-size: 1rem; }
-  .item-contagem .maca-icone { font-size: 1.7rem; }
-
-  .container-ligar {
-    height: auto;
-    max-height: 80dvh;
-  }
-
-  .coluna-ligar {
-    gap: 6px;
-    justify-content: center;
-  }
-
-  .card-ligar {
-    height: auto;
-    min-height: 52px;
-    max-height: 23dvh;
-    width: 225px;
-    padding: 4px 8px;
-    font-size: 1.55rem;
-    line-height: 1;
-  }
-
-  .card-ligar.macas-medias {
-    font-size: clamp(0.98rem, 4.1dvh, 1.25rem);
-    gap: 1px;
-  }
-
-  .card-ligar.numero-card {
-    width: 100px;
-    min-height: 52px;
-    font-size: 2.1rem;
-  }
-
-  .palco-soma,
-  .palco-subtracao {
-    padding: 6px 14px;
-    gap: 8px;
-    max-height: 48vh;
-  }
-
-  .grupo-fruta {
-    padding: 5px 10px;
-    min-width: 68px;
-  }
-
-  .grupo-fruta .frutas { font-size: clamp(1.05rem, 5.2vh, 1.5rem); }
-  .grupo-fruta .sub-num { font-size: clamp(1rem, 4.8vh, 1.4rem); }
-
-  .cesta-resultado-soma {
-    min-width: 72px;
-    min-height: 62px;
-    padding: 4px 10px;
-  }
-
-  .palco-subtracao .maca-animada { font-size: clamp(1.1rem, 5vh, 1.5rem); }
-  .palco-subtracao .cesta-resultado-soma .sub-num { font-size: clamp(1.2rem, 5.5vh, 1.65rem); }
-
-  .palco-ordens {
-    max-height: 70vh;
-    padding: 6px 12px;
-    gap: 6px;
-  }
-
-  .titulo-ordem { font-size: clamp(0.95rem, 3.8vh, 1.25rem); }
-  .vitrine-blocos { flex-wrap: nowrap; gap: 6px; }
-  .bloco-ordem { padding: 4px 6px; min-width: 0; flex: 1 1 0; }
-  .bloco-ordem .icone { font-size: clamp(1.2rem, 6.5vh, 1.8rem); }
-  .bloco-ordem .valor { font-size: clamp(0.85rem, 4vh, 1.15rem); }
-
-  .img-ordem {
-    width: clamp(36px, 12vh, 54px);
-    height: clamp(36px, 12vh, 54px);
-  }
-
-  .img-ordem.img-caminhao {
-    width: clamp(52px, 18vh, 80px);
-  }
-
-  .img-ordem-mini {
-    width: clamp(28px, 10vh, 42px);
-    height: clamp(28px, 10vh, 42px);
-  }
-
-  .composicao-card {
-    flex-wrap: nowrap;
-    padding: 6px 10px;
-    gap: 8px;
-    font-size: clamp(1.1rem, 5.5vh, 1.6rem);
-  }
-
-  .composicao-resultado {
-    padding: 4px 12px;
-    font-size: clamp(1.2rem, 6vh, 1.7rem);
-  }
-
-  .fila-numeros { padding: 10px 18px; gap: 10px; }
-  .slot-num { min-width: 65px; height: 58px; font-size: 2rem; }
-  .opcoes-sequencia { gap: 14px; }
-  .btn-opcao-num { min-width: 82px; height: 54px; font-size: 2rem; }
-}
-
-/* ==========================================================================
-   FASES 12, 13, 14, 15, 17 E 18 — RETRATO (PORTRAIT)
-   ========================================================================== */
-@media (orientation: portrait) {
-  /* Fase 12 (Calendário) */
-  .palco-calendario { padding: 4px; gap: 5px; }
-  .barra-titulo-f12 { padding: 5px 8px; font-size: 0.88rem; }
-  .folha-calendario { padding: 5px 6px; border-width: 3px; border-radius: 14px; }
-  .duplo-calendario-box { grid-template-columns: 1fr; gap: 6px; }
-
-  .duplo-calendario-box .cabecalho-calendario {
-    padding: 3px 8px;
-    margin-bottom: 3px;
-    font-size: 0.92rem;
-    border-radius: 8px;
-  }
-
-  .duplo-calendario-box .cab-dia-cal { font-size: 0.68rem; padding-bottom: 1px; }
-
-  .duplo-calendario-box .celula-dia-cal {
-    aspect-ratio: auto;
-    height: 25px;
-    font-size: 0.8rem;
-    border-radius: 6px;
-  }
-
-  .duplo-calendario-box .mini-tag-cal { font-size: 0.36rem; }
-  .grade-dias-calendario { gap: 2px; }
-
-  .celula-dia-cal {
-    border-radius: 8px;
-    border-width: 1.5px;
-    font-size: 0.84rem;
-  }
-
-  .celula-dia-cal.aniversario-ok { font-size: 0.78rem; }
-  .mini-tag-cal { font-size: 0.38rem; }
-  .trio-tempo-cards { gap: 5px; }
-  .card-tempo { padding: 8px 3px; font-size: 0.74rem; border-radius: 11px; }
-
-  .pill-dia-sem.pill-destaque-fala {
-    transform: scale(1.22);
-    padding: 5px 7px !important;
-    font-size: 0.72rem !important;
-  }
-
-  .pill-mes.pill-destaque-fala {
-    transform: scale(1.32);
-    padding: 5px 10px !important;
-  }
-
-  /* Fase 13 (Relógio) */
-  .palco-relogio-f13 {
-    width: 95vw !important;
-    gap: 4px !important;
-  }
-
-  .cartao-f13 {
-    padding: 6px 10px !important;
-    gap: 5px !important;
-    border-radius: 16px !important;
-  }
-
-  .titulo-f13 { font-size: 1rem !important; margin: 0 !important; }
-  .subtitulo-f13 { font-size: 0.78rem !important; line-height: 1.2 !important; margin: 0 !important; }
-  .barra-pergunta-f13 { padding: 5px 8px !important; font-size: 0.82rem !important; }
-
-  .grade-explicacao-relogio {
-    grid-template-columns: 1fr !important;
-    justify-items: center !important;
-    gap: 5px !important;
-  }
-
-  .svg-relogio-f13 {
-    width: 122px !important;
-    height: 122px !important;
-  }
-
-  .lista-ponteiros-f13 { gap: 4px !important; width: 100% !important; }
-  .card-ponteiro-info { padding: 5px 8px !important; font-size: 0.75rem !important; border-radius: 10px !important; border-width: 2px !important; }
-  .duplo-digital-f13 { gap: 4px !important; width: 100% !important; }
-  .visor-digital-box { padding: 4px 12px !important; border-width: 3px !important; border-radius: 12px !important; gap: 2px !important; }
-  .visor-digital-numeros { font-size: 1.45rem !important; letter-spacing: 1px !important; }
-  .visor-digital-legenda { font-size: 0.68rem !important; gap: 8px !important; }
-  .badge-turno-24h { font-size: 0.74rem !important; padding: 3px 8px !important; }
-  .tabela-horas-24h { gap: 4px !important; }
-  .chip-24h { font-size: 0.68rem !important; padding: 2px 6px !important; }
-  .opcoes-digitais-grid { gap: 5px !important; }
-  .btn-opcao-digital { font-size: 0.82rem !important; padding: 8px 2px !important; border-radius: 10px !important; }
-  .controles-ajuste-hora { gap: 6px !important; }
-  .btn-girar-ponteiro, .btn-confirmar-hora { padding: 7px 10px !important; font-size: 0.78rem !important; }
-
-  .palco-relogio-f13 .botoes-explicacao-ordem { margin-top: 2px !important; gap: 12px !important; }
-  .palco-relogio-f13 .btn-acao-explicacao {
-    width: 52px !important;
-    height: 40px !important;
-    min-width: 52px !important;
-    font-size: 1.2rem !important;
-    border-radius: 12px !important;
-  }
-
-  /* Fase 14 (Mercadinho) */
-  .palco-mercadinho-f14 { width: 95vw !important; gap: 4px !important; }
-  .cartao-f14 { padding: 6px 8px !important; gap: 5px !important; border-radius: 16px !important; }
-  .titulo-f14 { font-size: 1rem !important; }
-  .subtitulo-f14 { font-size: 0.76rem !important; }
-  .svg-moeda-f14 { width: 34px !important; height: 34px !important; }
-  .img-nota-f14 { width: 68px !important; }
-  .layout-mercadinho-f14, .layout-caixa-f14 { grid-template-columns: 1fr !important; gap: 6px !important; }
-  .gondola-mercadinho { gap: 5px !important; padding: 5px !important; }
-  .emoji-produto-f14 { font-size: 1.35rem !important; }
-  .nome-produto-f14 { font-size: 0.7rem !important; }
-  .etiqueta-preco-f14 { font-size: 0.72rem !important; padding: 1px 6px !important; }
-  .lista-itens-cesta { min-height: 46px !important; max-height: 74px !important; }
-  .palco-mercadinho-f14 .btn-acao-explicacao { width: 52px !important; height: 40px !important; min-width: 52px !important; font-size: 1.2rem !important; }
-
-  /* Fase 15 (Enfermaria e Tabela) */
-  .palco-enfermaria-f15 { width: 95vw !important; gap: 4px !important; }
-  .cartao-f15 { padding: 6px 8px !important; gap: 5px !important; border-radius: 16px !important; }
-  .titulo-f15 { font-size: 1rem !important; }
-  .subtitulo-f15 { font-size: 0.76rem !important; }
-  .grade-explicacao-temp { grid-template-columns: 1fr !important; gap: 5px !important; }
-  .grade-camas-f15 { gap: 6px !important; }
-  .svg-cama-paciente-f15 { width: 64px !important; }
-  .estacao-termometro-f15 { padding: 4px 8px !important; gap: 8px !important; }
-  .svg-pistola-frontal-f15 { width: 58px !important; }
-  .info-pistola-f15 { flex-direction: row !important; align-items: center !important; }
-  .palco-enfermaria-f15 .btn-acao-explicacao { width: 46px !important; height: 36px !important; min-width: 46px !important; font-size: 1.1rem !important; }
-
-  /* Fase 17 (Pares e Ímpares) */
-  .f17-cartao {
-    padding: 8px 10px !important;
-    gap: 6px !important;
-  }
-
-  .f17-subtitulo-explicacao {
-    font-size: 0.85rem !important;
-    margin-bottom: 6px !important;
-  }
-
-  .f17-grade-explicacao {
-    grid-template-columns: 1fr !important;
-    gap: 8px !important;
-    margin-bottom: 8px !important;
-  }
-
-  .f17-card-regra {
-    padding: 8px !important;
-  }
-
-  .f17-bolinhas-finais span {
-    width: 28px !important;
-    height: 28px !important;
-    font-size: 0.92rem !important;
-  }
-
-  .f17-arena-monstros {
-    height: 245px !important;
-    padding: 6px 8px 8px !important;
-  }
-
-  .f17-svg-monstro {
-    width: 128px !important;
-  }
-
-  .f17-monstro-etiqueta {
-    font-size: 0.74rem !important;
-    padding: 3px 8px !important;
-  }
-
-  .f17-numero-caindo {
-    font-size: 1.55rem !important;
-    padding: 6px 18px !important;
-  }
-
-  .f17-monstro-emoji {
-    font-size: 1.65rem !important;
-  }
-
-  .f17-grade-caca {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 8px !important;
-  }
-
-  .f17-bolha-caca {
-    min-height: 54px !important;
-    padding: 8px 4px !important;
-  }
-
-  .f17-visor-robo-box {
-    padding: 6px 10px !important;
-    margin-bottom: 8px !important;
-  }
-
-  .f17-trilho {
-    height: 38px !important;
-  }
-
-  .f17-btn-robo {
-    padding: 11px 8px !important;
-    font-size: 1rem !important;
-  }
-
-  /* Fase 18 - Celular em pé */
-  .f16-wrapper.f18-wrapper {
-    padding-top: 66px !important;
-    padding-bottom: 4px !important;
-    align-items: flex-start !important;
-  }
-
-  .f16-cartao.f18-cartao {
-    width: 95vw !important;
-    max-height: calc(100dvh - 72px) !important;
-    overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-    padding: 6px 8px 10px 8px !important;
-  }
-
-  .f18-wrapper .f16-topo-interno {
-    margin-bottom: 3px !important;
-    min-height: 26px !important;
-  }
-
-  .f18-wrapper .f16-enunciado {
-    font-size: 0.92rem !important;
-    margin-bottom: 4px !important;
-    line-height: 1.15 !important;
-  }
-
-  .f18-fabrica-layout,
-  .f18-mesa-construtor,
-  .f18-detetive-lupa-box,
-  .f18-cofre-painel {
-    grid-template-columns: 1fr !important;
-    gap: 5px !important;
-    margin-bottom: 5px !important;
-  }
-
-  .f18-conta-armada-destaque,
-  .f18-conta-armada-jogo {
-    margin: 0 auto !important;
-    padding: 5px 10px !important;
-    font-size: 1.2rem !important;
-    min-width: 145px !important;
-  }
-
-  .f18-legenda-pecas {
-    padding: 3px 6px !important;
-    font-size: 0.72rem !important;
-    gap: 4px 8px !important;
-    margin-bottom: 4px !important;
-  }
-
-  .f18-zona-pecas {
-    padding: 4px 6px !important;
-  }
-
-  .f18-zona-titulo {
-    font-size: 0.78rem !important;
-    margin-bottom: 2px !important;
-  }
-
-  .f18-lista-barras-verticais,
-  .f18-palco-pilhas-unidades {
-    min-height: 68px !important;
-    align-items: flex-end !important;
-  }
-
-  .f18-barra-dez-gomos {
-    width: 12px !important;
-  }
-
-  .f18-gomo-barra {
-    height: 5.5px !important;
-  }
-
-  .f18-pilha-dez-btn,
-  .f18-pilha-quatro-box {
-    padding: 2px 6px !important;
-  }
-
-  .f18-coluna-cubos {
-    min-height: 54px !important;
-    gap: 1px !important;
-    justify-content: flex-end !important;
-  }
-
-  .f18-cubo-empilhado {
-    width: 15px !important;
-    height: 4.5px !important;
-  }
-
-  .f18-etiqueta-pilha {
-    font-size: 0.68rem !important;
-    margin-top: 2px !important;
-  }
-
-  .f18-opcoes-resultado,
-  .f18-cofre-passo-box {
-    padding: 5px 8px !important;
-    margin-top: 2px !important;
-    margin-bottom: 4px !important;
-  }
-
-  .f18-opcoes-resultado > span {
-    font-size: 0.8rem !important;
-    line-height: 1.15 !important;
-  }
-
-  .f18-botoes-res {
-    gap: 8px !important;
-    margin-top: 4px !important;
-  }
-
-  .f18-btn-opcao {
-    padding: 5px 14px !important;
-    font-size: 0.95rem !important;
-  }
-
-  .f18-wrapper .corrida-barra-status {
-    padding: 4px 8px !important;
-    font-size: 0.78rem !important;
-    margin-top: 2px !important;
-  }
-}
-
-/* ==========================================================================
-   FASES 12, 13, 14, 15, 17 E 18 — DEITADO (LANDSCAPE)
-   ========================================================================== */
+/* Fase 17 (Pares e Ímpares) - Deitado */
 @media (orientation: landscape) and (max-height: 680px), (orientation: landscape) and (pointer: coarse) {
-  .palco-calendario {
-    max-width: 96vw !important;
-    gap: 3px !important;
-    padding: 2px 6px !important;
-  }
-
-  .barra-titulo-f12 {
-    padding: 3px 10px !important;
-    font-size: 0.8rem !important;
-    border-width: 2px !important;
-    border-radius: 10px !important;
-  }
-
-  .cartao-explicacao-ordem {
-    padding: 5px 12px !important;
-    gap: 4px !important;
-  }
-
-  .cartao-explicacao-ordem .titulo-explicacao { font-size: 0.94rem !important; margin: 0 !important; }
-  .cartao-explicacao-ordem .texto-explicacao { font-size: 0.8rem !important; margin: 0 !important; }
-
-  .grade-meses-mini {
-    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-    gap: 4px !important;
-  }
-
-  .pill-mes {
-    flex-direction: row !important;
-    gap: 3px !important;
-    padding: 3px 2px !important;
-    font-size: 0.72rem !important;
-  }
-
-  .pill-mes .num-mes { font-size: 1em !important; }
-  .pill-dia-sem { padding: 3px 2px !important; font-size: 0.72rem !important; }
-
-  .pill-destaque-fala {
-    transform: scale(1.24) !important;
-    padding: 4px 10px !important;
-  }
-
-  .grade-meses-mini .pill-mes:nth-child(4n+1).pill-destaque-fala,
-  .grade-meses-mini .pill-mes:nth-child(4n).pill-destaque-fala {
-    justify-self: center !important;
-    transform-origin: center center !important;
-  }
-
-  .grade-meses-mini .pill-mes:nth-child(6n+1).pill-destaque-fala {
-    justify-self: start !important;
-    transform-origin: left center !important;
-  }
-
-  .grade-meses-mini .pill-mes:nth-child(6n).pill-destaque-fala {
-    justify-self: end !important;
-    transform-origin: right center !important;
-  }
-
-  .legenda-bissexto { font-size: 0.66rem !important; gap: 4px !important; }
-  .tag-duracao { padding: 2px 6px !important; }
-
-  .botoes-explicacao-ordem {
-    position: relative;
-    z-index: 50 !important;
-    pointer-events: auto !important;
-    margin-top: 2px !important;
-  }
-
-  .btn-acao-explicacao {
-    cursor: pointer;
-    pointer-events: auto !important;
-    min-width: 54px !important;
-    height: 36px !important;
-    font-size: 1.15rem !important;
-    border-radius: 12px !important;
-  }
-
-  .duplo-calendario-box {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-  }
-
-  .folha-calendario {
-    max-width: 380px !important;
-    padding: 3px 7px !important;
-    border-width: 2.5px !important;
-    border-radius: 12px !important;
-  }
-
-  .duplo-calendario-box .folha-calendario { max-width: 100% !important; }
-
-  .cabecalho-calendario {
-    padding: 2px 8px !important;
-    margin-bottom: 2px !important;
-    font-size: 0.82rem !important;
-    border-radius: 7px !important;
-  }
-
-  .cab-dia-cal { font-size: 0.62rem !important; padding-bottom: 0 !important; }
-  .grade-dias-calendario { gap: 1.5px !important; }
-
-  .celula-dia-cal {
-    aspect-ratio: auto !important;
-    height: 19px !important;
-    font-size: 0.74rem !important;
-    border-radius: 5px !important;
-    border-width: 1.5px !important;
-  }
-
-  .mini-tag-cal { display: none !important; }
-
-  .layout-aniversario-grid {
-    display: grid !important;
-    grid-template-columns: 220px 1fr !important;
-    align-items: start !important;
-    gap: 8px !important;
-  }
-
-  .form-aniversario-box {
-    padding: 4px 6px !important;
-    gap: 4px !important;
-    border-radius: 12px !important;
-    border-width: 2.5px !important;
-  }
-
-  .campo-niver label { font-size: 0.62rem !important; }
-  .campo-niver select { font-size: 0.8rem !important; padding: 2px 4px !important; }
-
-  .btn-ver-calendario {
-    padding: 5px 8px !important;
-    font-size: 0.8rem !important;
-    width: 100% !important;
-    border-radius: 10px !important;
-  }
-
-  #area-resultado-niver { gap: 2px !important; }
-
-  .resultado-aniversario-banner {
-    padding: 2px 8px !important;
-    font-size: 0.72rem !important;
-    border-radius: 8px !important;
-    line-height: 1.15 !important;
-  }
-
-  .layout-aniversario-grid .folha-calendario {
-    max-width: 100% !important;
-    padding: 2px 6px !important;
-  }
-
-  .layout-aniversario-grid .celula-dia-cal {
-    height: 15px !important;
-    font-size: 0.66rem !important;
-    border-radius: 4px !important;
-  }
-
-  .layout-aniversario-grid .cab-dia-cal { font-size: 0.58rem !important; }
-  .layout-aniversario-grid .cabecalho-calendario {
-    font-size: 0.74rem !important;
-    padding: 1px 6px !important;
-    margin-bottom: 1px !important;
-  }
-
-  .btn-concluir-niver {
-    padding: 4px 14px !important;
-    font-size: 0.78rem !important;
-    width: auto !important;
-    margin-top: 1px !important;
-  }
-
-  /* Fase 13 (Relógio) - Deitado */
-  .palco-relogio-f13 {
-    width: min(94vw, 800px) !important;
-    gap: 3px !important;
-  }
-
-  .cartao-f13 {
-    padding: 4px 12px !important;
-    gap: 3px !important;
-    border-radius: 14px !important;
-    border-width: 3px !important;
-  }
-
-  .titulo-f13 { font-size: 0.92rem !important; }
-  .subtitulo-f13 { font-size: 0.74rem !important; line-height: 1.15 !important; }
-  .barra-pergunta-f13 { padding: 3px 8px !important; font-size: 0.78rem !important; border-radius: 10px !important; }
-
-  .grade-explicacao-relogio {
-    grid-template-columns: auto 1fr !important;
-    align-items: center !important;
-    gap: 12px !important;
-  }
-
-  .svg-relogio-f13 { width: 122px !important; height: 122px !important; }
-  .lista-ponteiros-f13 { gap: 4px !important; }
-  .card-ponteiro-info { padding: 4px 8px !important; font-size: 0.72rem !important; border-radius: 10px !important; border-width: 2px !important; }
-  .duplo-digital-f13 { gap: 4px !important; }
-  .visor-digital-box { padding: 3px 10px !important; border-width: 2.5px !important; border-radius: 10px !important; gap: 1px !important; }
-  .visor-digital-numeros { font-size: 1.35rem !important; letter-spacing: 1px !important; }
-  .visor-digital-legenda { font-size: 0.64rem !important; gap: 8px !important; }
-  .badge-turno-24h { font-size: 0.7rem !important; padding: 2px 8px !important; }
-  .chip-24h { font-size: 0.64rem !important; padding: 2px 5px !important; }
-  .btn-opcao-digital { padding: 5px 4px !important; font-size: 1rem !important; border-width: 2.5px !important; border-radius: 10px !important; }
-
-  .area-relogios-ajuste-f13 {
-    flex-direction: row !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: 16px !important;
-  }
-
-  .area-relogios-ajuste-f13 .svg-relogio-f13 {
-    width: 112px !important;
-    height: 112px !important;
-  }
-
-  .visor-alvo-ajuste {
-    padding: 6px 14px !important;
-    font-size: 1.45rem !important;
-  }
-
-  .controles-ajuste-hora {
-    gap: 6px !important;
-    margin-top: 2px !important;
-  }
-
-  .btn-duvida-ajuste-f13 {
-    width: 34px !important;
-    height: 34px !important;
-    min-width: 34px !important;
-    font-size: 1rem !important;
-    border-radius: 10px !important;
-  }
-
-  .btn-girar-ponteiro, .btn-confirmar-hora {
-    padding: 4px 9px !important;
-    font-size: 0.74rem !important;
-    border-radius: 10px !important;
-  }
-
-  /* Fase 14 (Mercadinho) - Deitado */
-  .palco-mercadinho-f14 { width: min(94vw, 820px) !important; gap: 2px !important; }
-  .cartao-f14 { padding: 4px 10px !important; gap: 3px !important; border-radius: 14px !important; border-width: 2.5px !important; }
-  .titulo-f14 { font-size: 0.88rem !important; }
-  .subtitulo-f14 { font-size: 0.7rem !important; line-height: 1.15 !important; }
-  .bloco-moedas-notas { padding: 3px 8px !important; gap: 2px !important; }
-  .label-bloco-dinheiro { font-size: 0.72rem !important; }
-  .svg-moeda-f14 { width: 28px !important; height: 28px !important; }
-  .item-moeda-card span { font-size: 0.64rem !important; }
-  .img-nota-f14 { width: 58px !important; }
-  .palco-mercadinho-f14 .botoes-explicacao-ordem { margin-top: 2px !important; }
-  .palco-mercadinho-f14 .btn-acao-explicacao { width: 44px !important; height: 34px !important; min-width: 44px !important; font-size: 1rem !important; }
-  .barra-topo-f14 { padding: 3px 8px !important; font-size: 0.74rem !important; line-height: 1.2 !important; }
-  .gondola-mercadinho { padding: 4px !important; gap: 4px !important; }
-  .produto-prateleira { padding: 2px !important; }
-  .emoji-produto-f14 { font-size: 1.2rem !important; }
-  .nome-produto-f14 { font-size: 0.68rem !important; }
-  .svg-produto-f14 { width: 38px !important; height: 30px !important; }
-  .etiqueta-preco-f14 { font-size: 0.68rem !important; padding: 1px 5px !important; }
-  .lista-itens-cesta { min-height: 54px !important; max-height: 82px !important; }
-  .layout-caixa-f14 { gap: 6px !important; }
-  .visor-caixa-registradora, .painel-pagamento-f14 { padding: 4px 8px !important; gap: 2px !important; }
-  .cabecalho-visor-caixa { font-size: 0.68rem !important; padding-bottom: 2px !important; }
-  .cupom-itens-caixa { min-height: 36px !important; gap: 1px !important; }
-  .linha-cupom-caixa { font-size: 0.74rem !important; }
-  .total-visor-caixa { padding-top: 3px !important; font-size: 0.88rem !important; }
-  .resumo-pago-troco { font-size: 0.76rem !important; gap: 1px !important; }
-  .destaque-troco-box { padding: 3px 6px !important; font-size: 0.74rem !important; }
-  .carteira-notas-f14 { padding: 3px 6px !important; gap: 2px !important; }
-  .botoes-notas-pagamento { gap: 4px !important; }
-  .btn-nota-pagar { padding: 1px !important; border-width: 2px !important; }
-  .btn-limpar-pagamento, .btn-confirmar-pagamento, .btn-ir-caixa-f14 { padding: 4px 10px !important; font-size: 0.74rem !important; }
-
-  /* Fase 15 (Enfermaria e Tabela) - Deitado */
-  .palco-enfermaria-f15 { width: min(94vw, 820px) !important; gap: 2px !important; }
-  .cartao-f15 { padding: 3px 10px !important; gap: 2px !important; border-radius: 14px !important; border-width: 2.5px !important; }
-  .titulo-f15 { font-size: 0.86rem !important; }
-  .subtitulo-f15 { font-size: 0.68rem !important; line-height: 1.1 !important; }
-  .barra-topo-f15 { padding: 2px 8px !important; font-size: 0.7rem !important; line-height: 1.1 !important; }
-  .card-clima-temp { padding: 4px !important; gap: 2px !important; }
-  .palco-enfermaria-f15 .btn-acao-explicacao { width: 38px !important; height: 28px !important; min-width: 38px !important; font-size: 0.9rem !important; }
-  .cena-enfermaria-f15 { gap: 3px !important; }
-  .grade-camas-f15 { gap: 6px !important; }
-  .cama-paciente-f15 { padding: 2px 4px 3px !important; gap: 1px !important; border-radius: 11px !important; border-bottom-width: 4px !important; }
-  .svg-cama-paciente-f15 { width: 44px !important; }
-  .nome-paciente-f15 { font-size: 0.7rem !important; }
-  .visor-temp-paciente { font-size: 0.66rem !important; padding: 0px 5px !important; }
-  .btn-acao-paciente-f15 { padding: 2px 4px !important; font-size: 0.64rem !important; border-bottom-width: 2px !important; }
-  .estacao-termometro-f15 { padding: 2px 10px !important; gap: 10px !important; border-radius: 11px !important; border-width: 2px !important; }
-  .svg-pistola-frontal-f15 { width: 42px !important; }
-  .info-pistola-f15 { flex-direction: row !important; align-items: center !important; gap: 8px !important; max-width: none !important; }
-  .leitura-termometro-legenda { font-size: 0.68rem !important; padding: 2px 8px !important; }
-  .tabela-prontuario-f15 th, .tabela-prontuario-f15 td { padding: 4px 6px !important; font-size: 0.76rem !important; }
-  .btn-opcao-tabela-f15 { padding: 5px 12px !important; font-size: 0.78rem !important; }
-
-  /* Fase 17 (Pares e Ímpares) - Deitado */
   .f17-cartao {
     padding: 4px 10px !important;
     gap: 3px !important;
@@ -1036,31 +194,11 @@ body #mascote-fase.falando {
     border-radius: 12px !important;
   }
 
-  .f17-regra-titulo {
-    font-size: 0.88rem !important;
-    margin-bottom: 2px !important;
-  }
-
-  .f17-regra-sub {
-    font-size: 0.72rem !important;
-    margin-bottom: 4px !important;
-  }
-
-  .f17-bolinhas-finais {
-    margin-bottom: 4px !important;
-    gap: 4px !important;
-  }
-
-  .f17-bolinhas-finais span {
-    width: 24px !important;
-    height: 24px !important;
-    font-size: 0.82rem !important;
-  }
-
-  .f17-exemplo-regra {
-    font-size: 0.76rem !important;
-    padding: 2px 6px !important;
-  }
+  .f17-regra-titulo { font-size: 0.88rem !important; margin-bottom: 2px !important; }
+  .f17-regra-sub { font-size: 0.72rem !important; margin-bottom: 4px !important; }
+  .f17-bolinhas-finais { margin-bottom: 4px !important; gap: 4px !important; }
+  .f17-bolinhas-finais span { width: 24px !important; height: 24px !important; font-size: 0.82rem !important; }
+  .f17-exemplo-regra { font-size: 0.76rem !important; padding: 2px 6px !important; }
 
   .f17-hud-monstro { margin-bottom: 3px !important; }
   .f17-badge-hud { padding: 2px 10px !important; font-size: 0.76rem !important; }
@@ -1092,13 +230,13 @@ body #mascote-fase.falando {
 
   /* Fase 18 - Deitado */
   #area-jogo:has(.f18-wrapper) {
-    max-height: calc(100dvh - 46px) !important;
+    max-height: 100% !important;
     overflow-y: auto !important;
     align-items: flex-start !important;
   }
 
   .f16-wrapper.f18-wrapper {
-    padding-top: 42px !important;
+    padding-top: 2px !important;
     padding-bottom: 4px !important;
     align-items: flex-start !important;
   }
@@ -1106,7 +244,7 @@ body #mascote-fase.falando {
   .f16-cartao.f18-cartao {
     width: 96vw !important;
     max-width: 880px !important;
-    max-height: calc(100dvh - 48px) !important;
+    max-height: 100% !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch !important;
     padding: 4px 10px 8px 10px !important;
@@ -1126,57 +264,14 @@ body #mascote-fase.falando {
     margin-bottom: 0 !important;
   }
 
-  .f18-conta-armada-destaque {
-    padding: 4px 12px !important;
-    font-size: 1.1rem !important;
-    min-width: 138px !important;
-    margin: 0 !important;
-  }
+  .f18-conta-armada-destaque { padding: 4px 12px !important; font-size: 1.1rem !important; min-width: 138px !important; margin: 0 !important; }
+  .f18-explicacao-coluna-direita { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 5px !important; }
+  .f18-legenda-conta-unica { width: 100% !important; padding: 4px 8px !important; font-size: 0.8rem !important; margin: 0 !important; }
+  .f18-acoes-explicacao-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; width: 100% !important; gap: 5px !important; margin: 0 !important; }
+  .f18-acoes-explicacao-grid .f18-btn-animar-demo { grid-column: 1 / -1 !important; padding: 4px 10px !important; font-size: 0.78rem !important; margin: 0 !important; }
+  .f18-acoes-explicacao-grid .f16-btn-duvida, .f18-acoes-explicacao-grid .f16-btn-entendi { padding: 5px 8px !important; font-size: 0.78rem !important; margin: 0 !important; }
 
-  .f18-explicacao-coluna-direita {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 5px !important;
-  }
-
-  .f18-legenda-conta-unica {
-    width: 100% !important;
-    padding: 4px 8px !important;
-    font-size: 0.8rem !important;
-    margin: 0 !important;
-  }
-
-  .f18-acoes-explicacao-grid {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    width: 100% !important;
-    gap: 5px !important;
-    margin: 0 !important;
-  }
-
-  .f18-acoes-explicacao-grid .f18-btn-animar-demo {
-    grid-column: 1 / -1 !important;
-    padding: 4px 10px !important;
-    font-size: 0.78rem !important;
-    margin: 0 !important;
-  }
-
-  .f18-acoes-explicacao-grid .f16-btn-duvida,
-  .f18-acoes-explicacao-grid .f16-btn-entendi {
-    padding: 5px 8px !important;
-    font-size: 0.78rem !important;
-    margin: 0 !important;
-  }
-
-  .f18-fabrica-layout {
-    grid-template-columns: 1.4fr 0.8fr !important;
-    gap: 6px !important;
-    align-items: center !important;
-    margin-bottom: 2px !important;
-  }
-
+  .f18-fabrica-layout { grid-template-columns: 1.4fr 0.8fr !important; gap: 6px !important; align-items: center !important; margin-bottom: 2px !important; }
   .f18-esteira-coluna { padding: 3px 6px !important; gap: 2px !important; }
   .f18-visor-soma-u { font-size: 0.75rem !important; padding: 1px 6px !important; }
   .f18-esteira-visual-wrap { padding-top: 13px !important; }
@@ -1192,93 +287,44 @@ body #mascote-fase.falando {
   .f18-mesa-construtor { grid-template-columns: 1fr 1fr !important; gap: 6px !important; margin-bottom: 3px !important; }
   .f18-zona-pecas { padding: 3px 6px !important; }
   .f18-zona-titulo { font-size: 0.72rem !important; margin-bottom: 1px !important; }
-  .f18-lista-barras-verticais,
-  .f18-palco-pilhas-unidades { min-height: 52px !important; align-items: flex-end !important; }
+  .f18-lista-barras-verticais, .f18-palco-pilhas-unidades { min-height: 52px !important; align-items: flex-end !important; }
   .f18-barra-dez-gomos { width: 10px !important; }
   .f18-gomo-barra { height: 4px !important; }
-  .f18-pilha-dez-btn,
-  .f18-pilha-quatro-box { padding: 2px 4px !important; }
+  .f18-pilha-dez-btn, .f18-pilha-quatro-box { padding: 2px 4px !important; }
   .f18-coluna-cubos { min-height: 42px !important; gap: 0.5px !important; justify-content: flex-end !important; }
   .f18-cubo-empilhado { width: 14px !important; height: 3.5px !important; }
   .f18-etiqueta-pilha { font-size: 0.62rem !important; margin-top: 1px !important; }
 
-  .f18-detetive-lupa-box {
-    display: grid !important;
-    grid-template-columns: auto 1fr !important;
-    align-items: center !important;
-    gap: 8px !important;
-    padding: 3px 8px !important;
-    margin-bottom: 2px !important;
-  }
-
-  .f18-detetive-lado-direito {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 3px !important;
-  }
-
+  .f18-detetive-lupa-box { display: grid !important; grid-template-columns: auto 1fr !important; align-items: center !important; gap: 8px !important; padding: 3px 8px !important; margin-bottom: 2px !important; }
+  .f18-detetive-lado-direito { display: flex !important; flex-direction: column !important; gap: 3px !important; }
   .f18-detetive-dica-u { padding: 2px 8px !important; font-size: 0.74rem !important; margin: 0 !important; }
   .f18-detetive-pergunta { font-size: 0.76rem !important; margin-bottom: 2px !important; }
   .f18-detetive-botoes { gap: 6px !important; }
   .f18-btn-det { padding: 4px 12px !important; font-size: 0.8rem !important; }
 
-  .f18-cofre-painel {
-    grid-template-columns: auto 1fr !important;
-    gap: 6px !important;
-    padding: 3px 6px !important;
-    margin-bottom: 2px !important;
-  }
-
+  .f18-cofre-painel { grid-template-columns: auto 1fr !important; gap: 6px !important; padding: 3px 6px !important; margin-bottom: 2px !important; }
   .f18-baus-progresso { margin-bottom: 1px !important; font-size: 0.88rem !important; }
   .f18-svg-bau { width: 48px !important; height: 40px !important; }
   .f18-senha-titulo { font-size: 0.75rem !important; margin-bottom: 2px !important; }
   .f18-btn-emprestar-cofre { padding: 4px 8px !important; font-size: 0.75rem !important; }
 
-  .f18-opcoes-resultado,
-  .f18-cofre-passo-box { padding: 2px 8px !important; margin: 1px 0 !important; }
+  .f18-opcoes-resultado, .f18-cofre-passo-box { padding: 2px 8px !important; margin: 1px 0 !important; }
   .f18-opcoes-resultado > span { font-size: 0.74rem !important; line-height: 1.08 !important; }
   .f18-botoes-res { gap: 6px !important; margin-top: 2px !important; }
   .f18-btn-opcao { padding: 3px 12px !important; font-size: 0.86rem !important; min-width: 38px !important; }
   .f18-wrapper .corrida-barra-status { padding: 2px 6px !important; font-size: 0.7rem !important; margin-top: 2px !important; }
 }
 
-.f18-wrapper .oculto {
-  display: none !important;
-}
-
-.f18-explicacao-coluna-direita {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-
-.f18-acoes-explicacao-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-}
+.f18-wrapper .oculto { display: none !important; }
+.f18-explicacao-coluna-direita { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.f18-acoes-explicacao-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 
 /* ==========================================================================
    FASE 19 (INTRODUÇÃO À MULTIPLICAÇÃO) - RESPONSIVO MOBILE
    ========================================================================== */
 @media (orientation: portrait) {
-  .f19-wrapper {
-    padding-top: 62px !important;
-    padding-bottom: 6px !important;
-    align-items: flex-start !important;
-  }
-
-  .f19-cartao {
-    width: 96vw !important;
-    max-height: calc(100dvh - 68px) !important;
-    overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-    padding: 6px 8px 8px 8px !important;
-    gap: 4px !important;
-  }
+  .f19-wrapper { padding-top: 2px !important; padding-bottom: 6px !important; align-items: flex-start !important; }
+  .f19-cartao { width: 96vw !important; max-height: 100% !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch !important; padding: 6px 8px 8px 8px !important; gap: 4px !important; }
 
   .f19-enunciado { font-size: 0.88rem !important; }
   .f19-subhistoria { font-size: 0.74rem !important; padding: 3px 6px !important; }
@@ -1327,29 +373,9 @@ body #mascote-fase.falando {
     pointer-events: none !important;
   }
 
-  #area-jogo:has(.f19-wrapper) {
-    max-height: 100dvh !important;
-    overflow-y: auto !important;
-    align-items: flex-start !important;
-  }
-
-  .f19-wrapper {
-    padding-top: 34px !important;
-    padding-bottom: 4px !important;
-    align-items: flex-start !important;
-  }
-
-  .f19-cartao {
-    width: 95vw !important;
-    max-width: 920px !important;
-    max-height: calc(100dvh - 38px) !important;
-    overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-    padding: 4px 10px 5px 10px !important;
-    gap: 3px !important;
-    border-radius: 14px !important;
-    border-width: 3px !important;
-  }
+  #area-jogo:has(.f19-wrapper) { max-height: 100% !important; overflow-y: auto !important; align-items: flex-start !important; }
+  .f19-wrapper { padding-top: 2px !important; padding-bottom: 4px !important; align-items: flex-start !important; }
+  .f19-cartao { width: 95vw !important; max-width: 920px !important; max-height: 100% !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch !important; padding: 4px 10px 5px 10px !important; gap: 3px !important; border-radius: 14px !important; border-width: 3px !important; }
 
   .f19-topo { padding-bottom: 2px !important; }
   .f19-badge-parte { font-size: 0.68rem !important; padding: 1px 8px !important; }
@@ -1359,35 +385,9 @@ body #mascote-fase.falando {
   .f19-subhistoria { font-size: 0.72rem !important; padding: 2px 8px !important; border-width: 1.5px !important; }
   .f19-palco { padding: 4px 8px !important; gap: 4px !important; }
 
-  .f19-coelhos-layout,
-  .f19-teatro-layout,
-  .f19-maq-layout,
-  .f19-quiz-layout.f19-split-landscape {
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 10px !important;
-  }
-
-  .f19-coelhos-esquerda,
-  .f19-teatro-esquerda,
-  .f19-maq-esquerda,
-  .f19-quiz-layout.f19-split-landscape .f19-quiz-visual {
-    flex: 1.45 !important;
-    min-width: 0 !important;
-  }
-
-  .f19-coelhos-direita,
-  .f19-teatro-direita,
-  .f19-maq-direita,
-  .f19-quiz-layout.f19-split-landscape .f19-quiz-controles {
-    flex: 1 !important;
-    min-width: 0 !important;
-    background: #ffffff !important;
-    border: 1.5px solid #cbd5e1 !important;
-    border-radius: 12px !important;
-    padding: 6px 8px !important;
-  }
+  .f19-coelhos-layout, .f19-teatro-layout, .f19-maq-layout, .f19-quiz-layout.f19-split-landscape { flex-direction: row !important; align-items: center !important; justify-content: space-between !important; gap: 10px !important; }
+  .f19-coelhos-esquerda, .f19-teatro-esquerda, .f19-maq-esquerda, .f19-quiz-layout.f19-split-landscape .f19-quiz-visual { flex: 1.45 !important; min-width: 0 !important; }
+  .f19-coelhos-direita, .f19-teatro-direita, .f19-maq-direita, .f19-quiz-layout.f19-split-landscape .f19-quiz-controles { flex: 1 !important; min-width: 0 !important; background: #ffffff !important; border: 1.5px solid #cbd5e1 !important; border-radius: 12px !important; padding: 6px 8px !important; }
 
   .f19-coelhos-grid { gap: 4px !important; }
   .f19-coelho-box { padding: 3px 4px 4px 4px !important; border-radius: 10px !important; gap: 2px !important; }
@@ -1442,7 +442,6 @@ body.f20-fundo-2ano .f20-cartao button {
   pointer-events: auto !important;
 }
 
-/* ---------- CELULAR EM PÉ (PORTRAIT) ---------- */
 @media (orientation: portrait) and (max-width: 900px) {
   body.f20-fundo-2ano #cabecalho-jogo,
   body.f20-fundo-2ano .placa-ano,
@@ -1453,32 +452,14 @@ body.f20-fundo-2ano .f20-cartao button {
     pointer-events: none !important;
   }
 
-  body.f20-fundo-2ano .f20-wrapper {
-    padding-top: 86px !important;
-    padding-bottom: 6px !important;
-    align-items: flex-start !important;
-    min-height: 100dvh !important;
-    height: 100dvh !important;
-    box-sizing: border-box !important;
-  }
-
-  body.f20-fundo-2ano .f20-cartao {
-    width: 96vw !important;
-    max-height: calc(100dvh - 92px) !important;
-    overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-    padding: 5px 8px 8px 8px !important;
-    border-radius: 14px !important;
-    box-sizing: border-box !important;
-  }
+  body.f20-fundo-2ano .f20-wrapper { padding-top: 2px !important; padding-bottom: 6px !important; align-items: flex-start !important; box-sizing: border-box !important; }
+  body.f20-fundo-2ano .f20-cartao { width: 96vw !important; max-height: 100% !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch !important; padding: 5px 8px 8px 8px !important; border-radius: 14px !important; box-sizing: border-box !important; }
 
   body.f20-fundo-2ano .f20-topo { margin-bottom: 2px !important; }
-  body.f20-fundo-2ano .f20-badge-parte,
-  body.f20-fundo-2ano .f20-btn-topo { font-size: 0.7rem !important; padding: 2px 7px !important; }
+  body.f20-fundo-2ano .f20-badge-parte, body.f20-fundo-2ano .f20-btn-topo { font-size: 0.7rem !important; padding: 2px 7px !important; }
   body.f20-fundo-2ano .f20-titulo-etapa { font-size: 0.85rem !important; line-height: 1.12 !important; margin: 2px 0 !important; }
   body.f20-fundo-2ano .f20-dica-coruja { font-size: 0.72rem !important; line-height: 1.15 !important; padding: 3px 7px !important; margin-bottom: 4px !important; }
-  body.f20-fundo-2ano .f20-abertura-conceitos,
-  body.f20-fundo-2ano .f20-revisao-grid { grid-template-columns: 1fr !important; gap: 4px !important; }
+  body.f20-fundo-2ano .f20-abertura-conceitos, body.f20-fundo-2ano .f20-revisao-grid { grid-template-columns: 1fr !important; gap: 4px !important; }
 
   body.f20-fundo-2ano .f20-coelhos-fila { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 4px !important; }
   body.f20-fundo-2ano .f20-coelho-box { width: 100% !important; max-width: 100% !important; padding: 3px 5px !important; border-radius: 10px !important; margin: 0 !important; }
@@ -1498,16 +479,11 @@ body.f20-fundo-2ano .f20-cartao button {
   body.f20-fundo-2ano .f20-trilha-casa { width: 38px !important; height: 40px !important; }
   body.f20-fundo-2ano .f20-btn-opcao { min-width: 60px !important; padding: 5px 10px !important; font-size: 0.84rem !important; }
   body.f20-fundo-2ano .f20-acoes-rodada { margin-top: 5px !important; padding-right: 44px !important; gap: 6px !important; flex-wrap: wrap !important; }
-  body.f20-fundo-2ano .f20-btn-limpar,
-  body.f20-fundo-2ano .f20-btn-conferir,
-  body.f20-fundo-2ano .f20-btn-acao-primaria,
-  body.f20-fundo-2ano .f20-btn-secundario { padding: 5px 10px !important; font-size: 0.76rem !important; }
-  body.f20-fundo-2ano .f20-cartaz-rev-box,
-  body.f20-fundo-2ano .f20-conclusao-corpo { flex-direction: column !important; text-align: center !important; }
+  body.f20-fundo-2ano .f20-btn-limpar, body.f20-fundo-2ano .f20-btn-conferir, body.f20-fundo-2ano .f20-btn-acao-primaria, body.f20-fundo-2ano .f20-btn-secundario { padding: 5px 10px !important; font-size: 0.76rem !important; }
+  body.f20-fundo-2ano .f20-cartaz-rev-box, body.f20-fundo-2ano .f20-conclusao-corpo { flex-direction: column !important; text-align: center !important; }
   body.f20-fundo-2ano .f20-status { font-size: 0.7rem !important; padding: 3px 38px 3px 6px !important; margin-top: 4px !important; }
 }
 
-/* ---------- CELULAR DEITADO (LANDSCAPE) ---------- */
 @media (orientation: landscape) and (max-height: 680px), (orientation: landscape) and (pointer: coarse) {
   body.f20-fundo-2ano #cabecalho-jogo,
   body.f20-fundo-2ano .placa-ano,
@@ -1518,32 +494,9 @@ body.f20-fundo-2ano .f20-cartao button {
     pointer-events: none !important;
   }
 
-  body.f20-fundo-2ano #area-jogo:has(.f20-wrapper) {
-    max-height: 100dvh !important;
-    overflow-y: auto !important;
-    align-items: flex-start !important;
-  }
-
-  body.f20-fundo-2ano .f20-wrapper {
-    padding-top: 24px !important;
-    padding-bottom: 2px !important;
-    align-items: flex-start !important;
-    min-height: 100dvh !important;
-    height: 100dvh !important;
-    box-sizing: border-box !important;
-  }
-
-  body.f20-fundo-2ano .f20-cartao {
-    width: 94vw !important;
-    max-width: 900px !important;
-    max-height: calc(100dvh - 28px) !important;
-    overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-    padding: 3px 8px 4px 8px !important;
-    border-radius: 12px !important;
-    border-width: 2.5px !important;
-    box-sizing: border-box !important;
-  }
+  body.f20-fundo-2ano #area-jogo:has(.f20-wrapper) { max-height: 100% !important; overflow-y: auto !important; align-items: flex-start !important; }
+  body.f20-fundo-2ano .f20-wrapper { padding-top: 2px !important; padding-bottom: 2px !important; align-items: flex-start !important; box-sizing: border-box !important; }
+  body.f20-fundo-2ano .f20-cartao { width: 94vw !important; max-width: 900px !important; max-height: 100% !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch !important; padding: 3px 8px 4px 8px !important; border-radius: 12px !important; border-width: 2.5px !important; box-sizing: border-box !important; }
 
   body.f20-fundo-2ano .f20-topo { margin-bottom: 1px !important; }
   body.f20-fundo-2ano .f20-badge-parte { font-size: 0.65rem !important; padding: 1px 7px !important; }
@@ -1578,19 +531,13 @@ body.f20-fundo-2ano .f20-cartao button {
   body.f20-fundo-2ano .f20-pizza-card { padding: 3px 8px !important; min-width: 90px !important; gap: 2px !important; }
   body.f20-fundo-2ano .f20-pizza-legenda { font-size: 0.7rem !important; }
 
-  body.f20-fundo-2ano .f20-estacao-box,
-  body.f20-fundo-2ano .f20-esteira-box { padding: 2px 8px !important; margin-bottom: 2px !important; }
-  body.f20-fundo-2ano .f20-estacao-topo,
-  body.f20-fundo-2ano .f20-esteira-topo { font-size: 0.7rem !important; }
-  body.f20-fundo-2ano .f20-estacao-fila,
-  body.f20-fundo-2ano .f20-esteira-fila { min-height: 16px !important; font-size: 0.86rem !important; margin-top: 1px !important; }
-  body.f20-fundo-2ano .f20-trilho-trem,
-  body.f20-fundo-2ano .f20-caixas-grid { margin-bottom: 2px !important; gap: 4px !important; }
+  body.f20-fundo-2ano .f20-estacao-box, body.f20-fundo-2ano .f20-esteira-box { padding: 2px 8px !important; margin-bottom: 2px !important; }
+  body.f20-fundo-2ano .f20-estacao-topo, body.f20-fundo-2ano .f20-esteira-topo { font-size: 0.7rem !important; }
+  body.f20-fundo-2ano .f20-estacao-fila, body.f20-fundo-2ano .f20-esteira-fila { min-height: 16px !important; font-size: 0.86rem !important; margin-top: 1px !important; }
+  body.f20-fundo-2ano .f20-trilho-trem, body.f20-fundo-2ano .f20-caixas-grid { margin-bottom: 2px !important; gap: 4px !important; }
   body.f20-fundo-2ano .f20-locomotiva { font-size: 1.3rem !important; }
-  body.f20-fundo-2ano .f20-vagao,
-  body.f20-fundo-2ano .f20-caixa-emb { padding: 2px 5px !important; min-width: 60px !important; }
-  body.f20-fundo-2ano .f20-vagao-assentos,
-  body.f20-fundo-2ano .f20-caixa-conteudo { font-size: 0.74rem !important; }
+  body.f20-fundo-2ano .f20-vagao, body.f20-fundo-2ano .f20-caixa-emb { padding: 2px 5px !important; min-width: 60px !important; }
+  body.f20-fundo-2ano .f20-vagao-assentos, body.f20-fundo-2ano .f20-caixa-conteudo { font-size: 0.74rem !important; }
 
   body.f20-fundo-2ano .f20-frac-pergunta { font-size: 0.76rem !important; margin-bottom: 2px !important; }
   body.f20-fundo-2ano .f20-frac-cesto { padding: 3px 5px !important; }
@@ -1617,11 +564,7 @@ body.f20-fundo-2ano .f20-cartao button {
   body.f20-fundo-2ano .f20-festa-operacao { font-size: 0.9rem !important; padding: 1px 8px !important; margin-bottom: 2px !important; }
 
   body.f20-fundo-2ano .f20-acoes-rodada { margin-top: 2px !important; padding-right: 40px !important; gap: 6px !important; }
-  body.f20-fundo-2ano .f20-btn-mostre,
-  body.f20-fundo-2ano .f20-btn-limpar,
-  body.f20-fundo-2ano .f20-btn-conferir,
-  body.f20-fundo-2ano .f20-btn-acao-primaria,
-  body.f20-fundo-2ano .f20-btn-secundario { padding: 3px 10px !important; font-size: 0.72rem !important; }
+  body.f20-fundo-2ano .f20-btn-mostre, body.f20-fundo-2ano .f20-btn-limpar, body.f20-fundo-2ano .f20-btn-conferir, body.f20-fundo-2ano .f20-btn-acao-primaria, body.f20-fundo-2ano .f20-btn-secundario { padding: 3px 10px !important; font-size: 0.72rem !important; }
   body.f20-fundo-2ano .f20-btn-opcao { min-width: 48px !important; padding: 3px 10px !important; font-size: 0.78rem !important; border-radius: 9px !important; }
   body.f20-fundo-2ano .f20-cartaz-rev-box { padding: 4px 10px !important; gap: 8px !important; }
   body.f20-fundo-2ano .f20-status { display: none !important; }
@@ -1665,8 +608,8 @@ body.fundo-2ano .f21-wrapper {
 @media (orientation: portrait) and (max-width: 900px) {
   body.fundo-2ano .f21-wrapper {
     width: 96vw !important;
-    max-height: calc(100dvh - 102px) !important;
-    margin: 88px auto 6px auto !important;
+    max-height: 100% !important;
+    margin: 2px auto 6px auto !important;
     padding: 8px 10px 10px 10px !important;
     border-radius: 14px !important;
     overflow-y: auto !important;
@@ -1690,8 +633,8 @@ body.fundo-2ano .f21-wrapper {
   body.fundo-2ano .f21-wrapper {
     width: 94vw !important;
     max-width: 900px !important;
-    max-height: calc(100dvh - 32px) !important;
-    margin: 24px auto 4px auto !important;
+    max-height: 100% !important;
+    margin: 2px auto 4px auto !important;
     padding: 4px 10px 6px 10px !important;
     border-radius: 12px !important;
     border-width: 2.5px !important;
