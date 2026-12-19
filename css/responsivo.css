@@ -2849,6 +2849,42 @@ body.f20-fundo-2ano .f20-cartao button {
 }
 
 /* ==========================================================================
+   CORREÇÃO DO MASCOTE NA FASE 20 (CELULAR EM PÉ E DEITADO)
+   Mantém o tamanho, a posição abaixo da placa e a animação de pulo ao falar
+   ========================================================================== */
+body.fundo-2ano #mascote-fase {
+  width: clamp(56px, 14vw, 76px) !important;
+  height: auto !important;
+  max-width: 76px !important;
+  top: clamp(78px, 13vh, 108px) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 20 !important;
+  pointer-events: none !important;
+}
+
+/* Celular deitado (landscape): sobe um pouco para caber tudo */
+@media (orientation: landscape) and (max-height: 680px), (orientation: landscape) and (pointer: coarse) {
+  body.fundo-2ano #mascote-fase {
+    width: 44px !important;
+    max-width: 44px !important;
+    top: 38px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+  }
+}
+
+/* Garante que a animação de pulo não seja sobrescrita */
+@keyframes corujaFalando {
+  0%, 100% { transform: translateX(-50%) translateY(0) scale(1); }
+  50%      { transform: translateX(-50%) translateY(-8px) scale(1.06); }
+}
+
+body.fundo-2ano #mascote-fase.falando {
+  animation: corujaFalando 0.45s ease-in-out infinite !important;
+}
+
+/* ==========================================================================
    FASE 21 (SEQUÊNCIAS NUMÉRICAS) - RESPONSIVO MOBILE & DESKTOP
    ========================================================================== */
 body.fundo-2ano #area-jogo {
