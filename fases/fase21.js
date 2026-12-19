@@ -208,56 +208,61 @@ window.Fases[21] = (function () {
   }
 
   /* ========================================================================
-     JOGO 1: 🕵️ O DETETIVE DOS NÚMEROS
+     JOGO 1: 🕵️ O DETETIVE DOS NÚMEROS (COM LUPA ARRASTÁVEL)
      ======================================================================== */
   function renderizarEtapa1Detetive() {
     const casos = [
       {
         titulo: 'Caso 1 (Aquecimento)',
         seq: [36, 39, 42, 45, 48],
+        passo: '+3',
         pergunta: 'Qual é o segredo desta sequência?',
         opcoes: ['Aumenta de 2 em 2', 'Aumenta de 3 em 3', 'Aumenta de 5 em 5'],
         correta: 1,
         especial: false,
-        fala: 'Caso 1: 36, 39, 42, 45, 48. Qual é o segredo desta sequência?'
+        fala: 'Caso 1: arraste a lupa sobre as setinhas para descobrir o segredo entre 36, 39, 42, 45 e 48!'
       },
       {
         titulo: 'Caso 2 (Centenas)',
         seq: [120, 130, 140, 150],
+        passo: '+10',
         pergunta: 'Qual é a regra desta sequência?',
         opcoes: ['Aumenta de 5 em 5 (+5)', 'Aumenta de 10 em 10 (+10)', 'Aumenta de 100 em 100 (+100)'],
         correta: 1,
         especial: false,
-        fala: 'Caso 2: 120, 130, 140, 150. Qual é a regra?'
+        fala: 'Caso 2: use a lupa para espiar o segredo entre 120, 130, 140 e 150!'
       },
       {
         titulo: 'Caso 3 (Descida Grande)',
         seq: [900, 800, 700, 600],
+        passo: '-100',
         pergunta: 'O que está acontecendo aqui?',
         opcoes: ['Diminui de 10 em 10 (-10)', 'Diminui de 50 em 50 (-50)', 'Diminui de 100 em 100 (-100)'],
         correta: 2,
         especial: false,
-        fala: 'Caso 3: 900, 800, 700, 600. Qual é a regra?'
+        fala: 'Caso 3: 900, 800, 700, 600. Arraste a lupa para descobrir quanto está diminuindo!'
       },
       {
         titulo: 'Caso 4 (Descendo de 5 em 5)',
         seq: [75, 70, 65, 60],
+        passo: '-5',
         pergunta: 'Descubra a regra secreta:',
         opcoes: ['Diminui de 5 em 5 (-5)', 'Diminui de 3 em 3 (-3)', 'Aumenta de 5 em 5 (+5)'],
         correta: 0,
         especial: false,
-        fala: 'Caso 4: 75, 70, 65, 60. Qual é a regra secreta?'
+        fala: 'Caso 4: 75, 70, 65, 60. Passe a lupa sobre as setinhas para ver a pista!'
       },
       {
         titulo: '⭐ Desafio Especial do Detetive',
         seq: [140, 145, 150, 155],
+        passo: '+5',
         pergunta: 'Descubra a regra e digite os próximos DOIS números!',
         opcoes: ['Diminui de 5 em 5 (-5)', 'Aumenta de 5 em 5 (+5)', 'Aumenta de 10 em 10 (+10)'],
         correta: 1,
         especial: true,
         prox1: 160,
         prox2: 165,
-        fala: 'Desafio especial! 140, 145, 150, 155. Escolha a regra e digite os dois próximos números!'
+        fala: 'Desafio especial! Use a lupa em 140, 145, 150, 155, escolha a regra e digite os dois próximos números!'
       }
     ];
 
@@ -265,8 +270,67 @@ window.Fases[21] = (function () {
 
     const { palco, status, btnOuvir } = criarLayoutBase(
       '🕵️ O Detetive dos Números',
-      '🦉 Use sua lupa de detetive para descobrir a regra secreta!'
+      '🦉 Arraste a lupa sobre as setinhas para enxergar a pista secreta!'
     );
+
+    function ativarLupaArrastavel() {
+      const area = palco.querySelector('#f21-lupa-palco');
+      const lupa = palco.querySelector('#f21-lupa-btn');
+      const pistas = [...palco.querySelectorAll('.f21-pista-oculta')];
+      if (!area || !lupa) return;
+
+      let arrastando = false;
+      let offsetX = 0;
+      let offsetY = 0;
+
+      function checarPistas() {
+        const lupaRect = lupa.getBoundingClientRect();
+        const lx = lupaRect.left + lupaRect.width / 2;
+        const ly = lupaRect.top + lupaRect.height / 2;
+
+        pistas.forEach((pista) => {
+          const wrapRect = pista.parentElement.getBoundingClientRect();
+          const px = wrapRect.left + wrapRect.width / 2;
+          const py = wrapRect.top + wrapRect.height / 2;
+          const dist = Math.hypot(lx - px, ly - py);
+          if (dist < 62) {
+            pista.classList.add('revelada');
+          } else {
+            pista.classList.remove('revelada');
+          }
+        });
+      }
+
+      lupa.addEventListener('pointerdown', (e) => {
+        arrastando = true;
+        lupa.setPointerCapture(e.pointerId);
+        const lupaRect = lupa.getBoundingClientRect();
+        offsetX = e.clientX - lupaRect.left;
+        offsetY = e.clientY - lupaRect.top;
+      });
+
+      lupa.addEventListener('pointermove', (e) => {
+        if (!arrastando) return;
+        const areaRect = area.getBoundingClientRect();
+        let x = e.clientX - areaRect.left - offsetX;
+        let y = e.clientY - areaRect.top - offsetY;
+
+        x = Math.max(-10, Math.min(x, areaRect.width - lupa.offsetWidth + 10));
+        y = Math.max(-24, Math.min(y, areaRect.height - lupa.offsetHeight + 16));
+
+        lupa.style.left = `${x}px`;
+        lupa.style.top = `${y}px`;
+        lupa.style.right = 'auto';
+        lupa.style.bottom = 'auto';
+        checarPistas();
+      });
+
+      const soltar = () => {
+        arrastando = false;
+      };
+      lupa.addEventListener('pointerup', soltar);
+      lupa.addEventListener('pointercancel', soltar);
+    }
 
     function renderCaso() {
       const c = casos[idx];
@@ -276,23 +340,39 @@ window.Fases[21] = (function () {
       palco.innerHTML = `
         <div class="f21-detetive-quadro">
           <div class="f21-caso-badge">🔍 ${c.titulo} (${idx + 1}/${casos.length})</div>
-          <div class="f21-seq-linha">
-            ${c.seq
-              .map(
-                (n, i) => `
-              <span class="f21-seq-num">${n}</span>
-              ${i < c.seq.length - 1 || c.especial ? '<span class="f21-seq-seta">→</span>' : ''}
-            `
-              )
-              .join('')}
-            ${
-              c.especial
-                ? `<input type="number" class="f21-seq-input" id="f21-det-p1" placeholder="?" inputmode="numeric">
-                   <span class="f21-seq-seta">→</span>
-                   <input type="number" class="f21-seq-input" id="f21-det-p2" placeholder="?" inputmode="numeric">`
-                : ''
-            }
+
+          <div class="f21-lupa-palco" id="f21-lupa-palco">
+            <div class="f21-seq-linha">
+              ${c.seq
+                .map(
+                  (n, i) => `
+                <span class="f21-seq-num">${n}</span>
+                ${
+                  i < c.seq.length - 1 || c.especial
+                    ? `<span class="f21-seq-seta-wrap">
+                         <span class="f21-pista-oculta">${c.passo}</span>
+                         <span class="f21-seq-seta">→</span>
+                       </span>`
+                    : ''
+                }
+              `
+                )
+                .join('')}
+              ${
+                c.especial
+                  ? `<input type="number" class="f21-seq-input" id="f21-det-p1" placeholder="?" inputmode="numeric">
+                     <span class="f21-seq-seta-wrap">
+                       <span class="f21-pista-oculta">${c.passo}</span>
+                       <span class="f21-seq-seta">→</span>
+                     </span>
+                     <input type="number" class="f21-seq-input" id="f21-det-p2" placeholder="?" inputmode="numeric">`
+                  : ''
+              }
+            </div>
+            <div class="f21-lupa-btn" id="f21-lupa-btn" title="Arraste a lupa!">🔍</div>
+            <div class="f21-lupa-dica">👆 Arraste a lupa para cima das setinhas!</div>
           </div>
+
           <p class="f21-pergunta">${c.pergunta}</p>
           <div class="f21-opcoes-grid">
             ${c.opcoes
@@ -310,6 +390,8 @@ window.Fases[21] = (function () {
           }
         </div>
       `;
+
+      ativarLupaArrastavel();
 
       let regraEscolhida = null;
 
@@ -337,8 +419,8 @@ window.Fases[21] = (function () {
               }
             }, 900);
           } else {
-            atualizarStatus(status, '🤔 Quase! Observe quanto muda de um número para o próximo.', 'erro');
-            falar('Quase! Observe quanto muda de um número para o próximo.');
+            atualizarStatus(status, '🤔 Quase! Arraste a lupa sobre as setinhas para conferir a pista.', 'erro');
+            falar('Quase! Arraste a lupa sobre as setinhas para conferir a pista.');
           }
         });
       });
@@ -355,8 +437,8 @@ window.Fases[21] = (function () {
               renderizarEtapa();
             }, 1300);
           } else {
-            atualizarStatus(status, 'Verifique a regra e os dois próximos números (140, 145, 150, 155, ?, ?).', 'erro');
-            falar('Verifique a regra e os dois próximos números.');
+            atualizarStatus(status, 'Verifique a regra com a lupa e os dois próximos números (140, 145, 150, 155, ?, ?).', 'erro');
+            falar('Verifique a regra com a lupa e os dois próximos números.');
           }
         });
       }
