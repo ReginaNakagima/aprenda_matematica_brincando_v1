@@ -43,4 +43,30 @@ aprenda_matematica_brincando_v1/
 │   
 └── img/
 
+1. base.css (O Alicerce Global)
+Cuida apenas da estrutura comum a todo o jogo, independentemente da fase ou do tamanho da tela.
 
+    - O que fica aqui: Reset (* { box-sizing: border-box; }), fontes (@import), body, classes utilitárias (.oculto, .bloqueado), barra superior (#topo, #btn-mapa, #btn-ouvir, #btn-reset), contêineres principais (#tela-fase, #area-jogo), estilos padrão de #mascote-fase (desktop) e @keyframes globais (pular, tremer, pulsar).
+
+    - O que é proibido aqui: Regras de fases específicas ou @media queries de celular.
+
+2. fase-1ano.css (Visual do 1º Ano)
+Cuida apenas da aparência das atividades das fases do 1º Ano (no computador).
+
+    - O que fica aqui: Formas geométricas, cestas, liga-pontos, palco de soma/subtração, ordens, calendário (F12), relógio (F13), mercadinho (F14), enfermaria (F15) e demais jogos do 1º Ano.
+
+    - O que é proibido aqui: Mexer em #mascote-fase, #topo, body (exceto classes exclusivas de fundo, se realmente necessário) ou @media queries de celular.
+
+3. fase2ano.css (Visual do 2º Ano)
+Cuida apenas da aparência das atividades das fases do 2º Ano (no computador).
+
+    - O que fica aqui: Componentes exclusivos das Fases 16 a 21 (Pares/Ímpares, Fábrica, Multiplicação, Divisão, Sequências — cartões, botões internos, SVGs, grids).
+
+    - O que é proibido aqui: Mexer em #mascote-fase, #topo ou qualquer seletor global que afete o 1º Ano ou outras fases.
+
+4. responsivo.css (Adaptação para Celular)
+É o arquivo que adapta tudo o que foi criado acima para telas menores (retrato e paisagem).
+
+    - O que fica aqui: Todas as @media queries (portrait e landscape), começando por um bloco global (tamanho e posição únicos de #mascote-fase, #topo, #area-jogo, mapa) e depois os ajustes de layout específicos de cada fase.
+
+    - Regra de ouro: Deve ser sempre o último CSS carregado no <head> do index.html
