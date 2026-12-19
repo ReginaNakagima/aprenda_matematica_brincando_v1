@@ -235,6 +235,17 @@ const Jogo = {
       mascoteMapa.style.top = '18%';
     }
 
+    function resetarMascoteFase() {
+      const mascoteFase = document.getElementById('mascote-fase');
+      if (!mascoteFase) return;
+
+      // Remove qualquer classe extra deixada por outra fase
+      mascoteFase.classList.remove('falando', 'oculto');
+
+      // Limpa qualquer tamanho/posição inline que alguma fase tenha alterado
+      mascoteFase.removeAttribute('style');
+    }
+
     // Controle de visibilidade e visual das setas < e >
     const totalPaginas = Math.ceil(this.totalFasesPrevistas / this.fasesPorPagina);
 
