@@ -1,7 +1,8 @@
 /* ============================================================================
    FASE 21: SEQUÊNCIAS NUMÉRICAS (2º ANO)
    Crescentes e decrescentes com intervalos variados (2, 3, 5, 10, 100),
-   descoberta de regras, termos ausentes, correção de erros e construção.
+   descoberta de regras com lupa arrastável, termos ausentes, correção de erros
+   e construção no laboratório.
    ============================================================================ */
 window.Fases = window.Fases || {};
 
@@ -10,7 +11,6 @@ window.Fases[21] = (function () {
 
   let containerRaiz = null;
   let etapaAtual = 0; // 0 = Abertura, 1 = Detetive, 2 = Castelo, 3 = Robô, 4 = Mapa, 5 = Lab, 6 = Revisão, 7 = Conclusão
-  let falaIdAtual = 0;
   let timerAvancoAtual = null;
   let timerDemoAtual = null;
   let timerGlobal = null;
@@ -36,18 +36,23 @@ window.Fases[21] = (function () {
   }
 
   function pararFala() {
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
+    limparTimerGlobal();
+    if (typeof Jogo !== 'undefined' && typeof Jogo.pararFala === 'function') {
+      Jogo.pararFala();
+    } else if ('speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch (_) {}
+      const mascoteFase = document.getElementById('mascote-fase');
+      if (mascoteFase) mascoteFase.classList.remove('falando');
     }
-    const mascoteFase = document.getElementById('mascote-fase');
-    if (mascoteFase) mascoteFase.classList.remove('falando');
   }
 
-  // 1. Sempre usar o Jogo.definirInstrucao do main.js (atualiza o alto-falante do topo + pula a coruja)
   function falar(texto, aoTerminar = null) {
-    if (!audioAtivo) return;
+    if (!audioAtivo || !texto) return;
     textoFalaAtual = texto;
     ultimaFala = texto;
+
     if (typeof Jogo !== 'undefined' && typeof Jogo.definirInstrucao === 'function') {
       Jogo.definirInstrucao(texto, true, aoTerminar);
     } else if (typeof Jogo !== 'undefined' && typeof Jogo.falar === 'function') {
@@ -55,15 +60,10 @@ window.Fases[21] = (function () {
     }
   }
 
-  function pararFala() {
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    const mascoteFase = document.getElementById('mascote-fase');
-    if (mascoteFase) mascoteFase.classList.remove('falando');
-  }
-
   function obterContainer() {
     return (
       containerRaiz ||
+      document.getElementById('area-jogo') ||
       document.getElementById('jogo-container') ||
       document.getElementById('app') ||
       document.body
@@ -73,6 +73,7 @@ window.Fases[21] = (function () {
   function criarLayoutBase(titulo, subtitulo) {
     limparTimerGlobal();
     const container = obterContainer();
+    container.classList.remove('bloqueado');
     container.innerHTML = `
       <div class="f21-wrapper">
         <div class="f21-topo">
@@ -407,8 +408,7 @@ window.Fases[21] = (function () {
 
           if (op === c.correta) {
             atualizarStatus(status, '✅ Isso mesmo, detetive! Você descobriu o segredo!', 'ok');
-            falar('Isso mesmo, detetive!');
-            timerAvancoAtual = setTimeout(() => {
+            falar('Isso mesmo, detetive!', () => {
               idx++;
               if (idx < casos.length) {
                 atualizarStatus(status, '');
@@ -417,7 +417,7 @@ window.Fases[21] = (function () {
                 etapaAtual = 2;
                 renderizarEtapa();
               }
-            }, 900);
+            });
           } else {
             atualizarStatus(status, '🤔 Quase! Arraste a lupa sobre as setinhas para conferir a pista.', 'erro');
             falar('Quase! Arraste a lupa sobre as setinhas para conferir a pista.');
@@ -431,11 +431,10 @@ window.Fases[21] = (function () {
           const p2 = Number(palco.querySelector('#f21-det-p2').value);
           if (regraEscolhida === c.correta && p1 === c.prox1 && p2 === c.prox2) {
             atualizarStatus(status, '🎉 Incrível! Regra +5 e próximos números: 160 e 165!', 'ok');
-            falar('Incrível! Você resolveu o desafio especial! Vamos ao Castelo dos Números Secretos!');
-            timerAvancoAtual = setTimeout(() => {
+            falar('Incrível! Você resolveu o desafio especial! Vamos ao Castelo dos Números Secretos!', () => {
               etapaAtual = 2;
               renderizarEtapa();
-            }, 1300);
+            });
           } else {
             atualizarStatus(status, 'Verifique a regra com a lupa e os dois próximos números (140, 145, 150, 155, ?, ?).', 'erro');
             falar('Verifique a regra com a lupa e os dois próximos números.');
@@ -556,8 +555,7 @@ window.Fases[21] = (function () {
 
         if (todosCertos) {
           atualizarStatus(status, '⭐ Todas as portas se abriram!', 'ok');
-          falar('Muito bem! Todas as portas se abriram!');
-          timerAvancoAtual = setTimeout(() => {
+          falar('Muito bem! Todas as portas se abriram!', () => {
             idx++;
             if (idx < desafios.length) {
               atualizarStatus(status, '');
@@ -566,7 +564,7 @@ window.Fases[21] = (function () {
               etapaAtual = 3;
               renderizarEtapa();
             }
-          }, 1100);
+          });
         } else {
           atualizarStatus(status, '🔒 Alguma porta continua trancada. Confira a dica!', 'erro');
           falar('Alguma porta continua trancada. Tente de novo!');
@@ -649,8 +647,7 @@ window.Fases[21] = (function () {
           btnErrado.classList.remove('erro-encontrado');
           btnErrado.classList.add('corrigido');
           atualizarStatus(status, `🎉 Robô consertado! A regra era ${r.regra}!`, 'ok');
-          falar(`Muito bem! Robô consertado! O número correto era ${r.correto}!`);
-          timerAvancoAtual = setTimeout(() => {
+          falar(`Muito bem! Robô consertado! O número correto era ${r.correto}!`, () => {
             idx++;
             if (idx < rodadas.length) {
               atualizarStatus(status, '');
@@ -659,7 +656,7 @@ window.Fases[21] = (function () {
               etapaAtual = 4;
               renderizarEtapa();
             }
-          }, 1200);
+          });
         } else {
           atualizarStatus(status, `Quase! A regra da sequência é ${r.regra}. Tente de novo!`, 'erro');
         }
@@ -740,12 +737,11 @@ window.Fases[21] = (function () {
               passoAtual++;
               if (passoAtual === m.caminho.length) {
                 atualizarStatus(status, '🎉 Você encontrou o caminho do tesouro!', 'ok');
-                falar('Você encontrou o caminho do tesouro!');
-                timerAvancoAtual = setTimeout(() => {
+                falar('Você encontrou o caminho do tesouro!', () => {
                   idx++;
                   atualizarStatus(status, '');
                   renderMapa();
-                }, 1100);
+                });
               }
             } else {
               btn.classList.add('armadilha');
@@ -774,11 +770,10 @@ window.Fases[21] = (function () {
           const p2 = Number(palco.querySelector('#f21-mapa-p2').value);
           if (p1 === m.prox1 && p2 === m.prox2) {
             atualizarStatus(status, '💎 Tesouro encontrado! 550 e 450!', 'ok');
-            falar('Tesouro encontrado! Agora vamos para o Laboratório das Sequências!');
-            timerAvancoAtual = setTimeout(() => {
+            falar('Tesouro encontrado! Agora vamos para o Laboratório das Sequências!', () => {
               etapaAtual = 5;
               renderizarEtapa();
-            }, 1300);
+            });
           } else {
             atualizarStatus(status, 'Dica: diminua de 100 em 100 a partir do 650!', 'erro');
           }
@@ -973,18 +968,26 @@ window.Fases[21] = (function () {
         <div class="f21-medalha-icone">🏅</div>
         <h3>Mestre das Sequências Numéricas</h3>
         <p>Você domina sequências crescentes e decrescentes de 2, 3, 5, 10 e 100!</p>
-        <button type="button" class="f21-btn-primario" id="f21-jogar-novamente">🔁 Jogar Fase 21 de Novo</button>
+        <div class="f21-acoes-rodada" style="margin-top:10px;">
+          <button type="button" class="f21-btn-primario" id="f21-concluir-fase">⭐ Concluir e Voltar ao Mapa</button>
+          <button type="button" class="f21-btn-secundario" id="f21-jogar-novamente">🔁 Jogar Novamente</button>
+        </div>
       </div>
     `;
     atualizarStatus(status, 'Fase 21 concluída com sucesso!', 'ok');
 
-    palco.querySelector('#f21-jogar-novamente').addEventListener('click', () => {
+    palco.querySelector('#f21-concluir-fase').addEventListener('click', () => {
       if (typeof Jogo !== 'undefined' && typeof Jogo.concluirFase === 'function') {
         Jogo.concluirFase();
       } else {
         etapaAtual = 0;
         renderizarEtapa();
       }
+    });
+
+    palco.querySelector('#f21-jogar-novamente').addEventListener('click', () => {
+      etapaAtual = 0;
+      renderizarEtapa();
     });
   }
 

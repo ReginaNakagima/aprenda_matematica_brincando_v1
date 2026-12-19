@@ -9096,3 +9096,118 @@ body.f20-coruja-falando .f20-coruja-bico {
   }
 }
 
+/* ==========================================================================
+   FASE 21 - CELULAR DEITADO (2 COLUNAS: ESQUERDA / DIREITA)
+   ========================================================================== */
+@media (orientation: landscape) and (max-height: 680px), (orientation: landscape) and (pointer: coarse) {
+  body.fundo-2ano .f21-wrapper {
+    width: 96vw !important;
+    max-width: 940px !important;
+    max-height: calc(100dvh - 34px) !important;
+    margin: 26px auto 4px auto !important;
+    padding: 6px 12px 8px 12px !important;
+    gap: 4px !important;
+    overflow: hidden !important;
+  }
+
+  /* ---- ABERTURA (Etapa 0): botões na esquerda, quadro + começar na direita ---- */
+  body.fundo-2ano .f21-palco:has(.f21-intro-botoes) {
+    display: grid !important;
+    grid-template-columns: 1fr 1.1fr !important;
+    grid-template-areas:
+      "botoes quadro"
+      "botoes acoes" !important;
+    gap: 6px 12px !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+
+  body.fundo-2ano .f21-intro-botoes {
+    grid-area: botoes !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 4px !important;
+  }
+
+  body.fundo-2ano .f21-intro-quadro {
+    grid-area: quadro !important;
+    min-height: 54px !important;
+    padding: 6px !important;
+  }
+
+  body.fundo-2ano .f21-palco:has(.f21-intro-botoes) .f21-acoes-rodada {
+    grid-area: acoes !important;
+    margin: 0 !important;
+  }
+
+  body.fundo-2ano .f21-chip-btn {
+    padding: 4px 6px !important;
+    font-size: 0.68rem !important;
+    line-height: 1.1 !important;
+  }
+
+  /* ---- DETETIVE (Etapa 1): lupa + sequência na esquerda, opções na direita ---- */
+  body.fundo-2ano .f21-detetive-quadro {
+    display: grid !important;
+    grid-template-columns: 1.15fr 1fr !important;
+    grid-template-areas:
+      "badge badge"
+      "lupa pergunta"
+      "lupa opcoes" !important;
+    gap: 4px 12px !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+
+  body.fundo-2ano .f21-detetive-quadro .f21-caso-badge {
+    grid-area: badge !important;
+    justify-self: center !important;
+    margin: 0 !important;
+    font-size: 0.72rem !important;
+  }
+
+  body.fundo-2ano .f21-detetive-quadro .f21-lupa-palco {
+    grid-area: lupa !important;
+    padding: 18px 4px 6px 4px !important;
+  }
+
+  body.fundo-2ano .f21-detetive-quadro .f21-pergunta {
+    grid-area: pergunta !important;
+    margin: 0 !important;
+    font-size: 0.76rem !important;
+  }
+
+  body.fundo-2ano .f21-detetive-quadro .f21-opcoes-grid {
+    grid-area: opcoes !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+  }
+
+  body.fundo-2ano .f21-opcao-btn {
+    padding: 5px 8px !important;
+    font-size: 0.74rem !important;
+    width: 100% !important;
+  }
+
+  body.fundo-2ano .f21-lupa-dica {
+    font-size: 0.68rem !important;
+    margin-top: 2px !important;
+  }
+
+  body.fundo-2ano .f21-lupa-btn {
+    font-size: 2.2rem !important;
+    width: 44px !important;
+    height: 44px !important;
+    right: 2px !important;
+    bottom: -4px !important;
+  }
+
+  /* Esconde status extra para não estourar a altura no celular deitado */
+  body.fundo-2ano .f21-status {
+    font-size: 0.68rem !important;
+    padding: 2px 6px !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+  }
+}

@@ -23,6 +23,8 @@ const Jogo = {
   estado: 'mapa',
   instrucaoAtual: 'Olá! Bem-vindo ao Aprenda Matemática Brincando! Toque na pedra número 1 para começar!',
   _cenarioOriginalAno1: null,
+  _falaIdAtual: 0,
+  _utteranceAtiva: null,
 
   // 5 posições calculadas exatamente ao longo da curva da trilha de terra
   slotsTrilha: [
@@ -289,52 +291,106 @@ const Jogo = {
     window.speechSynthesis.speak(silencio);
   },
 
-  falar(texto, aoTerminar = null) {
-    const precisouCancelar = window.speechSynthesis.speaking || window.speechSynthesis.pending;
-    if (precisouCancelar) {
-      window.speechSynthesis.cancel();
-    }
-    
-    // Mantém referência na instância para o navegador mobile não cancelar o evento onend
-    this.falaAtual = new SpeechSynthesisUtterance(texto);
-    this.falaAtual.lang = 'pt-BR';
-    this.falaAtual.rate = 0.92;
-    this.falaAtual.pitch = 1.2;
+  pararFala() {
+    this._falaIdAtual++;
+    const mascoteMapa = document.getElementById('mascote-mapa');
+    const mascoteFase = document.getElementById('mascote-fase');
+    if (mascoteMapa) mascoteMapa.classList.remove('falando');
+    if (mascoteFase) mascoteFase.classList.remove('falando');
 
+    if ('speechSynthesis' in window) {
+      if (this._utteranceAtiva) {
+        this._utteranceAtiva.onstart = null;
+        this._utteranceAtiva.onend = null;
+        this._utteranceAtiva.onerror = null;
+        this._utteranceAtiva = null;
+      }
+      try {
+        window.speechSynthesis.cancel();
+      } catch (_) {}
+    }
+  },
+
+  falar(texto, aoTerminar = null) {
+    if (!texto) return;
+
+    this.instrucaoAtual = texto;
+    this.pararFala();
+
+    const meuId = this._falaIdAtual;
     const mascoteMapa = document.getElementById('mascote-mapa');
     const mascoteFase = document.getElementById('mascote-fase');
 
-    let finalizou = false;
-    const concluirFala = () => {
-      if (finalizou) return;
-      finalizou = true;
-      clearTimeout(timerSeguranca);
-      if (mascoteMapa) mascoteMapa.classList.remove('falando');
-      if (mascoteFase) mascoteFase.classList.remove('falando');
-      if (aoTerminar) aoTerminar();
-    };
-
-    const qtdPalavras = texto.trim().split(/\s+/).length;
-    const tempoEstimado = qtdPalavras <= 2
-      ? 850
-      : Math.max(3000, (texto.length * 105) + 2000);
-
-    const timerSeguranca = setTimeout(concluirFala, tempoEstimado);
-
-    this.falaAtual.onstart = () => {
+    if (!('speechSynthesis' in window)) {
       if (mascoteMapa) mascoteMapa.classList.add('falando');
       if (mascoteFase) mascoteFase.classList.add('falando');
-    };
+      if (typeof aoTerminar === 'function') {
+        setTimeout(() => {
+          if (meuId !== this._falaIdAtual) return;
+          if (mascoteMapa) mascoteMapa.classList.remove('falando');
+          if (mascoteFase) mascoteFase.classList.remove('falando');
+          aoTerminar();
+        }, 1800);
+      }
+      return;
+    }
 
-    this.falaAtual.onend = concluirFala;
-    this.falaAtual.onerror = concluirFala;
+    try {
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
 
-    if (precisouCancelar) {
-      setTimeout(() => {
-        window.speechSynthesis.speak(this.falaAtual);
-      }, 80);
-    } else {
-      window.speechSynthesis.speak(this.falaAtual);
+      const utter = new SpeechSynthesisUtterance(texto);
+      utter.lang = 'pt-BR';
+      utter.rate = 0.92;
+      utter.pitch = 1.2;
+      this._utteranceAtiva = utter;
+
+      let finalizou = false;
+      let timerSeguranca = null;
+
+      const concluirFala = (comRespiro = false) => {
+        if (finalizou || meuId !== this._falaIdAtual) return;
+        finalizou = true;
+
+        if (timerSeguranca) clearTimeout(timerSeguranca);
+        const mMapa = document.getElementById('mascote-mapa');
+        const mFase = document.getElementById('mascote-fase');
+        if (mMapa) mMapa.classList.remove('falando');
+        if (mFase) mFase.classList.remove('falando');
+
+        if (typeof aoTerminar === 'function') {
+          if (comRespiro) {
+            setTimeout(() => {
+              if (meuId === this._falaIdAtual) aoTerminar();
+            }, 450);
+          } else {
+            aoTerminar();
+          }
+        }
+      };
+
+      const qtdPalavras = texto.trim().split(/\s+/).length;
+      const tempoEstimado = qtdPalavras <= 2
+        ? 850
+        : Math.max(3000, (texto.length * 105) + 2000);
+
+      timerSeguranca = setTimeout(() => concluirFala(false), tempoEstimado);
+
+      utter.onstart = () => {
+        if (meuId !== this._falaIdAtual) return;
+        const mMapa = document.getElementById('mascote-mapa');
+        const mFase = document.getElementById('mascote-fase');
+        if (mMapa) mMapa.classList.add('falando');
+        if (mFase) mFase.classList.add('falando');
+      };
+
+      utter.onend = () => concluirFala(true);
+      utter.onerror = () => concluirFala(false);
+
+      window.speechSynthesis.speak(utter);
+    } catch (_) {
+      if (typeof aoTerminar === 'function') aoTerminar();
     }
   },
 
@@ -397,7 +453,7 @@ function repetirFala() {
 }
 
 function voltarParaMapa() {
-  window.speechSynthesis.cancel();
+  Jogo.pararFala();
   Jogo.estado = 'mapa';
   Jogo.faseAtual = null;
 
