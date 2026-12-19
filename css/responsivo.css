@@ -5,42 +5,46 @@
 /* 1. Mascote único (#mascote-fase) e animação de pulo ao falar */
 #mascote-fase {
   position: fixed !important;
-  top: clamp(78px, 12vh, 105px) !important;
+  top: clamp(72px, 11vh, 96px) !important;
   left: 50% !important;
   right: auto !important;
   bottom: auto !important;
-  width: 72px !important;
+  width: 56px !important;
   height: auto !important;
-  max-width: 72px !important;
+  max-width: 56px !important;
   margin: 0 !important;
-  transform: translateX(-50%) !important;
+  transform: translateX(-50%); /* SEM !important para não travar a animação */
   z-index: 50 !important;
   pointer-events: none !important;
+  will-change: transform;
 }
 
+/* Celular em pé (portrait) — tamanho igual ao do mapa */
 @media (orientation: portrait) and (max-width: 768px) {
   #mascote-fase {
-    top: clamp(92px, 14vh, 120px) !important;
-    width: clamp(54px, 14vw, 68px) !important;
-    max-width: 68px !important;
-  }
-}
-
-@media (orientation: landscape) and (max-height: 680px),
-       (orientation: landscape) and (pointer: coarse) {
-  #mascote-fase {
-    top: 38px !important;
+    top: clamp(92px, 13.5vh, 112px) !important;
     width: 44px !important;
     max-width: 44px !important;
   }
 }
 
-@keyframes corujaFalando {
-  0%, 100% { transform: translateX(-50%) translateY(0) scale(1); }
-  50%      { transform: translateX(-50%) translateY(-8px) scale(1.06); }
+/* Celular deitado (landscape) — menor para não encostar nos jogos */
+@media (orientation: landscape) and (max-height: 680px),
+       (orientation: landscape) and (pointer: coarse) {
+  #mascote-fase {
+    top: 34px !important;
+    width: 36px !important;
+    max-width: 36px !important;
+  }
 }
 
-#mascote-fase.falando {
+@keyframes corujaFalando {
+  0%, 100% { transform: translateX(-50%) translateY(0) scale(1); }
+  50%      { transform: translateX(-50%) translateY(-8px) scale(1.08); }
+}
+
+#mascote-fase.falando,
+body #mascote-fase.falando {
   animation: corujaFalando 0.45s ease-in-out infinite !important;
 }
 
