@@ -315,6 +315,9 @@ const Jogo = {
     if (!texto) return;
 
     this.instrucaoAtual = texto;
+    const precisouCancelar = 'speechSynthesis' in window &&
+      (window.speechSynthesis.speaking || window.speechSynthesis.pending);
+
     this.pararFala();
 
     const meuId = this._falaIdAtual;
@@ -335,62 +338,76 @@ const Jogo = {
       return;
     }
 
-    try {
-      if (window.speechSynthesis.paused) {
-        window.speechSynthesis.resume();
-      }
+    const iniciarNovaFala = () => {
+      if (meuId !== this._falaIdAtual) return;
 
-      const utter = new SpeechSynthesisUtterance(texto);
-      utter.lang = 'pt-BR';
-      utter.rate = 0.92;
-      utter.pitch = 1.2;
-      this._utteranceAtiva = utter;
-
-      let finalizou = false;
-      let timerSeguranca = null;
-
-      const concluirFala = (comRespiro = false) => {
-        if (finalizou || meuId !== this._falaIdAtual) return;
-        finalizou = true;
-
-        if (timerSeguranca) clearTimeout(timerSeguranca);
-        const mMapa = document.getElementById('mascote-mapa');
-        const mFase = document.getElementById('mascote-fase');
-        if (mMapa) mMapa.classList.remove('falando');
-        if (mFase) mFase.classList.remove('falando');
-
-        if (typeof aoTerminar === 'function') {
-          if (comRespiro) {
-            setTimeout(() => {
-              if (meuId === this._falaIdAtual) aoTerminar();
-            }, 450);
-          } else {
-            aoTerminar();
-          }
+      try {
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
         }
-      };
 
-      const qtdPalavras = texto.trim().split(/\s+/).length;
-      const tempoEstimado = qtdPalavras <= 2
-        ? 850
-        : Math.max(3000, (texto.length * 105) + 2000);
+        const utter = new SpeechSynthesisUtterance(texto);
+        utter.lang = 'pt-BR';
+        utter.rate = 0.92;
+        utter.pitch = 1.2;
+        this._utteranceAtiva = utter;
 
-      timerSeguranca = setTimeout(() => concluirFala(false), tempoEstimado);
+        let finalizou = false;
+        let timerSeguranca = null;
 
-      utter.onstart = () => {
-        if (meuId !== this._falaIdAtual) return;
-        const mMapa = document.getElementById('mascote-mapa');
-        const mFase = document.getElementById('mascote-fase');
-        if (mMapa) mMapa.classList.add('falando');
-        if (mFase) mFase.classList.add('falando');
-      };
+        const concluirFala = (comRespiro = false) => {
+          if (finalizou || meuId !== this._falaIdAtual) return;
+          finalizou = true;
 
-      utter.onend = () => concluirFala(true);
-      utter.onerror = () => concluirFala(false);
+          if (timerSeguranca) clearTimeout(timerSeguranca);
+          const mMapa = document.getElementById('mascote-mapa');
+          const mFase = document.getElementById('mascote-fase');
+          if (mMapa) mMapa.classList.remove('falando');
+          if (mFase) mFase.classList.remove('falando');
 
-      window.speechSynthesis.speak(utter);
-    } catch (_) {
-      if (typeof aoTerminar === 'function') aoTerminar();
+          if (typeof aoTerminar === 'function') {
+            if (comRespiro) {
+              setTimeout(() => {
+                if (meuId === this._falaIdAtual) aoTerminar();
+              }, 450);
+            } else {
+              aoTerminar();
+            }
+          }
+        };
+
+        const qtdPalavras = texto.trim().split(/\s+/).length;
+        const tempoEstimado = qtdPalavras <= 2
+          ? 850
+          : Math.max(3000, (texto.length * 105) + 2000);
+
+        timerSeguranca = setTimeout(() => concluirFala(false), tempoEstimado);
+
+        utter.onstart = () => {
+          if (meuId !== this._falaIdAtual) return;
+          const mMapa = document.getElementById('mascote-mapa');
+          const mFase = document.getElementById('mascote-fase');
+          if (mMapa) mMapa.classList.add('falando');
+          if (mFase) mFase.classList.add('falando');
+        };
+
+        utter.onend = () => concluirFala(true);
+        utter.onerror = (e) => {
+          if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
+          concluirFala(false);
+        };
+
+        window.speechSynthesis.speak(utter);
+      } catch (_) {
+        if (typeof aoTerminar === 'function') aoTerminar();
+      }
+    };
+
+    // Respiro de 80ms para o Chrome mobile não engolir a nova fala após cancel()
+    if (precisouCancelar) {
+      setTimeout(iniciarNovaFala, 80);
+    } else {
+      iniciarNovaFala();
     }
   },
 
@@ -502,12 +519,102 @@ function abrirFase(numeroFase) {
 }
 
 function reiniciarProgresso() {
-  localStorage.removeItem(CHAVE_STORAGE);
-  Jogo.faseMaximaDesbloqueada = 1;
-  Jogo.fasesConcluidas = [];
-  Jogo.paginaMapa = 0;
-  Jogo.renderizarMapa();
-  Jogo.definirInstrucao('O jogo recomeçou! Toque na pedra número 1 para começar!', true);
+  // Evita abrir mais de um modal ao mesmo tempo
+  const existente = document.getElementById('modal-confirmar-reset');
+  if (existente) existente.remove();
+
+  const mensagem = 'Atenção! Se você reiniciar o progresso, vai perder todas as suas estrelas e recomeçar desde a fase 1. Tem certeza que quer reiniciar?';
+
+  if (typeof Jogo !== 'undefined' && typeof Jogo.falar === 'function') {
+    Jogo.falar(mensagem);
+  }
+
+  const overlay = document.createElement('div');
+  overlay.id = 'modal-confirmar-reset';
+  overlay.style.cssText = `
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 10000;
+  `;
+
+  overlay.innerHTML = `
+    <div style="
+      background: #FFFDF7;
+      border: 4px solid #FFB300;
+      border-radius: 22px;
+      padding: 20px 22px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      font-family: inherit;
+    ">
+      <div style="font-size: 2.5rem; line-height: 1; margin-bottom: 8px;">⚠️</div>
+      <h3 style="margin: 0 0 10px 0; color: #E65100; font-size: 1.25rem;">
+        Reiniciar o progresso?
+      </h3>
+      <p style="margin: 0 0 18px 0; color: #4E342E; font-size: 0.98rem; line-height: 1.4;">
+        Se você reiniciar, vai <strong>perder todas as suas estrelas</strong> e recomeçar desde a fase 1.
+      </p>
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <button type="button" id="btn-cancelar-reset" style="
+          flex: 1;
+          min-width: 120px;
+          padding: 10px 14px;
+          border-radius: 999px;
+          border: 3px solid #2E7D32;
+          background: #43A047;
+          color: #FFF;
+          font-weight: 800;
+          font-size: 0.95rem;
+          cursor: pointer;
+        ">Não, voltar</button>
+        <button type="button" id="btn-confirmar-reset" style="
+          flex: 1;
+          min-width: 120px;
+          padding: 10px 14px;
+          border-radius: 999px;
+          border: 3px solid #C62828;
+          background: #E53935;
+          color: #FFF;
+          font-weight: 800;
+          font-size: 0.95rem;
+          cursor: pointer;
+        ">Sim, reiniciar</button>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+
+  const fecharModal = () => {
+    overlay.remove();
+  };
+
+  overlay.querySelector('#btn-cancelar-reset').addEventListener('click', () => {
+    fecharModal();
+    Jogo.falar('Tudo bem! Suas estrelas estão salvas!');
+  });
+
+  overlay.querySelector('#btn-confirmar-reset').addEventListener('click', () => {
+    fecharModal();
+    localStorage.removeItem(CHAVE_STORAGE);
+    Jogo.faseMaximaDesbloqueada = 1;
+    Jogo.fasesConcluidas = [];
+    Jogo.paginaMapa = 0;
+    Jogo.renderizarMapa();
+    Jogo.definirInstrucao('O jogo recomeçou! Toque na pedra número 1 para começar!', true);
+  });
+
+  // Fecha se tocar fora do card
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) fecharModal();
+  });
 }
 
 window.addEventListener('DOMContentLoaded', () => {
