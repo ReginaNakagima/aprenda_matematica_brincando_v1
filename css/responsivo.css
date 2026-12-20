@@ -389,9 +389,15 @@ body #mascote-fase.falando {
 /* Celular em pé (portrait): 2 em cima, 2 no meio, 1 centralizada embaixo */
 @media (orientation: portrait) and (max-width: 768px) {
   .grade-formas-f1 {
-    gap: 18px 22px;
-    max-width: 310px;
+    gap: 38px 34px;     /* mais espaço vertical (38px) e horizontal (34px) */
+    max-width: 340px;
+    padding: 24px 16px 32px;
     margin: 0 auto;
+  }
+
+  /* Compensa a ponta de cima do losango girado em 45deg */
+  .grade-formas-f1 .losango {
+    margin-top: 12px !important;
   }
 
   .forma {
