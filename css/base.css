@@ -84,14 +84,12 @@ body {
   overflow: hidden;
 }
 
-/* Libera o fundo do <body> nas fases do 2º Ano */
-body.fundo-2ano #tela-fase,
-body.f16-fundo-2ano #tela-fase,
-body.f17-fundo-2ano #tela-fase,
-body.f18-fundo-2ano #tela-fase,
-body.f19-fundo-2ano #tela-fase {
-  background-color: transparent !important;
-  background-image: none !important;
+/* Libera o fundo do <body> nas fases do 1º e 2º Ano */
+body.fundo-1ano,
+body.fundo-2ano {
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
 }
 
 #mascote-fase {
