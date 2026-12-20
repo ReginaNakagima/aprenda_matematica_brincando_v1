@@ -286,6 +286,87 @@ body #mascote-fase.falando {
 }
 
 /* ==========================================================================
+   FASE 1 (FORMAS E CORES) — DISPOSIÇÃO CORRETA DENTRO DO CARD BRANCO
+   ========================================================================== */
+.grade-formas-f1 {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 24px 30px;
+  padding: 8px 0;
+  box-sizing: border-box;
+}
+
+/* Desktop / Notebook: todas as 5 formas em uma linha só */
+@media (min-width: 769px) {
+  .grade-formas-f1 {
+    flex-wrap: nowrap;
+    gap: clamp(18px, 3vw, 38px);
+  }
+}
+
+/* Celular em pé (portrait): 2 em cima, 2 no meio, 1 centralizada embaixo */
+@media (orientation: portrait) and (max-width: 768px) {
+  .grade-formas-f1 {
+    gap: 18px 22px;
+    max-width: 310px;
+    margin: 0 auto;
+  }
+
+  .forma {
+    width: 74px !important;
+    height: 74px !important;
+  }
+  .triangulo {
+    border-left: 40px solid transparent !important;
+    border-right: 40px solid transparent !important;
+    border-bottom: 74px solid #FFD740 !important;
+  }
+  .retangulo {
+    width: 122px !important;
+    height: 66px !important;
+  }
+  .losango {
+    width: 62px !important;
+    height: 62px !important;
+    margin: 0 8px !important;
+  }
+}
+
+/* Celular deitado (landscape): todas as 5 formas lado a lado */
+@media (orientation: landscape) and (max-height: 680px),
+       (orientation: landscape) and (pointer: coarse) {
+  .grade-formas-f1 {
+    flex-wrap: nowrap;
+    gap: 16px;
+    padding: 4px 0;
+  }
+
+  .forma {
+    width: 58px !important;
+    height: 58px !important;
+    flex-shrink: 0 !important;
+  }
+  .triangulo {
+    border-left: 32px solid transparent !important;
+    border-right: 32px solid transparent !important;
+    border-bottom: 58px solid #FFD740 !important;
+  }
+  .retangulo {
+    width: 96px !important;
+    height: 52px !important;
+  }
+  .losango {
+    width: 48px !important;
+    height: 48px !important;
+    margin: 0 6px !important;
+  }
+}
+
+/* ==========================================================================
    FASES 1 A 5 — CELULAR EM PÉ (RETRATO)
    ========================================================================== */
 @media (orientation: portrait) and (max-width: 768px) {

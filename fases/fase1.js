@@ -33,11 +33,20 @@ window.Fases[1] = {
   iniciar(areaJogo) {
     this.indiceDesafio = 0;
     areaJogo.innerHTML = `
-      <div class="forma circulo" data-id="circulo" onclick="window.Fases[1].verificar('circulo')"></div>
-      <div class="forma quadrado" data-id="quadrado" onclick="window.Fases[1].verificar('quadrado')"></div>
-      <div class="forma retangulo" data-id="retangulo" onclick="window.Fases[1].verificar('retangulo')"></div>
-      <div class="forma triangulo" data-id="triangulo" onclick="window.Fases[1].verificar('triangulo')"></div>
-      <div class="forma losango" data-id="losango" onclick="window.Fases[1].verificar('losango')"></div>
+      <div class="palco-padrao-wrapper">
+        <div class="card-fase-padrao">
+          <h2 class="card-fase-titulo">Formas e Cores</h2>
+          <div class="card-fase-conteudo">
+            <div class="grade-formas-f1">
+              <div class="forma circulo" data-id="circulo" onclick="window.Fases[1].verificar('circulo')"></div>
+              <div class="forma quadrado" data-id="quadrado" onclick="window.Fases[1].verificar('quadrado')"></div>
+              <div class="forma retangulo" data-id="retangulo" onclick="window.Fases[1].verificar('retangulo')"></div>
+              <div class="forma triangulo" data-id="triangulo" onclick="window.Fases[1].verificar('triangulo')"></div>
+              <div class="forma losango" data-id="losango" onclick="window.Fases[1].verificar('losango')"></div>
+            </div>
+          </div>
+        </div>
+      </div>
     `;
     Jogo.definirInstrucao('Vamos conhecer cinco formas e suas cores!', true, () => this.apresentar(0));
   },

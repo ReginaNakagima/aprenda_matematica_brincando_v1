@@ -3,7 +3,7 @@ body.fundo-1ano,
 body.fundo-1ano #tela-fase {
   background-color: #7ed957 !important;
   background-image: url('../img/fundo_1ano.png?v=2') !important;
-  background-size: 100% 100% !important;
+  background-size: cover !important;
   background-position: center center !important;
   background-repeat: no-repeat !important;
 }
@@ -16,14 +16,15 @@ body.fundo-1ano #tela-fase {
   }
 }
 
+/* Deixa transparente para não criar uma segunda caixa atrás do .card-fase-padrao */
 body.fundo-1ano #area-jogo {
-  background: rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(2px);
-  border-radius: 24px;
-  padding: 12px;
+  background: transparent;
+  backdrop-filter: none;
+  border-radius: 0;
+  padding: 0;
 }
 
-/* --- FASE 1: 5 FORMAS E CORES --- */
+/* --- FASE 1: 5 FORMAS E CORES (mantido igual) --- */
 .forma {
   width: 130px;
   height: 130px;
