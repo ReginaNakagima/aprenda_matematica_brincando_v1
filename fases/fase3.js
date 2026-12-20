@@ -22,10 +22,12 @@ window.Fases[3] = {
   selecaoEsq: null,
   selecaoDir: null,
   paresConectados: 0,
+  paresFeitos: [],
   ultimaFala: 'Vamos contar as maçãs de zero até dez!',
 
   iniciar() {
     this.rodadaAtual = 0;
+    this.paresFeitos = [];
     this.ultimaFala = 'Vamos contar as maçãs de zero até dez!';
     Jogo.definirInstrucao(this.ultimaFala, true, () => this.apresentarNumero(0));
   },
@@ -121,6 +123,7 @@ window.Fases[3] = {
     this.selecaoEsq = null;
     this.selecaoDir = null;
     this.paresConectados = 0;
+    this.paresFeitos = [];
 
     const areaJogo = document.getElementById('area-jogo');
     areaJogo.classList.remove('bloqueado');
@@ -186,6 +189,7 @@ window.Fases[3] = {
         elDir.classList.add('conectado');
 
         this.desenharLinha(elEsq, elDir);
+        this.paresFeitos.push(this.selecaoEsq);
         this.paresConectados++;
 
         const acertado = this.selecaoEsq;
@@ -234,5 +238,40 @@ window.Fases[3] = {
     linha.setAttribute('stroke-width', '8');
     linha.setAttribute('stroke-linecap', 'round');
     svg.appendChild(linha);
+  },
+
+  redesenharLinhas() {
+    if (Jogo.faseAtual !== 3) return;
+    const svg = document.getElementById('svg-linhas');
+    const container = document.getElementById('container-ligar');
+    if (!svg || !container) return;
+
+    svg.innerHTML = '';
+    this.paresFeitos.forEach(num => {
+      const elEsq = document.getElementById(`esq-${num}`);
+      const elDir = document.getElementById(`dir-${num}`);
+      if (elEsq && elDir) {
+        this.desenharLinha(elEsq, elDir);
+      }
+    });
   }
 };
+
+// Recalcula as linhas sempre que a tela girar ou redimensionar
+let timerResizeF3;
+window.addEventListener('resize', () => {
+  clearTimeout(timerResizeF3);
+  timerResizeF3 = setTimeout(() => {
+    if (window.Fases && window.Fases[3]) {
+      window.Fases[3].redesenharLinhas();
+    }
+  }, 150);
+});
+
+window.addEventListener('orientationchange', () => {
+  setTimeout(() => {
+    if (window.Fases && window.Fases[3]) {
+      window.Fases[3].redesenharLinhas();
+    }
+  }, 250);
+});
