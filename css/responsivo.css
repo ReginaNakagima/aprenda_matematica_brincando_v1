@@ -22,27 +22,6 @@
   will-change: transform;
 }
 
-/* Celular em pé (portrait) — tamanho igual ao do mapa */
-@media (orientation: portrait) and (max-width: 768px) {
-  #mascote-fase {
-    top: clamp(82px, 12vh, 102px) !important;
-    width: 44px !important;
-    max-width: 44px !important;
-    font-size: 2.4rem !important;
-  }
-}
-
-/* Celular deitado (landscape) — menor para não encostar nos jogos */
-@media (orientation: landscape) and (max-height: 680px),
-       (orientation: landscape) and (pointer: coarse) {
-  #mascote-fase {
-    top: 34px !important;
-    width: 36px !important;
-    max-width: 36px !important;
-    font-size: 1.9rem !important;
-  }
-}
-
 @keyframes corujaFalando {
   0%, 100% { transform: translateX(-50%) translateY(0) scale(1); }
   50%      { transform: translateX(-50%) translateY(-8px) scale(1.08); }
@@ -53,8 +32,43 @@ body #mascote-fase.falando {
   animation: corujaFalando 0.45s ease-in-out infinite !important;
 }
 
-/* 2. Estrutura global: Celular em pé (Retrato - largura até 768px) */
-@media (max-width: 768px) {
+/* 2. Estrutura global BASE — Desktop / Notebook */
+#tela-fase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  /* Começa sempre abaixo dos pés da corujinha no desktop */
+  padding: clamp(168px, 23vh, 195px) 20px 18px;
+}
+
+#area-jogo {
+  width: min(92vw, 960px);
+  min-width: 300px;
+  min-height: 260px;
+  max-height: calc(100dvh - 210px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  flex: 1 1 auto;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+/* 3. Celular em pé (Retrato - portrait) */
+@media (orientation: portrait) and (max-width: 768px) {
+  #mascote-fase {
+    top: clamp(82px, 12vh, 102px) !important;
+    width: 44px !important;
+    max-width: 44px !important;
+    font-size: 2.4rem !important;
+  }
+
   #topo {
     top: 8px;
     right: 10px;
@@ -110,16 +124,23 @@ body #mascote-fase.falando {
   }
 
   #area-jogo {
-    gap: 14px;
+    width: 96vw;
     max-width: 96vw;
-    max-height: 100%;
-    flex: 1 1 auto;
-    min-height: 0;
+    max-height: calc(100dvh - 156px);
+    gap: 10px;
   }
 }
 
-/* 3. Estrutura global: Celular deitado (Paisagem - altura baixa até 520px) */
-@media (max-height: 520px) {
+/* 4. Celular deitado (Paisagem - landscape) */
+@media (orientation: landscape) and (max-height: 680px),
+       (orientation: landscape) and (pointer: coarse) {
+  #mascote-fase {
+    top: 34px !important;
+    width: 36px !important;
+    max-width: 36px !important;
+    font-size: 1.9rem !important;
+  }
+
   #topo {
     top: 6px;
     right: 10px;
@@ -148,16 +169,119 @@ body #mascote-fase.falando {
   #mascote-mapa { font-size: 3.2rem; }
 
   #tela-fase {
-    padding: 74px 12px 6px;
+    padding: 76px 12px 6px;
     justify-content: flex-start;
   }
 
   #area-jogo {
-    gap: 10px;
+    width: min(94vw, 840px);
+    max-width: 94vw;
+    max-height: calc(100dvh - 84px);
+    gap: 8px;
+  }
+}
+
+/* ==========================================================================
+   WRAPPER E CARD BRANCO PADRÃO (MIN / MAX FIXOS PARA TODAS AS FASES)
+   ========================================================================== */
+
+/* Desktop / Notebook (Base) */
+.palco-padrao-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  /* Como o #tela-fase já dá o espaço abaixo do mascote, aqui não soma de novo */
+  padding: 0;
+}
+
+.card-fase-padrao {
+  background: #ffffff;
+  border: 4px solid #ff9800;
+  border-radius: 22px;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.14);
+  box-sizing: border-box;
+
+  /* Largura travada (mínimo e máximo) */
+  width: min(92vw, 960px);
+  min-width: 300px;
+  max-width: 960px;
+
+  /* Altura travada (mínimo e máximo) */
+  min-height: 280px;
+  max-height: calc(100dvh - 210px); /* espaço abaixo do mascote no desktop */
+
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.card-fase-titulo {
+  width: 100%;
+  text-align: center;
+  font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+  font-weight: 800;
+  color: #334155;
+  margin: 0;
+  padding-bottom: 6px;
+  border-bottom: 2px dashed #e2e8f0;
+  flex-shrink: 0;
+}
+
+.card-fase-conteudo {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+/* Celular em pé (portrait) */
+@media (orientation: portrait) and (max-width: 768px) {
+  .card-fase-padrao {
+    width: 96vw;
+    min-width: 280px;
     max-width: 96vw;
-    max-height: 100%;
-    flex: 1 1 auto;
-    min-height: 0;
+    min-height: 300px;
+    max-height: calc(100dvh - 156px); /* abaixo do mascote no retrato */
+    padding: 10px 12px;
+    border-radius: 18px;
+    border-width: 3px;
+  }
+
+  .card-fase-titulo {
+    font-size: 1rem;
+    padding-bottom: 5px;
+  }
+}
+
+/* Celular deitado (landscape) */
+@media (orientation: landscape) and (max-height: 680px),
+       (orientation: landscape) and (pointer: coarse) {
+  .card-fase-padrao {
+    width: min(94vw, 840px);
+    min-width: 320px;
+    max-width: 840px;
+    min-height: 190px;
+    max-height: calc(100dvh - 84px); /* abaixo do mascote no paisagem */
+    padding: 8px 14px;
+    gap: 6px;
+    border-radius: 16px;
+    border-width: 3px;
+  }
+
+  .card-fase-titulo {
+    font-size: 0.92rem;
+    padding-bottom: 3px;
   }
 }
 
