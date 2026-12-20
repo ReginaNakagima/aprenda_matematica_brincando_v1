@@ -572,66 +572,153 @@ body #mascote-fase.falando {
   gap: 12px;
 }
 
+/* ==========================================================================
+   FASE 3 (CONTAGEM 0 A 10) — AJUSTES FINOS PARA CELULAR
+   ========================================================================== */
+
 /* Celular em pé (portrait) */
 @media (orientation: portrait) and (max-width: 768px) {
+  /* Apresentação: reduz maçãs e números para caber até 10 sem cortar */
   .f3-apresentacao {
     flex-direction: column;
-    gap: 14px;
-    padding: 6px;
+    gap: 10px;
+    padding: 4px;
   }
 
   .f3-apresentacao .numero-gigante {
-    font-size: 3.4rem !important;
+    font-size: 2.8rem !important;
   }
 
   .f3-apresentacao .cesta-apresentacao {
     width: 100% !important;
-    min-height: 150px !important;
+    min-height: 180px !important;
     max-height: 290px !important;
-    padding: 10px !important;
-    gap: 6px !important;
+    padding: 8px 6px !important;
+    gap: 6px 8px !important;
   }
 
+  .f3-apresentacao .item-contagem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+  }
+
+  .f3-apresentacao .numero-topo-maca {
+    font-size: 0.95rem !important;
+  }
+
+  .f3-apresentacao .maca-icone {
+    font-size: 2rem !important;
+  }
+
+  /* Ligação: deixa as duas colunas cabendo inteiras dentro do card branco */
   .f3-ligacao {
-    gap: 8px;
-    padding: 6px 4px;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 12px !important;
+    padding: 6px 4px !important;
+    box-sizing: border-box !important;
   }
 
   .f3-ligacao .coluna-esq,
   .f3-ligacao .coluna-dir {
-    gap: 10px;
+    gap: 12px !important;
+  }
+
+  .f3-ligacao .card-ligar {
+    width: min(46vw, 175px) !important;
+    height: 76px !important;
+    min-height: 76px !important;
+    padding: 6px !important;
+    font-size: 1.55rem !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-content: center !important;
+  }
+
+  .f3-ligacao .card-ligar.macas-medias {
+    font-size: 1.15rem !important;
+    line-height: 1.1 !important;
+  }
+
+  .f3-ligacao .card-ligar.numero-card {
+    width: 78px !important;
+    height: 76px !important;
+    font-size: 2.2rem !important;
   }
 }
 
 /* Celular deitado (landscape) */
 @media (orientation: landscape) and (max-height: 680px),
        (orientation: landscape) and (pointer: coarse) {
+  /* Apresentação: maçãs menores para caber 2 linhas (até 10) sem cortar */
   .f3-apresentacao {
     flex-direction: row;
-    gap: 20px;
-    padding: 4px 10px;
+    gap: 18px;
+    padding: 2px 8px;
   }
 
   .f3-apresentacao .numero-gigante {
-    font-size: clamp(2.6rem, 15dvh, 3.8rem) !important;
+    font-size: clamp(2.4rem, 14dvh, 3.4rem) !important;
   }
 
   .f3-apresentacao .cesta-apresentacao {
-    width: min(58vw, 380px) !important;
-    min-height: 100px !important;
-    max-height: calc(100dvh - 150px) !important;
-    padding: 6px 10px !important;
-    gap: 4px !important;
+    width: min(62vw, 420px) !important;
+    min-height: 98px !important;
+    max-height: calc(100dvh - 145px) !important;
+    padding: 6px 8px !important;
+    gap: 4px 10px !important;
   }
 
+  .f3-apresentacao .numero-topo-maca {
+    font-size: 0.85rem !important;
+  }
+
+  .f3-apresentacao .maca-icone {
+    font-size: 1.65rem !important;
+  }
+
+  /* Ligação: cartões mais baixos para caber os 3 dentro do card branco */
   .f3-ligacao {
-    gap: 10px;
-    padding: 4px 8px;
+    width: 100% !important;
+    max-width: 680px !important;
+    gap: 16px !important;
+    padding: 2px 8px !important;
+    box-sizing: border-box !important;
   }
 
   .f3-ligacao .coluna-esq,
   .f3-ligacao .coluna-dir {
-    gap: 6px;
+    gap: 6px !important;
+  }
+
+  .f3-ligacao .card-ligar {
+    width: min(40vw, 220px) !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 4px 6px !important;
+    font-size: 1.25rem !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-content: center !important;
+  }
+
+  .f3-ligacao .card-ligar.macas-medias {
+    font-size: 0.95rem !important;
+    line-height: 1 !important;
+  }
+
+  .f3-ligacao .card-ligar.numero-card {
+    width: 72px !important;
+    height: 44px !important;
+    font-size: 1.6rem !important;
   }
 }
 
