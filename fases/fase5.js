@@ -31,17 +31,22 @@ window.Fases[5] = {
 
     // Prepara o palco visual dos sinais (começam invisíveis e aparecem quando são falados)
     areaJogo.innerHTML = `
-      <div class="palco-soma" style="gap: 35px; padding: 30px 45px;">
-        <div id="intro-sinal-mais" class="grupo-fruta" style="opacity: 0; transition: opacity 0.3s;">
-          <span class="sinal-matematico" style="font-size: 5rem;">+</span>
-          <span class="sub-num">MAIS</span>
-        </div>
-        <div id="intro-sinal-igual" class="grupo-fruta" style="opacity: 0; transition: opacity 0.3s;">
-          <span class="sinal-matematico" style="font-size: 5rem;">=</span>
-          <span class="sub-num">IGUAL</span>
+  <div class="palco-padrao-wrapper">
+    <div class="card-fase-padrao">
+      <div class="card-fase-header">
+        <h2 class="card-fase-titulo">Soma divertida</h2>
+        <button type="button" class="btn-ouvir-card" onclick="window.Fases[5].ouvirNovamente()">
+          🔊 Ouvir de novo
+        </button>
+      </div>
+      <div class="card-fase-conteudo">
+        <div class="f5-soma-conteudo">
+          <!-- aqui entram os cards de apresentação (+ / =) ou a soma + botões de opção -->
         </div>
       </div>
-    `;
+    </div>
+  </div>
+`;
 
     Jogo.instrucaoAtual = 'Bem-vindo à Soma Divertida! Somar é juntar coisas! O sinal de mais junta, e o de igual mostra o resultado!';
 
