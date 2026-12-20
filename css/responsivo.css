@@ -517,6 +517,125 @@ body #mascote-fase.falando {
 }
 
 /* ==========================================================================
+   FASE 3 (CONTAGEM 0 A 10) — DENTRO DO CARD BRANCO
+   ========================================================================== */
+
+/* --- Etapa 1: Apresentação (Número gigante + caixa pontilhada) --- */
+.f3-apresentacao {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 8px 12px;
+  box-sizing: border-box;
+}
+
+.f3-apresentacao .numero-gigante {
+  font-size: clamp(3.2rem, 8vw, 5.2rem) !important;
+  line-height: 1 !important;
+  flex-shrink: 0 !important;
+}
+
+.f3-apresentacao .cesta-apresentacao {
+  width: min(56vw, 420px) !important;
+  min-height: 140px !important;
+  max-height: calc(100dvh - 300px) !important;
+  padding: 12px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+/* --- Etapa 2: Ligação (Maçãs à esquerda | Linhas | Números à direita) --- */
+.f3-ligacao {
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  box-sizing: border-box;
+}
+
+.f3-ligacao .coluna-esq,
+.f3-ligacao .coluna-dir {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Celular em pé (portrait) */
+@media (orientation: portrait) and (max-width: 768px) {
+  .f3-apresentacao {
+    flex-direction: column;
+    gap: 14px;
+    padding: 6px;
+  }
+
+  .f3-apresentacao .numero-gigante {
+    font-size: 3.4rem !important;
+  }
+
+  .f3-apresentacao .cesta-apresentacao {
+    width: 100% !important;
+    min-height: 150px !important;
+    max-height: 290px !important;
+    padding: 10px !important;
+    gap: 6px !important;
+  }
+
+  .f3-ligacao {
+    gap: 8px;
+    padding: 6px 4px;
+  }
+
+  .f3-ligacao .coluna-esq,
+  .f3-ligacao .coluna-dir {
+    gap: 10px;
+  }
+}
+
+/* Celular deitado (landscape) */
+@media (orientation: landscape) and (max-height: 680px),
+       (orientation: landscape) and (pointer: coarse) {
+  .f3-apresentacao {
+    flex-direction: row;
+    gap: 20px;
+    padding: 4px 10px;
+  }
+
+  .f3-apresentacao .numero-gigante {
+    font-size: clamp(2.6rem, 15dvh, 3.8rem) !important;
+  }
+
+  .f3-apresentacao .cesta-apresentacao {
+    width: min(58vw, 380px) !important;
+    min-height: 100px !important;
+    max-height: calc(100dvh - 150px) !important;
+    padding: 6px 10px !important;
+    gap: 4px !important;
+  }
+
+  .f3-ligacao {
+    gap: 10px;
+    padding: 4px 8px;
+  }
+
+  .f3-ligacao .coluna-esq,
+  .f3-ligacao .coluna-dir {
+    gap: 6px;
+  }
+}
+
+/* ==========================================================================
    FASES 1 A 5 — CELULAR EM PÉ (RETRATO)
    ========================================================================== */
 @media (orientation: portrait) and (max-width: 768px) {

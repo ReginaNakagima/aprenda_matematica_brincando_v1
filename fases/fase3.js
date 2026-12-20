@@ -22,10 +22,18 @@ window.Fases[3] = {
   selecaoEsq: null,
   selecaoDir: null,
   paresConectados: 0,
+  ultimaFala: 'Vamos contar as maçãs de zero até dez!',
 
   iniciar() {
     this.rodadaAtual = 0;
-    Jogo.definirInstrucao('Vamos contar as maçãs de zero até dez!', true, () => this.apresentarNumero(0));
+    this.ultimaFala = 'Vamos contar as maçãs de zero até dez!';
+    Jogo.definirInstrucao(this.ultimaFala, true, () => this.apresentarNumero(0));
+  },
+
+  ouvirNovamente() {
+    if (this.ultimaFala) {
+      Jogo.falar(this.ultimaFala);
+    }
   },
 
   apresentarNumero(num) {
@@ -34,9 +42,21 @@ window.Fases[3] = {
     if (num <= 10) {
       const areaJogo = document.getElementById('area-jogo');
       areaJogo.innerHTML = `
-        <div class="palco-apresentacao">
-          <div class="numero-gigante" id="numero-principal">${num}</div>
-          <div class="cesta-apresentacao" id="cesta-contagem"></div>
+        <div class="palco-padrao-wrapper">
+          <div class="card-fase-padrao">
+            <div class="card-fase-header">
+              <h2 class="card-fase-titulo">Contagem 0 a 10</h2>
+              <button type="button" class="btn-ouvir-card" onclick="window.Fases[3].ouvirNovamente()">
+                🔊 Ouvir de novo
+              </button>
+            </div>
+            <div class="card-fase-conteudo">
+              <div class="f3-apresentacao">
+                <div class="numero-gigante" id="numero-principal">${num}</div>
+                <div class="cesta-apresentacao" id="cesta-contagem"></div>
+              </div>
+            </div>
+          </div>
         </div>
       `;
 
@@ -44,12 +64,14 @@ window.Fases[3] = {
         const numEl = document.getElementById('numero-principal');
         if (numEl) numEl.classList.add('pulsar-destaque');
 
-        Jogo.definirInstrucao(this.conclusoes[0], true, () => {
+        this.ultimaFala = this.conclusoes[0];
+        Jogo.definirInstrucao(this.ultimaFala, true, () => {
           if (numEl) numEl.classList.remove('pulsar-destaque');
           setTimeout(() => this.apresentarNumero(1), 250);
         });
       } else {
-        Jogo.definirInstrucao(`Vamos contar até ${this.palavras[num]}!`);
+        this.ultimaFala = `Vamos contar até ${this.palavras[num]}!`;
+        Jogo.definirInstrucao(this.ultimaFala);
         // Pré-aquece o canal de áudio do Android antes do "1"
         if (Jogo.aquecerVoz) Jogo.aquecerVoz();
         setTimeout(() => this.contarUmaAUma(num, 1), 120);
@@ -84,7 +106,8 @@ window.Fases[3] = {
       const numEl = document.getElementById('numero-principal');
       if (numEl) numEl.classList.add('pulsar-destaque');
 
-      Jogo.definirInstrucao(this.conclusoes[alvoNum], true, () => {
+      this.ultimaFala = this.conclusoes[alvoNum];
+      Jogo.definirInstrucao(this.ultimaFala, true, () => {
         if (numEl) numEl.classList.remove('pulsar-destaque');
         setTimeout(() => this.apresentarNumero(alvoNum + 1), 300);
       });
@@ -116,14 +139,27 @@ window.Fases[3] = {
     }).join('');
 
     areaJogo.innerHTML = `
-      <div class="container-ligar" id="container-ligar">
-        <svg id="svg-linhas"></svg>
-        <div class="coluna-ligar">${esqHTML}</div>
-        <div class="coluna-ligar">${dirHTML}</div>
+      <div class="palco-padrao-wrapper">
+        <div class="card-fase-padrao">
+          <div class="card-fase-header">
+            <h2 class="card-fase-titulo">Contagem 0 a 10</h2>
+            <button type="button" class="btn-ouvir-card" onclick="window.Fases[3].ouvirNovamente()">
+              🔊 Ouvir de novo
+            </button>
+          </div>
+          <div class="card-fase-conteudo">
+            <div class="container-ligar f3-ligacao" id="container-ligar">
+              <svg id="svg-linhas"></svg>
+              <div class="coluna-ligar coluna-esq">${esqHTML}</div>
+              <div class="coluna-ligar coluna-dir">${dirHTML}</div>
+            </div>
+          </div>
+        </div>
       </div>
     `;
 
-    Jogo.definirInstrucao('Agora ligue a quantidade de maçãs ao número certo! Toque nas maçãs e depois no número.', true);
+    this.ultimaFala = 'Agora ligue a quantidade de maçãs ao número certo! Toque nas maçãs e depois no número.';
+    Jogo.definirInstrucao(this.ultimaFala, true);
   },
 
   selecionar(lado, valor) {
