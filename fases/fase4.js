@@ -38,15 +38,27 @@ window.Fases[4] = {
   timerPicoVoz: null,
   ouvindoAgora: false,
   jaAcertouRodada: false,
+  ultimaFala: 'Agora eu quero ouvir a sua voz! Olhe o número na tela e fale o nome dele bem alto assim que o microfone ficar verde!',
 
   iniciar() {
     this.indice = 0;
     this.pararEscuta();
+    this.ultimaFala = 'Agora eu quero ouvir a sua voz! Olhe o número na tela e fale o nome dele bem alto assim que o microfone ficar verde!';
     Jogo.definirInstrucao(
-      'Agora eu quero ouvir a sua voz! Olhe o número na tela e fale o nome dele bem alto assim que o microfone ficar verde!',
+      this.ultimaFala,
       true,
       () => this.mostrarDesafio()
     );
+  },
+
+  ouvirNovamente() {
+    if (!this.ultimaFala) return;
+    this.pararEscuta();
+    Jogo.falar(this.ultimaFala, () => {
+      if (Jogo.faseAtual === 4 && Jogo.estado === 'jogando' && !this.jaAcertouRodada) {
+        this.escutar();
+      }
+    });
   },
 
   pararEscuta() {
@@ -82,17 +94,33 @@ window.Fases[4] = {
     areaJogo.classList.remove('bloqueado');
 
     const atual = this.desafios[this.indice];
+    this.ultimaFala = atual.dica;
+
     areaJogo.innerHTML = `
-      <div class="palco-oral">
-        <div class="numero-oral-gigante" id="num-oral-tela">${atual.numero}</div>
-        <div class="linha-mic-ondas">
-          <button class="btn-microfone" id="btn-mic-oral" onclick="window.Fases[4].escutar()" aria-label="Microfone">🎤</button>
-          <div class="ondas-voz" id="ondas-voz-oral" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <div class="palco-padrao-wrapper">
+        <div class="card-fase-padrao">
+          <div class="card-fase-header">
+            <h2 class="card-fase-titulo">Contagem oral de números</h2>
+            <button type="button" class="btn-ouvir-card" onclick="window.Fases[4].ouvirNovamente()">
+              🔊 Ouvir de novo
+            </button>
+          </div>
+          <div class="card-fase-conteudo">
+            <div class="f4-oral-conteudo">
+              <div class="numero-oral" id="num-oral-tela">${atual.numero}</div>
+              <div class="wrapper-mic-oral">
+                <div class="ondas-voz" id="ondas-voz-oral"></div>
+                <button type="button" class="btn-mic-oral" id="btn-mic-oral" onclick="window.Fases[4].escutar()" aria-label="Falar número">
+                  🎤
+                </button>
+              </div>
+              <div class="status-mic-oral" id="status-mic-oral">⏳ Aguarde a coruja falar...</div>
+              <button type="button" class="btn-confirmar-oral" onclick="window.Fases[4].confirmarManual()">
+                ✔️ Confirmar
+              </button>
+            </div>
           </div>
         </div>
-        <div class="feedback-fala-visual" id="status-mic-oral">⏳ Aguarde a coruja falar...</div>
-        <button class="btn-ajuda-adulto" onclick="window.Fases[4].confirmarManual()" title="Confirmar fala">✔️ Confirmar</button>
       </div>
     `;
 

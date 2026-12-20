@@ -723,6 +723,50 @@ body #mascote-fase.falando {
 }
 
 /* ==========================================================================
+   FASE 4 (CONTAGEM ORAL DE NÚMEROS) — DENTRO DO CARD BRANCO
+   ========================================================================== */
+.f4-oral-conteudo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 14px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* Remove a borda roxa duplicada caso o container antigo continue no HTML */
+.f4-oral-conteudo .card-voz,
+.f4-oral-conteudo .palco-voz,
+.f4-oral-conteudo .container-oral {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+/* Celular em pé (portrait) */
+@media (orientation: portrait) and (max-width: 768px) {
+  .f4-oral-conteudo {
+    gap: 10px;
+    padding: 8px 6px;
+  }
+}
+
+/* Celular deitado (landscape): compacta para não cortar embaixo */
+@media (orientation: landscape) and (max-height: 680px),
+       (orientation: landscape) and (pointer: coarse) {
+  .f4-oral-conteudo {
+    gap: 6px;
+    padding: 4px 10px;
+  }
+}
+
+/* ==========================================================================
    FASES 1 A 5 — CELULAR EM PÉ (RETRATO)
    ========================================================================== */
 @media (orientation: portrait) and (max-width: 768px) {
