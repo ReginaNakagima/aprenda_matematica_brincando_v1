@@ -451,6 +451,71 @@ body #mascote-fase.falando {
 }
 
 /* ==========================================================================
+   FASE 2 (COMPARAÇÃO DE QUANTIDADES) — DENTRO DO CARD BRANCO
+   ========================================================================== */
+.grade-cestas-f2 {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 12px 16px;
+  box-sizing: border-box;
+}
+
+.grade-cestas-f2 .cesta {
+  width: clamp(190px, 36vw, 290px) !important;
+  height: clamp(150px, 28vh, 210px) !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-content: center !important;
+  gap: 8px !important;
+  padding: 14px !important;
+  box-sizing: border-box !important;
+  font-size: clamp(2rem, 3.8vw, 3rem) !important;
+  line-height: 1 !important;
+}
+
+/* Celular em pé (portrait): cestas empilhadas e maçãs cabendo dentro */
+@media (orientation: portrait) and (max-width: 768px) {
+  .grade-cestas-f2 {
+    flex-direction: column;
+    gap: 18px;
+    padding: 8px 6px;
+  }
+
+  .grade-cestas-f2 .cesta {
+    width: min(76vw, 250px) !important;
+    height: auto !important;
+    min-height: 138px !important;
+    padding: 12px !important;
+    gap: 6px !important;
+    font-size: 2.3rem !important;
+  }
+}
+
+/* Celular deitado (landscape): cestas lado a lado e compactas */
+@media (orientation: landscape) and (max-height: 680px),
+       (orientation: landscape) and (pointer: coarse) {
+  .grade-cestas-f2 {
+    flex-direction: row;
+    gap: 20px;
+    padding: 6px 12px;
+  }
+
+  .grade-cestas-f2 .cesta {
+    width: min(38vw, 250px) !important;
+    height: min(46dvh, 140px) !important;
+    padding: 8px !important;
+    gap: 6px !important;
+    font-size: 1.9rem !important;
+  }
+}
+
+/* ==========================================================================
    FASES 1 A 5 — CELULAR EM PÉ (RETRATO)
    ========================================================================== */
 @media (orientation: portrait) and (max-width: 768px) {
