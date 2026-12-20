@@ -1,5 +1,6 @@
 window.Fases[1] = {
   indiceDesafio: 0,
+  ultimaFala: 'Vamos conhecer cinco formas e suas cores!',
   apresentacao: [
     { 
       id: 'circulo', 
@@ -32,10 +33,16 @@ window.Fases[1] = {
 
   iniciar(areaJogo) {
     this.indiceDesafio = 0;
+    this.ultimaFala = 'Vamos conhecer cinco formas e suas cores!';
     areaJogo.innerHTML = `
       <div class="palco-padrao-wrapper">
         <div class="card-fase-padrao">
-          <h2 class="card-fase-titulo">Formas e Cores</h2>
+          <div class="card-fase-header">
+            <h2 class="card-fase-titulo">Formas e Cores</h2>
+            <button type="button" class="btn-ouvir-card" onclick="window.Fases[1].ouvirNovamente()">
+              🔊 Ouvir de novo
+            </button>
+          </div>
           <div class="card-fase-conteudo">
             <div class="grade-formas-f1">
               <div class="forma circulo" data-id="circulo" onclick="window.Fases[1].verificar('circulo')"></div>
@@ -48,7 +55,16 @@ window.Fases[1] = {
         </div>
       </div>
     `;
-    Jogo.definirInstrucao('Vamos conhecer cinco formas e suas cores!', true, () => this.apresentar(0));
+    Jogo.definirInstrucao(this.ultimaFala, true, () => this.apresentar(0));
+  },
+
+  ouvirNovamente() {
+    if (Jogo.estado === 'jogando') {
+      const alvo = this.desafios[this.indiceDesafio];
+      if (alvo) Jogo.falar(alvo.instrucao);
+    } else if (this.ultimaFala) {
+      Jogo.falar(this.ultimaFala);
+    }
   },
 
   apresentar(index) {
@@ -59,6 +75,7 @@ window.Fases[1] = {
       const item = this.apresentacao[index];
       const el = document.querySelector(`[data-id="${item.id}"]`);
       if (el) el.classList.add('destaque');
+      this.ultimaFala = item.texto;
 
       Jogo.definirInstrucao(item.texto, true, () => {
         if (el) el.classList.remove('destaque');
@@ -67,6 +84,7 @@ window.Fases[1] = {
     } else {
       Jogo.estado = 'jogando';
       document.getElementById('area-jogo').classList.remove('bloqueado');
+      this.ultimaFala = this.desafios[0].instrucao;
       Jogo.definirInstrucao(this.desafios[0].instrucao, true);
     }
   },
@@ -78,7 +96,8 @@ window.Fases[1] = {
     if (escolha === alvo.id) {
       this.indiceDesafio++;
       if (this.indiceDesafio < this.desafios.length) {
-        Jogo.definirInstrucao(this.desafios[this.indiceDesafio].instrucao, true);
+        this.ultimaFala = this.desafios[this.indiceDesafio].instrucao;
+        Jogo.definirInstrucao(this.ultimaFala, true);
       } else {
         Jogo.concluirFase();
       }

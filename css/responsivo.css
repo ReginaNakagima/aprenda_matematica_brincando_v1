@@ -205,32 +205,63 @@ body #mascote-fase.falando {
   box-sizing: border-box;
 
   /* Largura travada (mínimo e máximo) */
-  width: min(92vw, 960px);
+  width: min(92vw, 980px);
   min-width: 300px;
-  max-width: 960px;
+  max-width: 980px;
 
   /* Altura travada (mínimo e máximo) */
   min-height: 280px;
   max-height: calc(100dvh - 210px); /* espaço abaixo do mascote no desktop */
 
-  padding: 14px 18px;
+  padding: 16px 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  overflow: hidden;
+  overflow: visible; /* evita cortar o destaque/sombra das figuras */
+}
+
+/* Cabeçalho padrão com título e botão "Ouvir de novo" */
+.card-fase-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed #e2e8f0;
+  flex-shrink: 0;
+  box-sizing: border-box;
 }
 
 .card-fase-titulo {
-  width: 100%;
-  text-align: center;
+  margin: 0;
+  padding: 0;
+  border: none;
+  text-align: left;
   font-size: clamp(1.05rem, 2.2vw, 1.45rem);
   font-weight: 800;
   color: #334155;
-  margin: 0;
-  padding-bottom: 6px;
-  border-bottom: 2px dashed #e2e8f0;
+}
+
+.btn-ouvir-card {
+  background: #ff9800;
+  color: #ffffff;
+  border: none;
+  border-bottom: 3px solid #e65100;
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
   flex-shrink: 0;
+  transition: transform 0.15s;
+}
+
+.btn-ouvir-card:active {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
 }
 
 .card-fase-conteudo {
@@ -242,7 +273,29 @@ body #mascote-fase.falando {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  overflow-y: auto;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+/* Fase 1 (Formas e Cores) — espaço extra para não cortar círculo/losango */
+.grade-formas-f1 {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 24px 30px;
+  padding: 22px 34px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 769px) {
+  .grade-formas-f1 {
+    flex-wrap: nowrap;
+    gap: clamp(20px, 2.8vw, 38px);
+    padding: 26px 40px;
+  }
 }
 
 /* Celular em pé (portrait) */
@@ -251,16 +304,31 @@ body #mascote-fase.falando {
     width: 96vw;
     min-width: 280px;
     max-width: 96vw;
-    min-height: 300px;
-    max-height: calc(100dvh - 156px); /* abaixo do mascote no retrato */
-    padding: 10px 12px;
+    min-height: 430px;
+    max-height: calc(100dvh - 150px); /* abaixo do mascote no retrato */
+    padding: 12px 14px 18px;
     border-radius: 18px;
     border-width: 3px;
   }
 
+  .card-fase-header {
+    padding-bottom: 6px;
+  }
+
   .card-fase-titulo {
     font-size: 1rem;
-    padding-bottom: 5px;
+  }
+
+  .btn-ouvir-card {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+  }
+
+  .grade-formas-f1 {
+    gap: 26px 28px;
+    max-width: 330px;
+    padding: 20px 16px;
+    margin: 0 auto;
   }
 }
 
@@ -281,7 +349,17 @@ body #mascote-fase.falando {
 
   .card-fase-titulo {
     font-size: 0.92rem;
-    padding-bottom: 3px;
+  }
+
+  .btn-ouvir-card {
+    padding: 4px 10px;
+    font-size: 0.78rem;
+  }
+
+  .grade-formas-f1 {
+    flex-wrap: nowrap;
+    gap: 18px;
+    padding: 14px 24px;
   }
 }
 
