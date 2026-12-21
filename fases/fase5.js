@@ -24,31 +24,54 @@ window.Fases[5] = {
   ],
 
   indiceDesafio: 0,
+  ultimaFala: 'Bem-vindo à Soma Divertida! Somar é juntar coisas! O sinal de mais junta, e o de igual mostra o resultado!',
+
+  renderCard(conteudoHTML) {
+    return `
+      <div class="palco-padrao-wrapper">
+        <div class="card-fase-padrao">
+          <div class="card-fase-header">
+            <h2 class="card-fase-titulo">Soma divertida</h2>
+            <button type="button" class="btn-ouvir-card" onclick="window.Fases[5].ouvirNovamente()">
+              🔊 Ouvir de novo
+            </button>
+          </div>
+          <div class="card-fase-conteudo">
+            <div class="f5-soma-conteudo">
+              ${conteudoHTML}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  ouvirNovamente() {
+    if (this.ultimaFala) {
+      Jogo.falar(this.ultimaFala);
+    }
+  },
 
   iniciar() {
     this.indiceDesafio = 0;
     const areaJogo = document.getElementById('area-jogo');
 
-    // Prepara o palco visual dos sinais (começam invisíveis e aparecem quando são falados)
-    areaJogo.innerHTML = `
-  <div class="palco-padrao-wrapper">
-    <div class="card-fase-padrao">
-      <div class="card-fase-header">
-        <h2 class="card-fase-titulo">Soma divertida</h2>
-        <button type="button" class="btn-ouvir-card" onclick="window.Fases[5].ouvirNovamente()">
-          🔊 Ouvir de novo
-        </button>
-      </div>
-      <div class="card-fase-conteudo">
-        <div class="f5-soma-conteudo">
-          <!-- aqui entram os cards de apresentação (+ / =) ou a soma + botões de opção -->
+    // Palco visual dos sinais (+ MAIS e = IGUAL) que aparecem quando são falados
+    areaJogo.innerHTML = this.renderCard(`
+      <div class="palco-sinais-f5" style="display:flex; align-items:center; justify-content:center; gap:24px; width:100%; flex-wrap:wrap;">
+        <div id="intro-sinal-mais" class="grupo-fruta" style="opacity:0; transition:opacity 0.35s ease; min-width:130px; min-height:130px; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+          <span class="sinal-matematico" style="font-size:4.2rem; line-height:1;">+</span>
+          <span class="sub-num" style="margin-top:8px;">MAIS</span>
+        </div>
+        <div id="intro-sinal-igual" class="grupo-fruta" style="opacity:0; transition:opacity 0.35s ease; min-width:130px; min-height:130px; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+          <span class="sinal-matematico" style="font-size:4.2rem; line-height:1;">=</span>
+          <span class="sub-num" style="margin-top:8px;">IGUAL</span>
         </div>
       </div>
-    </div>
-  </div>
-`;
+    `);
 
-    Jogo.instrucaoAtual = 'Bem-vindo à Soma Divertida! Somar é juntar coisas! O sinal de mais junta, e o de igual mostra o resultado!';
+    this.ultimaFala = 'Bem-vindo à Soma Divertida! Somar é juntar coisas! O sinal de mais junta, e o de igual mostra o resultado!';
+    Jogo.instrucaoAtual = this.ultimaFala;
 
     Jogo.falar('Bem-vindo à Soma Divertida! Somar é juntar coisas!', () => {
       if (Jogo.faseAtual !== 5) return;
@@ -83,7 +106,7 @@ window.Fases[5] = {
       const ex = this.exemplos[index];
       const areaJogo = document.getElementById('area-jogo');
 
-      areaJogo.innerHTML = `
+      areaJogo.innerHTML = this.renderCard(`
         <div class="palco-soma">
           <div class="grupo-fruta">
             <span class="frutas">${ex.frutaA.repeat(ex.a)}</span>
@@ -97,8 +120,9 @@ window.Fases[5] = {
           <div class="sinal-matematico">=</div>
           <div class="cesta-resultado-soma" id="cesta-soma-ex"></div>
         </div>
-      `;
+      `);
 
+      this.ultimaFala = ex.intro;
       Jogo.definirInstrucao(ex.intro, true, () => {
         const listaFrutas = [
           ...Array(ex.a).fill(ex.frutaA),
@@ -143,6 +167,7 @@ window.Fases[5] = {
         cesta.appendChild(totalEl);
       }
 
+      this.ultimaFala = ex.conclusao;
       Jogo.definirInstrucao(ex.conclusao, true, () => {
         setTimeout(() => this.apresentarExemplo(indexExemplo + 1), 600);
       });
@@ -157,12 +182,11 @@ window.Fases[5] = {
     areaJogo.classList.remove('bloqueado');
 
     const d = this.desafios[this.indiceDesafio];
-    // Corrigido: aponta para window.Fases[5].verificar
     const opcoesHTML = d.opcoes.map(op => `
       <button class="btn-opcao-num" onclick="window.Fases[5].verificar(${op}, this)">${op}</button>
     `).join('');
 
-    areaJogo.innerHTML = `
+    areaJogo.innerHTML = this.renderCard(`
       <div class="container-sequencia">
         <div class="palco-soma">
           <div class="grupo-fruta">
@@ -179,8 +203,9 @@ window.Fases[5] = {
         </div>
         <div class="opcoes-sequencia">${opcoesHTML}</div>
       </div>
-    `;
+    `);
 
+    this.ultimaFala = d.fala;
     Jogo.definirInstrucao(d.fala, true);
   },
 
