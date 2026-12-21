@@ -931,17 +931,60 @@ body #mascote-fase.falando {
   }
 }
 
-/* Celular deitado (landscape): compacta para os botões não cortarem embaixo */
+/* Celular deitado (landscape): compacta a soma e os botões para não cobrir o header nem cortar embaixo */
 @media (orientation: landscape) and (max-height: 680px),
        (orientation: landscape) and (pointer: coarse) {
   .f5-soma-conteudo {
-    gap: 8px;
-    padding: 4px 10px 8px;
+    gap: 6px !important;
+    padding: 4px 8px 6px !important;
   }
 
-  .f5-soma-conteudo .opcoes-soma,
-  .f5-soma-conteudo .grade-opcoes-soma {
-    gap: 12px;
+  .f5-soma-conteudo .container-sequencia {
+    gap: 8px !important;
+    margin: 0 !important;
+  }
+
+  .f5-soma-conteudo .palco-soma {
+    gap: 8px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    align-items: center !important;
+  }
+
+  /* Reduz os quadradinhos das frutas */
+  .f5-soma-conteudo .grupo-fruta,
+  .f5-soma-conteudo .cesta-resultado-soma {
+    padding: 6px 10px !important;
+    min-width: 64px !important;
+    min-height: 64px !important;
+  }
+
+  .f5-soma-conteudo .frutas,
+  .f5-soma-conteudo .maca-animada {
+    font-size: 1.6rem !important;
+    line-height: 1.1 !important;
+  }
+
+  .f5-soma-conteudo .sinal-matematico {
+    font-size: 1.8rem !important;
+  }
+
+  .f5-soma-conteudo .sub-num {
+    font-size: 1.25rem !important;
+  }
+
+  /* Reduz os botões laranja (2, 3, 5) para caberem inteiros no card */
+  .f5-soma-conteudo .opcoes-sequencia {
+    gap: 10px !important;
+    margin-top: 2px !important;
+  }
+
+  .f5-soma-conteudo .btn-opcao-num {
+    width: 64px !important;
+    height: 54px !important;
+    font-size: 1.8rem !important;
+    border-radius: 14px !important;
+    padding: 0 !important;
   }
 }
 
