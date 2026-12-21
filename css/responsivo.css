@@ -989,6 +989,62 @@ body #mascote-fase.falando {
 }
 
 /* ==========================================================================
+   FASE 6 (DEZENAS, CENTENAS E MILHAR / SEQUÊNCIA) — DENTRO DO CARD BRANCO
+   ========================================================================== */
+.f6-conteudo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 10px 14px 16px;
+  box-sizing: border-box;
+}
+
+/* Remove borda/sombra duplicada do container antigo da sequência */
+.f6-conteudo .container-sequencia,
+.f6-conteudo .palco-sequencia,
+.f6-conteudo .card-sequencia {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+/* Celular em pé (portrait) */
+@media (orientation: portrait) and (max-width: 768px) {
+  .f6-conteudo {
+    gap: 14px;
+    padding: 8px 6px 12px;
+  }
+}
+
+/* Celular deitado (landscape): compacta para não cobrir o header nem cortar os botões */
+@media (orientation: landscape) and (max-height: 680px),
+       (orientation: landscape) and (pointer: coarse) {
+  .f6-conteudo {
+    gap: 8px;
+    padding: 4px 8px 6px;
+  }
+
+  .f6-conteudo .opcoes-sequencia {
+    gap: 10px !important;
+    margin-top: 2px !important;
+  }
+
+  .f6-conteudo .btn-opcao-num {
+    width: 64px !important;
+    height: 54px !important;
+    font-size: 1.8rem !important;
+    border-radius: 14px !important;
+    padding: 0 !important;
+  }
+}
+
+/* ==========================================================================
    ANIMAÇÃO DA CORUJA DA FASE 20 (COMPATÍVEL COM .falando)
    ========================================================================== */
 .f20-coruja-svg.falando,

@@ -97,6 +97,33 @@ window.Fases[6] = {
     { nivel: 'os milhares', sequencia: [1000, 2000, 3000], resposta: 4000, opcoes: [4000, 500, 100] }
   ],
   indiceDesafio: 0,
+  ultimaFala: 'Vamos aprender como os números crescem depois do dez, nas dezenas, centenas e milhares!',
+
+  renderCard(conteudoHTML) {
+    return `
+      <div class="palco-padrao-wrapper">
+        <div class="card-fase-padrao">
+          <div class="card-fase-header">
+            <h2 class="card-fase-titulo">Conhecimento de Dezenas, Centenas e Milhar</h2>
+            <button type="button" class="btn-ouvir-card" onclick="window.Fases[6].ouvirNovamente()">
+              🔊 Ouvir de novo
+            </button>
+          </div>
+          <div class="card-fase-conteudo">
+            <div class="f6-conteudo">
+              ${conteudoHTML}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  ouvirNovamente() {
+    if (this.ultimaFala) {
+      Jogo.falar(this.ultimaFala);
+    }
+  },
 
   preCarregarImagens() {
     const arquivos = [
@@ -113,7 +140,8 @@ window.Fases[6] = {
   iniciar() {
     this.preCarregarImagens();
     this.indiceDesafio = 0;
-    Jogo.definirInstrucao('Vamos aprender como os números crescem depois do dez, nas dezenas, centenas e milhares!', true, () => this.apresentarOrdem(0));
+    this.ultimaFala = 'Vamos aprender como os números crescem depois do dez, nas dezenas, centenas e milhares!';
+    Jogo.definirInstrucao(this.ultimaFala, true, () => this.apresentarOrdem(0));
   },
 
   apresentarOrdem(indexEtapa) {
@@ -124,13 +152,14 @@ window.Fases[6] = {
       const areaJogo = document.getElementById('area-jogo');
       if (!areaJogo) return;
 
-      areaJogo.innerHTML = `
+      areaJogo.innerHTML = this.renderCard(`
         <div class="palco-ordens">
           <div class="titulo-ordem">${etapa.titulo}</div>
           <div class="vitrine-blocos" id="vitrine-blocos"></div>
         </div>
-      `;
+      `);
 
+      this.ultimaFala = etapa.introducao;
       Jogo.definirInstrucao(etapa.introducao, true, () => {
         if (etapa.tipo === 'blocos') {
           this.mostrarBlocos(etapa, 0, indexEtapa);
@@ -182,6 +211,7 @@ window.Fases[6] = {
         `;
       }
 
+      this.ultimaFala = item.fala;
       Jogo.falar(item.fala, () => {
         setTimeout(() => this.mostrarComposicao(etapa, indexItem + 1, indexEtapa), 350);
       });
@@ -203,7 +233,7 @@ window.Fases[6] = {
       <button class="btn-opcao-num" onclick="window.Fases[6].verificar(${op}, this)">${op}</button>
     `).join('');
 
-    areaJogo.innerHTML = `
+    areaJogo.innerHTML = this.renderCard(`
       <div class="container-sequencia">
         <div class="fila-numeros">
           ${slotsHTML}
@@ -211,9 +241,10 @@ window.Fases[6] = {
         </div>
         <div class="opcoes-sequencia">${opcoesHTML}</div>
       </div>
-    `;
+    `);
 
-    Jogo.definirInstrucao(`Vamos ver até onde você sabe contar! ${desafio.sequencia.join(', ')}... Qual número vem agora?`, true);
+    this.ultimaFala = `Vamos ver até onde você sabe contar! ${desafio.sequencia.join(', ')}... Qual número vem agora?`;
+    Jogo.definirInstrucao(this.ultimaFala, true);
   },
 
   verificar(escolha, botaoEl) {
