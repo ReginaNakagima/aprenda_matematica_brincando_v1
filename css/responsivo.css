@@ -989,7 +989,7 @@ body #mascote-fase.falando {
 }
 
 /* ==========================================================================
-   FASE 6 (DEZENAS, CENTENAS E MILHAR / SEQUÊNCIA) — DENTRO DO CARD BRANCO
+   FASE 6 (DEZENAS, CENTENAS E MILHAR) — CORREÇÃO COMPLETA NO CARD BRANCO
    ========================================================================== */
 .f6-conteudo {
   width: 100%;
@@ -997,15 +997,16 @@ body #mascote-fase.falando {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  padding: 10px 14px 16px;
+  gap: 14px;
+  padding: 8px 12px 14px;
   box-sizing: border-box;
 }
 
-/* Remove borda/sombra duplicada do container antigo da sequência */
+/* Remove o card verde/branco duplicado dentro do card padrão */
 .f6-conteudo .container-sequencia,
 .f6-conteudo .palco-sequencia,
-.f6-conteudo .card-sequencia {
+.f6-conteudo .card-sequencia,
+.f6-conteudo .fila-numeros {
   border: none !important;
   box-shadow: none !important;
   background: transparent !important;
@@ -1014,20 +1015,93 @@ body #mascote-fase.falando {
   width: 100% !important;
 }
 
-/* Celular em pé (portrait) */
+/* Linha dos números da sequência (1, 2, 3, ? / 1000, 2000, 3000, ?) */
+.f6-conteudo .fila-numeros {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+}
+
+.f6-conteudo .slot-num {
+  min-width: 72px;
+  height: 72px;
+  padding: 0 12px;
+  font-size: 1.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* Botões laranja de resposta */
+.f6-conteudo .opcoes-sequencia {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+
+/* Celular em pé (portrait): organiza em 2x2 para 1000/2000/3000/4000 não esticarem o card */
 @media (orientation: portrait) and (max-width: 768px) {
   .f6-conteudo {
-    gap: 14px;
-    padding: 8px 6px 12px;
+    gap: 12px;
+    padding: 6px 4px 10px;
+  }
+
+  .f6-conteudo .fila-numeros {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    max-width: 300px;
+    margin: 0 auto !important;
+  }
+
+  .f6-conteudo .slot-num {
+    min-width: 0 !important;
+    width: 100% !important;
+    height: 60px !important;
+    font-size: 1.5rem !important;
+    padding: 0 6px !important;
+  }
+
+  .f6-conteudo .opcoes-sequencia {
+    gap: 10px !important;
+  }
+
+  .f6-conteudo .btn-opcao-num {
+    min-width: 82px !important;
+    height: 56px !important;
+    padding: 0 12px !important;
+    font-size: 1.45rem !important;
   }
 }
 
-/* Celular deitado (landscape): compacta para não cobrir o header nem cortar os botões */
+/* Celular deitado (landscape): compacta tudo para não cobrir o título nem cortar embaixo */
 @media (orientation: landscape) and (max-height: 680px),
        (orientation: landscape) and (pointer: coarse) {
   .f6-conteudo {
-    gap: 8px;
-    padding: 4px 8px 6px;
+    gap: 8px !important;
+    padding: 4px 8px 6px !important;
+  }
+
+  .f6-conteudo .container-sequencia {
+    gap: 8px !important;
+  }
+
+  .f6-conteudo .fila-numeros {
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+  }
+
+  .f6-conteudo .slot-num {
+    min-width: 62px !important;
+    height: 54px !important;
+    font-size: 1.45rem !important;
+    padding: 0 8px !important;
   }
 
   .f6-conteudo .opcoes-sequencia {
@@ -1036,11 +1110,11 @@ body #mascote-fase.falando {
   }
 
   .f6-conteudo .btn-opcao-num {
-    width: 64px !important;
-    height: 54px !important;
-    font-size: 1.8rem !important;
-    border-radius: 14px !important;
-    padding: 0 !important;
+    min-width: 68px !important;
+    height: 46px !important;
+    font-size: 1.4rem !important;
+    border-radius: 12px !important;
+    padding: 0 10px !important;
   }
 }
 
