@@ -1472,62 +1472,169 @@ body #mascote-fase.falando {
 }
 
 /* ==========================================================================
-   FASE 9 (ORDEM E COMPARAÇÃO) — DENTRO DO CARD BRANCO
+   FASE 9 (ORDEM E COMPARAÇÃO) — CORREÇÃO COMPLETA DENTRO DO CARD BRANCO
    ========================================================================== */
 .f9-ordem-conteudo {
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
+  justify-content: flex-start;
+  gap: 8px;
   padding: 6px 10px 10px;
   box-sizing: border-box;
 }
 
-/* Remove borda/sombra duplicada dos cards internos da Fase 9 */
-.f9-ordem-conteudo > div {
+/* Remove bordas, sombras e fundos duplicados de TODOS os wrappers internos */
+.f9-ordem-conteudo .palco-ordem,
+.f9-ordem-conteudo .cartao-explicacao-ordem,
+.f9-ordem-conteudo .barra-alvo-ordem {
   border: none !important;
   box-shadow: none !important;
   background: transparent !important;
   margin: 0 !important;
+  padding: 0 !important;
   width: 100% !important;
   max-width: 100% !important;
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+  box-sizing: border-box !important;
+}
+
+.f9-ordem-conteudo .palco-ordem {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.f9-ordem-conteudo .cartao-explicacao-ordem {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 6px !important;
+  text-align: center !important;
+}
+
+.f9-ordem-conteudo .arena-cubos-espalhados {
+  width: 100% !important;
+  min-height: 190px !important;
+  position: relative !important;
+  margin: 0 !important;
+  border-radius: 14px !important;
   box-sizing: border-box !important;
 }
 
 /* Título mais longo ajustado para não apertar o botão "Ouvir de novo" */
 .f9-card .card-fase-titulo {
-  font-size: clamp(0.88rem, 2.2vw, 1.15rem) !important;
+  font-size: clamp(0.85rem, 2vw, 1.1rem) !important;
   line-height: 1.15 !important;
 }
 
 /* Celular em pé (portrait) */
 @media (orientation: portrait) and (max-width: 768px) {
   .f9-ordem-conteudo {
-    gap: 8px;
-    padding: 4px 6px 8px;
+    gap: 6px !important;
+    padding: 4px 6px 8px !important;
   }
 
   .f9-card .card-fase-titulo {
-    font-size: 0.85rem !important;
+    font-size: 0.82rem !important;
+  }
+
+  .f9-ordem-conteudo .arena-cubos-espalhados {
+    min-height: 220px !important;
   }
 }
 
-/* Celular deitado (landscape): compacta para não cortar os números nem a escadinha */
+/* Celular deitado (landscape): compacta textos, escadinha e cubos */
 @media (orientation: landscape) and (max-height: 680px),
        (orientation: landscape) and (pointer: coarse) {
-  .f9-ordem-conteudo {
-    gap: 4px !important;
-    padding: 2px 6px 4px !important;
-  }
-
   .f9-card .card-fase-header {
     padding: 4px 10px !important;
   }
 
   .f9-card .card-fase-titulo {
-    font-size: 0.8rem !important;
+    font-size: 0.78rem !important;
+  }
+
+  .f9-ordem-conteudo {
+    gap: 4px !important;
+    padding: 4px 8px 6px !important;
+  }
+
+  .f9-ordem-conteudo .titulo-explicacao {
+    font-size: 1.05rem !important;
+    margin: 0 !important;
+  }
+
+  .f9-ordem-conteudo .texto-explicacao {
+    font-size: 0.82rem !important;
+    line-height: 1.15 !important;
+    margin: 0 !important;
+    max-width: 92% !important;
+  }
+
+  .f9-ordem-conteudo .trio-vizinhos {
+    gap: 10px !important;
+    margin: 2px 0 !important;
+  }
+
+  .f9-ordem-conteudo .cubo-mini-demo {
+    width: 40px !important;
+    height: 40px !important;
+    font-size: 1.2rem !important;
+  }
+
+  .f9-ordem-conteudo .botoes-explicacao-ordem {
+    gap: 10px !important;
+    margin-top: 2px !important;
+  }
+
+  .f9-ordem-conteudo .btn-acao-explicacao {
+    width: 44px !important;
+    height: 36px !important;
+    font-size: 1.2rem !important;
+    padding: 0 !important;
+  }
+
+  /* Escadinha (SVG) compacta */
+  .f9-ordem-conteudo svg {
+    max-height: 125px !important;
+    width: auto !important;
+    margin: 0 auto !important;
+  }
+
+  /* Barras de desafio e slots */
+  .f9-ordem-conteudo .rotulo-direcao-ordem {
+    font-size: 0.85rem !important;
+    margin-bottom: 2px !important;
+  }
+
+  .f9-ordem-conteudo .slot-cubo {
+    width: 40px !important;
+    height: 40px !important;
+    font-size: 1.15rem !important;
+  }
+
+  .f9-ordem-conteudo .etiqueta-slot-vizinho {
+    font-size: 0.65rem !important;
+  }
+
+  /* Arena e cubos soltos */
+  .f9-ordem-conteudo .arena-cubos-espalhados {
+    min-height: 115px !important;
+    height: 115px !important;
+  }
+
+  .f9-ordem-conteudo .cubo-numerado {
+    width: 42px !important;
+    height: 42px !important;
+    font-size: 1.2rem !important;
+    line-height: 42px !important;
+    border-radius: 10px !important;
   }
 }
 
