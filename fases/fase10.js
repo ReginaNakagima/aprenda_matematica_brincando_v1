@@ -396,8 +396,9 @@ window.Fases[10] = {
       const ehLandscape = modo === 'landscape';
       const compacto = modo !== 'desktop';
 
+      // Altura reduzida no landscape para caber 100% dentro do card branco
       const girafaAltura = ehLandscape
-        ? Math.max(125, Math.min(165, hUtil - 75))
+        ? Math.max(115, Math.min(138, hUtil - 95))
         : (ehPortrait ? Math.round(215 * esc) : Math.round(235 * esc));
 
       const offsetBaseGirafaPx = Math.round((6 / 260) * girafaAltura);
@@ -438,7 +439,7 @@ window.Fases[10] = {
               class="card-personagem-medida"
               id="card-${c.id}"
               data-id="${c.id}"
-              style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${ehLandscape ? '4px 6px' : (compacto ? '5px 8px' : '10px 18px')}; border-radius:${compacto ? '12px' : '18px'}; background:#FFFFFF; border:2.5px solid #26A69A; box-shadow:0 3px 0 rgba(0,121,107,0.2); cursor:${estadoGirafa.fasePerguntas ? 'pointer' : 'grab'}; user-select:none; touch-action:none; min-width:${ehPortrait ? '80px' : (ehLandscape ? '66px' : '118px')};"
+              style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${ehLandscape ? '2px 6px' : (compacto ? '5px 8px' : '10px 18px')}; border-radius:${compacto ? '12px' : '18px'}; background:#FFFFFF; border:2.5px solid #26A69A; box-shadow:0 3px 0 rgba(0,121,107,0.2); cursor:${estadoGirafa.fasePerguntas ? 'pointer' : 'grab'}; user-select:none; touch-action:none; min-width:${ehPortrait ? '80px' : (ehLandscape ? '66px' : '118px')};"
             >
               ${svgCrianca(c.id, c.alturaPx)}
               <span style="font-size:${ehLandscape ? '0.72rem' : (compacto ? '0.8rem' : '1rem')}; font-weight:800; color:#37474F; margin-top:2px;">${c.nome}</span>
