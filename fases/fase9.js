@@ -212,7 +212,7 @@ window.Fases[9] = {
         </div>
       `);
 
-      self.ultimaFala = `Arraste o antecessor e o sucessor do número ${desafio.meio} para os espaços lá em cima!`;
+      self.ultimaFala = `Arraste o antecessor e o sucessor do número ${desafio.meio} para os espaços!`;
       Jogo.definirInstrucao(self.ultimaFala, true);
 
       const palco = document.getElementById('palco-vizinhos');
