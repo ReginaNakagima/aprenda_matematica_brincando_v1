@@ -1560,14 +1560,28 @@ body #mascote-fase.falando {
     font-size: 0.78rem !important;
   }
 
+  .f9-card .card-fase-conteudo {
+    justify-content: flex-start !important;
+    padding-top: 6px !important;
+    overflow: hidden !important;
+  }
+
   .f9-ordem-conteudo {
-    gap: 4px !important;
-    padding: 4px 8px 6px !important;
+    justify-content: flex-start !important;
+    gap: 3px !important;
+    padding: 2px 8px 6px !important;
+  }
+
+  .f9-ordem-conteudo .palco-ordem,
+  .f9-ordem-conteudo .cartao-explicacao-ordem {
+    gap: 3px !important;
+    margin-top: 0 !important;
   }
 
   .f9-ordem-conteudo .titulo-explicacao {
     font-size: 1.05rem !important;
-    margin: 0 !important;
+    margin: 2px 0 0 !important;
+    line-height: 1.1 !important;
   }
 
   .f9-ordem-conteudo .texto-explicacao {
@@ -1591,6 +1605,7 @@ body #mascote-fase.falando {
   .f9-ordem-conteudo .botoes-explicacao-ordem {
     gap: 10px !important;
     margin-top: 2px !important;
+    margin-bottom: 2px !important;
   }
 
   .f9-ordem-conteudo .btn-acao-explicacao {
@@ -1600,9 +1615,9 @@ body #mascote-fase.falando {
     padding: 0 !important;
   }
 
-  /* Escadinha (SVG) compacta */
+  /* Escadinha (SVG) compacta para liberar os botões ? e 👍 */
   .f9-ordem-conteudo svg {
-    max-height: 125px !important;
+    max-height: 105px !important;
     width: auto !important;
     margin: 0 auto !important;
   }
@@ -1610,7 +1625,8 @@ body #mascote-fase.falando {
   /* Barras de desafio e slots */
   .f9-ordem-conteudo .rotulo-direcao-ordem {
     font-size: 0.85rem !important;
-    margin-bottom: 2px !important;
+    margin: 2px 0 !important;
+    line-height: 1.1 !important;
   }
 
   .f9-ordem-conteudo .slot-cubo {
