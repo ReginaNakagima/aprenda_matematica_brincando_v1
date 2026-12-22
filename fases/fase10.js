@@ -672,7 +672,7 @@ window.Fases[10] = {
 
       const pxPorCm = ehLandscape
         ? Math.max(2.6, Math.min(3.4, (hUtil - 135) / 28))
-        : (4.8 * esc);
+        : (3.9 * esc);
 
       const objetos = [
         {
@@ -680,21 +680,21 @@ window.Fases[10] = {
           nome: 'Lápis',
           cm: 20,
           alturaEmPePx: Math.round(20 * pxPorCm),
-          alturaDeitadoPx: ehLandscape ? 30 : Math.round(46 * esc)
+          alturaDeitadoPx: ehLandscape ? 30 : Math.round(44 * esc)
         },
         {
           id: 'celular',
           nome: 'Celular',
           cm: 15,
           alturaEmPePx: Math.round(15 * pxPorCm),
-          alturaDeitadoPx: ehLandscape ? 28 : Math.round(44 * esc)
+          alturaDeitadoPx: ehLandscape ? 28 : Math.round(42 * esc)
         },
         {
           id: 'boneca',
           nome: 'Boneca',
           cm: 28,
           alturaEmPePx: Math.round(28 * pxPorCm),
-          alturaDeitadoPx: ehLandscape ? 34 : Math.round(50 * esc)
+          alturaDeitadoPx: ehLandscape ? 34 : Math.round(48 * esc)
         }
       ];
 
@@ -719,7 +719,7 @@ window.Fases[10] = {
           return `
             <div
               id="obj-${o.id}"
-              style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${ehLandscape ? '4px 6px' : (compacto ? '6px 10px' : '10px 20px')}; border-radius:${compacto ? '12px' : '18px'}; background:#FFFFFF; border:2.5px solid #42A5F5; box-shadow:0 3px 0 rgba(30,136,229,0.2); cursor:${estadoRegua.fasePerguntasObj ? 'pointer' : 'grab'}; user-select:none; touch-action:none; min-width:${ehLandscape ? '66px' : (compacto ? '78px' : '130px')};"
+              style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${ehLandscape ? '4px 6px' : (compacto ? '6px 10px' : '8px 20px')}; border-radius:${compacto ? '12px' : '18px'}; background:#FFFFFF; border:2.5px solid #42A5F5; box-shadow:0 3px 0 rgba(30,136,229,0.2); cursor:${estadoRegua.fasePerguntasObj ? 'pointer' : 'grab'}; user-select:none; touch-action:none; min-width:${ehLandscape ? '66px' : (compacto ? '78px' : '130px')};"
             >
               ${svgObjetoEmPe(o.id, o.alturaEmPePx)}
               <span style="font-size:${ehLandscape ? '0.72rem' : (compacto ? '0.8rem' : '1rem')}; font-weight:800; color:#37474F; margin-top:2px;">${o.nome}</span>
@@ -730,20 +730,20 @@ window.Fases[10] = {
         .join('');
 
       areaJogo.innerHTML = self.renderCard(`
-        <div style="display:flex; flex-direction:column; align-items:center; width:100%; gap:${ehLandscape ? '6px' : '10px'};">
-          <div id="titulo-jogo-regua" style="width:100%; text-align:center; font-size:${ehLandscape ? '0.82rem' : 'clamp(0.84rem, 2.5vw, 1.15rem)'}; font-weight:800; color:#E65100;">
+        <div style="display:flex; flex-direction:column; align-items:center; width:100%; gap:${ehLandscape ? '6px' : '10px'}; padding-top:${ehLandscape ? '0' : '6px'};">
+          <div id="titulo-jogo-regua" style="width:100%; text-align:center; font-size:${ehLandscape ? '0.82rem' : 'clamp(0.84rem, 2.5vw, 1.15rem)'}; font-weight:800; color:#E65100; margin-top:${ehLandscape ? '0' : '4px'};">
             📏 Arraste o Lápis, o Celular e a Boneca até a régua para medir!
           </div>
 
-          <div class="${ehLandscape ? 'grid-duas-colunas-f10' : ''}" style="${ehLandscape ? 'width:100%;' : 'display:flex; flex-direction:column; align-items:center; width:100%; gap:14px;'}">
-            <div id="zona-regua" style="width:100%; min-height:${ehLandscape ? '92px' : (compacto ? '115px' : '180px')}; border:2.5px dashed #42A5F5; border-radius:14px; background:#E3F2FD; display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-end; padding:${ehLandscape ? '6px 8px' : '10px 14px'}; box-sizing:border-box;">
-              <div id="slot-objeto-regua" style="position:relative; min-height:${ehLandscape ? '48px' : (compacto ? '68px' : '115px')}; width:100%; display:flex; align-items:flex-end; justify-content:flex-start;">
+          <div class="${ehLandscape ? 'grid-duas-colunas-f10' : ''}" style="${ehLandscape ? 'width:100%;' : 'display:flex; flex-direction:column; align-items:center; width:100%; gap:12px;'}">
+            <div id="zona-regua" style="width:100%; min-height:${ehLandscape ? '92px' : (compacto ? '115px' : '145px')}; border:2.5px dashed #42A5F5; border-radius:14px; background:#E3F2FD; display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-end; padding:${ehLandscape ? '6px 8px' : '8px 14px'}; box-sizing:border-box;">
+              <div id="slot-objeto-regua" style="position:relative; min-height:${ehLandscape ? '48px' : (compacto ? '68px' : '85px')}; width:100%; display:flex; align-items:center; justify-content:flex-start; padding-bottom:6px;">
                 <span style="font-size:${ehLandscape ? '0.7rem' : '0.88rem'}; font-weight:800; color:#1565C0; padding-left:4px;">Solte o objeto aqui para deitar sobre a régua</span>
               </div>
               ${svgReguaHorizontal(30)}
             </div>
 
-            <div style="display:flex; flex-direction:row; align-items:flex-end; justify-content:center; gap:${ehLandscape ? '8px' : (compacto ? '10px' : '32px')}; width:100%;">
+            <div style="display:flex; flex-direction:row; align-items:flex-end; justify-content:center; gap:${ehLandscape ? '8px' : (compacto ? '10px' : '28px')}; width:100%;">
               ${objHTML}
             </div>
           </div>
