@@ -364,23 +364,33 @@ window.Fases[11] = {
         .join('');
 
       areaJogo.innerHTML = self.renderCard(`
-        <div style="display:flex; flex-direction:column; align-items:center; width:100%; gap:${ehLandscape ? '4px' : '10px'};">
-          <div id="titulo-jogo-balanca" style="width:100%; text-align:center; font-size:${ehLandscape ? '0.84rem' : 'clamp(0.84rem, 2.6vw, 1.18rem)'}; font-weight:800; color:#E65100; margin-top:2px;">
-            ⚖️ Arraste cada objeto até a balança para descobrir o seu peso!
-          </div>
+        <div class="${ehLandscape ? 'grid-duas-colunas-f11' : ''}" style="${ehLandscape ? 'width:100%; align-items:center;' : 'display:flex; flex-direction:column; align-items:center; width:100%; gap:10px;'}">
+          ${ehLandscape ? '' : `
+            <div id="titulo-jogo-cilindro" style="width:100%; text-align:center; font-size:clamp(0.82rem, 2.5vw, 1.15rem); font-weight:800; color:#E65100; margin-top:2px;">
+              ${estadoCilindro.aguardandoResposta ? desafio.pergunta : desafio.titulo}
+            </div>
+          `}
 
-          <div class="${ehLandscape ? 'grid-duas-colunas-f11' : ''}" style="${ehLandscape ? 'width:100%;' : `display:flex; flex-direction:${ehPortrait ? 'column' : 'row'}; align-items:center; justify-content:space-around; gap:${ehPortrait ? '10px' : '32px'}; width:100%;`}">
-            <div id="zona-balanca" style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${ehLandscape ? '4px 10px' : (ehPortrait ? '8px 16px' : '14px 24px')}; background:#E0F2F1; border:2.5px dashed #26A69A; border-radius:16px; min-width:${ehLandscape ? '155px' : (ehPortrait ? '210px' : '260px')}; min-height:${ehLandscape ? '120px' : (ehPortrait ? '160px' : '235px')}; box-sizing:border-box; transition:all 0.2s ease;">
-              <div id="prato-balanca-item" style="min-height:${ehLandscape ? '42px' : (ehPortrait ? '56px' : '82px')}; display:flex; align-items:flex-end; justify-content:center; position:relative; z-index:5;">
-                <span style="font-size:${ehLandscape ? '0.7rem' : (compacto ? '0.78rem' : '0.92rem')}; font-weight:800; color:#00695C; text-align:center; padding-bottom:8px;">Solte aqui para pesar</span>
+          <div style="${ehLandscape ? 'display:flex; justify-content:center; width:100%;' : `display:flex; flex-direction:${ehPortrait ? 'column' : 'row'}; align-items:center; justify-content:space-around; gap:${ehPortrait ? '10px' : '30px'}; width:100%;`}">
+            <div id="zona-cilindro" style="display:flex; flex-direction:row; align-items:center; justify-content:center; gap:${compacto ? '8px' : '14px'}; padding:${ehLandscape ? '4px 10px' : (ehPortrait ? '6px 12px' : '12px 20px')}; background:#E3F2FD; border:2.5px dashed #1E88E5; border-radius:16px; flex-shrink:0; transition:all 0.2s ease;">
+              <div id="cilindro-svg-box">
+                ${svgCilindroMedidor(camadasIniciais, cilindroAltura)}
               </div>
-              <div id="svg-balanca-box" style="position:relative; z-index:2;">
-                ${svgBalancaDigital('0 g', balancaW, false)}
+              <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:${ehLandscape ? '64px' : '90px'}; text-align:center;">
+                <span style="font-size:${ehLandscape ? '0.7rem' : '0.85rem'}; font-weight:800; color:#1565C0; line-height:1.2;">Arraste os<br>frascos aqui</span>
               </div>
             </div>
 
-            <div style="display:flex; flex-direction:row; align-items:stretch; justify-content:center; gap:${ehPortrait ? '8px' : (ehLandscape ? '8px' : '26px')}; width:${ehPortrait ? '100%' : 'auto'};">
-              ${cardsHTML}
+            <div id="painel-direito-cilindro" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:${ehLandscape ? '6px' : '10px'}; width:${ehPortrait || ehLandscape ? '100%' : 'auto'};">
+              ${ehLandscape ? `
+                <div id="titulo-jogo-cilindro" style="width:100%; text-align:center; font-size:0.78rem; line-height:1.2; font-weight:800; color:#E65100; margin:0 0 2px;">
+                  ${estadoCilindro.aguardandoResposta ? desafio.pergunta : desafio.titulo}
+                </div>
+              ` : ''}
+              <div id="lista-frascos" style="display:flex; flex-direction:row; align-items:flex-end; justify-content:center; gap:${ehPortrait ? '8px' : (ehLandscape ? '6px' : '22px')}; width:100%;">
+                ${frascosHTML}
+              </div>
+              <div id="opcoes-cilindro" style="display:${estadoCilindro.aguardandoResposta ? 'flex' : 'none'}; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:center; gap:${ehLandscape ? '6px' : '12px'}; width:100%; margin-top:2px;"></div>
             </div>
           </div>
         </div>
@@ -610,7 +620,7 @@ window.Fases[11] = {
       const compacto = modo !== 'desktop';
 
       const cilindroAltura = ehLandscape
-        ? Math.max(125, Math.min(155, hUtil - 95))
+        ? Math.max(115, Math.min(138, hUtil - 105))
         : (ehPortrait ? Math.round(190 * esc) : Math.round(230 * esc));
 
       const frascoAltura = ehLandscape
