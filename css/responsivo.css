@@ -1757,17 +1757,17 @@ body #mascote-fase.falando {
   }
 }
 
-/* Celular deitado (landscape): sobe o card, evita corte na frase e aumenta a fonte */
+/* Celular deitado (landscape): sobe o card, dá respiro embaixo e mantém a fonte legível */
 @media (orientation: landscape) and (max-height: 680px),
        (orientation: landscape) and (pointer: coarse) {
-  /* Sobe um pouco o card branco para ganhar altura */
+  /* Sobe o card branco para ganhar altura */
   .palco-padrao-wrapper:has(.f10-card) {
     margin-top: -12px !important;
     padding-top: 0 !important;
   }
 
   .f10-card .card-fase-header {
-    padding: 4px 12px !important;
+    padding: 3px 12px !important;
   }
 
   .f10-card .card-fase-titulo {
@@ -1776,22 +1776,23 @@ body #mascote-fase.falando {
 
   .f10-card .card-fase-conteudo {
     justify-content: flex-start !important;
-    padding: 4px 10px 6px !important;
+    padding: 2px 10px 10px !important;
     overflow: visible !important;
   }
 
   .f10-medidas-conteudo {
-    padding: 2px 6px 4px !important;
-    gap: 6px !important;
+    padding: 0 6px 6px !important;
+    gap: 2px !important;
+    margin-top: -4px !important;
     justify-content: flex-start !important;
   }
 
-  /* Aumenta a fonte da instrução e garante que não corte */
+  /* Mantém a instrução bem visível e compacta */
   #titulo-jogo-girafa,
   #titulo-jogo-regua {
-    font-size: 0.98rem !important;
-    line-height: 1.2 !important;
-    margin: 2px 0 4px !important;
+    font-size: 0.94rem !important;
+    line-height: 1.15 !important;
+    margin: 0 0 2px !important;
     white-space: normal !important;
   }
 
