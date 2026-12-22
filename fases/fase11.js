@@ -1,10 +1,33 @@
 // =========================================================
 // FASE 11: GRANDEZAS E MEDIDAS (PESO: kg/g E CAPACIDADE: L/ml)
-// v4: Melancia ajustada dentro do cartão no modo vertical (portrait)
+// v5: Card branco padrão, título unificado, "Ouvir de novo" e 2 colunas no landscape
 // =========================================================
 
 window.Fases[11] = {
+  ultimaFala: '',
+
+  renderCard(conteudoHtml) {
+    return `
+      <div class="palco-padrao-wrapper">
+        <div class="card-fase-padrao f11-card">
+          <div class="card-fase-header">
+            <span class="card-fase-titulo">Massa / Peso (Quilograma e Grama) e Capacidade (Litro e Mililitro)</span>
+            <button type="button" class="btn-ouvir-novamente" onclick="Jogo.falar(window.Fases[11].ultimaFala)">
+              🔊 Ouvir de novo
+            </button>
+          </div>
+          <div class="card-fase-conteudo">
+            <div class="f11-conteudo">
+              ${conteudoHtml}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
   iniciar(areaJogo) {
+    const self = this;
     let telaAtual = 'explicacaoPeso';
 
     // Estado persistente para não zerar ao girar o celular
@@ -39,36 +62,21 @@ window.Fases[11] = {
       const ehPortrait = h > w && w < 850;
       const ehLandscape = w >= h && h < 540;
 
+      // Mantém a coruja no fluxo padrão do topo para não sobrepor o texto
       const mascoteFase = document.getElementById('mascote-fase');
       if (mascoteFase) {
-        if (ehPortrait) {
-          mascoteFase.style.position = 'fixed';
-          mascoteFase.style.left = '12px';
-          mascoteFase.style.top = '10px';
-          mascoteFase.style.transform = 'none';
-          mascoteFase.style.width = '46px';
-          mascoteFase.style.zIndex = '50';
-        } else if (ehLandscape) {
-          mascoteFase.style.position = 'fixed';
-          mascoteFase.style.left = '8%';
-          mascoteFase.style.top = '4px';
-          mascoteFase.style.transform = 'none';
-          mascoteFase.style.width = '46px';
-          mascoteFase.style.zIndex = '50';
-        } else {
-          mascoteFase.style.position = '';
-          mascoteFase.style.left = '';
-          mascoteFase.style.top = '';
-          mascoteFase.style.transform = '';
-          mascoteFase.style.width = '';
-          mascoteFase.style.zIndex = '';
-        }
+        mascoteFase.style.position = '';
+        mascoteFase.style.left = '';
+        mascoteFase.style.top = '';
+        mascoteFase.style.transform = '';
+        mascoteFase.style.width = '';
+        mascoteFase.style.zIndex = '';
       }
 
       if (ehPortrait) {
         areaJogo.style.justifyContent = 'flex-start';
         areaJogo.style.paddingTop = '0px';
-        areaJogo.style.marginTop = '-38px';
+        areaJogo.style.marginTop = '';
         const escPort = Math.max(0.68, Math.min(0.86, (h - 115) / 530));
         return { modo: 'portrait', esc: escPort, hUtil: h };
       }
@@ -77,7 +85,7 @@ window.Fases[11] = {
 
       if (ehLandscape) {
         areaJogo.style.justifyContent = 'flex-start';
-        areaJogo.style.paddingTop = '2px';
+        areaJogo.style.paddingTop = '0px';
         const hUtil = Math.max(210, h - 56);
         const escAlt = Math.max(0.55, Math.min(0.82, hUtil / 370));
         return { modo: 'landscape', esc: escAlt, hUtil };
@@ -87,7 +95,7 @@ window.Fases[11] = {
       areaJogo.style.paddingTop = '';
 
       if (w >= 860 && h >= 620) {
-        return { modo: 'desktop', esc: 1.25, hUtil: h };
+        return { modo: 'desktop', esc: 1.15, hUtil: h };
       }
       return { modo: 'tablet', esc: 0.92, hUtil: h };
     }
@@ -238,39 +246,38 @@ window.Fases[11] = {
       areaJogo.classList.remove('bloqueado');
       const { modo, esc } = obterContextoTela();
       const ehLandscape = modo === 'landscape';
-      const ehCompacto = modo !== 'desktop';
 
       const fraseFala = 'Para medir o peso das coisas e das pessoas, usamos a balança! Coisas mais pesadas medimos em quilogramas, e coisas bem levinhas medimos em gramas. Lembre-se: mil gramas formam um quilograma! Se entendeu, aperte o joinha; se não, aperte a interrogação!';
+      self.ultimaFala = fraseFala;
 
-      areaJogo.innerHTML = `
-        <div class="palco-ordem" style="${ehCompacto ? 'justify-content:flex-start; padding-top:2px;' : ''}">
-          <div class="cartao-explicacao-ordem" style="padding: ${ehLandscape ? '5px 10px' : (ehCompacto ? '10px 12px' : '16px')}; gap: ${ehLandscape ? '4px' : (ehCompacto ? '8px' : '12px')}; max-width: 820px;">
-            <h2 class="titulo-explicacao" style="font-size:${ehLandscape ? '0.95rem' : 'clamp(1.05rem, 3.5vw, 1.45rem)'}; margin:0;">Quilograma (kg) e Grama (g) ⚖️</h2>
-            <p class="texto-explicacao" style="font-size:${ehLandscape ? '0.75rem' : 'clamp(0.84rem, 2.6vw, 1.05rem)'}; margin:0; line-height:1.22;">
+      areaJogo.innerHTML = self.renderCard(`
+        <div class="${ehLandscape ? 'grid-duas-colunas-f11' : ''}" style="display:flex; flex-direction:column; align-items:center; width:100%; gap:${ehLandscape ? '8px' : '12px'};">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:${ehLandscape ? '6px' : '8px'}; text-align:center;">
+            <h2 class="titulo-explicacao" style="font-size:${ehLandscape ? '0.96rem' : 'clamp(1.05rem, 3.5vw, 1.45rem)'}; margin:0;">Quilograma (kg) e Grama (g) ⚖️</h2>
+            <p class="texto-explicacao" style="font-size:${ehLandscape ? '0.78rem' : 'clamp(0.84rem, 2.6vw, 1.05rem)'}; margin:0; line-height:1.25;">
               Usamos o <strong>quilograma (kg)</strong> para coisas mais pesadas e o <strong>grama (g)</strong> para coisas mais leves! <strong>1.000 g = 1 kg</strong>.
             </p>
+            <div class="botoes-explicacao-ordem" style="margin-top:${ehLandscape ? '4px' : '6px'};">
+              <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-duvida-peso" style="${ehLandscape ? 'width:40px; height:40px; font-size:1.15rem;' : ''}" aria-label="Ouvir novamente">❓</button>
+              <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-joinha-peso" style="${ehLandscape ? 'width:40px; height:40px; font-size:1.15rem;' : ''}" aria-label="Vamos jogar">👍</button>
+            </div>
+          </div>
 
-            <div style="display:flex; flex-direction:row; align-items:stretch; justify-content:center; gap:${ehLandscape ? '8px' : '14px'}; width:100%; flex-wrap:${ehLandscape ? 'nowrap' : 'wrap'};">
-              <div style="background:#E8F5E9; border:2px solid #81C784; border-radius:14px; padding:${ehLandscape ? '4px 8px' : '10px 14px'}; flex:1; min-width:${ehLandscape ? '0' : '165px'}; max-width:270px; display:flex; flex-direction:column; align-items:center; justify-content:space-between;">
-                <div style="font-weight:800; color:#2E7D32; font-size:${ehLandscape ? '0.74rem' : '0.9rem'};">Mais Pesado (kg)</div>
-                ${svgObjetoPeso('melancia', ehLandscape ? 36 : Math.round(50 * esc))}
-                <div style="font-size:${ehLandscape ? '0.7rem' : '0.82rem'}; color:#1B5E20; font-weight:800;">Melancia: 2 kg</div>
-              </div>
-
-              <div style="background:#FFF3E0; border:2px solid #FFB74D; border-radius:14px; padding:${ehLandscape ? '4px 8px' : '10px 14px'}; flex:1; min-width:${ehLandscape ? '0' : '165px'}; max-width:270px; display:flex; flex-direction:column; align-items:center; justify-content:space-between;">
-                <div style="font-weight:800; color:#E65100; font-size:${ehLandscape ? '0.74rem' : '0.9rem'};">Mais Leve (g)</div>
-                ${svgObjetoPeso('maca', ehLandscape ? 44 : Math.round(64 * esc))}
-                <div style="font-size:${ehLandscape ? '0.7rem' : '0.82rem'}; color:#BF360C; font-weight:800;">Maçã: 200 g</div>
-              </div>
+          <div style="display:flex; flex-direction:${ehLandscape ? 'column' : 'row'}; align-items:stretch; justify-content:center; gap:${ehLandscape ? '6px' : '14px'}; width:100%; flex-wrap:${ehLandscape ? 'nowrap' : 'wrap'};">
+            <div style="background:#E8F5E9; border:2px solid #81C784; border-radius:14px; padding:${ehLandscape ? '4px 10px' : '10px 14px'}; flex:1; min-width:${ehLandscape ? '0' : '140px'}; display:flex; flex-direction:column; align-items:center; justify-content:space-between;">
+              <div style="font-weight:800; color:#2E7D32; font-size:${ehLandscape ? '0.74rem' : '0.9rem'};">Mais Pesado (kg)</div>
+              ${svgObjetoPeso('melancia', ehLandscape ? 32 : Math.round(48 * esc))}
+              <div style="font-size:${ehLandscape ? '0.7rem' : '0.82rem'}; color:#1B5E20; font-weight:800;">Melancia: 2 kg</div>
             </div>
 
-            <div class="botoes-explicacao-ordem" style="margin-top:${ehLandscape ? '2px' : '4px'};">
-              <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-duvida-peso" style="${ehLandscape ? 'width:38px; height:38px; font-size:1.15rem;' : ''}" aria-label="Ouvir novamente">❓</button>
-              <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-joinha-peso" style="${ehLandscape ? 'width:38px; height:38px; font-size:1.15rem;' : ''}" aria-label="Vamos jogar">👍</button>
+            <div style="background:#FFF3E0; border:2px solid #FFB74D; border-radius:14px; padding:${ehLandscape ? '4px 10px' : '10px 14px'}; flex:1; min-width:${ehLandscape ? '0' : '140px'}; display:flex; flex-direction:column; align-items:center; justify-content:space-between;">
+              <div style="font-weight:800; color:#E65100; font-size:${ehLandscape ? '0.74rem' : '0.9rem'};">Mais Leve (g)</div>
+              ${svgObjetoPeso('maca', ehLandscape ? 38 : Math.round(58 * esc))}
+              <div style="font-size:${ehLandscape ? '0.7rem' : '0.82rem'}; color:#BF360C; font-weight:800;">Maçã: 200 g</div>
             </div>
           </div>
         </div>
-      `;
+      `);
 
       Jogo.definirInstrucao(fraseFala, !silencioso);
 
@@ -285,14 +292,13 @@ window.Fases[11] = {
       telaAtual = 'balanca';
       aplicarFundoFase11();
       areaJogo.classList.remove('bloqueado');
-      areaJogo.style.overflow = 'visible';
 
       const { modo, esc } = obterContextoTela();
       const ehPortrait = modo === 'portrait';
       const ehLandscape = modo === 'landscape';
       const compacto = modo !== 'desktop';
 
-      const balancaW = ehLandscape ? 145 : (ehPortrait ? 165 : Math.round(215 * esc));
+      const balancaW = ehLandscape ? 132 : (ehPortrait ? 155 : Math.round(200 * esc));
       const encaixePratoPx = Math.round((18 / 200) * balancaW);
 
       const itensPeso = [
@@ -301,22 +307,21 @@ window.Fases[11] = {
           nome: 'Melancia',
           visor: '2 kg',
           falaPeso: 'A melancia pesa dois quilogramas!',
-          // Altura proporcional para a largura da fatia (3:1) caber dentro do cartão no vertical
-          alturaPx: ehLandscape ? 38 : (ehPortrait ? 28 : Math.round(58 * esc))
+          alturaPx: ehLandscape ? 34 : (ehPortrait ? 28 : Math.round(54 * esc))
         },
         {
           id: 'livro',
           nome: 'Livro',
           visor: '500 g',
           falaPeso: 'O livro pesa quinhentos gramas!',
-          alturaPx: ehLandscape ? 52 : (ehPortrait ? 56 : Math.round(82 * esc))
+          alturaPx: ehLandscape ? 46 : (ehPortrait ? 52 : Math.round(76 * esc))
         },
         {
           id: 'maca',
           nome: 'Maçã',
           visor: '200 g',
           falaPeso: 'A maçã pesa duzentos gramas!',
-          alturaPx: ehLandscape ? 44 : (ehPortrait ? 48 : Math.round(70 * esc))
+          alturaPx: ehLandscape ? 40 : (ehPortrait ? 44 : Math.round(64 * esc))
         }
       ];
 
@@ -346,40 +351,40 @@ window.Fases[11] = {
           return `
             <div
               id="peso-card-${item.id}"
-              style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${ehLandscape ? '4px 10px' : (compacto ? '6px 6px' : '12px 22px')}; border-radius:${compacto ? '14px' : '20px'}; background:#FFFFFF; border:${compacto ? '2.5px' : '3px'} solid #26A69A; box-shadow:0 4px 0 rgba(0,121,107,0.2); cursor:${estadoBalanca.fasePerguntas ? 'pointer' : 'grab'}; user-select:none; touch-action:none; flex:${ehPortrait ? '1' : '0 0 auto'}; min-width:${ehPortrait ? '0' : (ehLandscape ? '80px' : '145px')}; max-width:${ehPortrait ? '115px' : 'none'}; box-sizing:border-box; overflow:hidden;"
+              style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${ehLandscape ? '4px 6px' : (compacto ? '6px 6px' : '10px 18px')}; border-radius:${compacto ? '12px' : '18px'}; background:#FFFFFF; border:2.5px solid #26A69A; box-shadow:0 3px 0 rgba(0,121,107,0.2); cursor:${estadoBalanca.fasePerguntas ? 'pointer' : 'grab'}; user-select:none; touch-action:none; flex:${ehPortrait ? '1' : '0 0 auto'}; min-width:${ehPortrait ? '0' : (ehLandscape ? '68px' : '130px')}; max-width:${ehPortrait ? '110px' : 'none'}; box-sizing:border-box; overflow:hidden;"
             >
-              <div style="display:flex; align-items:center; justify-content:center; width:100%; min-height:${ehPortrait ? '56px' : 'auto'};">
+              <div style="display:flex; align-items:center; justify-content:center; width:100%; min-height:${ehPortrait ? '52px' : 'auto'};">
                 ${svgObjetoPeso(item.id, item.alturaPx)}
               </div>
-              <span style="font-size:${ehLandscape ? '0.76rem' : (compacto ? '0.84rem' : '1.08rem')}; font-weight:800; color:#37474F; margin-top:${ehLandscape ? '2px' : '6px'};">${item.nome}</span>
-              <span id="selo-peso-${item.id}" style="visibility:${jaPesado ? 'visible' : 'hidden'}; font-size:${ehLandscape ? '0.66rem' : (compacto ? '0.72rem' : '0.92rem')}; font-weight:900; color:#FFF; background:#43A047; padding:${compacto ? '1px 7px' : '3px 14px'}; border-radius:10px; margin-top:2px;">${item.visor}</span>
+              <span style="font-size:${ehLandscape ? '0.72rem' : (compacto ? '0.82rem' : '1.02rem')}; font-weight:800; color:#37474F; margin-top:2px;">${item.nome}</span>
+              <span id="selo-peso-${item.id}" style="visibility:${jaPesado ? 'visible' : 'hidden'}; font-size:${ehLandscape ? '0.62rem' : (compacto ? '0.7rem' : '0.88rem')}; font-weight:900; color:#FFF; background:#43A047; padding:${compacto ? '1px 6px' : '2px 12px'}; border-radius:10px; margin-top:2px;">${item.visor}</span>
             </div>
           `;
         })
         .join('');
 
-      areaJogo.innerHTML = `
-        <div style="display:flex; flex-direction:column; align-items:center; justify-content:flex-start; width:100%; max-width:1280px; margin:0 auto; padding:${ehLandscape ? '2px 8px' : (compacto ? '2px 6px' : '8px 18px')}; gap:${ehLandscape ? '4px' : (ehPortrait ? '6px' : '14px')}; box-sizing:border-box;">
-          <div id="titulo-jogo-balanca" style="width:100%; background:rgba(255,255,255,0.95); border:2.5px solid #FFB300; border-radius:14px; padding:${ehLandscape ? '3px 10px' : (compacto ? '5px 10px' : '11px 16px')}; text-align:center; font-size:${ehLandscape ? '0.82rem' : 'clamp(0.84rem, 2.8vw, 1.3rem)'}; font-weight:800; color:#E65100; box-shadow:0 3px 0 rgba(255,179,0,0.25); box-sizing:border-box;">
+      areaJogo.innerHTML = self.renderCard(`
+        <div style="display:flex; flex-direction:column; align-items:center; width:100%; gap:${ehLandscape ? '4px' : '10px'};">
+          <div id="titulo-jogo-balanca" style="width:100%; text-align:center; font-size:${ehLandscape ? '0.84rem' : 'clamp(0.84rem, 2.6vw, 1.18rem)'}; font-weight:800; color:#E65100; margin-top:2px;">
             ⚖️ Arraste cada objeto até a balança para descobrir o seu peso!
           </div>
 
-          <div style="display:flex; flex-direction:${ehPortrait ? 'column' : 'row'}; align-items:center; justify-content:space-around; gap:${ehPortrait ? '8px' : (ehLandscape ? '14px' : '44px')}; width:100%; min-height:${compacto ? 'auto' : '415px'}; background:rgba(255,255,255,0.93); border:3px solid #26A69A; border-radius:${compacto ? '16px' : '26px'}; padding:${ehLandscape ? '5px 12px' : (ehPortrait ? '8px 8px' : '22px 28px')}; box-shadow:0 6px 0 rgba(0,121,107,0.18); box-sizing:border-box;">
-            <div id="zona-balanca" style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${ehLandscape ? '6px 14px' : (ehPortrait ? '8px 18px' : '16px 28px')}; background:#E0F2F1; border:2.5px dashed #26A69A; border-radius:18px; min-width:${ehLandscape ? '175px' : (ehPortrait ? '220px' : '290px')}; min-height:${ehLandscape ? '138px' : (ehPortrait ? '175px' : '270px')}; box-sizing:border-box; transition:all 0.2s ease;">
-              <div id="prato-balanca-item" style="min-height:${ehLandscape ? '48px' : (ehPortrait ? '64px' : '96px')}; display:flex; align-items:flex-end; justify-content:center; position:relative; z-index:5;">
-                <span style="font-size:${ehLandscape ? '0.72rem' : (compacto ? '0.8rem' : '0.96rem')}; font-weight:800; color:#00695C; text-align:center; padding-bottom:10px;">Solte aqui para pesar</span>
+          <div class="${ehLandscape ? 'grid-duas-colunas-f11' : ''}" style="${ehLandscape ? 'width:100%;' : `display:flex; flex-direction:${ehPortrait ? 'column' : 'row'}; align-items:center; justify-content:space-around; gap:${ehPortrait ? '10px' : '32px'}; width:100%;`}">
+            <div id="zona-balanca" style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${ehLandscape ? '4px 10px' : (ehPortrait ? '8px 16px' : '14px 24px')}; background:#E0F2F1; border:2.5px dashed #26A69A; border-radius:16px; min-width:${ehLandscape ? '155px' : (ehPortrait ? '210px' : '260px')}; min-height:${ehLandscape ? '120px' : (ehPortrait ? '160px' : '235px')}; box-sizing:border-box; transition:all 0.2s ease;">
+              <div id="prato-balanca-item" style="min-height:${ehLandscape ? '42px' : (ehPortrait ? '56px' : '82px')}; display:flex; align-items:flex-end; justify-content:center; position:relative; z-index:5;">
+                <span style="font-size:${ehLandscape ? '0.7rem' : (compacto ? '0.78rem' : '0.92rem')}; font-weight:800; color:#00695C; text-align:center; padding-bottom:8px;">Solte aqui para pesar</span>
               </div>
               <div id="svg-balanca-box" style="position:relative; z-index:2;">
                 ${svgBalancaDigital('0 g', balancaW, false)}
               </div>
             </div>
 
-            <div style="display:flex; flex-direction:row; align-items:stretch; justify-content:center; gap:${ehPortrait ? '8px' : (ehLandscape ? '12px' : '34px')}; width:${ehPortrait ? '100%' : 'auto'}; flex:${ehPortrait ? 'none' : '1'};">
+            <div style="display:flex; flex-direction:row; align-items:stretch; justify-content:center; gap:${ehPortrait ? '8px' : (ehLandscape ? '8px' : '26px')}; width:${ehPortrait ? '100%' : 'auto'};">
               ${cardsHTML}
             </div>
           </div>
         </div>
-      `;
+      `);
 
       const zonaBalanca = document.getElementById('zona-balanca');
       const pratoItem = document.getElementById('prato-balanca-item');
@@ -389,14 +394,14 @@ window.Fases[11] = {
       function limparBalanca(msg = 'Solte aqui para pesar') {
         zonaBalanca.style.borderStyle = 'dashed';
         pratoItem.style.marginBottom = '0px';
-        pratoItem.innerHTML = `<span style="font-size:${ehLandscape ? '0.72rem' : (compacto ? '0.8rem' : '0.96rem')}; font-weight:800; color:#00695C; text-align:center; padding-bottom:10px;">${msg}</span>`;
+        pratoItem.innerHTML = `<span style="font-size:${ehLandscape ? '0.7rem' : (compacto ? '0.78rem' : '0.92rem')}; font-weight:800; color:#00695C; text-align:center; padding-bottom:8px;">${msg}</span>`;
         balancaBox.innerHTML = svgBalancaDigital('0 g', balancaW, false);
       }
 
       function mostrarItemNaBalanca(item) {
         zonaBalanca.style.borderStyle = 'solid';
         pratoItem.style.marginBottom = `-${encaixePratoPx}px`;
-        const alturaNoPrato = item.id === 'melancia' && ehPortrait ? 36 : Math.round(item.alturaPx * 0.95);
+        const alturaNoPrato = item.id === 'melancia' && ehPortrait ? 34 : Math.round(item.alturaPx * 0.92);
         pratoItem.innerHTML = svgObjetoPeso(item.id, alturaNoPrato);
         balancaBox.innerHTML = svgBalancaDigital(item.visor, balancaW, true);
       }
@@ -405,16 +410,19 @@ window.Fases[11] = {
         limparBalanca('Todos pesados! ✅');
         const p = perguntasPeso[estadoBalanca.indicePergunta];
         tituloBalanca.textContent = p.texto;
+        self.ultimaFala = p.fala;
         Jogo.definirInstrucao(p.fala, !silencioso);
       } else if (estadoBalanca.pesados.size > 0) {
         const restantes = itensPeso.filter(i => !estadoBalanca.pesados.has(i.id));
         if (restantes.length > 0) {
           limparBalanca(`Arraste: ${restantes[0].nome}`);
           tituloBalanca.textContent = `⚖️ Muito bem! Agora arraste ${restantes[0].nome} até a balança!`;
-          Jogo.definirInstrucao(`Agora arraste ${restantes[0].nome} para pesar!`, !silencioso);
+          self.ultimaFala = `Agora arraste ${restantes[0].nome} para pesar!`;
+          Jogo.definirInstrucao(self.ultimaFala, !silencioso);
         }
       } else {
-        Jogo.definirInstrucao('Arraste cada objeto para cima da balança digital para descobrir quantos quilogramas ou gramas ele pesa!', !silencioso);
+        self.ultimaFala = 'Arraste cada objeto para cima da balança digital para descobrir quantos quilogramas ou gramas ele pesa!';
+        Jogo.definirInstrucao(self.ultimaFala, !silencioso);
       }
 
       itensPeso.forEach(item => {
@@ -506,7 +514,8 @@ window.Fases[11] = {
                 ? ` Agora arraste ${restantes[0].nome} para pesar!`
                 : '';
 
-              Jogo.falar(item.falaPeso + falaProximo, () => {
+              self.ultimaFala = item.falaPeso + falaProximo;
+              Jogo.falar(self.ultimaFala, () => {
                 card.style.visibility = 'visible';
                 card.style.opacity = '1';
 
@@ -540,6 +549,7 @@ window.Fases[11] = {
       function prepararPerguntaPeso() {
         const p = perguntasPeso[estadoBalanca.indicePergunta];
         tituloBalanca.textContent = p.texto;
+        self.ultimaFala = p.fala;
         Jogo.definirInstrucao(p.fala, true);
       }
     }
@@ -553,35 +563,32 @@ window.Fases[11] = {
       areaJogo.classList.remove('bloqueado');
       const { modo, esc } = obterContextoTela();
       const ehLandscape = modo === 'landscape';
-      const ehCompacto = modo !== 'desktop';
 
       const fraseFala = 'Agora vamos aprender sobre os líquidos, como água, suco e leite! Medimos os líquidos em litros e mililitros. Quando juntamos mil mililitros, formamos um litro inteiro! Se entendeu, aperte o joinha; se não, aperte a interrogação!';
+      self.ultimaFala = fraseFala;
 
-      areaJogo.innerHTML = `
-        <div class="palco-ordem" style="${ehCompacto ? 'justify-content:flex-start; padding-top:2px;' : ''}">
-          <div class="cartao-explicacao-ordem" style="padding: ${ehLandscape ? '5px 10px' : (ehCompacto ? '10px 12px' : '16px')}; gap: ${ehLandscape ? '4px' : (ehCompacto ? '8px' : '12px')}; max-width: 820px;">
-            <h2 class="titulo-explicacao" style="font-size:${ehLandscape ? '0.95rem' : 'clamp(1.05rem, 3.5vw, 1.45rem)'}; margin:0;">Litro (L) e Mililitro (ml) 🧪</h2>
-            <p class="texto-explicacao" style="font-size:${ehLandscape ? '0.75rem' : 'clamp(0.84rem, 2.6vw, 1.05rem)'}; margin:0; line-height:1.22;">
+      areaJogo.innerHTML = self.renderCard(`
+        <div class="${ehLandscape ? 'grid-duas-colunas-f11' : ''}" style="display:flex; flex-direction:column; align-items:center; width:100%; gap:${ehLandscape ? '8px' : '12px'};">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:${ehLandscape ? '6px' : '8px'}; text-align:center;">
+            <h2 class="titulo-explicacao" style="font-size:${ehLandscape ? '0.96rem' : 'clamp(1.05rem, 3.5vw, 1.45rem)'}; margin:0;">Litro (L) e Mililitro (ml) 🧪</h2>
+            <p class="texto-explicacao" style="font-size:${ehLandscape ? '0.78rem' : 'clamp(0.84rem, 2.6vw, 1.05rem)'}; margin:0; line-height:1.25;">
               Medimos os líquidos em <strong>mililitros (ml)</strong> e <strong>litros (L)</strong>. <strong>1.000 ml = 1 litro</strong>!
             </p>
-
-            <div style="display:flex; flex-direction:row; align-items:center; justify-content:center; gap:${ehLandscape ? '12px' : '18px'}; width:100%;">
-              <div style="background:#E3F2FD; border:2px solid #64B5F6; border-radius:14px; padding:${ehLandscape ? '4px 12px' : '10px 18px'}; display:flex; align-items:center; gap:12px;">
-                ${svgCilindroMedidor([{ ml: 1000, cor: '#29B6F6' }], ehLandscape ? 78 : Math.round(125 * esc))}
-                <div style="text-align:left; font-size:${ehLandscape ? '0.74rem' : '0.9rem'}; color:#0D47A1; font-weight:800; line-height:1.3;">
-                  <div>• 500 ml = meio litro</div>
-                  <div>• 1.000 ml = 1 litro</div>
-                </div>
-              </div>
+            <div class="botoes-explicacao-ordem" style="margin-top:${ehLandscape ? '4px' : '6px'};">
+              <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-duvida-litro" style="${ehLandscape ? 'width:40px; height:40px; font-size:1.15rem;' : ''}" aria-label="Ouvir novamente">❓</button>
+              <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-joinha-litro" style="${ehLandscape ? 'width:40px; height:40px; font-size:1.15rem;' : ''}" aria-label="Vamos jogar">👍</button>
             </div>
+          </div>
 
-            <div class="botoes-explicacao-ordem" style="margin-top:${ehLandscape ? '2px' : '4px'};">
-              <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-duvida-litro" style="${ehLandscape ? 'width:38px; height:38px; font-size:1.15rem;' : ''}" aria-label="Ouvir novamente">❓</button>
-              <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-joinha-litro" style="${ehLandscape ? 'width:38px; height:38px; font-size:1.15rem;' : ''}" aria-label="Vamos jogar">👍</button>
+          <div style="background:#E3F2FD; border:2px solid #64B5F6; border-radius:14px; padding:${ehLandscape ? '6px 14px' : '10px 18px'}; display:flex; align-items:center; justify-content:center; gap:12px;">
+            ${svgCilindroMedidor([{ ml: 1000, cor: '#29B6F6' }], ehLandscape ? 115 : Math.round(125 * esc))}
+            <div style="text-align:left; font-size:${ehLandscape ? '0.78rem' : '0.9rem'}; color:#0D47A1; font-weight:800; line-height:1.35;">
+              <div>• 500 ml = meio litro</div>
+              <div>• 1.000 ml = 1 litro</div>
             </div>
           </div>
         </div>
-      `;
+      `);
 
       Jogo.definirInstrucao(fraseFala, !silencioso);
 
@@ -596,7 +603,6 @@ window.Fases[11] = {
       telaAtual = 'cilindro';
       aplicarFundoFase11();
       areaJogo.classList.remove('bloqueado');
-      areaJogo.style.overflow = 'visible';
 
       const { modo, esc, hUtil } = obterContextoTela();
       const ehPortrait = modo === 'portrait';
@@ -604,12 +610,12 @@ window.Fases[11] = {
       const compacto = modo !== 'desktop';
 
       const cilindroAltura = ehLandscape
-        ? Math.max(145, Math.min(200, hUtil - 75))
-        : (ehPortrait ? Math.round(215 * esc) : Math.round(255 * esc));
+        ? Math.max(125, Math.min(155, hUtil - 95))
+        : (ehPortrait ? Math.round(190 * esc) : Math.round(230 * esc));
 
       const frascoAltura = ehLandscape
-        ? 68
-        : (ehPortrait ? Math.round(82 * esc) : Math.round(115 * esc));
+        ? 56
+        : (ehPortrait ? Math.round(76 * esc) : Math.round(105 * esc));
 
       const frascos = [
         { id: 'azul', nome: 'Azul', ml: 500, cor: '#29B6F6', borda: '#0288D1', nivel: 90 },
@@ -672,43 +678,43 @@ window.Fases[11] = {
           return `
             <div
               id="frasco-card-${f.id}"
-              style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${ehLandscape ? '4px 8px' : (compacto ? '6px 8px' : '12px 18px')}; border-radius:${compacto ? '14px' : '20px'}; background:#FFFFFF; border:${compacto ? '2.5px' : '3px'} solid ${f.borda}; box-shadow:0 4px 0 rgba(0,0,0,0.12); cursor:${jaDespejado || estadoCilindro.aguardandoResposta ? 'default' : 'grab'}; opacity:${jaDespejado ? '0.45' : '1'}; user-select:none; touch-action:none; min-width:${ehPortrait ? '82px' : (ehLandscape ? '72px' : '122px')};"
+              style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:${ehLandscape ? '4px 6px' : (compacto ? '6px 8px' : '10px 16px')}; border-radius:${compacto ? '12px' : '18px'}; background:#FFFFFF; border:2.5px solid ${f.borda}; box-shadow:0 3px 0 rgba(0,0,0,0.12); cursor:${jaDespejado || estadoCilindro.aguardandoResposta ? 'default' : 'grab'}; opacity:${jaDespejado ? '0.45' : '1'}; user-select:none; touch-action:none; min-width:${ehPortrait ? '78px' : (ehLandscape ? '66px' : '112px')};"
             >
               <div id="frasco-svg-${f.id}">
                 ${svgFrascoLiquido(f.cor, f.borda, jaDespejado ? 0 : f.nivel, frascoAltura)}
               </div>
-              <span style="font-size:${ehLandscape ? '0.74rem' : (compacto ? '0.82rem' : '1.05rem')}; font-weight:800; color:#37474F; margin-top:${ehLandscape ? '2px' : '5px'};">${f.nome}</span>
-              <span style="font-size:${ehLandscape ? '0.66rem' : (compacto ? '0.72rem' : '0.92rem')}; font-weight:900; color:#FFF; background:${f.borda}; padding:${compacto ? '1px 7px' : '3px 12px'}; border-radius:10px; margin-top:2px;">${f.ml} ml</span>
+              <span style="font-size:${ehLandscape ? '0.7rem' : (compacto ? '0.8rem' : '1rem')}; font-weight:800; color:#37474F; margin-top:2px;">${f.nome}</span>
+              <span style="font-size:${ehLandscape ? '0.62rem' : (compacto ? '0.7rem' : '0.88rem')}; font-weight:900; color:#FFF; background:${f.borda}; padding:${compacto ? '1px 6px' : '2px 10px'}; border-radius:10px; margin-top:2px;">${f.ml} ml</span>
             </div>
           `;
         })
         .join('');
 
-      areaJogo.innerHTML = `
-        <div style="display:flex; flex-direction:column; align-items:center; justify-content:flex-start; width:100%; max-width:1280px; margin:0 auto; padding:${ehLandscape ? '2px 8px' : (compacto ? '2px 6px' : '8px 18px')}; gap:${ehLandscape ? '4px' : (ehPortrait ? '6px' : '14px')}; box-sizing:border-box;">
-          <div id="titulo-jogo-cilindro" style="width:100%; background:rgba(255,255,255,0.95); border:2.5px solid #FFB300; border-radius:14px; padding:${ehLandscape ? '3px 10px' : (compacto ? '5px 10px' : '11px 16px')}; text-align:center; font-size:${ehLandscape ? '0.8rem' : 'clamp(0.82rem, 2.7vw, 1.28rem)'}; font-weight:800; color:#E65100; box-shadow:0 3px 0 rgba(255,179,0,0.25); box-sizing:border-box;">
+      areaJogo.innerHTML = self.renderCard(`
+        <div style="display:flex; flex-direction:column; align-items:center; width:100%; gap:${ehLandscape ? '4px' : '10px'};">
+          <div id="titulo-jogo-cilindro" style="width:100%; text-align:center; font-size:${ehLandscape ? '0.82rem' : 'clamp(0.82rem, 2.5vw, 1.15rem)'}; font-weight:800; color:#E65100; margin-top:2px;">
             ${estadoCilindro.aguardandoResposta ? desafio.pergunta : desafio.titulo}
           </div>
 
-          <div style="display:flex; flex-direction:${ehPortrait ? 'column' : 'row'}; align-items:center; justify-content:space-around; gap:${ehPortrait ? '8px' : (ehLandscape ? '12px' : '40px')}; width:100%; min-height:${compacto ? 'auto' : '415px'}; background:rgba(255,255,255,0.93); border:3px solid #1E88E5; border-radius:${compacto ? '16px' : '26px'}; padding:${ehLandscape ? '5px 12px' : (ehPortrait ? '8px 8px' : '22px 28px')}; box-shadow:0 6px 0 rgba(21,101,192,0.18); box-sizing:border-box;">
-            <div id="zona-cilindro" style="display:flex; flex-direction:row; align-items:center; justify-content:center; gap:${compacto ? '10px' : '16px'}; padding:${ehLandscape ? '4px 12px' : (ehPortrait ? '6px 14px' : '14px 24px')}; background:#E3F2FD; border:2.5px dashed #1E88E5; border-radius:18px; flex-shrink:0; transition:all 0.2s ease;">
+          <div class="${ehLandscape ? 'grid-duas-colunas-f11' : ''}" style="${ehLandscape ? 'width:100%;' : `display:flex; flex-direction:${ehPortrait ? 'column' : 'row'}; align-items:center; justify-content:space-around; gap:${ehPortrait ? '10px' : '30px'}; width:100%;`}">
+            <div id="zona-cilindro" style="display:flex; flex-direction:row; align-items:center; justify-content:center; gap:${compacto ? '8px' : '14px'}; padding:${ehLandscape ? '4px 10px' : (ehPortrait ? '6px 12px' : '12px 20px')}; background:#E3F2FD; border:2.5px dashed #1E88E5; border-radius:16px; flex-shrink:0; transition:all 0.2s ease;">
               <div id="cilindro-svg-box">
                 ${svgCilindroMedidor(camadasIniciais, cilindroAltura)}
               </div>
-              <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:${ehLandscape ? '76px' : '94px'}; text-align:center;">
-                <span style="font-size:${ehLandscape ? '0.74rem' : '0.88rem'}; font-weight:800; color:#1565C0; line-height:1.2;">Arraste os<br>frascos aqui</span>
+              <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:${ehLandscape ? '68px' : '90px'}; text-align:center;">
+                <span style="font-size:${ehLandscape ? '0.7rem' : '0.85rem'}; font-weight:800; color:#1565C0; line-height:1.2;">Arraste os<br>frascos aqui</span>
               </div>
             </div>
 
-            <div id="painel-direito-cilindro" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:${ehLandscape ? '6px' : '12px'}; width:${ehPortrait ? '100%' : 'auto'}; flex:${ehPortrait ? 'none' : '1'};">
-              <div id="lista-frascos" style="display:flex; flex-direction:row; align-items:flex-end; justify-content:center; gap:${ehPortrait ? '10px' : (ehLandscape ? '10px' : '28px')}; width:100%;">
+            <div id="painel-direito-cilindro" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:${ehLandscape ? '6px' : '10px'}; width:${ehPortrait ? '100%' : 'auto'};">
+              <div id="lista-frascos" style="display:flex; flex-direction:row; align-items:flex-end; justify-content:center; gap:${ehPortrait ? '8px' : (ehLandscape ? '6px' : '22px')}; width:100%;">
                 ${frascosHTML}
               </div>
-              <div id="opcoes-cilindro" style="display:${estadoCilindro.aguardandoResposta ? 'flex' : 'none'}; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:center; gap:${ehLandscape ? '8px' : '14px'}; width:100%; margin-top:${ehLandscape ? '2px' : '6px'};"></div>
+              <div id="opcoes-cilindro" style="display:${estadoCilindro.aguardandoResposta ? 'flex' : 'none'}; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:center; gap:${ehLandscape ? '6px' : '12px'}; width:100%; margin-top:2px;"></div>
             </div>
           </div>
         </div>
-      `;
+      `);
 
       const zonaCilindro = document.getElementById('zona-cilindro');
       const cilindroBox = document.getElementById('cilindro-svg-box');
@@ -723,7 +729,7 @@ window.Fases[11] = {
               type="button"
               class="btn-opcao-ml"
               data-valor="${op}"
-              style="padding:${ehLandscape ? '6px 14px' : (compacto ? '9px 16px' : '13px 26px')}; font-size:${ehLandscape ? '0.88rem' : (compacto ? '1rem' : '1.22rem')}; font-weight:900; color:#FFF; background:#1E88E5; border:none; border-radius:16px; box-shadow:0 4px 0 #0D47A1; cursor:pointer; transition:transform 0.15s;"
+              style="padding:${ehLandscape ? '5px 12px' : (compacto ? '8px 14px' : '11px 22px')}; font-size:${ehLandscape ? '0.8rem' : (compacto ? '0.96rem' : '1.15rem')}; font-weight:900; color:#FFF; background:#1E88E5; border:none; border-radius:14px; box-shadow:0 3px 0 #0D47A1; cursor:pointer; transition:transform 0.15s;"
             >
               ${op}
             </button>
@@ -737,7 +743,7 @@ window.Fases[11] = {
             if (escolha === desafio.correta) {
               bloqueado = true;
               btn.style.background = '#43A047';
-              btn.style.boxShadow = '0 4px 0 #1B5E20';
+              btn.style.boxShadow = '0 3px 0 #1B5E20';
               Jogo.falar(desafio.falaAcerto, () => {
                 bloqueado = false;
                 estadoCilindro.desafioIdx++;
@@ -752,11 +758,11 @@ window.Fases[11] = {
               });
             } else {
               btn.style.background = '#E53935';
-              btn.style.boxShadow = '0 4px 0 #B71C1C';
+              btn.style.boxShadow = '0 3px 0 #B71C1C';
               Jogo.falar('Ainda não! Olhe bem para o número onde o líquido parou no cilindro e tente de novo!');
               setTimeout(() => {
                 btn.style.background = '#1E88E5';
-                btn.style.boxShadow = '0 4px 0 #0D47A1';
+                btn.style.boxShadow = '0 3px 0 #0D47A1';
               }, 600);
             }
           };
@@ -765,8 +771,10 @@ window.Fases[11] = {
 
       if (estadoCilindro.aguardandoResposta) {
         renderizarOpcoesResposta();
+        self.ultimaFala = desafio.falaPergunta;
         Jogo.definirInstrucao(desafio.falaPergunta, !silencioso);
       } else {
+        self.ultimaFala = desafio.fala;
         Jogo.definirInstrucao(desafio.fala, !silencioso);
       }
 
@@ -847,14 +855,16 @@ window.Fases[11] = {
 
               if (faltam.length > 0) {
                 const proximoFrasco = frascos.find(item => item.id === faltam[0]);
-                Jogo.falar(`Despejou ${f.ml} mililitros! Agora despeje o líquido ${proximoFrasco.nome}!`, () => {
+                self.ultimaFala = `Despejou ${f.ml} mililitros! Agora despeje o líquido ${proximoFrasco.nome}!`;
+                Jogo.falar(self.ultimaFala, () => {
                   bloqueado = false;
                 });
               } else {
                 estadoCilindro.aguardandoResposta = true;
                 tituloCilindro.textContent = desafio.pergunta;
                 renderizarOpcoesResposta();
-                Jogo.falar(desafio.falaPergunta, () => {
+                self.ultimaFala = desafio.falaPergunta;
+                Jogo.falar(self.ultimaFala, () => {
                   bloqueado = false;
                 });
               }
@@ -870,7 +880,7 @@ window.Fases[11] = {
       });
     }
 
-    // Reajusta o layout ao girar o celular sem perder o progresso
+    // Reajusta o layout ao girar o celular sem perder o progresso e sem repetir a fala
     let timerResize = null;
     window.addEventListener('resize', () => {
       if (Jogo.faseAtual !== 11) return;
