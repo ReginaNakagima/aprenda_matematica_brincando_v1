@@ -1436,9 +1436,19 @@ body #mascote-fase.falando {
     gap: 16px !important;
   }
 
+  .f8-escrita-conteudo .lousa-container {
+    max-width: 145px !important;
+    max-height: 145px !important;
+    min-height: 0 !important;
+    min-width: 0 !important;
+    padding: 4px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
   .f8-escrita-conteudo #canvas-escrita {
-    max-width: 155px !important;
-    max-height: 165px !important;
+    max-width: 130px !important;
+    max-height: 130px !important;
   }
 
   .f8-escrita-conteudo .coluna-controles-paisagem {
