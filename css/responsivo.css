@@ -1119,6 +1119,130 @@ body #mascote-fase.falando {
 }
 
 /* ==========================================================================
+   FASE 6 — ETAPA DE APRESENTAÇÃO (UNIDADES, DEZENAS, CENTENAS E MILHAR)
+   ========================================================================== */
+/* Remove o card roxo duplicado dentro do card branco padrão */
+.f6-conteudo .palco-ordens {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.f6-conteudo .titulo-ordem {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #5e35b1;
+  text-align: center;
+  margin: 0;
+}
+
+.f6-conteudo .vitrine-blocos {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+.f6-conteudo .bloco-ordem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  box-sizing: border-box;
+}
+
+/* Celular em pé (portrait) */
+@media (orientation: portrait) and (max-width: 768px) {
+  .f6-conteudo .titulo-ordem {
+    font-size: 1.15rem !important;
+  }
+
+  .f6-conteudo .vitrine-blocos {
+    gap: 8px !important;
+  }
+
+  .f6-conteudo .bloco-ordem {
+    padding: 6px 8px !important;
+    min-width: 68px !important;
+  }
+
+  .f6-conteudo .bloco-ordem .img-ordem {
+    max-width: 64px !important;
+    max-height: 54px !important;
+    object-fit: contain;
+  }
+
+  .f6-conteudo .bloco-ordem .img-caminhao {
+    max-width: 82px !important;
+  }
+
+  .f6-conteudo .bloco-ordem .valor {
+    font-size: 1.2rem !important;
+  }
+}
+
+/* Celular deitado (landscape): mantém todos os blocos em 1 linha sem cobrir o título */
+@media (orientation: landscape) and (max-height: 680px),
+       (orientation: landscape) and (pointer: coarse) {
+  .f6-conteudo .palco-ordens {
+    gap: 6px !important;
+  }
+
+  .f6-conteudo .titulo-ordem {
+    font-size: 1.05rem !important;
+    line-height: 1.1 !important;
+  }
+
+  .f6-conteudo .vitrine-blocos {
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+  }
+
+  .f6-conteudo .bloco-ordem {
+    padding: 4px 8px !important;
+    min-width: 62px !important;
+  }
+
+  .f6-conteudo .bloco-ordem .icone {
+    font-size: 1.9rem !important;
+    line-height: 1.1 !important;
+  }
+
+  .f6-conteudo .bloco-ordem .img-ordem {
+    max-width: 68px !important;
+    max-height: 48px !important;
+    object-fit: contain;
+  }
+
+  .f6-conteudo .bloco-ordem .img-caminhao {
+    max-width: 86px !important;
+  }
+
+  .f6-conteudo .bloco-ordem .valor {
+    font-size: 1.15rem !important;
+  }
+
+  .f6-conteudo .composicao-card {
+    padding: 6px 12px !important;
+    font-size: 1.2rem !important;
+  }
+
+  .f6-conteudo .img-ordem-mini {
+    max-height: 36px !important;
+  }
+}
+
+/* ==========================================================================
    ANIMAÇÃO DA CORUJA DA FASE 20 (COMPATÍVEL COM .falando)
    ========================================================================== */
 .f20-coruja-svg.falando,
