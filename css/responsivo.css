@@ -1549,7 +1549,7 @@ body #mascote-fase.falando {
   }
 }
 
-/* Celular deitado (landscape): compacta textos, escadinha e cubos */
+/* Celular deitado (landscape): layout em 2 colunas (esquerda / direita) */
 @media (orientation: landscape) and (max-height: 680px),
        (orientation: landscape) and (pointer: coarse) {
   .f9-card .card-fase-header {
@@ -1561,95 +1561,152 @@ body #mascote-fase.falando {
   }
 
   .f9-card .card-fase-conteudo {
-    justify-content: flex-start !important;
-    padding-top: 6px !important;
+    justify-content: center !important;
+    padding: 4px 8px 6px !important;
     overflow: hidden !important;
   }
 
   .f9-ordem-conteudo {
-    justify-content: flex-start !important;
-    gap: 3px !important;
-    padding: 2px 8px 6px !important;
+    padding: 2px 6px 4px !important;
+    gap: 0 !important;
   }
 
-  .f9-ordem-conteudo .palco-ordem,
+  /* ------------------------------------------------------------------
+     1. EXPLICAÇÕES (Antecessor/Sucessor e Escadinha): 2 colunas
+        Esquerda: título, texto e botões (? e 👍)
+        Direita: cubos 4-5-6 ou escadinha SVG
+     ------------------------------------------------------------------ */
   .f9-ordem-conteudo .cartao-explicacao-ordem {
-    gap: 3px !important;
-    margin-top: 0 !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1.15fr !important;
+    grid-template-rows: auto auto auto !important;
+    align-items: center !important;
+    justify-items: center !important;
+    gap: 4px 14px !important;
+    width: 100% !important;
   }
 
   .f9-ordem-conteudo .titulo-explicacao {
-    font-size: 1.05rem !important;
-    margin: 2px 0 0 !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    font-size: 1rem !important;
+    margin: 0 !important;
     line-height: 1.1 !important;
+    text-align: center !important;
   }
 
   .f9-ordem-conteudo .texto-explicacao {
-    font-size: 0.82rem !important;
-    line-height: 1.15 !important;
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    font-size: 0.8rem !important;
+    line-height: 1.2 !important;
     margin: 0 !important;
-    max-width: 92% !important;
-  }
-
-  .f9-ordem-conteudo .trio-vizinhos {
-    gap: 10px !important;
-    margin: 2px 0 !important;
-  }
-
-  .f9-ordem-conteudo .cubo-mini-demo {
-    width: 40px !important;
-    height: 40px !important;
-    font-size: 1.2rem !important;
+    max-width: 100% !important;
+    text-align: center !important;
   }
 
   .f9-ordem-conteudo .botoes-explicacao-ordem {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
     gap: 10px !important;
-    margin-top: 2px !important;
-    margin-bottom: 2px !important;
+    margin: 2px 0 0 !important;
   }
 
   .f9-ordem-conteudo .btn-acao-explicacao {
     width: 44px !important;
     height: 36px !important;
-    font-size: 1.2rem !important;
+    font-size: 1.15rem !important;
     padding: 0 !important;
   }
 
-  /* Escadinha (SVG) compacta para liberar os botões ? e 👍 */
+  /* Coluna direita: cubos 4-5-6 ou container do SVG da escadinha */
+  .f9-ordem-conteudo .trio-vizinhos,
+  .f9-ordem-conteudo .cartao-explicacao-ordem > div:has(svg) {
+    grid-column: 2 !important;
+    grid-row: 1 / span 3 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .f9-ordem-conteudo .trio-vizinhos {
+    gap: 10px !important;
+  }
+
+  .f9-ordem-conteudo .cubo-mini-demo {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 1.3rem !important;
+  }
+
   .f9-ordem-conteudo svg {
-    max-height: 105px !important;
+    max-height: 145px !important;
     width: auto !important;
     margin: 0 auto !important;
   }
 
-  /* Barras de desafio e slots */
+  /* ------------------------------------------------------------------
+     2. JOGOS (Vizinhos e Ordem Crescente/Decrescente): 2 colunas
+        Esquerda: instrução + slots
+        Direita: arena com os cubos espalhados
+     ------------------------------------------------------------------ */
+  .f9-ordem-conteudo .palco-ordem:has(.arena-cubos-espalhados) {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+
+  .f9-ordem-conteudo .barra-alvo-ordem {
+    width: 42% !important;
+    max-width: 42% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+  }
+
   .f9-ordem-conteudo .rotulo-direcao-ordem {
-    font-size: 0.85rem !important;
-    margin: 2px 0 !important;
-    line-height: 1.1 !important;
+    font-size: 0.82rem !important;
+    line-height: 1.15 !important;
+    text-align: center !important;
+    margin: 0 !important;
+  }
+
+  .f9-ordem-conteudo .slots-cubos-ordenados {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 6px !important;
   }
 
   .f9-ordem-conteudo .slot-cubo {
-    width: 40px !important;
-    height: 40px !important;
-    font-size: 1.15rem !important;
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 1.1rem !important;
   }
 
   .f9-ordem-conteudo .etiqueta-slot-vizinho {
-    font-size: 0.65rem !important;
+    font-size: 0.62rem !important;
   }
 
-  /* Arena e cubos soltos */
   .f9-ordem-conteudo .arena-cubos-espalhados {
-    min-height: 115px !important;
-    height: 115px !important;
+    width: 56% !important;
+    max-width: 56% !important;
+    min-height: 150px !important;
+    height: 150px !important;
   }
 
   .f9-ordem-conteudo .cubo-numerado {
-    width: 42px !important;
-    height: 42px !important;
-    font-size: 1.2rem !important;
-    line-height: 42px !important;
+    width: 40px !important;
+    height: 40px !important;
+    font-size: 1.15rem !important;
+    line-height: 40px !important;
     border-radius: 10px !important;
   }
 }
