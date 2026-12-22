@@ -257,9 +257,9 @@ window.Fases[11] = {
             <p class="texto-explicacao" style="font-size:${ehLandscape ? '0.78rem' : 'clamp(0.84rem, 2.6vw, 1.05rem)'}; margin:0; line-height:1.25;">
               Usamos o <strong>quilograma (kg)</strong> para coisas mais pesadas e o <strong>grama (g)</strong> para coisas mais leves! <strong>1.000 g = 1 kg</strong>.
             </p>
-            <div class="botoes-explicacao-ordem" style="margin-top:${ehLandscape ? '4px' : '6px'};">
-              <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-duvida-peso" style="${ehLandscape ? 'width:40px; height:40px; font-size:1.15rem;' : ''}" aria-label="Ouvir novamente">❓</button>
-              <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-joinha-peso" style="${ehLandscape ? 'width:40px; height:40px; font-size:1.15rem;' : ''}" aria-label="Vamos jogar">👍</button>
+            <div class="botoes-explicacao-ordem" style="margin-top:${ehLandscape ? '4px' : '6px'}; position:relative; z-index:20; pointer-events:auto;">
+              <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-duvida-peso" style="${ehLandscape ? 'width:40px; height:40px; font-size:1.15rem;' : ''} cursor:pointer;" aria-label="Ouvir novamente">❓</button>
+              <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-joinha-peso" style="${ehLandscape ? 'width:40px; height:40px; font-size:1.15rem;' : ''} cursor:pointer;" aria-label="Vamos jogar">👍</button>
             </div>
           </div>
 
@@ -281,8 +281,22 @@ window.Fases[11] = {
 
       Jogo.definirInstrucao(fraseFala, !silencioso);
 
-      document.getElementById('btn-duvida-peso').onclick = () => Jogo.falar(fraseFala);
-      document.getElementById('btn-joinha-peso').onclick = () => iniciarJogoBalanca(false);
+      const btnDuvida = document.getElementById('btn-duvida-peso');
+      const btnJoinha = document.getElementById('btn-joinha-peso');
+
+      if (btnDuvida) {
+        btnDuvida.addEventListener('click', (e) => {
+          e.stopPropagation();
+          Jogo.falar(fraseFala);
+        });
+      }
+
+      if (btnJoinha) {
+        btnJoinha.addEventListener('click', (e) => {
+          e.stopPropagation();
+          iniciarJogoBalanca(false);
+        });
+      }
     }
 
     // ---------------------------------------------------------
