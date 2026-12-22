@@ -1331,6 +1331,62 @@ body #mascote-fase.falando {
 }
 
 /* ==========================================================================
+   FASE 8 (ESCRITA DOS NÚMEROS) — DENTRO DO CARD BRANCO
+   ========================================================================== */
+.f8-escrita-conteudo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 12px 12px;
+  box-sizing: border-box;
+}
+
+/* Remove borda/sombra duplicada do container antigo */
+.f8-escrita-conteudo .container-escrita,
+.f8-escrita-conteudo .palco-escrita,
+.f8-escrita-conteudo .card-escrita {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+/* Celular em pé (portrait): reduz levemente o quadro do número para caber os botões */
+@media (orientation: portrait) and (max-width: 768px) {
+  .f8-escrita-conteudo {
+    gap: 8px;
+    padding: 6px 6px 10px;
+  }
+
+  .f8-escrita-conteudo canvas {
+    max-width: 240px !important;
+    max-height: 240px !important;
+  }
+}
+
+/* Celular deitado (landscape): mantém quadro e controles alinhados sem vazar */
+@media (orientation: landscape) and (max-height: 680px),
+       (orientation: landscape) and (pointer: coarse) {
+  .f8-escrita-conteudo {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 16px !important;
+    padding: 4px 10px 6px !important;
+  }
+
+  .f8-escrita-conteudo canvas {
+    max-width: 185px !important;
+    max-height: 185px !important;
+  }
+}
+
+/* ==========================================================================
    ANIMAÇÃO DA CORUJA DA FASE 20 (COMPATÍVEL COM .falando)
    ========================================================================== */
 .f20-coruja-svg.falando,

@@ -7,6 +7,34 @@
 // =========================================================
 
 window.Fases[8] = {
+  ultimaFala: '',
+
+  renderCard(conteudoHTML) {
+    return `
+      <div class="palco-padrao-wrapper">
+        <div class="card-fase-padrao">
+          <div class="card-fase-header">
+            <h2 class="card-fase-titulo">Escrita dos números</h2>
+            <button type="button" class="btn-ouvir-card" onclick="window.Fases[8].ouvirNovamente()">
+              🔊 Ouvir de novo
+            </button>
+          </div>
+          <div class="card-fase-conteudo">
+            <div class="f8-escrita-conteudo">
+              ${conteudoHTML}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  ouvirNovamente() {
+    if (this.ultimaFala) {
+      Jogo.falar(this.ultimaFala);
+    }
+  },
+
   iniciar(areaJogo) {
     const numerosGuiados = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     const numerosLivres = [2, 5, 8, 10];
@@ -25,6 +53,8 @@ window.Fases[8] = {
     let todosPontosCaminho = [];
     let tracosUsuario = [];
     let tracoAtual = [];
+
+    const self = this;
 
     function bezierCubica(p0, p1, p2, p3, passos = 36) {
       const pts = [];
@@ -176,7 +206,7 @@ window.Fases[8] = {
         ? `<button class="btn-lousa btn-confirmar-lousa" id="btn-ver-demo">Ver como faz 👀</button>`
         : `<button class="btn-lousa btn-confirmar-lousa" id="btn-verificar-escrita">Pronto ✅</button>`;
 
-      areaJogo.innerHTML = `
+      areaJogo.innerHTML = self.renderCard(`
         <div class="palco-escrita">
           <div class="lousa-container">
             <canvas id="canvas-escrita" width="320" height="360"></canvas>
@@ -189,7 +219,7 @@ window.Fases[8] = {
             </div>
           </div>
         </div>
-      `;
+      `);
 
       canvas = document.getElementById('canvas-escrita');
       ctx = canvas.getContext('2d');
@@ -200,11 +230,13 @@ window.Fases[8] = {
 
       if (etapa === 'guiada') {
         desenharMoldePontilhado(numeroAlvo);
-        Jogo.definirInstrucao(`Observe como escrever o número ${numeroAlvo} e depois cubra o pontilhado!`, true);
+        self.ultimaFala = `Observe como escrever o número ${numeroAlvo} e depois cubra o pontilhado!`;
+        Jogo.definirInstrucao(self.ultimaFala, true);
         executarDemonstracao(numeroAlvo);
       } else {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        Jogo.definirInstrucao(`Agora é sua vez! Escreva o número ${numeroAlvo} na lousa e toque em Pronto!`, true);
+        self.ultimaFala = `Agora é sua vez! Escreva o número ${numeroAlvo} na lousa e toque em Pronto!`;
+        Jogo.definirInstrucao(self.ultimaFala, true);
       }
     }
 
@@ -484,28 +516,21 @@ window.Fases[8] = {
       }
     }
 
-    // ---------------------------------------------------------
-    // 5. VALIDAÇÃO ESTRUTURAL + VISUAL DA ESCRITA LIVRE
-    // ---------------------------------------------------------
     function verificarAssinaturaEstrutural(numeroAlvo, todosPontos, minX, maxX, minY, maxY) {
       const w = Math.max(1, maxX - minX);
       const h = Math.max(1, maxY - minY);
 
-      // Normaliza cada ponto do usuário para [0..1] dentro da própria caixa do desenho
       const norm = todosPontos.map(p => ({
         x: (p.x - minX) / w,
         y: (p.y - minY) / h
       }));
 
-      // Divide em 4 quadrantes: SupEsq, SupDir, InfEsq, InfDir
       const supEsq = norm.filter(p => p.y < 0.45 && p.x < 0.45).length;
       const supDir = norm.filter(p => p.y < 0.45 && p.x > 0.55).length;
       const infEsq = norm.filter(p => p.y > 0.55 && p.x < 0.45).length;
       const infDir = norm.filter(p => p.y > 0.55 && p.x > 0.55).length;
 
       if (numeroAlvo === 5) {
-        // O 5 tem a haste vertical na metade superior ESQUERDA e NÃO na superior direita (diferente do 3)
-        // Na faixa y entre 0.18 e 0.45, o 5 passa pela esquerda (x < 0.45) e fica vazio à direita (x > 0.60)
         const faixaSupEsq = norm.filter(p => p.y >= 0.18 && p.y <= 0.44 && p.x < 0.48).length;
         const faixaSupDir = norm.filter(p => p.y >= 0.18 && p.y <= 0.44 && p.x > 0.62).length;
         if (faixaSupEsq < 2 || faixaSupDir > faixaSupEsq) {
@@ -514,15 +539,12 @@ window.Fases[8] = {
       }
 
       if (numeroAlvo === 8) {
-        // O 8 precisa fechar os DOIS laços (ter pontos nos 4 quadrantes: SupEsq, SupDir, InfEsq, InfDir)
-        // Um 3 falha aqui porque supEsq e infEsq ficam quase vazios
         if (supEsq < 3 || supDir < 3 || infEsq < 3 || infDir < 3) {
           return false;
         }
       }
 
       if (numeroAlvo === 2) {
-        // O 2 tem a cabeça curva no topo direito, desce na diagonal e tem base horizontal embaixo
         const baseBaixa = norm.filter(p => p.y > 0.82).length;
         const meioEsq = norm.filter(p => p.y >= 0.35 && p.y <= 0.65 && p.x < 0.35).length;
         if (baseBaixa < 4 || meioEsq > 3) {
@@ -556,7 +578,6 @@ window.Fases[8] = {
         return;
       }
 
-      // Validação dedicada para o número 10 (1 à esquerda, 0 à direita)
       if (numeroAlvo === 10) {
         if (tracosUsuario.length < 2 || larguraUser < alturaUser * 0.55) {
           reprovarComFeedback('Lembre-se: o número 10 tem o 1 e o 0 lado a lado!');
@@ -599,7 +620,6 @@ window.Fases[8] = {
         return;
       }
 
-      // Validação para números de 1 dígito (2, 5, 8)
       if (numeroAlvo !== 4 && tracosUsuario.length > 2) {
         reprovarComFeedback(`Tente escrever apenas o número ${numeroAlvo}!`);
         return;
@@ -609,13 +629,11 @@ window.Fases[8] = {
         return;
       }
 
-      // 1º filtro: assinatura estrutural (impede 3 passar por 5 ou 8)
       if (!verificarAssinaturaEstrutural(numeroAlvo, todosPontos, minX, maxX, minY, maxY)) {
         reprovarComFeedback(`Esse traço não parece o número ${numeroAlvo}. Toque em Apagar e tente novamente!`);
         return;
       }
 
-      // 2º filtro: comparação visual normalizada com espessura 7.2
       const gradeUsuario = rasterizarNormalizado(tracosUsuario, 64, 7.2);
 
       let melhorNumero = -1;
