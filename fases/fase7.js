@@ -42,22 +42,50 @@ window.Fases[7] = {
   ],
 
   indiceDesafio: 0,
+  ultimaFala: 'Bem-vindo à Subtração! Subtrair é tirar coisas! Este tracinho se chama MENOS!',
+
+  renderCard(conteudoHTML) {
+    return `
+      <div class="palco-padrao-wrapper">
+        <div class="card-fase-padrao">
+          <div class="card-fase-header">
+            <h2 class="card-fase-titulo">Subtração divertida</h2>
+            <button type="button" class="btn-ouvir-card" onclick="window.Fases[7].ouvirNovamente()">
+              🔊 Ouvir de novo
+            </button>
+          </div>
+          <div class="card-fase-conteudo">
+            <div class="f7-subtracao-conteudo">
+              ${conteudoHTML}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  ouvirNovamente() {
+    if (this.ultimaFala) {
+      Jogo.falar(this.ultimaFala);
+    }
+  },
 
   iniciar() {
     this.indiceDesafio = 0;
 
     const areaJogo = document.getElementById('area-jogo');
     if (areaJogo) {
-      areaJogo.innerHTML = `
+      areaJogo.innerHTML = this.renderCard(`
         <div class="palco-subtracao" style="flex-direction: column; gap: 8px;">
           <div class="sinal-matematico pulsar-destaque" style="font-size: clamp(4.5rem, 18vh, 7.5rem); color: #D32F2F; line-height: 1;">−</div>
           <div class="titulo-ordem" style="color: #D32F2F;">SINAL DE MENOS</div>
         </div>
-      `;
+      `);
     }
 
+    this.ultimaFala = 'Bem-vindo à Subtração! Subtrair é tirar coisas! Este tracinho se chama MENOS!';
     Jogo.definirInstrucao(
-      'Bem-vindo à Subtração! Subtrair é tirar coisas! Este tracinho se chama MENOS!',
+      this.ultimaFala,
       true,
       () => this.apresentarExemplo(0)
     );
@@ -82,8 +110,9 @@ window.Fases[7] = {
     if (index < this.exemplos.length) {
       const ex = this.exemplos[index];
       const areaJogo = document.getElementById('area-jogo');
+      if (!areaJogo) return;
 
-      areaJogo.innerHTML = `
+      areaJogo.innerHTML = this.renderCard(`
         <div class="palco-subtracao">
           <div class="grupo-fruta">
             <span class="frutas" id="frutas-ex-sub">${this.montarFrutasVisuais(ex.totalInicial, ex.tirar, ex.fruta, false)}</span>
@@ -97,8 +126,9 @@ window.Fases[7] = {
           <div class="sinal-matematico">=</div>
           <div class="cesta-resultado-soma" id="cesta-sub-ex"></div>
         </div>
-      `;
+      `);
 
+      this.ultimaFala = ex.intro;
       Jogo.definirInstrucao(ex.intro, true, () => {
         // Marca as frutas retiradas com X e mostra as que sobraram na cesta
         const vitrine = document.getElementById('frutas-ex-sub');
@@ -144,6 +174,7 @@ window.Fases[7] = {
         cesta.appendChild(totalEl);
       }
 
+      this.ultimaFala = ex.conclusao;
       Jogo.definirInstrucao(ex.conclusao, true, () => {
         setTimeout(() => this.apresentarExemplo(indexExemplo + 1), 600);
       });
@@ -162,7 +193,7 @@ window.Fases[7] = {
       <button class="btn-opcao-num" onclick="window.Fases[7].verificar(${op}, this)">${op}</button>
     `).join('');
 
-    areaJogo.innerHTML = `
+    areaJogo.innerHTML = this.renderCard(`
       <div class="container-sequencia">
         <div class="palco-subtracao">
           <div class="grupo-fruta">
@@ -179,8 +210,9 @@ window.Fases[7] = {
         </div>
         <div class="opcoes-sequencia">${opcoesHTML}</div>
       </div>
-    `;
+    `);
 
+    this.ultimaFala = d.fala;
     Jogo.definirInstrucao(d.fala, true);
   },
 

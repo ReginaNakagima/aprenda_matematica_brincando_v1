@@ -1243,6 +1243,94 @@ body #mascote-fase.falando {
 }
 
 /* ==========================================================================
+   FASE 7 (SUBTRAÇÃO DIVERTIDA) — DENTRO DO CARD BRANCO
+   ========================================================================== */
+.f7-subtracao-conteudo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 8px 12px 14px;
+  box-sizing: border-box;
+}
+
+/* Remove o card azul/branco duplicado dentro do card padrão */
+.f7-subtracao-conteudo .palco-soma,
+.f7-subtracao-conteudo .palco-subtracao,
+.f7-subtracao-conteudo .card-subtracao,
+.f7-subtracao-conteudo .container-sequencia {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+/* Celular em pé (portrait) */
+@media (orientation: portrait) and (max-width: 768px) {
+  .f7-subtracao-conteudo {
+    gap: 12px;
+    padding: 6px 6px 10px;
+  }
+}
+
+/* Celular deitado (landscape): compacta para não cobrir o header nem cortar os botões */
+@media (orientation: landscape) and (max-height: 680px),
+       (orientation: landscape) and (pointer: coarse) {
+  .f7-subtracao-conteudo {
+    gap: 6px !important;
+    padding: 4px 8px 6px !important;
+  }
+
+  .f7-subtracao-conteudo .container-sequencia {
+    gap: 8px !important;
+  }
+
+  .f7-subtracao-conteudo .palco-soma,
+  .f7-subtracao-conteudo .palco-subtracao {
+    gap: 8px !important;
+    align-items: center !important;
+  }
+
+  .f7-subtracao-conteudo .grupo-fruta,
+  .f7-subtracao-conteudo .cesta-resultado-soma {
+    padding: 6px 10px !important;
+    min-width: 62px !important;
+    min-height: 62px !important;
+  }
+
+  .f7-subtracao-conteudo .frutas,
+  .f7-subtracao-conteudo .maca-animada {
+    font-size: 1.55rem !important;
+    line-height: 1.1 !important;
+  }
+
+  .f7-subtracao-conteudo .sinal-matematico {
+    font-size: 1.8rem !important;
+  }
+
+  .f7-subtracao-conteudo .sub-num {
+    font-size: 1.2rem !important;
+  }
+
+  .f7-subtracao-conteudo .opcoes-sequencia {
+    gap: 10px !important;
+    margin-top: 2px !important;
+  }
+
+  .f7-subtracao-conteudo .btn-opcao-num {
+    width: 64px !important;
+    height: 52px !important;
+    font-size: 1.75rem !important;
+    border-radius: 14px !important;
+    padding: 0 !important;
+  }
+}
+
+/* ==========================================================================
    ANIMAÇÃO DA CORUJA DA FASE 20 (COMPATÍVEL COM .falando)
    ========================================================================== */
 .f20-coruja-svg.falando,
