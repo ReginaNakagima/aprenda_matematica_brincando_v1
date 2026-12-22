@@ -336,8 +336,8 @@ window.Fases[10] = {
       const { modo, esc } = obterContextoTela();
       const ehLandscape = modo === 'landscape';
 
-      const girafaH = ehLandscape ? 78 : Math.round(125 * esc);
-      const trenaW = ehLandscape ? 60 : Math.round(90 * esc);
+      const girafaH = ehLandscape ? 56 : Math.round(125 * esc);
+      const trenaW = ehLandscape ? 50 : Math.round(90 * esc);
 
       const fraseFala = 'Para medir coisas pequenas, como um lápis ou um celular, usamos a régua em centímetros. Para medir alturas das pessoas e coisas maiores, usamos o medidor ou a trena! Lembre-se: cem centímetros formam um metro. Se entendeu, aperte o joinha; se não, aperte a interrogação!';
       self.ultimaFala = fraseFala;
