@@ -1472,6 +1472,66 @@ body #mascote-fase.falando {
 }
 
 /* ==========================================================================
+   FASE 9 (ORDEM E COMPARAÇÃO) — DENTRO DO CARD BRANCO
+   ========================================================================== */
+.f9-ordem-conteudo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px 10px 10px;
+  box-sizing: border-box;
+}
+
+/* Remove borda/sombra duplicada dos cards internos da Fase 9 */
+.f9-ordem-conteudo > div {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Título mais longo ajustado para não apertar o botão "Ouvir de novo" */
+.f9-card .card-fase-titulo {
+  font-size: clamp(0.88rem, 2.2vw, 1.15rem) !important;
+  line-height: 1.15 !important;
+}
+
+/* Celular em pé (portrait) */
+@media (orientation: portrait) and (max-width: 768px) {
+  .f9-ordem-conteudo {
+    gap: 8px;
+    padding: 4px 6px 8px;
+  }
+
+  .f9-card .card-fase-titulo {
+    font-size: 0.85rem !important;
+  }
+}
+
+/* Celular deitado (landscape): compacta para não cortar os números nem a escadinha */
+@media (orientation: landscape) and (max-height: 680px),
+       (orientation: landscape) and (pointer: coarse) {
+  .f9-ordem-conteudo {
+    gap: 4px !important;
+    padding: 2px 6px 4px !important;
+  }
+
+  .f9-card .card-fase-header {
+    padding: 4px 10px !important;
+  }
+
+  .f9-card .card-fase-titulo {
+    font-size: 0.8rem !important;
+  }
+}
+
+/* ==========================================================================
    ANIMAÇÃO DA CORUJA DA FASE 20 (COMPATÍVEL COM .falando)
    ========================================================================== */
 .f20-coruja-svg.falando,

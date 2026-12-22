@@ -5,7 +5,36 @@
 // =========================================================
 
 window.Fases[9] = {
+  ultimaFala: '',
+
+  renderCard(conteudoHTML) {
+    return `
+      <div class="palco-padrao-wrapper">
+        <div class="card-fase-padrao f9-card">
+          <div class="card-fase-header">
+            <h2 class="card-fase-titulo">Ordem e comparação: Antecessor e sucessor, ordem crescente e decrescente</h2>
+            <button type="button" class="btn-ouvir-card" onclick="window.Fases[9].ouvirNovamente()">
+              🔊 Ouvir de novo
+            </button>
+          </div>
+          <div class="card-fase-conteudo">
+            <div class="f9-ordem-conteudo">
+              ${conteudoHTML}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  ouvirNovamente() {
+    if (this.ultimaFala) {
+      Jogo.falar(this.ultimaFala);
+    }
+  },
+
   iniciar(areaJogo) {
+    const self = this;
     const coresCubos = ['#FF7043', '#29B6F6', '#66BB6A', '#AB47BC', '#FFA726'];
 
     // Desafios de Antecessor e Sucessor
@@ -71,8 +100,9 @@ window.Fases[9] = {
       areaJogo.classList.remove('bloqueado');
 
       const fraseFala1 = 'O vizinho que fica antes do cinco é chamado antecessor, que é o quatro, e o vizinho que vem depois é o sucessor, que é o seis. Se entendeu, aperte o joinha; se não, aperte a interrogação!';
+      self.ultimaFala = fraseFala1;
 
-      areaJogo.innerHTML = `
+      areaJogo.innerHTML = self.renderCard(`
         <div class="palco-ordem">
           <div class="cartao-explicacao-ordem">
             <h2 class="titulo-explicacao">Antecessor e Sucessor</h2>
@@ -101,7 +131,7 @@ window.Fases[9] = {
             </div>
           </div>
         </div>
-      `;
+      `);
 
       Jogo.definirInstrucao(fraseFala1, true);
 
@@ -151,7 +181,7 @@ window.Fases[9] = {
         })
         .join('');
 
-      areaJogo.innerHTML = `
+      areaJogo.innerHTML = self.renderCard(`
         <div class="palco-ordem" id="palco-vizinhos" style="position: relative; overflow: visible !important;">
           <div class="barra-alvo-ordem" style="position: relative; z-index: 10;">
             <div class="rotulo-direcao-ordem">
@@ -180,12 +210,10 @@ window.Fases[9] = {
             ${cubosHTML}
           </div>
         </div>
-      `;
+      `);
 
-      Jogo.definirInstrucao(
-        `Arraste o antecessor e o sucessor do número ${desafio.meio} para os espaços lá em cima!`,
-        true
-      );
+      self.ultimaFala = `Arraste o antecessor e o sucessor do número ${desafio.meio} para os espaços lá em cima!`;
+      Jogo.definirInstrucao(self.ultimaFala, true);
 
       const palco = document.getElementById('palco-vizinhos');
       const arena = document.getElementById('arena-vizinhos');
@@ -208,7 +236,6 @@ window.Fases[9] = {
           const offsetX = e.clientX - rectCubo.left;
           const offsetY = e.clientY - rectCubo.top;
 
-          // Move o cubo para o palco pai para não sofrer corte da arena
           palco.appendChild(cubo);
           cubo.style.position = 'absolute';
           cubo.style.left = `${rectCubo.left - rectPalco.left}px`;
@@ -253,7 +280,7 @@ window.Fases[9] = {
             }
           };
 
-          const aoSoltar = (ev) => {
+          const aoSoltar = () => {
             document.removeEventListener('pointermove', aoMover);
             document.removeEventListener('pointerup', aoSoltar);
             document.removeEventListener('pointercancel', aoSoltar);
@@ -336,8 +363,9 @@ window.Fases[9] = {
       areaJogo.classList.remove('bloqueado');
 
       const fraseFala2 = 'Na ordem crescente subimos a escadinha do menor para o maior: um, quatro, sete e nove lá no topo. Na ordem decrescente descemos do maior para o menor: nove, sete, quatro e um! Se entendeu, aperte o joinha; se não, aperte a interrogação!';
+      self.ultimaFala = fraseFala2;
 
-      areaJogo.innerHTML = `
+      areaJogo.innerHTML = self.renderCard(`
         <div class="palco-ordem">
           <div class="cartao-explicacao-ordem" style="padding: 12px 10px; gap: 6px;">
             <h2 class="titulo-explicacao">Ordem Crescente e Decrescente</h2>
@@ -415,7 +443,7 @@ window.Fases[9] = {
             </div>
           </div>
         </div>
-      `;
+      `);
 
       Jogo.definirInstrucao(fraseFala2, true);
 
@@ -476,7 +504,7 @@ window.Fases[9] = {
         })
         .join('');
 
-      areaJogo.innerHTML = `
+      areaJogo.innerHTML = self.renderCard(`
         <div class="palco-ordem">
           <div class="barra-alvo-ordem">
             <div class="rotulo-direcao-ordem">${tituloDirecao}</div>
@@ -489,8 +517,9 @@ window.Fases[9] = {
             ${cubosHTML}
           </div>
         </div>
-      `;
+      `);
 
+      self.ultimaFala = instrucaoFala;
       Jogo.definirInstrucao(instrucaoFala, true);
 
       const botoesCubos = areaJogo.querySelectorAll('.cubo-numerado');
