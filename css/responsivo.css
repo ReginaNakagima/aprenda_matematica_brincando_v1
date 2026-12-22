@@ -1757,29 +1757,45 @@ body #mascote-fase.falando {
   }
 }
 
-/* Celular deitado (landscape): layout em 2 colunas (esquerda / direita) */
+/* Celular deitado (landscape): sobe o card, evita corte na frase e aumenta a fonte */
 @media (orientation: landscape) and (max-height: 680px),
        (orientation: landscape) and (pointer: coarse) {
+  /* Sobe um pouco o card branco para ganhar altura */
+  .palco-padrao-wrapper:has(.f10-card) {
+    margin-top: -12px !important;
+    padding-top: 0 !important;
+  }
+
   .f10-card .card-fase-header {
-    padding: 4px 10px !important;
+    padding: 4px 12px !important;
   }
 
   .f10-card .card-fase-titulo {
-    font-size: 0.85rem !important;
+    font-size: 0.95rem !important;
   }
 
   .f10-card .card-fase-conteudo {
-    justify-content: center !important;
-    padding: 4px 8px 6px !important;
-    overflow: hidden !important;
+    justify-content: flex-start !important;
+    padding: 4px 10px 6px !important;
+    overflow: visible !important;
   }
 
   .f10-medidas-conteudo {
     padding: 2px 6px 4px !important;
-    gap: 4px !important;
+    gap: 6px !important;
+    justify-content: flex-start !important;
   }
 
-  /* Mantém qualquer etapa de duas colunas bem alinhada na altura do card */
+  /* Aumenta a fonte da instrução e garante que não corte */
+  #titulo-jogo-girafa,
+  #titulo-jogo-regua {
+    font-size: 0.98rem !important;
+    line-height: 1.2 !important;
+    margin: 2px 0 4px !important;
+    white-space: normal !important;
+  }
+
+  /* Duas colunas bem alinhadas */
   .f10-medidas-conteudo .grid-duas-colunas-f10 {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
