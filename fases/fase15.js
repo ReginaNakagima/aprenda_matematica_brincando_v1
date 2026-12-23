@@ -14,12 +14,23 @@ window.Fases[15] = {
 
     let tokenSessao = Date.now();
     let timerFalaPendente = null;
+    let acaoOuvirAtual = () => {};
 
     function faseEstaAtiva() {
       const telaFase = document.getElementById('tela-fase');
       const estaNoMapa = telaFase && telaFase.classList.contains('oculto');
       const mudouDeFase = typeof Jogo !== 'undefined' && Jogo.faseAtual !== 15;
       return !estaNoMapa && !mudouDeFase;
+    }
+
+    function pararFala() {
+      if (timerFalaPendente) {
+        clearTimeout(timerFalaPendente);
+        timerFalaPendente = null;
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
     }
 
     function falar(texto, aoTerminar = null, atualizarBanner = true) {
@@ -104,6 +115,36 @@ window.Fases[15] = {
       }, 90);
     }
 
+    // Monta o card branco padrão com título e botão "Ouvir de novo"
+    function montarCardPadrao(conteudoHTML) {
+      area.innerHTML = `
+        <div class="card-fase f15-card">
+          <div class="card-fase-header">
+            <span class="card-fase-titulo">Temperatura e tabelas simples</span>
+            <button type="button" class="btn-ouvir-novamente" id="btn-ouvir-f15">
+              🔊 Ouvir de novo
+            </button>
+          </div>
+          <div class="f15-conteudo">
+            ${conteudoHTML}
+          </div>
+        </div>
+      `;
+
+      const btnOuvir = document.getElementById('btn-ouvir-f15');
+      if (btnOuvir) {
+        btnOuvir.onclick = () => {
+          tokenSessao++;
+          pararFala();
+          setTimeout(() => {
+            if (faseEstaAtiva() && typeof acaoOuvirAtual === 'function') {
+              acaoOuvirAtual();
+            }
+          }, 120);
+        };
+      }
+    }
+
     function tocarSom(tipo) {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -142,7 +183,7 @@ window.Fases[15] = {
       return `${valor.toFixed(1).replace('.', ' vírgula ')} graus`;
     }
 
-    // Desenho SVG da Pistola Termômetro Digital Azul/Branca que gira para apontar para cada cama
+    // Desenho SVG da Pistola Termômetro Digital Azul/Branca
     function svgPistolaTermometro(textoVisor = '--.-°C', estado = 'neutro', anguloGraus = 0, disparando = false) {
       const corVisor = estado === 'febre' ? '#FF5252' : (estado === 'normal' ? '#69F0AE' : '#C8F7DC');
       const corTexto = estado === 'febre' ? '#FFFFFF' : '#004D40';
@@ -150,31 +191,18 @@ window.Fases[15] = {
         <div class="suporte-pistola-giratoria">
           <div class="feixe-infravermelho-f15 ${disparando ? 'ativo' : ''}"></div>
           <svg class="svg-pistola-frontal-f15" style="transform: rotate(${anguloGraus}deg);" viewBox="0 0 160 245" aria-label="Termômetro digital">
-            <!-- Ponta do sensor infravermelho (topo) -->
             <path d="M52 24 C56 10 104 10 108 24 L112 34 L48 34 Z" fill="#64B5F6" stroke="#2196F3" stroke-width="2.5"/>
             <path d="M46 34 C50 20 110 20 114 34 L122 60 L38 60 Z" fill="#F5FAFF" stroke="#90CAF9" stroke-width="2.5"/>
-
-            <!-- Cabeça principal azul -->
             <rect x="34" y="52" width="92" height="82" rx="28" fill="#64B5F6" stroke="#2196F3" stroke-width="3"/>
             <path d="M44 62 Q80 54 116 62" fill="none" stroke="#BBDEFB" stroke-width="5" stroke-linecap="round"/>
-
-            <!-- Moldura verde-água do visor -->
             <rect x="46" y="66" width="68" height="54" rx="16" fill="#4DB6AC" stroke="#00897B" stroke-width="2.5"/>
-            <!-- Tela digital -->
             <rect x="53" y="73" width="54" height="40" rx="11" fill="${corVisor}" stroke="#00695C" stroke-width="2"/>
             <path d="M58 82 Q64 76 76 77" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
-            <!-- Leitura da temperatura no visor -->
             <text x="80" y="98" text-anchor="middle" fill="${corTexto}" font-size="13.5" font-weight="900" font-family="Courier New, monospace">${textoVisor}</text>
-
-            <!-- Cabo anatômico branco e azul -->
             <path d="M52 130 L108 130 C114 156 122 184 116 218 C113 232 98 238 80 238 C62 238 47 232 44 218 C38 184 46 156 52 130 Z" fill="#FFFFFF" stroke="#64B5F6" stroke-width="3"/>
-            <!-- Faixas azuis laterais do cabo -->
             <path d="M48 156 C58 172 58 202 46 218 C41 198 43 174 48 156 Z" fill="#64B5F6"/>
             <path d="M112 156 C102 172 102 202 114 218 C119 198 117 174 112 156 Z" fill="#64B5F6"/>
-            <!-- Base azul do cabo -->
             <path d="M45 218 C62 228 98 228 115 218 C112 232 98 238 80 238 C62 238 48 232 45 218 Z" fill="#64B5F6"/>
-
-            <!-- Botão central verde-água -->
             <rect x="66" y="148" width="28" height="38" rx="14" fill="#80CBC4" stroke="#00897B" stroke-width="2.5"/>
             <ellipse cx="75" cy="158" rx="4" ry="7" fill="#E0F2F1" opacity="0.75"/>
           </svg>
@@ -182,7 +210,7 @@ window.Fases[15] = {
       `;
     }
 
-    // Desenho SVG das camas com Pedro, Ana e Lucas (mesmos personagens da Fase 10)
+    // Desenho SVG das camas com Pedro, Ana e Lucas
     function svgCamaCrianca(id, comFebre) {
       if (id === 'pedro') {
         return `
@@ -266,41 +294,41 @@ window.Fases[15] = {
     function renderizarEtapa1() {
       let seqId = 0;
 
-      area.innerHTML = `
-        <div class="palco-enfermaria-f15">
-          <div class="cartao-f15">
+      montarCardPadrao(`
+        <div class="f15-wrap-etapa f15-wrap-intro">
+          <div class="f15-topo-etapa">
             <h2 class="titulo-f15">🌡️ O que é Temperatura?</h2>
             <p class="subtitulo-f15">
               A <strong>temperatura</strong> mostra se algo está frio, morno ou quente, e é medida em <strong>graus Celsius (°C)</strong> com um <strong>termômetro</strong>:
             </p>
+          </div>
 
-            <div class="grade-explicacao-temp">
-              <div class="card-clima-temp" id="card-temp-frio" style="background:#E1F5FE; border-color:#29B6F6;">
-                <span style="font-size:1.7rem;">❄️</span>
-                <strong style="color:#0277BD;">Frio</strong>
-                <span style="font-size:0.8rem; font-weight:800; color:#37474F;">Gelo e dias frios têm temperatura baixa.</span>
-              </div>
-
-              <div class="card-clima-temp" id="card-temp-normal" style="background:#E8F5E9; border-color:#66BB6A;">
-                <span style="font-size:1.7rem;">😊</span>
-                <strong style="color:#2E7D32;">Corpo Normal (36,5°C)</strong>
-                <span style="font-size:0.8rem; font-weight:800; color:#37474F;">Nosso corpo saudável fica perto de 36,5°C.</span>
-              </div>
-
-              <div class="card-clima-temp" id="card-temp-febre" style="background:#FFEBEE; border-color:#EF5350;">
-                <span style="font-size:1.7rem;">🤒</span>
-                <strong style="color:#C62828;">Febre (acima de 37,5°C)</strong>
-                <span style="font-size:0.8rem; font-weight:800; color:#37474F;">Quando o corpo esquenta demais, temos febre!</span>
-              </div>
+          <div class="grade-explicacao-temp">
+            <div class="card-clima-temp" id="card-temp-frio" style="background:#E1F5FE; border-color:#29B6F6;">
+              <span class="emoji-clima-f15">❄️</span>
+              <strong style="color:#0277BD;">Frio</strong>
+              <span class="desc-clima-f15">Gelo e dias frios têm temperatura baixa.</span>
             </div>
 
-            <div class="botoes-explicacao-ordem">
-              <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f15-ouvir1" aria-label="Ouvir novamente">❓</button>
-              <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f15-avancar1" aria-label="Vamos brincar de enfermagem">👍</button>
+            <div class="card-clima-temp" id="card-temp-normal" style="background:#E8F5E9; border-color:#66BB6A;">
+              <span class="emoji-clima-f15">😊</span>
+              <strong style="color:#2E7D32;">Corpo Normal (36,5°C)</strong>
+              <span class="desc-clima-f15">Nosso corpo saudável fica perto de 36,5°C.</span>
+            </div>
+
+            <div class="card-clima-temp" id="card-temp-febre" style="background:#FFEBEE; border-color:#EF5350;">
+              <span class="emoji-clima-f15">🤒</span>
+              <strong style="color:#C62828;">Febre (acima de 37,5°C)</strong>
+              <span class="desc-clima-f15">Quando o corpo esquenta demais, temos febre!</span>
             </div>
           </div>
+
+          <div class="botoes-explicacao-ordem f15-botoes-acao">
+            <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f15-ouvir1" aria-label="Ouvir novamente">❓</button>
+            <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f15-avancar1" aria-label="Vamos brincar de enfermagem">👍</button>
+          </div>
         </div>
-      `;
+      `);
 
       const cFrio = document.getElementById('card-temp-frio');
       const cNormal = document.getElementById('card-temp-normal');
@@ -331,17 +359,12 @@ window.Fases[15] = {
         });
       }
 
+      acaoOuvirAtual = narrarEtapa1;
       document.getElementById('btn-f15-ouvir1').onclick = narrarEtapa1;
       document.getElementById('btn-f15-avancar1').onclick = () => {
         seqId++;
         tokenSessao++;
-        if (timerFalaPendente) {
-          clearTimeout(timerFalaPendente);
-          timerFalaPendente = null;
-        }
-        if ('speechSynthesis' in window) {
-          try { window.speechSynthesis.cancel(); } catch (e) {}
-        }
+        pararFala();
         tocarSom('acerto');
         renderizarEnfermaria();
       };
@@ -349,18 +372,16 @@ window.Fases[15] = {
       narrarEtapa1();
     }
 
-    // Mesmos personagens da Fase 10: Pedro, Ana e Lucas
     const pacientes = [
       { id: 'pedro', numero: 1, nome: 'Pedro', angulo: -32, tempAntes: 38.5, tempDepois: 36.6, temFebre: true,  medido1: false, medicado: false, medido2: false },
       { id: 'ana',   numero: 2, nome: 'Ana',   angulo: 0,   tempAntes: 36.5, tempDepois: 36.5, temFebre: false, medido1: false, medicado: false, medido2: false },
       { id: 'lucas', numero: 3, nome: 'Lucas', angulo: 32,  tempAntes: 39.0, tempDepois: 36.7, temFebre: true,  medido1: false, medicado: false, medido2: false }
     ];
 
-    // ETAPA 2: BRINCANDO DE ENFERMAGEM COM PISTOLA GIRATÓRIA NA FRENTE DAS CAMAS
+    // ETAPA 2: BRINCANDO DE ENFERMAGEM
     function renderizarEnfermaria() {
       if (typeof Jogo !== 'undefined') Jogo.estado = 'jogando';
 
-      // etapa: 'medir1' -> 'remedio' -> 'medir2'
       let etapa = 'medir1';
       let visorTexto = '--.-°C';
       let visorEstado = 'neutro';
@@ -388,94 +409,91 @@ window.Fases[15] = {
       function renderizarTelaEnfermaria(falarAgora = false, primeiraVez = false) {
         const instrucao = obterInstrucaoAtual();
 
-        area.innerHTML = `
-          <div class="palco-enfermaria-f15">
-            <div class="cartao-f15">
-              <div class="barra-topo-f15">
-                🩺 Enfermaria: ${instrucao}
+        montarCardPadrao(`
+          <div class="f15-wrap-etapa f15-wrap-enfermaria">
+            <div class="barra-topo-f15">
+              🩺 Enfermaria: ${instrucao}
+            </div>
+
+            <div class="cena-enfermaria-f15">
+              <div class="grade-camas-f15">
+                ${pacientes.map(p => {
+                  let tempMostrada = '--.-°C';
+                  let classeCard = '';
+                  let classeVisor = '';
+                  let rostoFebre = p.temFebre;
+
+                  if (etapa === 'medir1') {
+                    if (p.medido1) {
+                      tempMostrada = formatarTemp(p.tempAntes);
+                      classeCard = p.temFebre ? 'paciente-febre' : 'paciente-normal';
+                      classeVisor = p.temFebre ? 'temp-alta' : 'temp-ok';
+                    }
+                  } else if (etapa === 'remedio') {
+                    tempMostrada = p.medicado ? '💊 Medicado!' : formatarTemp(p.tempAntes);
+                    classeCard = p.medicado ? 'paciente-normal' : (p.temFebre ? 'paciente-febre' : 'paciente-normal');
+                    classeVisor = p.medicado ? 'temp-ok' : (p.temFebre ? 'temp-alta' : 'temp-ok');
+                    if (p.medicado) rostoFebre = false;
+                  } else {
+                    rostoFebre = false;
+                    if (!p.temFebre || p.medido2) {
+                      tempMostrada = formatarTemp(p.tempDepois);
+                      classeCard = 'paciente-normal';
+                      classeVisor = 'temp-ok';
+                    } else {
+                      tempMostrada = '💊 Conferir...';
+                      classeCard = 'paciente-febre';
+                    }
+                  }
+
+                  let textoBotao = '';
+                  let desabilitado = false;
+                  let classeBotao = 'btn-acao-paciente-f15';
+
+                  if (etapa === 'medir1') {
+                    const proximo = pacientes.find(item => !item.medido1);
+                    textoBotao = p.medido1 ? '✅ Medido' : '🌡️ Medir';
+                    desabilitado = p.medido1 || (proximo && proximo.id !== p.id);
+                  } else if (etapa === 'remedio') {
+                    textoBotao = p.medicado ? '✅ Tomou!' : '💊 Dar Remédio';
+                    classeBotao += ' btn-remedio';
+                    desabilitado = p.medicado;
+                  } else {
+                    if (!p.temFebre) {
+                      textoBotao = '✅ Normal';
+                      desabilitado = true;
+                    } else {
+                      const proximo2 = pacientes.find(item => item.temFebre && !item.medido2);
+                      textoBotao = p.medido2 ? '✅ Curado!' : '🌡️ Medir de Novo';
+                      desabilitado = p.medido2 || (proximo2 && proximo2.id !== p.id);
+                    }
+                  }
+
+                  return `
+                    <div class="cama-paciente-f15 ${classeCard} ${pacienteDestacadoId === p.id ? 'alvo-apontado' : ''}" data-id="${p.id}">
+                      ${svgCamaCrianca(p.id, rostoFebre)}
+                      <div class="nome-paciente-f15">${p.nome}</div>
+                      <div class="visor-temp-paciente ${classeVisor}">${tempMostrada}</div>
+                      <button type="button" class="${classeBotao}" data-id="${p.id}" ${desabilitado ? 'disabled' : ''}>
+                        ${textoBotao}
+                      </button>
+                    </div>
+                  `;
+                }).join('')}
               </div>
 
-              <div class="cena-enfermaria-f15">
-                <!-- 3 Camas: Pedro, Ana e Lucas -->
-                <div class="grade-camas-f15">
-                  ${pacientes.map(p => {
-                    let tempMostrada = '--.-°C';
-                    let classeCard = '';
-                    let classeVisor = '';
-                    let rostoFebre = p.temFebre;
-
-                    if (etapa === 'medir1') {
-                      if (p.medido1) {
-                        tempMostrada = formatarTemp(p.tempAntes);
-                        classeCard = p.temFebre ? 'paciente-febre' : 'paciente-normal';
-                        classeVisor = p.temFebre ? 'temp-alta' : 'temp-ok';
-                      }
-                    } else if (etapa === 'remedio') {
-                      tempMostrada = p.medicado ? '💊 Medicado!' : formatarTemp(p.tempAntes);
-                      classeCard = p.medicado ? 'paciente-normal' : (p.temFebre ? 'paciente-febre' : 'paciente-normal');
-                      classeVisor = p.medicado ? 'temp-ok' : (p.temFebre ? 'temp-alta' : 'temp-ok');
-                      if (p.medicado) rostoFebre = false;
-                    } else {
-                      rostoFebre = false;
-                      if (!p.temFebre || p.medido2) {
-                        tempMostrada = formatarTemp(p.tempDepois);
-                        classeCard = 'paciente-normal';
-                        classeVisor = 'temp-ok';
-                      } else {
-                        tempMostrada = '💊 Conferir...';
-                        classeCard = 'paciente-febre';
-                      }
-                    }
-
-                    let textoBotao = '';
-                    let desabilitado = false;
-                    let classeBotao = 'btn-acao-paciente-f15';
-
-                    if (etapa === 'medir1') {
-                      const proximo = pacientes.find(item => !item.medido1);
-                      textoBotao = p.medido1 ? '✅ Medido' : '🌡️ Medir';
-                      desabilitado = p.medido1 || (proximo && proximo.id !== p.id);
-                    } else if (etapa === 'remedio') {
-                      textoBotao = p.medicado ? '✅ Tomou!' : '💊 Dar Remédio';
-                      classeBotao += ' btn-remedio';
-                      desabilitado = p.medicado;
-                    } else {
-                      if (!p.temFebre) {
-                        textoBotao = '✅ Normal';
-                        desabilitado = true;
-                      } else {
-                        const proximo2 = pacientes.find(item => item.temFebre && !item.medido2);
-                        textoBotao = p.medido2 ? '✅ Curado!' : '🌡️ Medir de Novo';
-                        desabilitado = p.medido2 || (proximo2 && proximo2.id !== p.id);
-                      }
-                    }
-
-                    return `
-                      <div class="cama-paciente-f15 ${classeCard} ${pacienteDestacadoId === p.id ? 'alvo-apontado' : ''}" data-id="${p.id}">
-                        ${svgCamaCrianca(p.id, rostoFebre)}
-                        <div class="nome-paciente-f15">${p.nome}</div>
-                        <div class="visor-temp-paciente ${classeVisor}">${tempMostrada}</div>
-                        <button type="button" class="${classeBotao}" data-id="${p.id}" ${desabilitado ? 'disabled' : ''}>
-                          ${textoBotao}
-                        </button>
-                      </div>
-                    `;
-                  }).join('')}
-                </div>
-
-                <!-- Pistola Termômetro Giratória na frente das camas -->
-                <div class="estacao-termometro-f15">
-                  ${svgPistolaTermometro(visorTexto, visorEstado, anguloPistola, disparandoLaser)}
-                  <div class="info-pistola-f15">
-                    <div class="leitura-termometro-legenda">${legendaTermometro}</div>
-                    <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f15-ouvir-enf" aria-label="Ouvir novamente" style="width:40px; height:34px; min-width:40px; font-size:1.05rem;">❓</button>
-                  </div>
+              <div class="estacao-termometro-f15">
+                ${svgPistolaTermometro(visorTexto, visorEstado, anguloPistola, disparandoLaser)}
+                <div class="info-pistola-f15">
+                  <div class="leitura-termometro-legenda">${legendaTermometro}</div>
+                  <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f15-ouvir-enf" aria-label="Ouvir novamente">❓</button>
                 </div>
               </div>
             </div>
           </div>
-        `;
+        `);
 
+        acaoOuvirAtual = () => falar(instrucao);
         if (falarAgora) {
           const textoFalaInicial = primeiraVez
             ? `Vamos brincar de enfermagem! ${instrucao}`
@@ -489,7 +507,6 @@ window.Fases[15] = {
           const pac = pacientes.find(p => p.id === id);
           if (!pac) return;
 
-          // ETAPA A: MEDINDO PEDRO, ANA E LUCAS
           if (etapa === 'medir1') {
             const proximo = pacientes.find(item => !item.medido1);
             if (!proximo || proximo.id !== pac.id) return;
@@ -523,7 +540,6 @@ window.Fases[15] = {
             return;
           }
 
-          // ETAPA B: DANDO REMÉDIO PARA QUEM TEM FEBRE
           if (etapa === 'remedio') {
             if (pac.medicado) return;
 
@@ -555,7 +571,6 @@ window.Fases[15] = {
             return;
           }
 
-          // ETAPA C: MEDINDO NOVAMENTE PARA CONFERIR A CURA
           if (etapa === 'medir2') {
             const proximo2 = pacientes.find(item => item.temFebre && !item.medido2);
             if (!proximo2 || proximo2.id !== pac.id) return;
@@ -605,7 +620,7 @@ window.Fases[15] = {
       renderizarTelaEnfermaria(true, true);
     }
 
-    // ETAPA 3: TABELAS SIMPLES (PRONTUÁRIO DE PEDRO, ANA E LUCAS)
+    // ETAPA 3: TABELAS SIMPLES
     function renderizarTabelaSimples() {
       const perguntasTabela = [
         {
@@ -634,51 +649,52 @@ window.Fases[15] = {
       function mostrarTabelaPergunta(falarIntro = false) {
         const atual = perguntasTabela[indicePergunta];
 
-        area.innerHTML = `
-          <div class="palco-enfermaria-f15">
-            <div class="cartao-f15">
+        montarCardPadrao(`
+          <div class="f15-wrap-etapa f15-wrap-tabela">
+            <div class="f15-topo-etapa">
               <h2 class="titulo-f15">📊 Tabela Simples: Prontuário da Enfermaria</h2>
               <p class="subtitulo-f15">
                 Uma <strong>tabela</strong> organiza informações em <strong>linhas</strong> e <strong>colunas</strong> para ficar fácil de ler:
               </p>
+            </div>
 
-              <table class="tabela-prontuario-f15">
-                <thead>
+            <table class="tabela-prontuario-f15">
+              <thead>
+                <tr>
+                  <th>Paciente</th>
+                  <th>Antes do Remédio</th>
+                  <th>Depois do Remédio</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${pacientes.map(p => `
                   <tr>
-                    <th>Paciente</th>
-                    <th>Antes do Remédio</th>
-                    <th>Depois do Remédio</th>
+                    <td>${p.nome}</td>
+                    <td style="color:${p.temFebre ? '#C62828' : '#2E7D32'};">${formatarTemp(p.tempAntes)}</td>
+                    <td style="color:#2E7D32;">${formatarTemp(p.tempDepois)}</td>
                   </tr>
-                </thead>
-                <tbody>
-                  ${pacientes.map(p => `
-                    <tr>
-                      <td>${p.nome}</td>
-                      <td style="color:${p.temFebre ? '#C62828' : '#2E7D32'};">${formatarTemp(p.tempAntes)}</td>
-                      <td style="color:#2E7D32;">${formatarTemp(p.tempDepois)}</td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-
-              <div class="barra-topo-f15">
-                ❓ Pergunta (${indicePergunta + 1}/${perguntasTabela.length}): ${atual.pergunta}
-              </div>
-
-              <div class="opcoes-tabela-f15">
-                <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f15-ouvir-tab" aria-label="Ouvir pergunta" style="width:42px; height:40px; min-width:42px; font-size:1.1rem;">❓</button>
-                ${atual.opcoes.map(op => `
-                  <button type="button" class="btn-opcao-tabela-f15" data-valor="${op}">${op}</button>
                 `).join('')}
-              </div>
+              </tbody>
+            </table>
+
+            <div class="barra-topo-f15">
+              ❓ Pergunta (${indicePergunta + 1}/${perguntasTabela.length}): ${atual.pergunta}
+            </div>
+
+            <div class="opcoes-tabela-f15">
+              <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f15-ouvir-tab" aria-label="Ouvir pergunta">❓</button>
+              ${atual.opcoes.map(op => `
+                <button type="button" class="btn-opcao-tabela-f15" data-valor="${op}">${op}</button>
+              `).join('')}
             </div>
           </div>
-        `;
+        `);
 
         const textoFala = falarIntro
           ? `Uma tabela organiza os números em linhas e colunas! ${atual.pergunta}`
           : atual.pergunta;
 
+        acaoOuvirAtual = () => falar(atual.pergunta);
         falar(textoFala);
 
         document.getElementById('btn-f15-ouvir-tab').onclick = () => falar(atual.pergunta);
