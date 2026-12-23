@@ -12,7 +12,7 @@ window.Fases[11] = {
         <div class="card-fase-padrao f11-card">
           <div class="card-fase-header">
             <span class="card-fase-titulo">Massa / Peso (Quilograma e Grama) e Capacidade (Litro e Mililitro)</span>
-            <button type="button" class="btn-ouvir-novamente" onclick="Jogo.falar(window.Fases[11].ultimaFala)">
+            <button type="button" class="btn-ouvir-card" onclick="window.Fases[11].ouvirNovamente()">
               🔊 Ouvir de novo
             </button>
           </div>
