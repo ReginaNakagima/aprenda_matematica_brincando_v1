@@ -647,7 +647,7 @@ window.Fases[14] = {
               <div class="titulo-carteira-f14">
                 ${carteiraLimitada
                   ? `👇 Suas notas na carteira (Total: ${formatarReal(meta.orcamento)}) — toque para pagar:`
-                  : '👇 Toque nas notas abaixo para pagar a compra:'}
+                  : '👇 Toque nas notas para pagar a compra:'}
               </div>
               <div class="botoes-notas-pagamento">
                 ${listaNotasExibir.map(n => `
@@ -671,7 +671,7 @@ window.Fases[14] = {
         const btnsNotas = area.querySelectorAll('.btn-nota-pagar');
 
         acaoOuvirAtual = () => {
-          falar(`O total da sua compra deu ${textoReaisPorExtenso(totalCompra)}! Escolha as notas abaixo para pagar!`);
+          falar(`O total da sua compra deu ${textoReaisPorExtenso(totalCompra)}! Escolha as notas para pagar!`);
         };
 
         function atualizarDisplayPagamento() {
@@ -703,7 +703,7 @@ window.Fases[14] = {
           } else {
             limparTimers();
             tituloCaixaEl.textContent = `🧾 Total da Compra: ${formatarReal(totalCompra)} — Escolha as notas para pagar!`;
-            boxTrocoEl.textContent = `Total a pagar: ${formatarReal(totalCompra)}. Toque nas notas abaixo!`;
+            boxTrocoEl.textContent = `Total a pagar: ${formatarReal(totalCompra)}. Toque nas notas!`;
 
             btnsNotas.forEach(b => (b.disabled = false));
             btnLimpar.disabled = false;
