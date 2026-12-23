@@ -2419,7 +2419,16 @@ body #mascote-fase.falando {
    ========================================================= */
 @media (orientation: portrait) and (max-width: 600px) {
   .f13-conteudo {
-    padding: 6px 8px 10px !important;
+    padding: 8px 8px 10px !important;
+  }
+
+  .f13-wrap-etapa {
+    gap: 6px !important;
+  }
+
+  .f13-subtitulo {
+    font-size: 0.92rem !important;
+    line-height: 1.15 !important;
   }
 
   .f13-grid-duas-colunas {
@@ -2473,15 +2482,16 @@ body #mascote-fase.falando {
   }
 
   .f13-conteudo {
-    padding: 4px 8px 6px !important;
+    padding: 6px 8px 6px !important;
   }
 
   .f13-wrap-etapa {
-    gap: 4px !important;
+    gap: 3px !important;
   }
 
   .f13-subtitulo {
-    font-size: 0.82rem !important;
+    font-size: 0.78rem !important;
+    line-height: 1.15 !important;
   }
 
   .f13-texto {
