@@ -223,46 +223,100 @@ window.Fases[12] = {
         });
       }
 
+      function mostrarDestaqueEtapa1(titulo, subtitulo = '', ehFimSemana = false) {
+        let modal = document.getElementById('f12-modal-destaque');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'f12-modal-destaque';
+          modal.className = 'f12-modal-destaque';
+          document.body.appendChild(modal);
+        }
+        modal.classList.toggle('fim-semana', ehFimSemana);
+        modal.innerHTML = `
+          <div class="f12-modal-box">
+            <div class="f12-modal-titulo">${titulo}</div>
+            ${subtitulo ? `<div class="f12-modal-sub">${subtitulo}</div>` : ''}
+          </div>
+        `;
+      }
+
+      function fecharDestaqueEtapa1() {
+        const modal = document.getElementById('f12-modal-destaque');
+        if (modal) modal.remove();
+      }
+
+      function ehCelularDeitado() {
+        return window.matchMedia('(orientation: landscape) and (max-height: 520px)').matches;
+      }
+
       function iniciarNarraçãoSincronizada() {
         sequenciaId++;
         const idAtual = sequenciaId;
         limparDestaques();
+        fecharDestaqueEtapa1();
+
+        const usarModal = ehCelularDeitado();
 
         const falarMes = (idx) => {
-          if (idAtual !== sequenciaId || !faseEstaAtiva()) return;
+          if (idAtual !== sequenciaId || !faseEstaAtiva()) {
+            fecharDestaqueEtapa1();
+            return;
+          }
           limparDestaques();
           if (idx >= MESES.length) {
+            if (usarModal) mostrarDestaqueEtapa1('7 dias da semana', 'Vamos conhecer!');
             falar('E cada semana tem 7 dias:', () => falarDia(0));
             return;
           }
-          const elMes = document.getElementById(`pill-mes-${idx}`);
-          if (elMes) elMes.classList.add('pill-destaque-fala');
+          if (usarModal) {
+            mostrarDestaqueEtapa1(`${idx + 1}. ${MESES[idx]}`, 'Mês do ano');
+          } else {
+            const elMes = document.getElementById(`pill-mes-${idx}`);
+            if (elMes) elMes.classList.add('pill-destaque-fala');
+          }
           falar(MESES[idx], () => falarMes(idx + 1));
         };
 
         const falarDia = (idx) => {
-          if (idAtual !== sequenciaId || !faseEstaAtiva()) return;
+          if (idAtual !== sequenciaId || !faseEstaAtiva()) {
+            fecharDestaqueEtapa1();
+            return;
+          }
           limparDestaques();
           if (idx >= DIAS_SEMANA_EXTENSO.length) {
-            const domEl = document.getElementById('pill-dia-0');
-            const sabEl = document.getElementById('pill-dia-6');
-            if (domEl) { domEl.textContent = 'Domingo'; domEl.classList.add('pill-destaque-fala'); }
-            if (sabEl) { sabEl.textContent = 'Sábado'; sabEl.classList.add('pill-destaque-fala'); }
+            if (usarModal) {
+              mostrarDestaqueEtapa1('Sábado e Domingo', 'Fim de semana! Dias de descanso', true);
+            } else {
+              const domEl = document.getElementById('pill-dia-0');
+              const sabEl = document.getElementById('pill-dia-6');
+              if (domEl) { domEl.textContent = 'Domingo'; domEl.classList.add('pill-destaque-fala'); }
+              if (sabEl) { sabEl.textContent = 'Sábado'; sabEl.classList.add('pill-destaque-fala'); }
+            }
 
             falar(
-              'Sábado e domingo são o fim de semana, os dias de descanso da escola! Aperte o joinha para continuar!',
-              () => { if (idAtual === sequenciaId) limparDestaques(); }
+              'Sábado e domingo são o fim de semana, os dias de descanso da escola! Se entendeu, aperte o joinha para continuar!',
+              () => {
+                if (idAtual === sequenciaId) {
+                  limparDestaques();
+                  fecharDestaqueEtapa1();
+                }
+              }
             );
             return;
           }
-          const elDia = document.getElementById(`pill-dia-${idx}`);
-          if (elDia) {
-            elDia.textContent = DIAS_SEMANA_EXTENSO[idx];
-            elDia.classList.add('pill-destaque-fala');
+          if (usarModal) {
+            mostrarDestaqueEtapa1(DIAS_SEMANA_EXTENSO[idx], 'Dia da semana', idx === 0 || idx === 6);
+          } else {
+            const elDia = document.getElementById(`pill-dia-${idx}`);
+            if (elDia) {
+              elDia.textContent = DIAS_SEMANA_EXTENSO[idx];
+              elDia.classList.add('pill-destaque-fala');
+            }
           }
           falar(DIAS_SEMANA_EXTENSO[idx], () => falarDia(idx + 1));
         };
 
+        if (usarModal) mostrarDestaqueEtapa1('12 meses do ano', 'Vamos contar!');
         falar('O calendário organiza o ano em 12 meses:', () => falarMes(0));
       }
 
@@ -272,6 +326,7 @@ window.Fases[12] = {
       document.getElementById('btn-f12-ouvir1').onclick = iniciarNarraçãoSincronizada;
       document.getElementById('btn-f12-avancar1').onclick = () => {
         sequenciaId++;
+        fecharDestaqueEtapa1();
         tocarSom('acerto');
         irParaEtapa(() => renderizarEtapaCalomboMao());
       };

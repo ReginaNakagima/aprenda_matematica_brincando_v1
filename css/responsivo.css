@@ -2227,6 +2227,113 @@ body #mascote-fase.falando {
   }
 }
 
+/* Modal de destaque dos meses/dias (celular deitado) */
+.f12-modal-destaque {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 12px;
+}
+
+.f12-modal-box {
+  background: #ffffff;
+  border: 4px solid #1e88e5;
+  border-radius: 20px;
+  padding: 18px 28px;
+  text-align: center;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+  min-width: 220px;
+}
+
+.f12-modal-destaque.fim-semana .f12-modal-box {
+  border-color: #ef6c00;
+}
+
+.f12-modal-titulo {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #0d47a1;
+  line-height: 1.15;
+}
+
+.f12-modal-destaque.fim-semana .f12-modal-titulo {
+  color: #e65100;
+}
+
+.f12-modal-sub {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #455a64;
+}
+
+/* Celular deitado: encaixa calendário e botão Concluir dentro do card */
+@media (orientation: landscape) and (max-height: 520px) {
+  .f12-folha-cal .celula-dia-cal {
+    min-height: 19px !important;
+    height: 19px !important;
+    font-size: 0.62rem !important;
+  }
+
+  .f12-folha-cal .grade-dias-calendario {
+    gap: 2px !important;
+  }
+
+  .f12-col-esq-etapa4 {
+    gap: 2px !important;
+  }
+
+  .f12-btn-concluir {
+    padding: 2px 8px !important;
+    font-size: 0.64rem !important;
+  }
+}
+
+/* Celular de pé: encaixa formulário + calendário inteiro dentro do card */
+@media (orientation: portrait) and (max-width: 600px) {
+  .f12-conteudo {
+    padding: 4px 6px 6px !important;
+  }
+
+  .f12-pergunta-niver {
+    font-size: 0.78rem !important;
+    padding: 4px 6px !important;
+  }
+
+  .f12-form-niver {
+    padding: 4px 6px !important;
+    gap: 3px !important;
+  }
+
+  .f12-banner-niver {
+    font-size: 0.74rem !important;
+    padding: 3px 6px !important;
+  }
+
+  .f12-btn-concluir {
+    padding: 4px 10px !important;
+    font-size: 0.78rem !important;
+  }
+
+  .f12-folha-cal {
+    padding: 4px !important;
+  }
+
+  .f12-folha-cal .celula-dia-cal {
+    min-height: 22px !important;
+    height: 22px !important;
+    font-size: 0.72rem !important;
+  }
+
+  .f12-folha-cal .grade-dias-calendario {
+    gap: 2px !important;
+  }
+}
+
 /* ==========================================================================
    ANIMAÇÃO DA CORUJA DA FASE 20 (COMPATÍVEL COM .falando)
    ========================================================================== */
