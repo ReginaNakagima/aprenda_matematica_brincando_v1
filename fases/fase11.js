@@ -262,7 +262,6 @@ window.Fases[11] = {
                 type="button"
                 class="btn-acao-explicacao btn-duvida-ordem"
                 id="btn-duvida-peso"
-                onclick="event.stopPropagation(); Jogo.falar(window.Fases[11].ultimaFala);"
                 style="${ehLandscape ? 'width:40px; height:40px; font-size:1.15rem;' : ''} cursor:pointer; pointer-events:auto;"
                 aria-label="Ouvir novamente"
               >❓</button>
@@ -270,7 +269,6 @@ window.Fases[11] = {
                 type="button"
                 class="btn-acao-explicacao btn-joinha-ordem"
                 id="btn-joinha-peso"
-                onclick="event.stopPropagation(); window.Fases[11].irParaBalanca();"
                 style="${ehLandscape ? 'width:40px; height:40px; font-size:1.15rem;' : ''} cursor:pointer; pointer-events:auto;"
                 aria-label="Vamos jogar"
               >👍</button>
@@ -308,6 +306,7 @@ window.Fases[11] = {
       if (btnJoinha) {
         btnJoinha.addEventListener('click', (e) => {
           e.stopPropagation();
+          console.log('✅ Joinha clicado! Chamando iniciarJogoBalanca...');
           iniciarJogoBalanca(false);
         });
       }
