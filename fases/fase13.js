@@ -5,7 +5,31 @@
 window.Fases = window.Fases || {};
 
 window.Fases[13] = {
+  ultimaFala: '',
+
+  renderCard(conteudoHTML) {
+    return `
+      <div class="card-fase-padrao f13-card">
+        <div class="card-fase-header">
+          <span class="card-fase-titulo">Noção de tempo utilizando o Relógio</span>
+          <button
+            type="button"
+            class="btn-ouvir-novamente"
+            onclick="if (window.Fases[13] && window.Fases[13].reouvir) window.Fases[13].reouvir();"
+            aria-label="Ouvir de novo"
+          >
+            🔊 Ouvir de novo
+          </button>
+        </div>
+        <div class="card-fase-conteudo f13-conteudo">
+          ${conteudoHTML}
+        </div>
+      </div>
+    `;
+  },
+
   iniciar(areaJogo) {
+    const self = this;
     const area = areaJogo || document.getElementById('area-jogo');
     if (!area) return;
 
@@ -13,6 +37,10 @@ window.Fases[13] = {
     area.style.background = 'transparent';
 
     let tokenSessao = Date.now();
+    self.ultimaFala = '';
+    self.reouvir = () => {
+      if (self.ultimaFala) falar(self.ultimaFala);
+    };
 
     function faseEstaAtiva() {
       const telaFase = document.getElementById('tela-fase');
@@ -21,9 +49,28 @@ window.Fases[13] = {
       return !estaNoMapa && !mudouDeFase;
     }
 
+    function cancelarFala() {
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+    }
+
+    function irParaEtapa(funcaoEtapa) {
+      tokenSessao++;
+      const sessaoDestino = tokenSessao;
+      cancelarFala();
+      setTimeout(() => {
+        if (sessaoDestino === tokenSessao && faseEstaAtiva()) {
+          funcaoEtapa();
+        }
+      }, 120);
+    }
+
     function falar(texto, aoTerminar = null) {
       if (!faseEstaAtiva()) {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        cancelarFala();
         return;
       }
 
@@ -48,8 +95,8 @@ window.Fases[13] = {
 
         const fala = new SpeechSynthesisUtterance(texto);
         fala.lang = 'pt-BR';
-        fala.rate = 0.98;
-        fala.pitch = 1.15;
+        fala.rate = 0.96;
+        fala.pitch = 1.12;
 
         const mascoteFase = document.getElementById('mascote-fase');
         let concluido = false;
@@ -60,15 +107,17 @@ window.Fases[13] = {
           clearTimeout(timerFallback);
           if (mascoteFase) mascoteFase.classList.remove('falando');
           if (sessaoAtual === tokenSessao && faseEstaAtiva() && typeof aoTerminar === 'function') {
-            aoTerminar();
+            setTimeout(() => {
+              if (sessaoAtual === tokenSessao && faseEstaAtiva()) aoTerminar();
+            }, 100);
           }
         };
 
         let timerFallback = setTimeout(finalizar, Math.max(2500, texto.length * 130 + 2200));
 
         fala.onstart = () => {
-          if (!faseEstaAtiva()) {
-            window.speechSynthesis.cancel();
+          if (!faseEstaAtiva() || sessaoAtual !== tokenSessao) {
+            cancelarFala();
             return;
           }
           clearTimeout(timerFallback);
@@ -79,7 +128,11 @@ window.Fases[13] = {
         fala.onerror = finalizar;
 
         window._falaFase13 = fala;
-        window.speechSynthesis.speak(fala);
+        setTimeout(() => {
+          if (sessaoAtual === tokenSessao && faseEstaAtiva()) {
+            window.speechSynthesis.speak(fala);
+          }
+        }, 80);
       } catch (e) {
         if (typeof aoTerminar === 'function') {
           setTimeout(() => {
@@ -204,17 +257,19 @@ window.Fases[13] = {
     function renderizarEtapa1() {
       let seqId = 0;
 
-      area.innerHTML = `
-        <div class="palco-relogio-f13">
-          <div class="cartao-f13">
-            <h2 class="titulo-f13">🕒 Os Três Ponteiros do Relógio</h2>
-            <p class="subtitulo-f13">
+      area.innerHTML = self.renderCard(`
+        <div class="f13-wrap-etapa">
+          <div class="f13-topo-etapa">
+            <h2 class="titulo-f13 f13-subtitulo">🕒 Os Três Ponteiros do Relógio</h2>
+            <p class="subtitulo-f13 f13-texto">
               O relógio tem números de <strong>1 a 12</strong> e <strong>três ponteiros</strong> diferentes:
             </p>
+          </div>
 
-            <div class="grade-explicacao-relogio">
-              <div>${montarSvgRelogio(3, 15, 30)}</div>
-              <div class="lista-ponteiros-f13">
+          <div class="f13-grid-duas-colunas">
+            <div class="f13-col-relogio">${montarSvgRelogio(3, 15, 30)}</div>
+            <div class="f13-col-info">
+              <div class="lista-ponteiros-f13 f13-lista-ponteiros">
                 <div class="card-ponteiro-info" id="card-info-hora">
                   🔴 <strong>Ponteiro PEQUENO (vermelho):</strong> marca as <strong>HORAS</strong>.
                 </div>
@@ -225,15 +280,14 @@ window.Fases[13] = {
                   🟢 <strong>Ponteiro FINO (verde):</strong> marca os <strong>SEGUNDOS</strong> e anda bem rapidinho!
                 </div>
               </div>
-            </div>
-
-            <div class="botoes-explicacao-ordem">
-              <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f13-ouvir1" aria-label="Ouvir novamente">❓</button>
-              <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f13-avancar1" aria-label="Continuar">👍</button>
+              <div class="botoes-explicacao-ordem f13-botoes-acao">
+                <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f13-ouvir1" aria-label="Ouvir novamente">❓</button>
+                <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f13-avancar1" aria-label="Continuar">👍</button>
+              </div>
             </div>
           </div>
         </div>
-      `;
+      `);
 
       const cardHora = document.getElementById('card-info-hora');
       const cardMin = document.getElementById('card-info-minuto');
@@ -272,12 +326,14 @@ window.Fases[13] = {
         });
       }
 
+      self.ultimaFala = 'O relógio tem números de 1 a 12 e três ponteiros: o pequeno vermelho mostra as horas, o grande azul mostra os minutos e o fino verde mostra os segundos.';
+      self.reouvir = narrarEtapa1;
+
       document.getElementById('btn-f13-ouvir1').onclick = narrarEtapa1;
       document.getElementById('btn-f13-avancar1').onclick = () => {
         seqId++;
-        tokenSessao++;
         tocarSom('acerto');
-        renderizarEtapa2();
+        irParaEtapa(() => renderizarEtapa2());
       };
 
       narrarEtapa1();
@@ -288,18 +344,22 @@ window.Fases[13] = {
       const textoFala =
         'No relógio digital, podemos ver apenas horas e minutos, como 03:15, ou também com os segundos no final, como 03:15:30! Aperte o joinha para continuar!';
 
-      area.innerHTML = `
-        <div class="palco-relogio-f13">
-          <div class="cartao-f13">
-            <h2 class="titulo-f13">⌚ Relógio Digital: Com e Sem Segundos</h2>
-            <p class="subtitulo-f13">
+      self.ultimaFala = textoFala;
+      self.reouvir = () => falar(textoFala);
+
+      area.innerHTML = self.renderCard(`
+        <div class="f13-wrap-etapa">
+          <div class="f13-topo-etapa">
+            <h2 class="titulo-f13 f13-subtitulo">⌚ Relógio Digital: Com e Sem Segundos</h2>
+            <p class="subtitulo-f13 f13-texto">
               Veja as duas formas de mostrar <strong>3 horas, 15 minutos e 30 segundos</strong> no digital:
             </p>
+          </div>
 
-            <div class="grade-explicacao-relogio" style="justify-items: center;">
-              ${montarSvgRelogio(3, 15, 30)}
-
-              <div class="duplo-digital-f13">
+          <div class="f13-grid-duas-colunas">
+            <div class="f13-col-relogio">${montarSvgRelogio(3, 15, 30)}</div>
+            <div class="f13-col-info">
+              <div class="duplo-digital-f13 f13-duplo-digital">
                 <div class="visor-digital-box">
                   <div class="visor-digital-numeros">
                     <span class="dig-hora">03</span>
@@ -327,21 +387,20 @@ window.Fases[13] = {
                   </div>
                 </div>
               </div>
-            </div>
 
-            <div class="botoes-explicacao-ordem">
-              <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f13-ouvir2" aria-label="Ouvir novamente">❓</button>
-              <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f13-avancar2" aria-label="Continuar">👍</button>
+              <div class="botoes-explicacao-ordem f13-botoes-acao">
+                <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f13-ouvir2" aria-label="Ouvir novamente">❓</button>
+                <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f13-avancar2" aria-label="Continuar">👍</button>
+              </div>
             </div>
           </div>
         </div>
-      `;
+      `);
 
       document.getElementById('btn-f13-ouvir2').onclick = () => falar(textoFala);
       document.getElementById('btn-f13-avancar2').onclick = () => {
-        tokenSessao++;
         tocarSom('acerto');
-        renderizarEtapa24Horas();
+        irParaEtapa(() => renderizarEtapa24Horas());
       };
 
       falar(textoFala);
@@ -351,18 +410,19 @@ window.Fases[13] = {
     function renderizarEtapa24Horas() {
       let animId = 0;
 
-      area.innerHTML = `
-        <div class="palco-relogio-f13">
-          <div class="cartao-f13">
-            <h2 class="titulo-f13">🌞🌛 O Dia Tem 24 Horas!</h2>
-            <p class="subtitulo-f13">
+      area.innerHTML = self.renderCard(`
+        <div class="f13-wrap-etapa">
+          <div class="f13-topo-etapa">
+            <h2 class="titulo-f13 f13-subtitulo">🌞🌛 O Dia Tem 24 Horas!</h2>
+            <p class="subtitulo-f13 f13-texto">
               O ponteiro pequeno dá <strong>2 voltas de 12 horas</strong> enquanto o digital conta de <strong>00:00 até 23:59</strong>:
             </p>
+          </div>
 
-            <div class="grade-explicacao-relogio" style="justify-items: center;">
-              <div id="box-relogio-24h">${montarSvgRelogio(0, 0, 0)}</div>
-
-              <div class="duplo-digital-f13">
+          <div class="f13-grid-duas-colunas">
+            <div class="f13-col-relogio" id="box-relogio-24h">${montarSvgRelogio(0, 0, 0)}</div>
+            <div class="f13-col-info">
+              <div class="duplo-digital-f13 f13-duplo-digital">
                 <div class="badge-turno-24h" id="badge-turno-24h">☀️ 1ª Volta: Manhã (00:00 às 12:00)</div>
                 <div class="visor-digital-box">
                   <div class="visor-digital-numeros">
@@ -375,21 +435,21 @@ window.Fases[13] = {
                     <span style="color: #80D8FF;">MINUTOS</span>
                   </div>
                 </div>
-                <div class="tabela-horas-24h">
+                <div class="tabela-horas-24h f13-tabela-24h">
                   <span class="chip-24h">1h tarde = 13:00</span>
                   <span class="chip-24h">3h tarde = 15:00</span>
                   <span class="chip-24h">11h59 noite = 23:59</span>
                 </div>
               </div>
-            </div>
 
-            <div class="botoes-explicacao-ordem">
-              <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f13-ouvir24" aria-label="Ouvir novamente">❓</button>
-              <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f13-avancar24" aria-label="Jogar">👍</button>
+              <div class="botoes-explicacao-ordem f13-botoes-acao">
+                <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f13-ouvir24" aria-label="Ouvir novamente">❓</button>
+                <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f13-avancar24" aria-label="Jogar">👍</button>
+              </div>
             </div>
           </div>
         </div>
-      `;
+      `);
 
       function atualizarVisor24h(h, m, textoBadge) {
         const boxRel = document.getElementById('box-relogio-24h');
@@ -432,28 +492,23 @@ window.Fases[13] = {
 
         atualizarVisor24h(0, 0, '🌑 Meia-noite (00:00) — Começa o dia!');
 
-        // Passo 1: Introdução + 1ª volta (00:00 até 12:00)
         falar('Um dia inteiro tem 24 horas! Na primeira volta, o ponteiro vai da meia-noite até o meio-dia.', () => {
           if (atualAnim !== animId) return;
           animarAteHora(0, 12, 180, atualAnim, () => {
             if (atualAnim !== animId) return;
 
-            // Passo 2: 13:00 sincronizado com a fala
             atualizarVisor24h(13, 0, '🌤️ 2ª Volta (Tarde): 1h da tarde = 13:00');
             falar('Na segunda volta, à tarde, o digital continua contando: 13 horas, que é uma da tarde.', () => {
               if (atualAnim !== animId) return;
 
-              // Passo 3: 14:00 sincronizado com a fala
               atualizarVisor24h(14, 0, '🌤️ 2ª Volta (Tarde): 2h da tarde = 14:00');
               falar('14 horas, que são duas da tarde.', () => {
                 if (atualAnim !== animId) return;
 
-                // Passo 4: 15:00 sincronizado com a fala
                 atualizarVisor24h(15, 0, '🌤️ 2ª Volta (Tarde): 3h da tarde = 15:00');
                 falar('15 horas, que são 3 da tarde.', () => {
                   if (atualAnim !== animId) return;
 
-                  // Passo 5: Avança até 23:59 sincronizado com a fala final
                   animarAteHora(15, 23, 160, atualAnim, () => {
                     if (atualAnim !== animId) return;
                     atualizarVisor24h(23, 59, '✅ Parou em 23:59 (fim das 24 horas do dia)!');
@@ -466,12 +521,14 @@ window.Fases[13] = {
         });
       }
 
+      self.ultimaFala = 'Um dia inteiro tem 24 horas! Da meia-noite até 23 horas e 59 minutos.';
+      self.reouvir = iniciarDemonstracao24h;
+
       document.getElementById('btn-f13-ouvir24').onclick = iniciarDemonstracao24h;
       document.getElementById('btn-f13-avancar24').onclick = () => {
         animId++;
-        tokenSessao++;
         tocarSom('acerto');
-        renderizarEtapa3();
+        irParaEtapa(() => renderizarEtapa3());
       };
 
       iniciarDemonstracao24h();
@@ -519,25 +576,29 @@ window.Fases[13] = {
         const atual = desafios[indice];
         let bloqueado = false;
 
-        area.innerHTML = `
-          <div class="palco-relogio-f13">
-            <div class="cartao-f13">
-              <div class="barra-pergunta-f13">
-                🕒 Desafio ${indice + 1}/${desafios.length}: ${atual.pergunta}
-              </div>
+        self.ultimaFala = atual.pergunta;
+        self.reouvir = () => falar(atual.pergunta);
 
-              ${montarSvgRelogio(atual.h, atual.m, atual.s)}
+        area.innerHTML = self.renderCard(`
+          <div class="f13-wrap-etapa">
+            <div class="barra-pergunta-f13 f13-pergunta">
+              🕒 Desafio ${indice + 1}/${desafios.length}: ${atual.pergunta}
+            </div>
 
-              <div class="opcoes-digitais-grid">
-                ${atual.opcoes.map((op, i) => `
-                  <button type="button" class="btn-opcao-digital" data-idx="${i}">
-                    ${formatarHoraDigital(op.h, op.m, op.s)}
-                  </button>
-                `).join('')}
+            <div class="f13-grid-duas-colunas">
+              <div class="f13-col-relogio">${montarSvgRelogio(atual.h, atual.m, atual.s)}</div>
+              <div class="f13-col-info">
+                <div class="opcoes-digitais-grid f13-opcoes-grid">
+                  ${atual.opcoes.map((op, i) => `
+                    <button type="button" class="btn-opcao-digital" data-idx="${i}">
+                      ${formatarHoraDigital(op.h, op.m, op.s)}
+                    </button>
+                  `).join('')}
+                </div>
               </div>
             </div>
           </div>
-        `;
+        `);
 
         falar(atual.pergunta);
 
@@ -560,7 +621,7 @@ window.Fases[13] = {
                 if (indice < desafios.length) {
                   mostrarQuestao();
                 } else {
-                  renderizarEtapa4();
+                  irParaEtapa(() => renderizarEtapa4());
                 }
               });
             } else {
@@ -616,28 +677,32 @@ window.Fases[13] = {
         const alvo = metas[indice];
         let bloqueado = false;
 
-        area.innerHTML = `
-          <div class="palco-relogio-f13">
-            <div class="cartao-f13">
-              <div class="barra-pergunta-f13">
-                ⏰ Acerte o relógio (${indice + 1}/${metas.length}): ${alvo.enunciado}
-              </div>
+        self.ultimaFala = alvo.fala;
+        self.reouvir = () => falar(alvo.fala);
 
-              <div class="area-relogios-ajuste-f13">
-                <div class="visor-alvo-ajuste">${alvo.textoDigital}</div>
+        area.innerHTML = self.renderCard(`
+          <div class="f13-wrap-etapa">
+            <div class="barra-pergunta-f13 f13-pergunta">
+              ⏰ Acerte o relógio (${indice + 1}/${metas.length}): ${alvo.enunciado}
+            </div>
+
+            <div class="f13-grid-duas-colunas f13-grid-ajuste">
+              <div class="f13-col-relogio">
                 ${montarSvgRelogio(horaSel, minSel, segSel, { clicavel: true })}
               </div>
-
-              <div class="controles-ajuste-hora">
-                <button type="button" class="btn-acao-explicacao btn-duvida-ordem btn-duvida-ajuste-f13" id="btn-f13-ouvir-ajuste" aria-label="Ouvir novamente">❓</button>
-                <button type="button" class="btn-girar-ponteiro" id="btn-hora-mais">🔴 Hora (+1h)</button>
-                <button type="button" class="btn-girar-ponteiro" id="btn-min-mais">🔵 Minutos (+15m)</button>
-                ${alvo.ajustarSegundos ? `<button type="button" class="btn-girar-ponteiro" id="btn-seg-mais" style="background:#2E7D32; border-bottom-color:#1B5E20;">🟢 Segundos (+15s)</button>` : ''}
-                <button type="button" class="btn-confirmar-hora" id="btn-confirmar-f13">✅ Confirmar</button>
+              <div class="f13-col-info">
+                <div class="visor-alvo-ajuste f13-visor-alvo">${alvo.textoDigital}</div>
+                <div class="controles-ajuste-hora f13-controles-ajuste">
+                  <button type="button" class="btn-acao-explicacao btn-duvida-ordem btn-duvida-ajuste-f13" id="btn-f13-ouvir-ajuste" aria-label="Ouvir novamente">❓</button>
+                  <button type="button" class="btn-girar-ponteiro" id="btn-hora-mais">🔴 Hora (+1h)</button>
+                  <button type="button" class="btn-girar-ponteiro" id="btn-min-mais">🔵 Minutos (+15m)</button>
+                  ${alvo.ajustarSegundos ? `<button type="button" class="btn-girar-ponteiro" id="btn-seg-mais" style="background:#2E7D32; border-bottom-color:#1B5E20;">🟢 Segundos (+15s)</button>` : ''}
+                  <button type="button" class="btn-confirmar-hora" id="btn-confirmar-f13">✅ Confirmar</button>
+                </div>
               </div>
             </div>
           </div>
-        `;
+        `);
 
         if (falarPergunta) {
           falar(alvo.fala);
@@ -694,6 +759,8 @@ window.Fases[13] = {
                 atualizarTelaAjuste(true);
               } else {
                 falar('Parabéns! Você dominou as horas, minutos, segundos e o dia de 24 horas!', () => {
+                  tokenSessao++;
+                  cancelarFala();
                   if (typeof Jogo !== 'undefined' && typeof Jogo.concluirFase === 'function') {
                     Jogo.concluirFase();
                   } else if (window.Jogo && typeof window.Jogo.concluirFase === 'function') {
