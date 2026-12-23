@@ -743,7 +743,7 @@ window.Fases[11] = {
         </div>
       `);
 
-      const zonaCilindro = document.getElementById('');
+      const zonaCilindro = document.getElementById('zona-cilindro');
       const cilindroBox = document.getElementById('cilindro-svg-box');
       const tituloCilindro = document.getElementById('titulo-jogo-cilindro');
       const opcoesBox = document.getElementById('opcoes-cilindro');
@@ -808,6 +808,7 @@ window.Fases[11] = {
       frascos.forEach(f => {
         const card = document.getElementById(`frasco-card-${f.id}`);
         const svgBox = document.getElementById(`frasco-svg-${f.id}`);
+        if (!card) return;
 
         card.onpointerdown = (e) => {
           if (bloqueado || estadoCilindro.aguardandoResposta) return;
@@ -834,15 +835,18 @@ window.Fases[11] = {
             clone.style.left = `${ev.clientX - offsetX}px`;
             clone.style.top = `${ev.clientY - offsetY}px`;
 
+            const zonaAtual = document.getElementById('zona-cilindro');
+            if (!zonaAtual) return;
+
             const r = clone.getBoundingClientRect();
             const cx = r.left + r.width / 2;
             const cy = r.top + r.height / 2;
-            if (pontoDentro(cx, cy, zonaCilindro, 32)) {
-              zonaCilindro.style.background = '#BBDEFB';
-              zonaCilindro.style.transform = 'scale(1.03)';
+            if (pontoDentro(cx, cy, zonaAtual, 32)) {
+              zonaAtual.style.background = '#BBDEFB';
+              zonaAtual.style.transform = 'scale(1.03)';
             } else {
-              zonaCilindro.style.background = '#E3F2FD';
-              zonaCilindro.style.transform = 'scale(1)';
+              zonaAtual.style.background = '#E3F2FD';
+              zonaAtual.style.transform = 'scale(1)';
             }
           };
 
@@ -851,14 +855,18 @@ window.Fases[11] = {
             document.removeEventListener('pointerup', aoSoltar);
             document.removeEventListener('pointercancel', aoSoltar);
 
-            zonaCilindro.style.background = '#E3F2FD';
-            zonaCilindro.style.transform = 'scale(1)';
             const r = clone.getBoundingClientRect();
             const cx = r.left + r.width / 2;
             const cy = r.top + r.height / 2;
             clone.remove();
 
-            if (pontoDentro(cx, cy, zonaCilindro, 36)) {
+            const zonaAtual = document.getElementById('zona-cilindro');
+            if (zonaAtual) {
+              zonaAtual.style.background = '#E3F2FD';
+              zonaAtual.style.transform = 'scale(1)';
+            }
+
+            if (zonaAtual && pontoDentro(cx, cy, zonaAtual, 36)) {
               if (!desafio.requeridos.includes(f.id)) {
                 card.style.visibility = 'visible';
                 card.classList.add('erro-cubo');
@@ -870,13 +878,14 @@ window.Fases[11] = {
               bloqueado = true;
               estadoCilindro.despejadosNoAtual.push(f.id);
 
-              svgBox.innerHTML = svgFrascoLiquido(f.cor, f.borda, 0, frascoAltura);
+              if (svgBox) svgBox.innerHTML = svgFrascoLiquido(f.cor, f.borda, 0, frascoAltura);
               card.style.visibility = 'visible';
               card.style.opacity = '0.45';
               card.style.cursor = 'default';
 
               const camadas = calcularCamadasCilindro();
-              cilindroBox.innerHTML = svgCilindroMedidor(camadas, cilindroAltura);
+              const cilindroAtual = document.getElementById('cilindro-svg-box');
+              if (cilindroAtual) cilindroAtual.innerHTML = svgCilindroMedidor(camadas, cilindroAltura);
 
               const faltam = desafio.requeridos.filter(reqId => !estadoCilindro.despejadosNoAtual.includes(reqId));
 
@@ -888,7 +897,8 @@ window.Fases[11] = {
                 });
               } else {
                 estadoCilindro.aguardandoResposta = true;
-                tituloCilindro.textContent = desafio.pergunta;
+                const tituloAtual = document.getElementById('titulo-jogo-cilindro');
+                if (tituloAtual) tituloAtual.textContent = desafio.pergunta;
                 renderizarOpcoesResposta();
                 self.ultimaFala = desafio.falaPergunta;
                 Jogo.falar(self.ultimaFala, () => {
