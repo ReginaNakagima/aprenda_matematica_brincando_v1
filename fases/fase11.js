@@ -12,7 +12,7 @@ window.Fases[11] = {
         <div class="card-fase-padrao f11-card">
           <div class="card-fase-header">
             <span class="card-fase-titulo">Massa / Peso (Quilograma e Grama) e Capacidade (Litro e Mililitro)</span>
-            <button type="button" class="btn-ouvir-card" onclick="window.Fases[11].ouvirNovamente()">
+            <button type="button" class="btn-ouvir-novamente" onclick="Jogo.falar(window.Fases[11].ultimaFala)">
               🔊 Ouvir de novo
             </button>
           </div>
@@ -257,9 +257,23 @@ window.Fases[11] = {
             <p class="texto-explicacao" style="font-size:${ehLandscape ? '0.78rem' : 'clamp(0.84rem, 2.6vw, 1.05rem)'}; margin:0; line-height:1.25;">
               Usamos o <strong>quilograma (kg)</strong> para coisas mais pesadas e o <strong>grama (g)</strong> para coisas mais leves! <strong>1.000 g = 1 kg</strong>.
             </p>
-            <div class="botoes-explicacao-ordem" style="margin-top:${ehLandscape ? '4px' : '6px'}; position:relative; z-index:20; pointer-events:auto;">
-              <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-duvida-peso" style="${ehLandscape ? 'width:40px; height:40px; font-size:1.15rem;' : ''} cursor:pointer;" aria-label="Ouvir novamente">❓</button>
-              <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-joinha-peso" style="${ehLandscape ? 'width:40px; height:40px; font-size:1.15rem;' : ''} cursor:pointer;" aria-label="Vamos jogar">👍</button>
+            <div class="botoes-explicacao-ordem" style="margin-top:${ehLandscape ? '4px' : '6px'}; position:relative; z-index:9999; pointer-events:auto;">
+              <button
+                type="button"
+                class="btn-acao-explicacao btn-duvida-ordem"
+                id="btn-duvida-peso"
+                onclick="event.stopPropagation(); Jogo.falar(window.Fases[11].ultimaFala);"
+                style="${ehLandscape ? 'width:40px; height:40px; font-size:1.15rem;' : ''} cursor:pointer; pointer-events:auto;"
+                aria-label="Ouvir novamente"
+              >❓</button>
+              <button
+                type="button"
+                class="btn-acao-explicacao btn-joinha-ordem"
+                id="btn-joinha-peso"
+                onclick="event.stopPropagation(); window.Fases[11].irParaBalanca();"
+                style="${ehLandscape ? 'width:40px; height:40px; font-size:1.15rem;' : ''} cursor:pointer; pointer-events:auto;"
+                aria-label="Vamos jogar"
+              >👍</button>
             </div>
           </div>
 
