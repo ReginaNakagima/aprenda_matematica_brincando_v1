@@ -2595,6 +2595,38 @@ body #mascote-fase.falando {
     font-size: 0.85rem !important;
   }
 
+  /* Etapas 2 e 24h: Analógico (esq) | Digital (centro) | ? e 👍 (dir) */
+  .f13-grid-duas-colunas:has(.f13-duplo-digital) {
+    grid-template-columns: auto 1fr auto !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+
+  .f13-grid-duas-colunas:has(.f13-duplo-digital) .f13-col-info {
+    display: contents !important;
+  }
+
+  .f13-grid-duas-colunas:has(.f13-duplo-digital) .f13-duplo-digital {
+    width: 100% !important;
+    justify-self: center !important;
+  }
+
+  .f13-grid-duas-colunas:has(.f13-duplo-digital) .f13-botoes-acao {
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin-top: 0 !important;
+    gap: 8px !important;
+    padding-right: 4px !important;
+  }
+
+  .f13-grid-duas-colunas:has(.f13-duplo-digital) .f13-botoes-acao .btn-acao-explicacao {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    font-size: 1rem !important;
+  }
+
   .f13-visor-alvo {
     font-size: 1.35rem !important;
     padding: 3px 12px !important;
