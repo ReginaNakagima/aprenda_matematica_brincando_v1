@@ -637,7 +637,7 @@ window.Fases[11] = {
       const compacto = modo !== 'desktop';
 
       const cilindroAltura = ehLandscape
-        ? Math.max(115, Math.min(138, hUtil - 105))
+        ? Math.max(108, Math.min(125, hUtil - 110))
         : (ehPortrait ? Math.round(190 * esc) : Math.round(230 * esc));
 
       const frascoAltura = ehLandscape
@@ -724,7 +724,7 @@ window.Fases[11] = {
           </div>
 
           <div class="${ehLandscape ? 'grid-duas-colunas-f11' : ''}" style="${ehLandscape ? 'width:100%;' : `display:flex; flex-direction:${ehPortrait ? 'column' : 'row'}; align-items:center; justify-content:space-around; gap:${ehPortrait ? '10px' : '30px'}; width:100%;`}">
-            <div id="zona-cilindro" style="display:flex; flex-direction:row; align-items:center; justify-content:center; gap:${compacto ? '8px' : '14px'}; padding:${ehLandscape ? '4px 10px' : (ehPortrait ? '6px 12px' : '12px 20px')}; background:#E3F2FD; border:2.5px dashed #1E88E5; border-radius:16px; flex-shrink:0; transition:all 0.2s ease;">
+            <div id="zona-cilindro" style="display:flex; flex-direction:row; align-items:center; justify-content:center; gap:${compacto ? '8px' : '14px'}; padding:${ehLandscape ? '2px 10px' : (ehPortrait ? '6px 12px' : '12px 20px')}; background:#E3F2FD; border:2.5px dashed #1E88E5; border-radius:16px; flex-shrink:0; transition:all 0.2s ease;">
               <div id="cilindro-svg-box">
                 ${svgCilindroMedidor(camadasIniciais, cilindroAltura)}
               </div>
@@ -743,7 +743,7 @@ window.Fases[11] = {
         </div>
       `);
 
-      const zonaCilindro = document.getElementById('zona-cilindro');
+      const zonaCilindro = document.getElementById('');
       const cilindroBox = document.getElementById('cilindro-svg-box');
       const tituloCilindro = document.getElementById('titulo-jogo-cilindro');
       const opcoesBox = document.getElementById('opcoes-cilindro');
