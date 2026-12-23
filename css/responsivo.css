@@ -2650,6 +2650,422 @@ body #mascote-fase.falando {
   }
 }
 
+/* =========================================================
+   FASE 14 — CARD BRANCO PADRÃO ("Notas e moedas do Brasil")
+   ========================================================= */
+.f14-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  overflow: visible !important;
+}
+
+.f14-card .card-fase-header {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-height: 36px !important;
+  position: relative !important;
+  z-index: 2 !important;
+  background: #ffffff !important;
+  border-bottom: 1.5px solid #eeeeee !important;
+  padding: 6px 12px !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
+}
+
+.f14-card .card-fase-titulo {
+  color: #263238 !important;
+  font-weight: 800 !important;
+  font-size: clamp(0.82rem, 2.2vw, 1.05rem) !important;
+  text-align: left !important;
+}
+
+.f14-conteudo {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100% !important;
+  padding: 8px 12px 12px !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+.f14-wrap-etapa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+}
+
+.f14-topo-etapa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  width: 100%;
+}
+
+.f14-card .titulo-f14 {
+  margin: 0 !important;
+  font-size: clamp(0.92rem, 2.4vw, 1.3rem) !important;
+  line-height: 1.2 !important;
+}
+
+.f14-card .subtitulo-f14 {
+  margin: 0 !important;
+  font-size: clamp(0.75rem, 2vw, 0.96rem) !important;
+  line-height: 1.25 !important;
+}
+
+.f14-card .badge-orcamento-f14 {
+  margin-top: 3px;
+  display: inline-block;
+  background: #fff8e1;
+  border: 2px solid #ffb300;
+  color: #e65100;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 0.84em;
+}
+
+.f14-card .cesta-vazia-msg {
+  color: #607d8b;
+  font-size: 0.8rem;
+  text-align: center;
+  margin: auto;
+}
+
+.f14-card .notas-selecionadas-msg {
+  font-size: 0.75rem;
+  color: #546e7a;
+}
+
+.f14-card .titulo-carteira-f14 {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #37474f;
+  text-align: center;
+}
+
+/* Impede quebra de preço no display do caixa */
+.f14-card .linha-cupom-caixa,
+.f14-card .total-visor-caixa {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 8px !important;
+  white-space: nowrap !important;
+}
+
+.f14-card .cupom-nome-item {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.f14-card .cupom-preco-item {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.f14-card .botoes-cesta-f14 .btn-duvida-ordem,
+.f14-card .acoes-pagamento-f14 .btn-duvida-ordem {
+  width: 38px !important;
+  height: 34px !important;
+  min-width: 38px !important;
+  font-size: 1rem !important;
+}
+
+/* =========================================================
+   CELULAR DE PÉ (PORTRAIT)
+   ========================================================= */
+@media (orientation: portrait) and (max-width: 600px) {
+  .f14-conteudo {
+    padding: 8px 8px 10px !important;
+  }
+
+  .f14-wrap-etapa {
+    gap: 6px !important;
+  }
+
+  .f14-card .barra-topo-f14 {
+    font-size: 0.78rem !important;
+    padding: 5px 8px !important;
+    line-height: 1.2 !important;
+  }
+
+  /* Etapa 1: moedas e notas bem ajustadas */
+  .f14-card .svg-moeda-f14 {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .f14-card .img-nota-f14 {
+    width: 82px !important;
+    height: auto !important;
+  }
+
+  /* Mercadinho: prateleira em cima, cesta embaixo */
+  .f14-card .layout-mercadinho-f14 {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .f14-card .gondola-mercadinho {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 6px !important;
+  }
+
+  .f14-card .produto-prateleira {
+    padding: 6px 4px !important;
+  }
+
+  /* Caixa: 1 coluna para não espremer o display */
+  .f14-card .layout-caixa-f14 {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .f14-card .acoes-pagamento-f14 {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+
+  .f14-card .btn-limpar-pagamento,
+  .f14-card .btn-confirmar-pagamento {
+    padding: 6px 10px !important;
+    font-size: 0.82rem !important;
+    white-space: nowrap !important;
+  }
+
+  .f14-card .botoes-notas-pagamento {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 6px !important;
+  }
+
+  .f14-card .btn-nota-pagar .img-nota-f14 {
+    width: 78px !important;
+  }
+}
+
+/* =========================================================
+   CELULAR DEITADO (LANDSCAPE) — TUDO CABE DENTRO DO CARD
+   ========================================================= */
+@media (orientation: landscape) and (max-height: 520px) {
+  .f14-card {
+    margin-top: -14px !important;
+  }
+
+  .f14-card .card-fase-header {
+    padding: 2px 10px !important;
+    min-height: 28px !important;
+  }
+
+  .f14-card .card-fase-titulo {
+    font-size: 0.78rem !important;
+  }
+
+  .f14-conteudo {
+    padding: 4px 8px 6px !important;
+  }
+
+  .f14-wrap-etapa {
+    gap: 4px !important;
+  }
+
+  .f14-card .titulo-f14 {
+    font-size: 0.82rem !important;
+  }
+
+  .f14-card .subtitulo-f14 {
+    font-size: 0.66rem !important;
+    line-height: 1.15 !important;
+  }
+
+  .f14-card .barra-topo-f14 {
+    font-size: 0.66rem !important;
+    padding: 3px 8px !important;
+    line-height: 1.15 !important;
+  }
+
+  .f14-card .badge-orcamento-f14 {
+    font-size: 0.62rem !important;
+    padding: 1px 6px !important;
+    margin-top: 2px !important;
+  }
+
+  /* Etapa 1: compacta moedas e notas para caber tudo */
+  .f14-card .vitrine-dinheiro-f14 {
+    gap: 4px !important;
+  }
+
+  .f14-card .bloco-moedas-notas {
+    padding: 4px 6px !important;
+  }
+
+  .f14-card .label-bloco-dinheiro {
+    font-size: 0.68rem !important;
+    margin-bottom: 2px !important;
+  }
+
+  .f14-card .svg-moeda-f14 {
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  .f14-card .item-moeda-card span {
+    font-size: 0.56rem !important;
+  }
+
+  .f14-card .img-nota-f14 {
+    width: 66px !important;
+    height: auto !important;
+  }
+
+  .f14-card .f14-botoes-acao .btn-acao-explicacao {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    font-size: 0.9rem !important;
+  }
+
+  /* Mercadinho: 2 colunas compactas */
+  .f14-card .layout-mercadinho-f14 {
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .f14-card .gondola-mercadinho {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 4px !important;
+  }
+
+  .f14-card .produto-prateleira {
+    padding: 3px 4px !important;
+    gap: 1px !important;
+  }
+
+  .f14-card .emoji-produto-f14 {
+    font-size: 1.25rem !important;
+  }
+
+  .f14-card .svg-produto-f14 {
+    width: 34px !important;
+    height: 28px !important;
+  }
+
+  .f14-card .nome-produto-f14 {
+    font-size: 0.62rem !important;
+  }
+
+  .f14-card .etiqueta-preco-f14 {
+    font-size: 0.58rem !important;
+    padding: 1px 5px !important;
+  }
+
+  .f14-card .painel-cesta-f14 {
+    padding: 4px 6px !important;
+    gap: 4px !important;
+  }
+
+  .f14-card .titulo-cesta-f14 {
+    font-size: 0.68rem !important;
+  }
+
+  .f14-card .linha-item-cesta {
+    font-size: 0.62rem !important;
+    padding: 2px 4px !important;
+  }
+
+  .f14-card .btn-ir-caixa-f14 {
+    font-size: 0.66rem !important;
+    padding: 4px 8px !important;
+  }
+
+  /* Caixa: compacto para caber as notas embaixo */
+  .f14-card .layout-caixa-f14 {
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .f14-card .visor-caixa-registradora {
+    padding: 4px 8px !important;
+  }
+
+  .f14-card .cabecalho-visor-caixa,
+  .f14-card .linha-cupom-caixa,
+  .f14-card .total-visor-caixa {
+    font-size: 0.64rem !important;
+  }
+
+  .f14-card .painel-pagamento-f14 {
+    padding: 4px 6px !important;
+    gap: 3px !important;
+  }
+
+  .f14-card .resumo-pago-troco {
+    font-size: 0.66rem !important;
+  }
+
+  .f14-card .notas-selecionadas-msg {
+    font-size: 0.6rem !important;
+  }
+
+  .f14-card .destaque-troco-box {
+    font-size: 0.64rem !important;
+    padding: 3px 6px !important;
+  }
+
+  .f14-card .acoes-pagamento-f14 {
+    gap: 4px !important;
+  }
+
+  .f14-card .acoes-pagamento-f14 .btn-duvida-ordem {
+    width: 28px !important;
+    height: 26px !important;
+    min-width: 28px !important;
+    font-size: 0.85rem !important;
+  }
+
+  .f14-card .btn-limpar-pagamento,
+  .f14-card .btn-confirmar-pagamento {
+    font-size: 0.64rem !important;
+    padding: 3px 8px !important;
+  }
+
+  .f14-card .carteira-notas-f14 {
+    padding: 3px 6px !important;
+    gap: 2px !important;
+  }
+
+  .f14-card .titulo-carteira-f14 {
+    font-size: 0.62rem !important;
+  }
+
+  .f14-card .botoes-notas-pagamento {
+    gap: 4px !important;
+  }
+
+  .f14-card .btn-nota-pagar .img-nota-f14 {
+    width: 58px !important;
+  }
+}
+
 /* ==========================================================================
    ANIMAÇÃO DA CORUJA DA FASE 20 (COMPATÍVEL COM .falando)
    ========================================================================== */

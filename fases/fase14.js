@@ -13,6 +13,15 @@ window.Fases[14] = {
     area.style.background = 'transparent';
 
     let tokenSessao = Date.now();
+    let timerBipGlobal = null;
+    let acaoOuvirAtual = () => {};
+
+    function limparTimers() {
+      if (timerBipGlobal) {
+        clearInterval(timerBipGlobal);
+        timerBipGlobal = null;
+      }
+    }
 
     function faseEstaAtiva() {
       const telaFase = document.getElementById('tela-fase');
@@ -21,9 +30,13 @@ window.Fases[14] = {
       return !estaNoMapa && !mudouDeFase;
     }
 
+    function pararFala() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
     function falar(texto, aoTerminar = null, atualizarBanner = true) {
       if (!faseEstaAtiva()) {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        pararFala();
         return;
       }
 
@@ -86,6 +99,36 @@ window.Fases[14] = {
             if (sessaoAtual === tokenSessao && faseEstaAtiva()) aoTerminar();
           }, 900);
         }
+      }
+    }
+
+    // Monta o card branco padrão uma única vez e só troca o miolo
+    function montarCardPadrao(conteudoHTML) {
+      area.innerHTML = `
+        <div class="card-fase f14-card">
+          <div class="card-fase-header">
+            <span class="card-fase-titulo">Notas e moedas do Brasil</span>
+            <button type="button" class="btn-ouvir-novamente" id="btn-ouvir-f14">
+              🔊 Ouvir de novo
+            </button>
+          </div>
+          <div class="f14-conteudo">
+            ${conteudoHTML}
+          </div>
+        </div>
+      `;
+
+      const btnOuvir = document.getElementById('btn-ouvir-f14');
+      if (btnOuvir) {
+        btnOuvir.onclick = () => {
+          tokenSessao++;
+          pararFala();
+          setTimeout(() => {
+            if (faseEstaAtiva() && typeof acaoOuvirAtual === 'function') {
+              acaoOuvirAtual();
+            }
+          }, 120);
+        };
       }
     }
 
@@ -176,7 +219,6 @@ window.Fases[14] = {
       { id: 'n200', valor: 200, label: '200 reais', fala: '200 reais',  svg: imgCedula(200, '200 reais') }
     ];
 
-    // Ilustrações vetoriais coloridas dos produtos de higiene
     const ICONES_HIGIENE = {
       sabonete: (cls = 'svg-produto-f14') => `
         <svg class="${cls}" viewBox="0 0 100 80" aria-hidden="true">
@@ -267,48 +309,49 @@ window.Fases[14] = {
 
     // ETAPA 1: CONHECENDO AS MOEDAS E NOTAS COM DESTAQUE INDIVIDUAL
     function renderizarEtapa1() {
+      limparTimers();
       let seqId = 0;
 
-      area.innerHTML = `
-        <div class="palco-mercadinho-f14">
-          <div class="cartao-f14">
+      montarCardPadrao(`
+        <div class="f14-wrap-etapa">
+          <div class="f14-topo-etapa">
             <h2 class="titulo-f14">💰 O Dinheiro do Brasil: O Real (R$)</h2>
             <p class="subtitulo-f14">
               No Brasil usamos o <strong>Real (R$)</strong>. Temos <strong>moedas</strong> (centavos e 1 real) e <strong>cédulas</strong> (notas de papel):
             </p>
+          </div>
 
-            <div class="vitrine-dinheiro-f14">
-              <div class="bloco-moedas-notas" id="bloco-moedas-f14">
-                <div class="label-bloco-dinheiro">🪙 Moedas Brasileiras:</div>
-                <div class="grade-itens-dinheiro">
-                  ${MOEDAS_BRASIL.map(m => `
-                    <div class="item-moeda-card" id="card-${m.id}">
-                      ${m.svg}
-                      <span>${m.label}</span>
-                    </div>
-                  `).join('')}
-                </div>
-              </div>
-
-              <div class="bloco-moedas-notas" id="bloco-notas-f14">
-                <div class="label-bloco-dinheiro">💵 Notas (Cédulas) Brasileiras:</div>
-                <div class="grade-itens-dinheiro">
-                  ${NOTAS_BRASIL.map(n => `
-                    <div class="item-moeda-card" id="card-${n.id}">
-                      ${n.svg}
-                    </div>
-                  `).join('')}
-                </div>
+          <div class="vitrine-dinheiro-f14">
+            <div class="bloco-moedas-notas" id="bloco-moedas-f14">
+              <div class="label-bloco-dinheiro">🪙 Moedas Brasileiras:</div>
+              <div class="grade-itens-dinheiro grade-moedas-f14">
+                ${MOEDAS_BRASIL.map(m => `
+                  <div class="item-moeda-card" id="card-${m.id}">
+                    ${m.svg}
+                    <span>${m.label}</span>
+                  </div>
+                `).join('')}
               </div>
             </div>
 
-            <div class="botoes-explicacao-ordem">
-              <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f14-ouvir1" aria-label="Ouvir novamente">❓</button>
-              <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f14-avancar1" aria-label="Ir ao Mercadinho">👍</button>
+            <div class="bloco-moedas-notas" id="bloco-notas-f14">
+              <div class="label-bloco-dinheiro">💵 Notas (Cédulas) Brasileiras:</div>
+              <div class="grade-itens-dinheiro grade-notas-f14">
+                ${NOTAS_BRASIL.map(n => `
+                  <div class="item-moeda-card" id="card-${n.id}">
+                    ${n.svg}
+                  </div>
+                `).join('')}
+              </div>
             </div>
           </div>
+
+          <div class="botoes-explicacao-ordem f14-botoes-acao">
+            <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f14-ouvir1" aria-label="Ouvir novamente">❓</button>
+            <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f14-avancar1" aria-label="Ir ao Mercadinho">👍</button>
+          </div>
         </div>
-      `;
+      `);
 
       const blocoMoedas = document.getElementById('bloco-moedas-f14');
       const blocoNotas = document.getElementById('bloco-notas-f14');
@@ -364,10 +407,12 @@ window.Fases[14] = {
         });
       }
 
+      acaoOuvirAtual = narrarEtapa1;
       document.getElementById('btn-f14-ouvir1').onclick = narrarEtapa1;
       document.getElementById('btn-f14-avancar1').onclick = () => {
         seqId++;
         tokenSessao++;
+        pararFala();
         tocarSom('acerto');
         renderizarMercadinho();
       };
@@ -375,7 +420,7 @@ window.Fases[14] = {
       narrarEtapa1();
     }
 
-    // ETAPA 2 e 3: MERCADINHO (ALIMENTOS -> HIGIENE COM R$ 40 EXATOS -> BRINQUEDOS COM R$ 50 EXATOS)
+    // ETAPA 2 e 3: MERCADINHO
     function renderizarMercadinho() {
       if (typeof Jogo !== 'undefined') Jogo.estado = 'jogando';
 
@@ -434,67 +479,67 @@ window.Fases[14] = {
       let cesta = [];
 
       function mostrarPrateleiras(falarInstrucao = true) {
+        limparTimers();
         const meta = metasCompras[rodada];
         const totalCesta = cesta.reduce((acc, item) => acc + item.preco, 0);
         const restante = meta.orcamento !== null ? meta.orcamento - totalCesta : null;
         const podeIrCaixa = cesta.length >= meta.minItens && (meta.orcamento === null || totalCesta <= meta.orcamento);
 
         const badgeOrcamento = meta.orcamento !== null
-          ? `<div style="margin-top:3px; display:inline-block; background:#FFF8E1; border:2px solid #FFB300; color:#E65100; padding:1px 10px; border-radius:10px; font-size:0.86em;">
+          ? `<div class="badge-orcamento-f14">
                💰 Na carteira: <strong>${formatarReal(meta.orcamento)}</strong> | Na cesta: <strong>${formatarReal(totalCesta)}</strong> | Sobra: <strong>${formatarReal(restante)}</strong>
              </div>`
           : '';
 
-        area.innerHTML = `
-          <div class="palco-mercadinho-f14">
-            <div class="cartao-f14">
-              <div class="barra-topo-f14">
-                <div>${meta.setor} (${rodada + 1}/${metasCompras.length}): ${meta.texto}</div>
-                ${badgeOrcamento}
+        montarCardPadrao(`
+          <div class="f14-wrap-etapa">
+            <div class="barra-topo-f14">
+              <div>${meta.setor} (${rodada + 1}/${metasCompras.length}): ${meta.texto}</div>
+              ${badgeOrcamento}
+            </div>
+
+            <div class="layout-mercadinho-f14">
+              <div class="gondola-mercadinho">
+                ${meta.produtos.map(p => {
+                  const estouraOrcamento = meta.orcamento !== null && (totalCesta + p.preco > meta.orcamento);
+                  return `
+                    <button type="button" class="produto-prateleira" data-id="${p.id}" style="${estouraOrcamento ? 'opacity:0.52;' : ''}">
+                      ${p.icone ? p.icone('svg-produto-f14') : `<span class="emoji-produto-f14">${p.emoji}</span>`}
+                      <span class="nome-produto-f14">${p.nome}</span>
+                      <span class="etiqueta-preco-f14">${formatarReal(p.preco)}</span>
+                    </button>
+                  `;
+                }).join('')}
               </div>
 
-              <div class="layout-mercadinho-f14">
-                <div class="gondola-mercadinho">
-                  ${meta.produtos.map(p => {
-                    const estouraOrcamento = meta.orcamento !== null && (totalCesta + p.preco > meta.orcamento);
-                    return `
-                      <button type="button" class="produto-prateleira" data-id="${p.id}" style="${estouraOrcamento ? 'opacity:0.52;' : ''}">
-                        ${p.icone ? p.icone('svg-produto-f14') : `<span class="emoji-produto-f14">${p.emoji}</span>`}
-                        <span class="nome-produto-f14">${p.nome}</span>
-                        <span class="etiqueta-preco-f14">${formatarReal(p.preco)}</span>
-                      </button>
-                    `;
-                  }).join('')}
+              <div class="painel-cesta-f14">
+                <div class="titulo-cesta-f14">
+                  🧺 Cesta (${cesta.length}/${meta.maxItens} ${meta.minItens === meta.maxItens ? 'itens' : 'até ' + meta.maxItens})
                 </div>
 
-                <div class="painel-cesta-f14">
-                  <div class="titulo-cesta-f14">
-                    🧺 Cesta (${cesta.length}/${meta.maxItens} ${meta.minItens === meta.maxItens ? 'itens' : 'até ' + meta.maxItens})
-                  </div>
+                <div class="lista-itens-cesta">
+                  ${cesta.length === 0
+                    ? '<span class="cesta-vazia-msg">Toque nos produtos ao lado para colocar na cesta!</span>'
+                    : cesta.map((item, idx) => `
+                        <div class="linha-item-cesta">
+                          <span>${item.icone ? item.icone('svg-produto-mini-f14') : item.emoji} ${item.nome} (${formatarReal(item.preco)})</span>
+                          <button type="button" class="btn-remover-item-cesta" data-idx="${idx}" aria-label="Remover">✕</button>
+                        </div>
+                      `).join('')}
+                </div>
 
-                  <div class="lista-itens-cesta">
-                    ${cesta.length === 0
-                      ? '<span style="color:#607D8B; font-size:0.8rem; text-align:center; margin:auto;">Toque nos produtos ao lado para colocar na cesta!</span>'
-                      : cesta.map((item, idx) => `
-                          <div class="linha-item-cesta">
-                            <span>${item.icone ? item.icone('svg-produto-mini-f14') : item.emoji} ${item.nome} (${formatarReal(item.preco)})</span>
-                            <button type="button" class="btn-remover-item-cesta" data-idx="${idx}" aria-label="Remover">✕</button>
-                          </div>
-                        `).join('')}
-                  </div>
-
-                  <div class="botoes-cesta-f14">
-                    <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f14-ouvir-loja" aria-label="Ouvir novamente" style="width:42px; height:38px; min-width:42px; font-size:1.1rem;">❓</button>
-                    <button type="button" class="btn-ir-caixa-f14" id="btn-ir-caixa" ${!podeIrCaixa ? 'disabled' : ''}>
-                      🛒 Ir para o Caixa
-                    </button>
-                  </div>
+                <div class="botoes-cesta-f14">
+                  <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f14-ouvir-loja" aria-label="Ouvir novamente">❓</button>
+                  <button type="button" class="btn-ir-caixa-f14" id="btn-ir-caixa" ${!podeIrCaixa ? 'disabled' : ''}>
+                    🛒 Ir para o Caixa
+                  </button>
                 </div>
               </div>
             </div>
           </div>
-        `;
+        `);
 
+        acaoOuvirAtual = () => falar(meta.texto);
         if (falarInstrucao) {
           falar(meta.texto);
         }
@@ -542,6 +587,7 @@ window.Fases[14] = {
 
       // ETAPA 3: CAIXA REGISTRADORA
       function abrirCaixaRegistradora() {
+        limparTimers();
         const meta = metasCompras[rodada];
         const totalCompra = cesta.reduce((acc, item) => acc + item.preco, 0);
         const carteiraLimitada = Array.isArray(meta.notasCarteira);
@@ -563,58 +609,56 @@ window.Fases[14] = {
         let itensComputados = 0;
         let finalizado = false;
 
-        area.innerHTML = `
-          <div class="palco-mercadinho-f14">
-            <div class="cartao-f14">
-              <div class="barra-topo-f14" id="titulo-caixa-f14">
-                🧾 Caixa Registradora — Passando suas compras...
-              </div>
+        montarCardPadrao(`
+          <div class="f14-wrap-etapa">
+            <div class="barra-topo-f14" id="titulo-caixa-f14">
+              🧾 Caixa Registradora — Passando suas compras...
+            </div>
 
-              <div class="layout-caixa-f14">
-                <div class="visor-caixa-registradora">
-                  <div class="cabecalho-visor-caixa">DISPLAY DIGITAL DO CAIXA</div>
-                  <div class="cupom-itens-caixa" id="cupom-itens-caixa"></div>
-                  <div class="total-visor-caixa">
-                    <span>TOTAL:</span>
-                    <span id="valor-total-caixa">R$ 0,00</span>
-                  </div>
-                </div>
-
-                <div class="painel-pagamento-f14">
-                  <div class="resumo-pago-troco">
-                    <div>💵 Você entregou: <span id="valor-pago-f14" style="color:#1565C0;">R$ 0,00</span></div>
-                    <div id="notas-selecionadas-texto" style="font-size:0.75rem; color:#546E7A;">Nenhuma nota selecionada</div>
-                  </div>
-
-                  <div class="destaque-troco-box" id="box-troco-f14">
-                    Aguardando passar os produtos no caixa...
-                  </div>
-
-                  <div class="acoes-pagamento-f14">
-                    <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f14-ouvir-caixa" aria-label="Ouvir novamente" style="width:38px; height:34px; min-width:38px; font-size:1rem;">❓</button>
-                    <button type="button" class="btn-limpar-pagamento" id="btn-limpar-notas" disabled>🔄 Limpar</button>
-                    <button type="button" class="btn-confirmar-pagamento" id="btn-pagar-caixa" disabled>💰 Pagar</button>
-                  </div>
+            <div class="layout-caixa-f14">
+              <div class="visor-caixa-registradora">
+                <div class="cabecalho-visor-caixa">DISPLAY DIGITAL DO CAIXA</div>
+                <div class="cupom-itens-caixa" id="cupom-itens-caixa"></div>
+                <div class="total-visor-caixa">
+                  <span>TOTAL:</span>
+                  <span id="valor-total-caixa">R$ 0,00</span>
                 </div>
               </div>
 
-              <div class="carteira-notas-f14">
-                <div style="font-size:0.78rem; font-weight:900; color:#37474F;">
-                  ${carteiraLimitada
-                    ? `👇 Suas notas na carteira (Total: ${formatarReal(meta.orcamento)}) — toque para pagar:`
-                    : '👇 Toque nas notas abaixo para pagar a compra:'}
+              <div class="painel-pagamento-f14">
+                <div class="resumo-pago-troco">
+                  <div>💵 Você entregou: <span id="valor-pago-f14" style="color:#1565C0;">R$ 0,00</span></div>
+                  <div id="notas-selecionadas-texto" class="notas-selecionadas-msg">Nenhuma nota selecionada</div>
                 </div>
-                <div class="botoes-notas-pagamento">
-                  ${listaNotasExibir.map(n => `
-                    <button type="button" class="btn-nota-pagar" data-uid="${n.uid}" data-valor="${n.valor}" disabled>
-                      ${n.svg}
-                    </button>
-                  `).join('')}
+
+                <div class="destaque-troco-box" id="box-troco-f14">
+                  Aguardando passar os produtos no caixa...
+                </div>
+
+                <div class="acoes-pagamento-f14">
+                  <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f14-ouvir-caixa" aria-label="Ouvir novamente">❓</button>
+                  <button type="button" class="btn-limpar-pagamento" id="btn-limpar-notas" disabled>🔄 Limpar</button>
+                  <button type="button" class="btn-confirmar-pagamento" id="btn-pagar-caixa" disabled>💰 Pagar</button>
                 </div>
               </div>
             </div>
+
+            <div class="carteira-notas-f14">
+              <div class="titulo-carteira-f14">
+                ${carteiraLimitada
+                  ? `👇 Suas notas na carteira (Total: ${formatarReal(meta.orcamento)}) — toque para pagar:`
+                  : '👇 Toque nas notas abaixo para pagar a compra:'}
+              </div>
+              <div class="botoes-notas-pagamento">
+                ${listaNotasExibir.map(n => `
+                  <button type="button" class="btn-nota-pagar" data-uid="${n.uid}" data-valor="${n.valor}" disabled>
+                    ${n.svg}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
           </div>
-        `;
+        `);
 
         const cupomEl = document.getElementById('cupom-itens-caixa');
         const totalEl = document.getElementById('valor-total-caixa');
@@ -626,6 +670,10 @@ window.Fases[14] = {
         const btnPagar = document.getElementById('btn-pagar-caixa');
         const btnsNotas = area.querySelectorAll('.btn-nota-pagar');
 
+        acaoOuvirAtual = () => {
+          falar(`O total da sua compra deu ${textoReaisPorExtenso(totalCompra)}! Escolha as notas abaixo para pagar!`);
+        };
+
         function atualizarDisplayPagamento() {
           pagoEl.textContent = formatarReal(valorPago);
           notasTextoEl.textContent = notasUsadas.length > 0
@@ -634,9 +682,9 @@ window.Fases[14] = {
         }
 
         let somaParcial = 0;
-        const timerBip = setInterval(() => {
+        timerBipGlobal = setInterval(() => {
           if (!faseEstaAtiva()) {
-            clearInterval(timerBip);
+            limparTimers();
             return;
           }
 
@@ -647,13 +695,13 @@ window.Fases[14] = {
 
             const linha = document.createElement('div');
             linha.className = 'linha-cupom-caixa';
-            linha.innerHTML = `<span>${item.icone ? item.icone('svg-produto-mini-f14') : item.emoji} ${item.nome}</span><span>${formatarReal(item.preco)}</span>`;
+            linha.innerHTML = `<span class="cupom-nome-item">${item.icone ? item.icone('svg-produto-mini-f14') : item.emoji} ${item.nome}</span><span class="cupom-preco-item">${formatarReal(item.preco)}</span>`;
             cupomEl.appendChild(linha);
 
             totalEl.textContent = formatarReal(somaParcial);
             itensComputados++;
           } else {
-            clearInterval(timerBip);
+            limparTimers();
             tituloCaixaEl.textContent = `🧾 Total da Compra: ${formatarReal(totalCompra)} — Escolha as notas para pagar!`;
             boxTrocoEl.textContent = `Total a pagar: ${formatarReal(totalCompra)}. Toque nas notas abaixo!`;
 
@@ -661,13 +709,11 @@ window.Fases[14] = {
             btnLimpar.disabled = false;
             btnPagar.disabled = false;
 
-            falar(`O total da sua compra deu ${textoReaisPorExtenso(totalCompra)}! Escolha as notas abaixo para pagar!`);
+            acaoOuvirAtual();
           }
         }, 550);
 
-        document.getElementById('btn-f14-ouvir-caixa').onclick = () => {
-          falar(`O total da sua compra deu ${textoReaisPorExtenso(totalCompra)}! Escolha as notas abaixo para pagar!`);
-        };
+        document.getElementById('btn-f14-ouvir-caixa').onclick = () => acaoOuvirAtual();
 
         btnsNotas.forEach(btn => {
           btn.addEventListener('click', () => {
