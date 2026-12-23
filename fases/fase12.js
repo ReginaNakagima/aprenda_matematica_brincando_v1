@@ -5,7 +5,31 @@
 window.Fases = window.Fases || {};
 
 window.Fases[12] = {
+  ultimaFala: '',
+
+  renderCard(conteudoHTML) {
+    return `
+      <div class="card-fase-padrao f12-card">
+        <div class="card-fase-header">
+          <span class="card-fase-titulo">Noção de tempo utilizando o Calendário</span>
+          <button
+            type="button"
+            class="btn-ouvir-novamente"
+            onclick="if (window.Fases[12] && window.Fases[12].reouvir) window.Fases[12].reouvir();"
+            aria-label="Ouvir de novo"
+          >
+            🔊 Ouvir de novo
+          </button>
+        </div>
+        <div class="card-fase-conteudo f12-conteudo">
+          ${conteudoHTML}
+        </div>
+      </div>
+    `;
+  },
+
   iniciar(areaJogo) {
+    const self = this;
     const area = areaJogo || document.getElementById('area-jogo');
     if (!area) return;
 
@@ -31,6 +55,10 @@ window.Fases[12] = {
 
     let desafioAtual = 'ontem';
     let tokenSessao = Date.now();
+    self.ultimaFala = '';
+    self.reouvir = () => {
+      if (self.ultimaFala) falar(self.ultimaFala);
+    };
 
     function faseEstaAtiva() {
       const telaFase = document.getElementById('tela-fase');
@@ -131,14 +159,21 @@ window.Fases[12] = {
       ];
       let sequenciaId = 0;
 
-      area.innerHTML = `
-        <div class="palco-calendario">
-          <div class="cartao-explicacao-ordem">
-            <h2 class="titulo-explicacao">📅 O Calendário e os Dias da Semana</h2>
-            <p class="texto-explicacao">
+      area.innerHTML = self.renderCard(`
+        <div class="f12-grid-etapa1">
+          <div class="f12-col-esq-etapa1">
+            <h2 class="titulo-explicacao f12-subtitulo">📅 O Calendário e os Dias da Semana</h2>
+            <p class="texto-explicacao f12-texto">
               Um ano tem <strong>12 meses</strong> e cada semana tem <strong>7 dias</strong>!
             </p>
-            <div class="grade-meses-mini">
+            <div class="botoes-explicacao-ordem f12-botoes-acao">
+              <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f12-ouvir1" aria-label="Ouvir novamente">❓</button>
+              <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f12-avancar1" aria-label="Continuar">👍</button>
+            </div>
+          </div>
+
+          <div class="f12-col-dir-etapa1">
+            <div class="grade-meses-mini f12-grade-meses">
               ${MESES.map((m, idx) => `
                 <div class="pill-mes" id="pill-mes-${idx}">
                   <span class="num-mes">${idx + 1}.</span>
@@ -146,18 +181,14 @@ window.Fases[12] = {
                 </div>
               `).join('')}
             </div>
-            <div class="grade-semana-mini">
+            <div class="grade-semana-mini f12-grade-semana">
               ${DIAS_SEMANA_CURTO.map((d, i) => `
                 <div class="pill-dia-sem ${i === 0 || i === 6 ? 'fim-semana' : ''}" id="pill-dia-${i}">${d}</div>
               `).join('')}
             </div>
-            <div class="botoes-explicacao-ordem">
-              <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f12-ouvir1" aria-label="Ouvir novamente">❓</button>
-              <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f12-avancar1" aria-label="Continuar">👍</button>
-            </div>
           </div>
         </div>
-      `;
+      `);
 
       function limparDestaques() {
         area.querySelectorAll('.pill-destaque-fala').forEach(el => el.classList.remove('pill-destaque-fala'));
@@ -210,6 +241,9 @@ window.Fases[12] = {
         falar('O calendário organiza o ano em 12 meses:', () => falarMes(0));
       }
 
+      self.ultimaFala = 'O calendário organiza o ano em 12 meses e cada semana tem 7 dias. Sábado e domingo são o fim de semana!';
+      self.reouvir = iniciarNarraçãoSincronizada;
+
       document.getElementById('btn-f12-ouvir1').onclick = iniciarNarraçãoSincronizada;
       document.getElementById('btn-f12-avancar1').onclick = () => {
         sequenciaId++;
@@ -259,7 +293,7 @@ window.Fases[12] = {
         `).join('');
 
         return `
-          <svg class="svg-mao-foto-real" viewBox="0 10 500 410" style="width: auto; max-width: 100%; height: clamp(88px, 27vh, 270px); display: block;" aria-hidden="true">
+          <svg class="svg-mao-foto-real" viewBox="0 10 500 410" aria-hidden="true">
             <image href="${caminhoImagem}" x="5" y="15" width="490" height="470" preserveAspectRatio="xMidYMid meet" />
             ${marcacoes}
           </svg>
@@ -269,39 +303,35 @@ window.Fases[12] = {
       const TODOS_PONTOS = [...mao1, ...mao2];
       let seqMaoId = 0;
 
-      area.innerHTML = `
-        <div class="palco-calendario palco-maos-f12" style="width: min(94vw, 940px); max-width: 94vw;">
-          <div class="cartao-explicacao-ordem" style="width: 100%; max-width: 100%; padding: clamp(4px, 1.2vh, 16px) clamp(10px, 1.8vw, 22px); gap: clamp(2px, 0.8vh, 8px);">
-            <h2 class="titulo-explicacao" style="margin: 0; font-size: clamp(0.9rem, 2.2vh, 1.45rem);">✊ Truque dos Ossinhos da Mão</h2>
-            <div class="legenda-bissexto" style="margin: 0; gap: 4px;">
-              <span class="tag-duracao tag-31" style="font-size: clamp(0.62rem, 1.5vh, 0.85rem); padding: 2px 7px;">⛰️ Ossinho = 31 dias</span>
-              <span class="tag-duracao tag-30" style="font-size: clamp(0.62rem, 1.5vh, 0.85rem); padding: 2px 7px;">🕳️ Vão = 30 dias</span>
-              <span class="tag-duracao tag-fev" style="font-size: clamp(0.62rem, 1.5vh, 0.85rem); padding: 2px 7px;">⭐ Fev = 28 (ou 29 no ano bissexto)</span>
-            </div>
-
-            <div class="grade-maos-f12" style="display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.5vw, 18px); width: 100%; margin: 2px auto;">
-              <div class="quadro-mao-item" style="background: #FFFDF7; border: 3px solid #FFD54F; border-radius: 16px; padding: clamp(3px, 0.8vh, 8px) 6px 2px; overflow: hidden; display: flex; flex-direction: column; align-items: center;">
-                <div class="titulo-mao-item" style="text-align: center; font-weight: 900; color: #E65100; font-size: clamp(0.75rem, 1.8vh, 1.25rem); margin-bottom: 1px;">
-                  1ª MÃO (JAN A JUL)
-                </div>
-                ${montarQuadroMao(mao1, 'img/mao_esquerda.png')}
-              </div>
-
-              <div class="quadro-mao-item" style="background: #FFFDF7; border: 3px solid #FFD54F; border-radius: 16px; padding: clamp(3px, 0.8vh, 8px) 6px 2px; overflow: hidden; display: flex; flex-direction: column; align-items: center;">
-                <div class="titulo-mao-item" style="text-align: center; font-weight: 900; color: #E65100; font-size: clamp(0.75rem, 1.8vh, 1.25rem); margin-bottom: 1px;">
-                  2ª MÃO (AGO A DEZ)
-                </div>
-                ${montarQuadroMao(mao2, 'img/mao_direita.png')}
-              </div>
-            </div>
-
-            <div class="botoes-explicacao-ordem" style="margin-top: 0;">
-              <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f12-ouvir-mao" aria-label="Ouvir novamente" style="width: clamp(40px, 11vh, 62px); height: clamp(40px, 11vh, 62px); font-size: clamp(1.1rem, 3.2vh, 1.8rem);">❓</button>
-              <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f12-avancar-mao" aria-label="Continuar" style="width: clamp(40px, 11vh, 62px); height: clamp(40px, 11vh, 62px); font-size: clamp(1.1rem, 3.2vh, 1.8rem);">👍</button>
+      area.innerHTML = self.renderCard(`
+        <div class="f12-wrap-maos">
+          <div class="f12-topo-maos">
+            <h2 class="titulo-explicacao f12-subtitulo">✊ Truque dos Ossinhos da Mão</h2>
+            <div class="legenda-bissexto f12-legenda-maos">
+              <span class="tag-duracao tag-31">⛰️ Ossinho = 31 dias</span>
+              <span class="tag-duracao tag-30">🕳️ Vão = 30 dias</span>
+              <span class="tag-duracao tag-fev">⭐ Fev = 28 (ou 29 no ano bissexto)</span>
             </div>
           </div>
+
+          <div class="grade-maos-f12">
+            <div class="quadro-mao-item">
+              <div class="titulo-mao-item">1ª MÃO (JAN A JUL)</div>
+              ${montarQuadroMao(mao1, 'img/mao_esquerda.png')}
+            </div>
+
+            <div class="quadro-mao-item">
+              <div class="titulo-mao-item">2ª MÃO (AGO A DEZ)</div>
+              ${montarQuadroMao(mao2, 'img/mao_direita.png')}
+            </div>
+          </div>
+
+          <div class="botoes-explicacao-ordem f12-botoes-acao">
+            <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f12-ouvir-mao" aria-label="Ouvir novamente">❓</button>
+            <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f12-avancar-mao" aria-label="Continuar">👍</button>
+          </div>
         </div>
-      `;
+      `);
 
       function limparMao() {
         area.querySelectorAll('.ativo-mao').forEach(el => el.classList.remove('ativo-mao'));
@@ -336,6 +366,9 @@ window.Fases[12] = {
         );
       }
 
+      self.ultimaFala = 'Truque dos ossinhos! Ossinho alto tem 31 dias, e o vão tem 30 dias. Fevereiro tem 28 dias, ou 29 no ano bissexto.';
+      self.reouvir = narrarCalomboMao;
+
       document.getElementById('btn-f12-ouvir-mao').onclick = narrarCalomboMao;
       document.getElementById('btn-f12-avancar-mao').onclick = () => {
         seqMaoId++;
@@ -344,7 +377,6 @@ window.Fases[12] = {
         renderizarEtapa2();
       };
 
-      // Inicia a contagem imediatamente no próximo frame após desenhar as mãos
       requestAnimationFrame(() => narrarCalomboMao());
     }
 
@@ -353,23 +385,27 @@ window.Fases[12] = {
       const textoFala =
         'Hoje é o dia atual. Ontem foi o dia que passou, e amanhã será o próximo dia. Aperte o joinha para jogar!';
 
-      area.innerHTML = `
-        <div class="palco-calendario">
-          <div class="cartao-explicacao-ordem">
-            <h2 class="titulo-explicacao">⏳ Ontem, Hoje e Amanhã</h2>
-            <p class="texto-explicacao">Observe como os dias andam no calendário:</p>
-            <div class="trio-tempo-cards">
-              <div class="card-tempo ontem">⬅️ ONTEM<br><small>Dia que já passou</small></div>
-              <div class="card-tempo hoje">⭐ HOJE<br><small>Dia atual</small></div>
-              <div class="card-tempo amanha">AMANHÃ ➡️<br><small>Próximo dia</small></div>
-            </div>
-            <div class="botoes-explicacao-ordem">
+      self.ultimaFala = textoFala;
+      self.reouvir = () => falar(textoFala);
+
+      area.innerHTML = self.renderCard(`
+        <div class="f12-grid-etapa2">
+          <div class="f12-col-esq-etapa2">
+            <h2 class="titulo-explicacao f12-subtitulo">⏳ Ontem, Hoje e Amanhã</h2>
+            <p class="texto-explicacao f12-texto">Observe como os dias andam no calendário:</p>
+            <div class="botoes-explicacao-ordem f12-botoes-acao">
               <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f12-ouvir2" aria-label="Ouvir novamente">❓</button>
               <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f12-avancar2" aria-label="Jogar">👍</button>
             </div>
           </div>
+
+          <div class="trio-tempo-cards f12-trio-tempo">
+            <div class="card-tempo ontem">⬅️ ONTEM<br><small>Dia que já passou</small></div>
+            <div class="card-tempo hoje">⭐ HOJE<br><small>Dia atual</small></div>
+            <div class="card-tempo amanha">AMANHÃ ➡️<br><small>Próximo dia</small></div>
+          </div>
         </div>
-      `;
+      `);
 
       document.getElementById('btn-f12-ouvir2').onclick = () => falar(textoFala);
       document.getElementById('btn-f12-avancar2').onclick = () => {
@@ -407,7 +443,7 @@ window.Fases[12] = {
       }
 
       return `
-        <div class="folha-calendario">
+        <div class="folha-calendario f12-folha-cal">
           <div class="cabecalho-calendario">${MESES[mesAlvo]} • ${anoAlvo}</div>
           <div class="grade-dias-calendario">
             ${DIAS_SEMANA_CURTO.map((ds, idx) => `
@@ -432,7 +468,6 @@ window.Fases[12] = {
 
       const mudaMesOntem = ontemReal.getMonth() !== mes;
       const mudaMesAmanha = amanhaReal.getMonth() !== mes;
-      const temDoisMeses = mudaMesOntem || mudaMesAmanha;
 
       let calendariosHTML = '';
       if (mudaMesOntem) {
@@ -456,14 +491,21 @@ window.Fases[12] = {
       const textoInicial =
         `Hoje é dia ${diaHoje} de ${MESES[mes]}. Toque no calendário: que dia foi ONTEM?`;
 
-      area.innerHTML = `
-        <div class="palco-calendario" style="${temDoisMeses ? 'max-width: 96vw;' : ''}">
-          <div class="barra-titulo-f12" id="pergunta-f12-cal">
-            🟡 Hoje é dia <strong>${diaHoje} de ${MESES[mes]}</strong>. Toque no dia que foi <strong>ONTEM</strong>!
+      self.ultimaFala = textoInicial;
+      self.reouvir = () => falar(self.ultimaFala);
+
+      area.innerHTML = self.renderCard(`
+        <div class="f12-grid-etapa3">
+          <div class="f12-col-esq-etapa3">
+            <div class="barra-titulo-f12 f12-pergunta-cal" id="pergunta-f12-cal">
+              🟡 Hoje é dia <strong>${diaHoje} de ${MESES[mes]}</strong>. Toque no dia que foi <strong>ONTEM</strong>!
+            </div>
           </div>
-          ${calendariosHTML}
+          <div class="f12-col-dir-etapa3">
+            ${calendariosHTML}
+          </div>
         </div>
-      `;
+      `);
 
       const perguntaEl = document.getElementById('pergunta-f12-cal');
       const celulas = area.querySelectorAll('.celula-dia-cal.clicavel');
@@ -491,6 +533,7 @@ window.Fases[12] = {
                 ? `Muito bem! Ontem foi ${ontemReal.getDate()}. Hoje é o último dia de ${MESES[mes]}! Toque no calendário de ${MESES[amanhaReal.getMonth()]}: qual dia será AMANHÃ?`
                 : `Muito bem! Ontem foi dia ${ontemReal.getDate()}. Agora toque no dia que será AMANHÃ!`;
 
+              self.ultimaFala = textoAmanha;
               perguntaEl.innerHTML = mudaMesAmanha
                 ? `🔵 Ontem foi <strong>${ontemReal.getDate()}</strong>! Agora toque no calendário de <strong>${MESES[amanhaReal.getMonth()]}</strong> no dia que será <strong>AMANHÃ</strong>!`
                 : `🔵 Ontem foi <strong>${ontemReal.getDate()}</strong>! Agora toque no dia que será <strong>AMANHÃ</strong>!`;
@@ -562,13 +605,16 @@ window.Fases[12] = {
       const falaInicial =
         'Vamos descobrir em qual dia da semana cairá o seu aniversário. Insira o dia, mês e de qual ano quer verificar?';
 
-      area.innerHTML = `
-        <div class="palco-calendario">
-          <div class="barra-titulo-f12">
-            🎂 Descubra em qual dia da semana cairá o seu aniversário!
-          </div>
-          <div class="layout-aniversario-grid">
-            <div class="form-aniversario-box">
+      self.ultimaFala = falaInicial;
+      self.reouvir = () => falar(self.ultimaFala);
+
+      area.innerHTML = self.renderCard(`
+        <div class="f12-grid-etapa4">
+          <div class="f12-col-esq-etapa4">
+            <div class="barra-titulo-f12 f12-pergunta-niver">
+              🎂 Descubra em qual dia da semana cairá o seu aniversário!
+            </div>
+            <div class="form-aniversario-box f12-form-niver">
               <div class="campo-niver">
                 <label for="niver-dia">Dia</label>
                 <select id="niver-dia">${opcoesDias}</select>
@@ -583,10 +629,12 @@ window.Fases[12] = {
               </div>
               <button type="button" class="btn-ver-calendario" id="btn-ver-niver">📅 Ver no Calendário</button>
             </div>
-            <div id="area-resultado-niver" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:6px;"></div>
+            <div id="f12-banner-e-concluir"></div>
           </div>
+
+          <div id="area-resultado-niver" class="f12-col-dir-etapa4"></div>
         </div>
-      `;
+      `);
 
       document.getElementById('btn-ver-niver').addEventListener('click', () => {
         const diaEscolhido = Number(document.getElementById('niver-dia').value);
@@ -624,10 +672,21 @@ window.Fases[12] = {
         const artigo = (diaSemanaIdx === 0 || diaSemanaIdx === 6) ? 'um' : 'uma';
         const fraseResultado = `Seu aniversário de ${diaEscolhido} de ${MESES[mesEscolhido]} em ${anoEscolhido} vai cair em ${artigo} ${nomeDiaSemana}!`;
 
+        self.ultimaFala = fraseResultado;
+
+        const bannerConcluir = document.getElementById('f12-banner-e-concluir');
+        if (bannerConcluir) {
+          bannerConcluir.innerHTML = `
+            <div class="resultado-aniversario-banner f12-banner-niver">🎉 ${fraseResultado}</div>
+            <button type="button" class="btn-ver-calendario btn-concluir-niver f12-btn-concluir" id="btn-concluir-f12">
+              🏆 Concluir Fase 12
+            </button>
+          `;
+        }
+
         const containerRes = document.getElementById('area-resultado-niver');
         containerRes.innerHTML = `
-          <div class="resultado-aniversario-banner">🎉 ${fraseResultado}</div>
-          <div class="folha-calendario">
+          <div class="folha-calendario f12-folha-cal">
             <div class="cabecalho-calendario">${MESES[mesEscolhido]} • ${anoEscolhido}</div>
             <div class="grade-dias-calendario">
               ${DIAS_SEMANA_CURTO.map((ds, idx) => `
@@ -636,22 +695,22 @@ window.Fases[12] = {
               ${celulasHTML}
             </div>
           </div>
-          <button type="button" class="btn-ver-calendario btn-concluir-niver" id="btn-concluir-f12">
-            🏆 Concluir Fase 12
-          </button>
         `;
 
         falar(fraseResultado);
 
-        document.getElementById('btn-concluir-f12').addEventListener('click', () => {
-          tokenSessao++;
-          tocarSom('acerto');
-          if (typeof Jogo !== 'undefined' && typeof Jogo.concluirFase === 'function') {
-            Jogo.concluirFase();
-          } else if (window.Jogo && typeof window.Jogo.concluirFase === 'function') {
-            window.Jogo.concluirFase();
-          }
-        });
+        const btnConcluir = document.getElementById('btn-concluir-f12');
+        if (btnConcluir) {
+          btnConcluir.addEventListener('click', () => {
+            tokenSessao++;
+            tocarSom('acerto');
+            if (typeof Jogo !== 'undefined' && typeof Jogo.concluirFase === 'function') {
+              Jogo.concluirFase();
+            } else if (window.Jogo && typeof window.Jogo.concluirFase === 'function') {
+              window.Jogo.concluirFase();
+            }
+          });
+        }
       });
 
       falar(falaInicial);
