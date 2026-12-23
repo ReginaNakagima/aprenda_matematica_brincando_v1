@@ -67,9 +67,28 @@ window.Fases[12] = {
       return !estaNoMapa && !mudouDeFase;
     }
 
+    function cancelarFala() {
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+    }
+
+    function irParaEtapa(funcaoEtapa) {
+      tokenSessao++;
+      const sessaoDestino = tokenSessao;
+      cancelarFala();
+      setTimeout(() => {
+        if (sessaoDestino === tokenSessao && faseEstaAtiva()) {
+          funcaoEtapa();
+        }
+      }, 120);
+    }
+
     function falar(texto, aoTerminar = null) {
       if (!faseEstaAtiva()) {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        cancelarFala();
         return;
       }
 
@@ -94,8 +113,8 @@ window.Fases[12] = {
 
         const fala = new SpeechSynthesisUtterance(texto);
         fala.lang = 'pt-BR';
-        fala.rate = 0.98;
-        fala.pitch = 1.15;
+        fala.rate = 0.96;
+        fala.pitch = 1.12;
 
         const mascoteFase = document.getElementById('mascote-fase');
         let concluido = false;
@@ -106,15 +125,17 @@ window.Fases[12] = {
           clearTimeout(timerFallback);
           if (mascoteFase) mascoteFase.classList.remove('falando');
           if (sessaoAtual === tokenSessao && faseEstaAtiva() && typeof aoTerminar === 'function') {
-            aoTerminar();
+            setTimeout(() => {
+              if (sessaoAtual === tokenSessao && faseEstaAtiva()) aoTerminar();
+            }, 100);
           }
         };
 
-        const timerFallback = setTimeout(finalizar, Math.max(850, texto.length * 85 + 500));
+        const timerFallback = setTimeout(finalizar, Math.max(950, texto.length * 90 + 600));
 
         fala.onstart = () => {
-          if (!faseEstaAtiva()) {
-            window.speechSynthesis.cancel();
+          if (!faseEstaAtiva() || sessaoAtual !== tokenSessao) {
+            cancelarFala();
             return;
           }
           if (mascoteFase) mascoteFase.classList.add('falando');
@@ -123,7 +144,11 @@ window.Fases[12] = {
         fala.onerror = finalizar;
 
         window._falaFase12 = fala;
-        window.speechSynthesis.speak(fala);
+        setTimeout(() => {
+          if (sessaoAtual === tokenSessao && faseEstaAtiva()) {
+            window.speechSynthesis.speak(fala);
+          }
+        }, 80);
       } catch (e) {
         if (typeof aoTerminar === 'function') {
           setTimeout(() => {
@@ -247,9 +272,8 @@ window.Fases[12] = {
       document.getElementById('btn-f12-ouvir1').onclick = iniciarNarraçãoSincronizada;
       document.getElementById('btn-f12-avancar1').onclick = () => {
         sequenciaId++;
-        tokenSessao++;
         tocarSom('acerto');
-        renderizarEtapaCalomboMao();
+        irParaEtapa(() => renderizarEtapaCalomboMao());
       };
 
       iniciarNarraçãoSincronizada();
@@ -258,20 +282,20 @@ window.Fases[12] = {
     // ETAPA 1B: QUANTOS DIAS TEM CADA MÊS (FOTOS REAIS INDIVIDUAIS DAS MÃOS)
     function renderizarEtapaCalomboMao() {
       const mao1 = [
-        { idx: 0, abrev: 'Jan', dias: '31',    fala: 'Ossinho: Janeiro, 31 dias.',           x: 68,  yLabel: 44, yNum: 138 },
-        { idx: 1, abrev: 'Fev', dias: '28/29', fala: 'Vão: Fevereiro, 28 ou 29 dias.',     x: 130, yLabel: 60, yNum: 158 },
-        { idx: 2, abrev: 'Mar', dias: '31',    fala: 'Ossinho: Março, 31 dias.',             x: 192, yLabel: 38, yNum: 132 },
-        { idx: 3, abrev: 'Abr', dias: '30',    fala: 'Vão: Abril, 30 dias.',                 x: 254, yLabel: 60, yNum: 158 },
-        { idx: 4, abrev: 'Mai', dias: '31',    fala: 'Ossinho: Maio, 31 dias.',              x: 316, yLabel: 38, yNum: 132 },
-        { idx: 5, abrev: 'Jun', dias: '30',    fala: 'Vão: Junho, 30 dias.',                 x: 376, yLabel: 60, yNum: 158 },
-        { idx: 6, abrev: 'Jul', dias: '31',    fala: 'Ossinho: Julho, 31 dias.',             x: 434, yLabel: 44, yNum: 138 }
+        { idx: 0, abrev: 'Jan', dias: '31',    fala: 'Ossinho: Janeiro, 31 dias.',        x: 68,  yLabel: 44, yNum: 138 },
+        { idx: 1, abrev: 'Fev', dias: '28/29', fala: 'No vão: Fevereiro, 28 ou 29 dias.', x: 130, yLabel: 60, yNum: 158 },
+        { idx: 2, abrev: 'Mar', dias: '31',    fala: 'Ossinho: Março, 31 dias.',          x: 192, yLabel: 38, yNum: 132 },
+        { idx: 3, abrev: 'Abr', dias: '30',    fala: 'No vão: Abril, 30 dias.',           x: 254, yLabel: 60, yNum: 158 },
+        { idx: 4, abrev: 'Mai', dias: '31',    fala: 'Ossinho: Maio, 31 dias.',           x: 316, yLabel: 38, yNum: 132 },
+        { idx: 5, abrev: 'Jun', dias: '30',    fala: 'No vão: Junho, 30 dias.',           x: 376, yLabel: 60, yNum: 158 },
+        { idx: 6, abrev: 'Jul', dias: '31',    fala: 'Ossinho: Julho, 31 dias.',          x: 434, yLabel: 44, yNum: 138 }
       ];
 
       const mao2 = [
         { idx: 7,  abrev: 'Ago', dias: '31', fala: 'Ossinho: Agosto, 31 dias.',   x: 78,  yLabel: 44, yNum: 138 },
-        { idx: 8,  abrev: 'Set', dias: '30', fala: 'Vão: Setembro, 30 dias.',     x: 142, yLabel: 60, yNum: 158 },
+        { idx: 8,  abrev: 'Set', dias: '30', fala: 'No vão: Setembro, 30 dias.',  x: 142, yLabel: 60, yNum: 158 },
         { idx: 9,  abrev: 'Out', dias: '31', fala: 'Ossinho: Outubro, 31 dias.',  x: 204, yLabel: 38, yNum: 132 },
-        { idx: 10, abrev: 'Nov', dias: '30', fala: 'Vão: Novembro, 30 dias.',     x: 268, yLabel: 60, yNum: 158 },
+        { idx: 10, abrev: 'Nov', dias: '30', fala: 'No vão: Novembro, 30 dias.',  x: 268, yLabel: 60, yNum: 158 },
         { idx: 11, abrev: 'Dez', dias: '31', fala: 'Ossinho: Dezembro, 31 dias.', x: 332, yLabel: 38, yNum: 132 }
       ];
 
@@ -314,21 +338,23 @@ window.Fases[12] = {
             </div>
           </div>
 
-          <div class="grade-maos-f12">
-            <div class="quadro-mao-item">
-              <div class="titulo-mao-item">1ª MÃO (JAN A JUL)</div>
-              ${montarQuadroMao(mao1, 'img/mao_esquerda.png')}
+          <div class="f12-maos-e-botoes">
+            <div class="grade-maos-f12">
+              <div class="quadro-mao-item">
+                <div class="titulo-mao-item">1ª MÃO (JAN A JUL)</div>
+                ${montarQuadroMao(mao1, 'img/mao_esquerda.png')}
+              </div>
+
+              <div class="quadro-mao-item">
+                <div class="titulo-mao-item">2ª MÃO (AGO A DEZ)</div>
+                ${montarQuadroMao(mao2, 'img/mao_direita.png')}
+              </div>
             </div>
 
-            <div class="quadro-mao-item">
-              <div class="titulo-mao-item">2ª MÃO (AGO A DEZ)</div>
-              ${montarQuadroMao(mao2, 'img/mao_direita.png')}
+            <div class="botoes-explicacao-ordem f12-botoes-acao f12-botoes-maos">
+              <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f12-ouvir-mao" aria-label="Ouvir novamente">❓</button>
+              <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f12-avancar-mao" aria-label="Continuar">👍</button>
             </div>
-          </div>
-
-          <div class="botoes-explicacao-ordem f12-botoes-acao">
-            <button type="button" class="btn-acao-explicacao btn-duvida-ordem" id="btn-f12-ouvir-mao" aria-label="Ouvir novamente">❓</button>
-            <button type="button" class="btn-acao-explicacao btn-joinha-ordem" id="btn-f12-avancar-mao" aria-label="Continuar">👍</button>
           </div>
         </div>
       `);
@@ -372,9 +398,8 @@ window.Fases[12] = {
       document.getElementById('btn-f12-ouvir-mao').onclick = narrarCalomboMao;
       document.getElementById('btn-f12-avancar-mao').onclick = () => {
         seqMaoId++;
-        tokenSessao++;
         tocarSom('acerto');
-        renderizarEtapa2();
+        irParaEtapa(() => renderizarEtapa2());
       };
 
       requestAnimationFrame(() => narrarCalomboMao());
@@ -409,10 +434,9 @@ window.Fases[12] = {
 
       document.getElementById('btn-f12-ouvir2').onclick = () => falar(textoFala);
       document.getElementById('btn-f12-avancar2').onclick = () => {
-        tokenSessao++;
         tocarSom('acerto');
         desafioAtual = 'ontem';
-        renderizarEtapa3();
+        irParaEtapa(() => renderizarEtapa3());
       };
 
       falar(textoFala);
@@ -566,7 +590,7 @@ window.Fases[12] = {
               const irParaAniversario = () => {
                 if (jaAvancou) return;
                 jaAvancou = true;
-                setTimeout(() => renderizarEtapa4(), 350);
+                irParaEtapa(() => renderizarEtapa4());
               };
 
               falar(`Excelente! Amanhã será dia ${descAmanha}!`, irParaAniversario);
@@ -703,6 +727,7 @@ window.Fases[12] = {
         if (btnConcluir) {
           btnConcluir.addEventListener('click', () => {
             tokenSessao++;
+            cancelarFala();
             tocarSom('acerto');
             if (typeof Jogo !== 'undefined' && typeof Jogo.concluirFase === 'function') {
               Jogo.concluirFase();
