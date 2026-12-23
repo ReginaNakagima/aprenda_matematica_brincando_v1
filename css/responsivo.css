@@ -3012,58 +3012,105 @@ body #mascote-fase.falando {
   }
 
   /* -------------------------------------------------------
-     MERCADINHO: 2 colunas compactas
+     MERCADINHO: 2 colunas compactas (tudo cabe com 3 itens na cesta)
      ------------------------------------------------------- */
+  .f14-card .barra-topo-f14 {
+    font-size: 0.6rem !important;
+    padding: 2px 6px !important;
+    line-height: 1.1 !important;
+  }
+
+  .f14-card .badge-orcamento-f14 {
+    font-size: 0.56rem !important;
+    padding: 1px 6px !important;
+    margin-top: 1px !important;
+  }
+
   .f14-card .layout-mercadinho-f14 {
-    gap: 8px !important;
+    gap: 6px !important;
     width: 100% !important;
+    align-items: stretch !important;
   }
 
   .f14-card .gondola-mercadinho {
     grid-template-columns: repeat(3, 1fr) !important;
-    gap: 4px !important;
+    gap: 3px !important;
+    padding: 3px !important;
   }
 
   .f14-card .produto-prateleira {
-    padding: 3px 4px !important;
+    padding: 2px 3px !important;
     gap: 1px !important;
+    min-height: 0 !important;
   }
 
   .f14-card .emoji-produto-f14 {
-    font-size: 1.2rem !important;
+    font-size: 1.05rem !important;
+    line-height: 1 !important;
   }
 
   .f14-card .svg-produto-f14 {
-    width: 32px !important;
-    height: 26px !important;
+    width: 28px !important;
+    height: 22px !important;
   }
 
   .f14-card .nome-produto-f14 {
-    font-size: 0.62rem !important;
+    font-size: 0.58rem !important;
+    line-height: 1.05 !important;
   }
 
   .f14-card .etiqueta-preco-f14 {
-    font-size: 0.58rem !important;
-    padding: 1px 5px !important;
+    font-size: 0.54rem !important;
+    padding: 1px 4px !important;
+    line-height: 1 !important;
   }
 
   .f14-card .painel-cesta-f14 {
-    padding: 4px 6px !important;
-    gap: 4px !important;
+    padding: 3px 5px !important;
+    gap: 3px !important;
+    justify-content: space-between !important;
   }
 
   .f14-card .titulo-cesta-f14 {
-    font-size: 0.68rem !important;
+    font-size: 0.64rem !important;
+    line-height: 1.1 !important;
+  }
+
+  .f14-card .lista-itens-cesta {
+    padding: 2px !important;
+    gap: 2px !important;
+    min-height: 0 !important;
   }
 
   .f14-card .linha-item-cesta {
-    font-size: 0.62rem !important;
-    padding: 2px 4px !important;
+    font-size: 0.56rem !important;
+    padding: 1px 4px !important;
+    line-height: 1.1 !important;
+  }
+
+  .f14-card .btn-remover-item-cesta {
+    padding: 0 4px !important;
+    font-size: 0.6rem !important;
+    min-width: 18px !important;
+    height: 18px !important;
+  }
+
+  .f14-card .botoes-cesta-f14 {
+    gap: 4px !important;
+    margin-top: 0 !important;
+  }
+
+  .f14-card .botoes-cesta-f14 .btn-duvida-ordem {
+    width: 28px !important;
+    height: 26px !important;
+    min-width: 28px !important;
+    font-size: 0.85rem !important;
   }
 
   .f14-card .btn-ir-caixa-f14 {
-    font-size: 0.66rem !important;
-    padding: 4px 8px !important;
+    font-size: 0.62rem !important;
+    padding: 3px 8px !important;
+    height: 26px !important;
   }
 
   /* -------------------------------------------------------
