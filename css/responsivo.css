@@ -3214,6 +3214,9 @@ body #mascote-fase.falando {
    FASE 15 — CARD BRANCO PADRÃO ("Temperatura e tabelas simples")
    ========================================================= */
 .f15-card {
+  width: min(94vw, 840px) !important;
+  max-width: 840px !important;
+  margin: 0 auto !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: stretch !important;
@@ -3275,6 +3278,17 @@ body #mascote-fase.falando {
   text-align: center;
   gap: 2px;
   width: 100%;
+}
+
+.f15-card .barra-topo-f15 {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  text-align: center !important;
+}
+
+.f15-card .cena-enfermaria-f15 {
+  width: 100% !important;
+  box-sizing: border-box !important;
 }
 
 .f15-card .titulo-f15 {
