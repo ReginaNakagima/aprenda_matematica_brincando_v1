@@ -83,10 +83,23 @@ window.Fases[16] = {
         .replace(/\b2\s+(centenas|dezenas|unidades)\b/gi, 'duas $1');
     }
 
+    let aoTerminarPendente = null; // coloque essa linha fora da função, junto de idFalaAtual
+
     function falar(texto, aoTerminar) {
       if (!faseEstaAtiva()) return;
+
+      // Se a fala anterior foi interrompida e tinha uma ação pendente (ex.: avançar etapa),
+      // executa ela imediatamente antes de iniciar a nova fala
+      if (typeof aoTerminarPendente === 'function') {
+        const pendente = aoTerminarPendente;
+        aoTerminarPendente = null;
+        pendente();
+        if (!faseEstaAtiva()) return;
+      }
+
       ultimaFala = texto;
       const meuId = ++idFalaAtual;
+      aoTerminarPendente = typeof aoTerminar === 'function' ? aoTerminar : null;
 
       const mascoteFase = document.getElementById('mascote-fase');
       const textoFalado = ajustarConcordanciaFala(texto);
@@ -97,6 +110,7 @@ window.Fases[16] = {
           setTimeout(() => {
             if (meuId !== idFalaAtual) return;
             if (mascoteFase) mascoteFase.classList.remove('falando');
+            aoTerminarPendente = null;
             if (faseEstaAtiva()) aoTerminar();
           }, 1800);
         }
@@ -120,8 +134,10 @@ window.Fases[16] = {
           if (timerSeguranca) clearTimeout(timerSeguranca);
           if (mascoteFase) mascoteFase.classList.remove('falando');
 
-          if (typeof aoTerminar === 'function' && faseEstaAtiva()) {
-            aoTerminar();
+          const callback = aoTerminarPendente;
+          aoTerminarPendente = null;
+          if (typeof callback === 'function' && faseEstaAtiva()) {
+            callback();
           }
         };
 
@@ -150,9 +166,11 @@ window.Fases[16] = {
       } catch (erro) {
         console.warn('Erro na síntese de voz:', erro);
         if (mascoteFase) mascoteFase.classList.remove('falando');
-        if (typeof aoTerminar === 'function' && meuId === idFalaAtual) {
+        const callback = aoTerminarPendente;
+        aoTerminarPendente = null;
+        if (typeof callback === 'function' && meuId === idFalaAtual) {
           setTimeout(() => {
-            if (faseEstaAtiva()) aoTerminar();
+            if (faseEstaAtiva()) callback();
           }, 1800);
         }
       }

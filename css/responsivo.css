@@ -4153,8 +4153,18 @@ body.f16-fundo-2ano #tela-fase {
   }
 
   .f16-cartao-corrida .corrida-barra-status {
-    padding: 3px 8px !important;
+    grid-area: status !important;
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
     font-size: 0.72rem !important;
+    line-height: 1.2 !important;
+    padding: 4px 10px !important;
+    margin: 2px 0 0 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
   }
 
   /* --- Etapa 2: QVL (3 cards à esquerda + botão Confirmar à direita) --- */
@@ -4178,36 +4188,46 @@ body.f16-fundo-2ano #tela-fase {
     margin: 0 !important;
   }
 
+  /* --- Etapa 2: QVL mais compacto para caber os valores abaixo de - / + --- */
   .f16-qvl {
-    grid-area: qvl !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
     gap: 6px !important;
     margin: 0 !important;
-    width: 100% !important;
   }
 
   .f16-qvl-col {
-    padding: 4px 6px !important;
-    gap: 3px !important;
+    padding: 4px 6px 5px !important;
+    gap: 2px !important;
   }
 
   .f16-qvl-sigla {
-    font-size: 0.68rem !important;
+    font-size: 0.66rem !important;
     padding: 2px 4px !important;
   }
 
   .f16-qvl-visor {
-    font-size: 1.25rem !important;
-    min-height: 28px !important;
-    padding: 2px !important;
+    font-size: 1.2rem !important;
+    min-height: 26px !important;
+    height: 28px !important;
+    padding: 0 !important;
+  }
+
+  .f16-qvl-controles {
+    gap: 4px !important;
+    margin: 2px 0 !important;
   }
 
   .f16-btn-ajuste {
-    width: 26px !important;
-    height: 26px !important;
-    font-size: 0.95rem !important;
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 0.9rem !important;
+  }
+
+  /* Reduz o número de apoio embaixo (ex: 300, 40, 2) */
+  .f16-qvl-col small,
+  .f16-qvl-valor {
+    font-size: 0.76rem !important;
+    line-height: 1.1 !important;
+    margin: 0 !important;
   }
 
   /* --- Etapa 3: Leitura por extenso (4 opções em 1 única linha) --- */
