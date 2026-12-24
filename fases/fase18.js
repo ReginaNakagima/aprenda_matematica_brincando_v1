@@ -312,6 +312,7 @@ window.Fases[18] = {
             🔊 Ouvir de novo
           </button>
         </div>
+        <div class="f18-titulo-fase">Adição e Subtração com Reagrupamento</div>
       `;
     }
 

@@ -1242,11 +1242,20 @@ body.fundo-2ano #tela-fase {
 /* ==========================================================================
    FASE 18: ADIÇÃO E SUBTRAÇÃO COM REAGRUPAMENTO (VAI UM E EMPRÉSTIMO)
    ========================================================================== */
-body.f18-fundo-2ano {
-  background-image: url('../img/fundo_2ano.png') !important;
-  background-size: cover !important;
-  background-position: center center !important;
-  background-repeat: no-repeat !important;
+/* Título da Fase 18 dentro do card */
+.f18-titulo-fase {
+  display: inline-block;
+  align-self: center;
+  margin: 0 auto 4px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #5b21b6;
+  background: #f5f3ff;
+  border: 1.5px solid #c4b5fd;
+  text-align: center;
+  line-height: 1.2;
 }
 
 .f18-palco-conta-unica {

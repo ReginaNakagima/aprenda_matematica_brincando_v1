@@ -4501,7 +4501,12 @@ body #mascote-fase.falando {
   }
 }
 
-  /* Fase 18 - Deitado */
+/* ==========================================================================
+   5. FASE 18 (ADIÇÃO E SUBTRAÇÃO COM REAGRUPAMENTO) — CELULAR DEITADO
+   ========================================================================== */
+@media (orientation: landscape) and (max-height: 680px),
+       (orientation: landscape) and (pointer: coarse) {
+
   #area-jogo:has(.f18-wrapper) {
     max-height: 100% !important;
     overflow-y: auto !important;
@@ -4515,6 +4520,7 @@ body #mascote-fase.falando {
   }
 
   .f16-cartao.f18-cartao {
+    position: relative !important;
     width: 96vw !important;
     max-width: 880px !important;
     max-height: 100% !important;
@@ -4527,6 +4533,23 @@ body #mascote-fase.falando {
   .f18-wrapper .f16-topo-interno { margin-bottom: 1px !important; min-height: 22px !important; }
   .f18-wrapper .f16-bolinha { width: 8px !important; height: 8px !important; }
   .f18-wrapper .f16-btn-repetir { padding: 2px 8px !important; font-size: 0.72rem !important; }
+
+  /* Sobe o título para o meio da linha do topo (entre bolinhas e Ouvir de novo) */
+  .f18-cartao .f18-titulo-fase {
+    position: absolute !important;
+    top: 5px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    margin: 0 !important;
+    font-size: 0.66rem !important;
+    padding: 2px 8px !important;
+    white-space: nowrap !important;
+    max-width: 52% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    z-index: 2 !important;
+  }
+
   .f18-wrapper .f16-enunciado { font-size: 0.85rem !important; margin-bottom: 3px !important; line-height: 1.1 !important; }
 
   .f18-palco-conta-unica {
@@ -4587,8 +4610,7 @@ body #mascote-fase.falando {
   .f18-btn-opcao { padding: 3px 12px !important; font-size: 0.86rem !important; min-width: 38px !important; }
   .f18-wrapper .corrida-barra-status { padding: 2px 6px !important; font-size: 0.7rem !important; margin-top: 2px !important; }
   .f18-wrapper .oculto { display: none !important; }
-  .f18-explicacao-coluna-direita { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
-  .f18-acoes-explicacao-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+}
 
 /* ==========================================================================
    FASE 19 (INTRODUÇÃO À MULTIPLICAÇÃO) - RESPONSIVO MOBILE
