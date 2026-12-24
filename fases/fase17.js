@@ -236,6 +236,7 @@ window.Fases[17] = {
       return `
         <div class="f16-topo-interno">
           <div class="f16-bolinhas">${bolinhas}</div>
+          <div class="f16-titulo-fase f17-titulo-fase">Números pares e ímpares</div>
           <button type="button" class="f16-btn-repetir" id="btn-ouvir-novamente">
             🔊 Ouvir de novo
           </button>
