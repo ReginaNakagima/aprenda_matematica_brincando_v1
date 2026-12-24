@@ -70,3 +70,15 @@ Cuida apenas da aparência das atividades das fases do 2º Ano (no computador).
     - O que fica aqui: Todas as @media queries (portrait e landscape), começando por um bloco global (tamanho e posição únicos de #mascote-fase, #topo, #area-jogo, mapa) e depois os ajustes de layout específicos de cada fase.
 
     - Regra de ouro: Deve ser sempre o último CSS carregado no <head> do index.html
+
+-----------------------------------------------
+
+No seu projeto, a arquitetura está separada por responsabilidade:
+
+index.html / main.js / base.css / mapa.css: estrutura geral, navegação entre fases e estilos base/mapa.
+
+fase-1no.css e fase-2no.css: estilos visuais específicos das fases do 1º e do 2º ano (cartões, botões, lousas, tabelas, cores).
+
+responsivo.css: adaptações de layout e tamanho para diferentes telas e orientações (celular em pé, celular deitado e notebook).
+
+Arquivos das fases (fase15.js, fase16.js, etc.): montam o HTML interno do card, controlam as etapas, o áudio/fala e as interações.

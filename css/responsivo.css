@@ -3612,12 +3612,305 @@ body #mascote-fase.falando {
 }
 
 /* ==========================================================================
-   ANIMAÇÃO DA CORUJA DA FASE 20 (COMPATÍVEL COM .falando)
+   RESPONSIVO REVISADO - 2º ANO (FASE 16: SISTEMA DE NUMERAÇÃO DECIMAL ATÉ 1.000)
    ========================================================================== */
-.f20-coruja-svg.falando,
-body.f20-coruja-falando .f20-coruja-svg {
-  animation: corujaFalando 0.45s ease-in-out infinite !important;
-  transform-origin: center bottom;
+
+/* Notebook / telas com altura reduzida */
+@media (max-width: 1100px) and (max-height: 780px) {
+  .f16-wrapper {
+    padding: 2px 12px 6px;
+  }
+
+  .f16-cartao {
+    padding: 8px 16px 10px;
+    border-radius: 22px;
+  }
+
+  .f16-titulo-fase {
+    padding: 3px 12px;
+    font-size: 0.8rem;
+    margin-bottom: 4px;
+  }
+
+  .f16-enunciado {
+    font-size: 1.06rem;
+    margin-bottom: 6px;
+  }
+
+  .corrida-arena-superior {
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+
+  .dado-moldura-box {
+    padding: 6px 12px 8px;
+    min-width: 185px;
+  }
+
+  .dado-cubo-3d,
+  .svg-dado-face {
+    width: 44px;
+    height: 44px;
+  }
+
+  .corrida-canvas-box {
+    height: 74px;
+  }
+
+  .f16-qvl,
+  .f16-duelo,
+  .f16-placa-extenso {
+    margin: 10px 0 12px;
+  }
+}
+
+/* Celular em pé (portrait) */
+@media (max-width: 680px) and (orientation: portrait) {
+  .f16-wrapper {
+    padding: 4px 10px 10px;
+  }
+
+  .f16-cartao {
+    padding: 8px 10px 12px;
+    border-width: 3px;
+    border-radius: 20px;
+  }
+
+  .f16-topo-interno {
+    gap: 6px;
+    padding-bottom: 4px;
+    margin-bottom: 4px;
+  }
+
+  .f16-btn-repetir {
+    padding: 5px 10px;
+    font-size: 0.78rem;
+  }
+
+  .f16-titulo-fase {
+    font-size: 0.76rem;
+    padding: 3px 10px;
+    margin-bottom: 4px;
+  }
+
+  .f16-enunciado {
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+
+  .f16-destaque-num {
+    font-size: 1.1rem;
+    padding: 1px 8px;
+  }
+
+  .corrida-arena-superior {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .dado-moldura-box {
+    flex: 1 1 175px;
+    min-width: 0;
+    padding: 6px 10px;
+  }
+
+  .corrida-placar-vs {
+    padding: 8px 12px;
+    gap: 10px;
+  }
+
+  /* Mantém C, D e U lado a lado no celular em pé para evitar rolagem excessiva */
+  .corrida-lousa-3col {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .corrida-col-lousa {
+    padding: 6px 4px;
+    border-radius: 14px;
+  }
+
+  .corrida-cabecalho {
+    font-size: 0.74rem;
+    padding: 3px 4px;
+  }
+
+  .corrida-canvas-box {
+    height: 72px;
+  }
+
+  .f16-grade-sinais-dica,
+  .f16-opcoes {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .f16-qvl {
+    gap: 6px;
+    margin: 8px 0 12px;
+  }
+
+  .f16-qvl-col {
+    flex: 1 1 0;
+    min-width: 92px;
+    padding: 8px 4px;
+  }
+
+  .f16-qvl-sigla {
+    font-size: 0.72rem;
+    padding: 3px 4px;
+  }
+
+  .f16-qvl-visor {
+    width: 46px;
+    height: 42px;
+    font-size: 1.4rem;
+  }
+
+  .f16-btn-ajuste {
+    width: 32px;
+    height: 30px;
+    font-size: 1.05rem;
+  }
+
+  .f16-qvl-mais {
+    display: none;
+  }
+
+  .f16-placa-extenso {
+    font-size: 1.1rem;
+    padding: 10px 12px;
+  }
+
+  .f16-btn-opcao {
+    font-size: 1.15rem;
+    padding: 10px 12px;
+  }
+
+  .f16-num-grande {
+    font-size: 1.6rem;
+  }
+
+  .f16-slot-sinal {
+    width: 52px;
+    height: 52px;
+    font-size: 1.6rem;
+  }
+}
+
+/* Celular deitado (landscape) */
+@media (max-height: 540px) and (orientation: landscape) {
+  .f16-wrapper {
+    padding: 2px 10px 4px;
+  }
+
+  .f16-cartao {
+    padding: 6px 12px 8px;
+    border-width: 3px;
+    border-radius: 16px;
+  }
+
+  .f16-topo-interno {
+    padding-bottom: 3px;
+    margin-bottom: 3px;
+  }
+
+  .f16-titulo-fase {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    margin-bottom: 3px;
+  }
+
+  .f16-enunciado {
+    font-size: 0.94rem;
+    margin-bottom: 4px;
+  }
+
+  .corrida-arena-superior {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+
+  .dado-moldura-box {
+    min-width: 150px;
+    padding: 4px 10px;
+  }
+
+  .dado-placa-topo {
+    font-size: 0.76rem;
+    padding: 2px 8px;
+    margin-bottom: 3px;
+  }
+
+  .dado-chamada {
+    font-size: 0.78rem;
+  }
+
+  .dado-cubo-3d,
+  .svg-dado-face {
+    width: 34px;
+    height: 34px;
+  }
+
+  .dado-base-verde {
+    display: none;
+  }
+
+  .corrida-placar-vs {
+    padding: 6px 12px;
+  }
+
+  .placar-lado strong {
+    font-size: 1.1rem;
+  }
+
+  .corrida-lousa-3col {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .corrida-col-lousa {
+    padding: 4px 6px;
+  }
+
+  .corrida-cabecalho,
+  .corrida-sorteado {
+    margin-bottom: 3px;
+  }
+
+  .corrida-sorteado {
+    width: 28px;
+    height: 22px;
+    font-size: 0.85rem;
+  }
+
+  .corrida-canvas-box {
+    height: 54px;
+    margin-bottom: 4px;
+  }
+
+  .corrida-btn-mini {
+    height: 26px;
+    font-size: 0.85rem;
+  }
+
+  .corrida-barra-status {
+    padding: 3px 8px;
+    font-size: 0.78rem;
+  }
+
+  .f16-qvl,
+  .f16-duelo,
+  .f16-placa-extenso,
+  .f16-grade-sinais-dica {
+    margin: 6px 0 8px;
+  }
 }
 
 /* Fase 17 (Pares e Ímpares) - Deitado */
@@ -3879,6 +4172,15 @@ body.f20-coruja-falando .f20-coruja-svg {
   .f19-opcoes-grid { gap: 6px !important; }
   .f19-btn-opcao { min-width: 50px !important; padding: 4px 12px !important; font-size: 0.86rem !important; border-radius: 10px !important; }
   .f19-status { display: none !important; }
+}
+
+/* ==========================================================================
+   ANIMAÇÃO DA CORUJA DA FASE 20 (COMPATÍVEL COM .falando)
+   ========================================================================== */
+.f20-coruja-svg.falando,
+body.f20-coruja-falando .f20-coruja-svg {
+  animation: corujaFalando 0.45s ease-in-out infinite !important;
+  transform-origin: center bottom;
 }
 
 /* ==========================================================================

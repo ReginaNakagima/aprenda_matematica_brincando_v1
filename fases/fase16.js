@@ -5,6 +5,7 @@ window.Fases[16] = {
     const area = areaJogo || document.getElementById('area-jogo');
     if (!area) return;
 
+    const tituloFase = 'Sistema de Numeração Decimal até 1.000';
     const sessaoToken = `${Date.now()}_${Math.random()}`;
     area.dataset.fase16Token = sessaoToken;
 
@@ -13,6 +14,8 @@ window.Fases[16] = {
     let bloqueado = false;
     let ultimaFala = '';
     let audioCtx = null;
+    let sessaoEncerrada = false;
+    const limpadoresSessao = [];
 
     const corrida = {
       lancamentoAtual: 0,
@@ -25,61 +28,85 @@ window.Fases[16] = {
       tracosPorColuna: [[], [], []]
     };
 
-    const faseEstaAtiva = () => area && area.dataset.fase16Token === sessaoToken;
+    const faseEstaAtiva = () => !sessaoEncerrada && area && area.dataset.fase16Token === sessaoToken;
+
+    function registrarLimpeza(fn) {
+      if (typeof fn === 'function') {
+        limpadoresSessao.push(fn);
+      }
+    }
+
+    function executarLimpezaSessao() {
+      while (limpadoresSessao.length > 0) {
+        const fn = limpadoresSessao.pop();
+        try {
+          fn();
+        } catch (_) {}
+      }
+    }
 
     /* Aplica o plano de fundo do 2º Ano */
     function aplicarFundoFase16() {
-    document.body.classList.add('f16-fundo-2ano');
+      document.body.classList.add('f16-fundo-2ano');
     }
 
-    /* Remove o plano de fundo específico da Fase 16 */
+    /* Remove o plano de fundo específico da Fase 16 e encerra a sessão */
     function removerFundoFase16() {
-    document.body.classList.remove('f16-fundo-2ano');
+      if (sessaoEncerrada) return;
+      sessaoEncerrada = true;
+      document.body.classList.remove('f16-fundo-2ano');
+      executarLimpezaSessao();
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (_) {}
     }
 
     aplicarFundoFase16();
 
     const observadorSaida = new MutationObserver(() => {
-    if (!faseEstaAtiva() || !area.querySelector('.f16-wrapper')) {
+      if (!area.dataset.fase16Token || area.dataset.fase16Token !== sessaoToken || !area.querySelector('.f16-wrapper')) {
         removerFundoFase16();
         observadorSaida.disconnect();
-    }
+      }
     });
 
     observadorSaida.observe(area, { childList: true });
+    registrarLimpeza(() => observadorSaida.disconnect());
 
     let idFalaAtual = 0;
 
     function ajustarConcordanciaFala(texto) {
-        return String(texto)
-            .replace(/\b1\s+(centena|dezena|unidade)\b/gi, 'uma $1')
-            .replace(/\b2\s+(centenas|dezenas|unidades)\b/gi, 'duas $1');
+      return String(texto)
+        .replace(/\b1\s+(centena|dezena|unidade)\b/gi, 'uma $1')
+        .replace(/\b2\s+(centenas|dezenas|unidades)\b/gi, 'duas $1');
     }
 
     function falar(texto, aoTerminar) {
-        if (!faseEstaAtiva()) return;
-        ultimaFala = texto;
-        const meuId = ++idFalaAtual;
+      if (!faseEstaAtiva()) return;
+      ultimaFala = texto;
+      const meuId = ++idFalaAtual;
 
-        const mascoteFase = document.getElementById('mascote-fase');
-        const textoFalado = ajustarConcordanciaFala(texto);
+      const mascoteFase = document.getElementById('mascote-fase');
+      const textoFalado = ajustarConcordanciaFala(texto);
 
-        if (!('speechSynthesis' in window)) {
-            if (mascoteFase) mascoteFase.classList.add('falando');
-            if (typeof aoTerminar === 'function') {
-            setTimeout(() => {
-                if (meuId !== idFalaAtual) return;
-                if (mascoteFase) mascoteFase.classList.remove('falando');
-                if (faseEstaAtiva()) aoTerminar();
-            }, 1800);
-            }
-            return;
-    }
+      if (!('speechSynthesis' in window)) {
+        if (mascoteFase) mascoteFase.classList.add('falando');
+        if (typeof aoTerminar === 'function') {
+          setTimeout(() => {
+            if (meuId !== idFalaAtual) return;
+            if (mascoteFase) mascoteFase.classList.remove('falando');
+            if (faseEstaAtiva()) aoTerminar();
+          }, 1800);
+        }
+        return;
+      }
 
-    try {
+      try {
         window.speechSynthesis.cancel();
         if (window.speechSynthesis.paused) {
-        window.speechSynthesis.resume();
+          window.speechSynthesis.resume();
         }
         if (mascoteFase) mascoteFase.classList.remove('falando');
 
@@ -87,49 +114,49 @@ window.Fases[16] = {
         let timerSeguranca = null;
 
         const concluir = () => {
-        if (finalizado || meuId !== idFalaAtual) return;
-        finalizado = true;
+          if (finalizado || meuId !== idFalaAtual) return;
+          finalizado = true;
 
-        if (timerSeguranca) clearTimeout(timerSeguranca);
-        if (mascoteFase) mascoteFase.classList.remove('falando');
+          if (timerSeguranca) clearTimeout(timerSeguranca);
+          if (mascoteFase) mascoteFase.classList.remove('falando');
 
-        if (typeof aoTerminar === 'function' && faseEstaAtiva()) {
+          if (typeof aoTerminar === 'function' && faseEstaAtiva()) {
             aoTerminar();
-        }
-    };
-
-    const tempoSeguranca = Math.min(22000, Math.max(4500, textoFalado.length * 130));
-    timerSeguranca = setTimeout(concluir, tempoSeguranca);
-
-    setTimeout(() => {
-        if (meuId !== idFalaAtual || !faseEstaAtiva()) return;
-
-        const fala = new SpeechSynthesisUtterance(textoFalado);
-        fala.lang = 'pt-BR';
-        fala.rate = 0.96;
-        fala.pitch = 1.08;
-
-        fala.onstart = () => {
-            if (meuId === idFalaAtual && mascoteFase && faseEstaAtiva()) {
-            mascoteFase.classList.add('falando');
-            }
+          }
         };
 
-        fala.onend = concluir;
-        fala.onerror = concluir;
+        const tempoSeguranca = Math.min(22000, Math.max(4500, textoFalado.length * 130));
+        timerSeguranca = setTimeout(concluir, tempoSeguranca);
 
-        window.speechSynthesis.speak(fala);
+        setTimeout(() => {
+          if (meuId !== idFalaAtual || !faseEstaAtiva()) return;
+
+          const fala = new SpeechSynthesisUtterance(textoFalado);
+          fala.lang = 'pt-BR';
+          fala.rate = 0.96;
+          fala.pitch = 1.08;
+
+          fala.onstart = () => {
+            if (meuId === idFalaAtual && mascoteFase && faseEstaAtiva()) {
+              mascoteFase.classList.add('falando');
+            }
+          };
+
+          fala.onend = concluir;
+          fala.onerror = concluir;
+
+          window.speechSynthesis.speak(fala);
         }, 50);
-    } catch (erro) {
+      } catch (erro) {
         console.warn('Erro na síntese de voz:', erro);
         if (mascoteFase) mascoteFase.classList.remove('falando');
         if (typeof aoTerminar === 'function' && meuId === idFalaAtual) {
-        setTimeout(() => {
+          setTimeout(() => {
             if (faseEstaAtiva()) aoTerminar();
-        }, 1800);
+          }, 1800);
+        }
       }
     }
-  }
 
     function tocarSom(tipo) {
       try {
@@ -186,6 +213,10 @@ window.Fases[16] = {
 
     function bloquearInteracao() {
       bloqueado = true;
+    }
+
+    function renderizarTituloFase() {
+      return `<div class="f16-titulo-fase">${tituloFase}</div>`;
     }
 
     function renderizarTopoInterno() {
@@ -491,17 +522,12 @@ window.Fases[16] = {
 
     const recognizer = new DigitRecognizer();
 
-    // 0
     recognizer.addTemplate('0', [[
       new Point(50, 10), new Point(25, 25), new Point(20, 50), new Point(25, 75),
       new Point(50, 90), new Point(75, 75), new Point(80, 50), new Point(75, 25), new Point(50, 10)
     ]]);
-
-    // 1 simples e 1 com nariz
     recognizer.addTemplate('1', [[new Point(50, 10), new Point(50, 50), new Point(50, 90)]]);
     recognizer.addTemplate('1', [[new Point(35, 25), new Point(50, 10), new Point(50, 50), new Point(50, 90)]]);
-
-    // 2 sem laço e 2 cursivo com laço
     recognizer.addTemplate('2', [[
       new Point(25, 25), new Point(50, 10), new Point(75, 25),
       new Point(65, 55), new Point(25, 90), new Point(80, 90)
@@ -511,14 +537,10 @@ window.Fases[16] = {
       new Point(60, 60), new Point(35, 85), new Point(25, 80),
       new Point(40, 70), new Point(70, 88), new Point(85, 80)
     ]]);
-
-    // 3
     recognizer.addTemplate('3', [[
       new Point(25, 20), new Point(55, 10), new Point(75, 25),
       new Point(50, 48), new Point(78, 70), new Point(55, 90), new Point(25, 80)
     ]]);
-
-    // 4 fechado (1 traço e 2 traços) + 4 aberto (2 traços)
     recognizer.addTemplate('4', [[
       new Point(65, 10), new Point(20, 62), new Point(82, 62),
       new Point(65, 62), new Point(65, 10), new Point(65, 92)
@@ -531,8 +553,6 @@ window.Fases[16] = {
       [new Point(28, 12), new Point(28, 62), new Point(82, 62)],
       [new Point(65, 12), new Point(65, 52), new Point(65, 92)]
     ]);
-
-    // 5 em 1 traço e em 2 traços
     recognizer.addTemplate('5', [[
       new Point(75, 10), new Point(30, 10), new Point(28, 45),
       new Point(60, 42), new Point(78, 65), new Point(55, 90), new Point(25, 80)
@@ -541,25 +561,17 @@ window.Fases[16] = {
       [new Point(30, 12), new Point(28, 45), new Point(62, 42), new Point(78, 68), new Point(52, 90), new Point(25, 80)],
       [new Point(30, 12), new Point(78, 12)]
     ]);
-
-    // 6
     recognizer.addTemplate('6', [[
       new Point(70, 15), new Point(35, 45), new Point(28, 75),
       new Point(55, 90), new Point(78, 70), new Point(55, 50), new Point(30, 65)
     ]]);
-
-    // 7
     recognizer.addTemplate('7', [[
       new Point(22, 12), new Point(78, 12), new Point(42, 90)
     ]]);
-
-    // 8
     recognizer.addTemplate('8', [[
       new Point(50, 48), new Point(28, 30), new Point(50, 10), new Point(72, 30),
       new Point(50, 48), new Point(24, 70), new Point(50, 90), new Point(76, 70), new Point(50, 48)
     ]]);
-
-    // 9
     recognizer.addTemplate('9', [[
       new Point(72, 32), new Point(50, 10), new Point(26, 28),
       new Point(50, 46), new Point(72, 32), new Point(68, 90)
@@ -581,13 +593,8 @@ window.Fases[16] = {
       const alt = Math.max(24, maxY - minY);
       const proporcao = larg / alt;
 
-      let supDir = 0;
-      let supEsq = 0;
-      let infDir = 0;
-      let infEsq = 0;
-      let infEsqExtremo = 0;
-      let somaXTopo = 0, qtdTopo = 0;
-      let somaXBase = 0, qtdBase = 0;
+      let supDir = 0, supEsq = 0, infDir = 0, infEsq = 0, infEsqExtremo = 0;
+      let somaXTopo = 0, qtdTopo = 0, somaXBase = 0, qtdBase = 0;
 
       todos.forEach(p => {
         const nx = (p.x - minX) / larg;
@@ -645,9 +652,7 @@ window.Fases[16] = {
       const esperadoStr = String(algarismoEsperado);
       const scoreEsperado = resultado.allScores[esperadoStr] || 0;
 
-      // Regras estruturais para evitar falsos positivos
       if (algarismoEsperado === 1) {
-        // Bloqueia formas largas, traços diagonais e o formato "^" (que desce no canto inferior esquerdo)
         if (geo.proporcao > 0.48) return false;
         if (geo.inclinacaoTotal > 0.34) return false;
         if (geo.taxaInfEsqExtremo > 0.06) return false;
@@ -656,7 +661,6 @@ window.Fases[16] = {
       }
 
       if (algarismoEsperado === 6) {
-        // O 6 não tem barriga fechada no lado superior direito (como B, 8, 9 ou 0)
         if (geo.taxaSupDir > 0.14) return false;
         const scoreOito = resultado.allScores['8'] || 0;
         const scoreZero = resultado.allScores['0'] || 0;
@@ -664,12 +668,10 @@ window.Fases[16] = {
       }
 
       if (algarismoEsperado === 3) {
-        // O 3 fica aberto do lado esquerdo
         if (geo.taxaSupEsq > 0.24 && geo.taxaInfEsq > 0.24) return false;
       }
 
       if (algarismoEsperado === 5) {
-        // O 5 não fecha barriga fechada no quadrante superior direito
         if (geo.taxaSupDir > 0.24) return false;
       }
 
@@ -710,11 +712,11 @@ window.Fases[16] = {
       const ctx = canvas.getContext('2d');
       let desenhando = false;
       let tracoAtual = [];
+      let timerResizePosLayout = null;
 
       const redesenharTudo = () => {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        // Na 3ª tentativa em diante (após 2 erros), mostra o pontilhado cinza guia
         if (
           corrida.aguardandoEscrita &&
           corrida.lancamentoAtual === idx &&
@@ -746,7 +748,7 @@ window.Fases[16] = {
       };
 
       const ajustarResolucao = () => {
-        if (desenhando) return;
+        if (!faseEstaAtiva() || desenhando) return;
 
         const rect = canvas.getBoundingClientRect();
         const novaLargura = Math.round(rect.width);
@@ -777,8 +779,17 @@ window.Fases[16] = {
         }
       };
 
+      const agendarSincronizacaoLayout = () => {
+        if (!faseEstaAtiva()) return;
+        requestAnimationFrame(ajustarResolucao);
+        if (timerResizePosLayout) clearTimeout(timerResizePosLayout);
+        timerResizePosLayout = setTimeout(() => {
+          if (faseEstaAtiva()) ajustarResolucao();
+        }, 120);
+      };
+
       canvas._redesenharTudo = redesenharTudo;
-      requestAnimationFrame(ajustarResolucao);
+      agendarSincronizacaoLayout();
 
       const obterPos = (e) => {
         const rect = canvas.getBoundingClientRect();
@@ -792,7 +803,7 @@ window.Fases[16] = {
       };
 
       const iniciarTraco = (e) => {
-        if (bloqueado) return;
+        if (bloqueado || !faseEstaAtiva()) return;
         if (!corrida.aguardandoEscrita || corrida.lancamentoAtual !== idx) return;
         e.preventDefault();
         ajustarResolucao();
@@ -815,7 +826,7 @@ window.Fases[16] = {
       };
 
       const moverTraco = (e) => {
-        if (!desenhando) return;
+        if (!desenhando || !faseEstaAtiva()) return;
         e.preventDefault();
         const pos = obterPos(e);
         tracoAtual.push(pos);
@@ -834,7 +845,16 @@ window.Fases[16] = {
       canvas.addEventListener('pointermove', moverTraco);
       canvas.addEventListener('pointerup', finalizarTraco);
       canvas.addEventListener('pointercancel', finalizarTraco);
-      window.addEventListener('resize', ajustarResolucao);
+      window.addEventListener('resize', agendarSincronizacaoLayout);
+
+      registrarLimpeza(() => {
+        if (timerResizePosLayout) clearTimeout(timerResizePosLayout);
+        window.removeEventListener('resize', agendarSincronizacaoLayout);
+        canvas.removeEventListener('pointerdown', iniciarTraco);
+        canvas.removeEventListener('pointermove', moverTraco);
+        canvas.removeEventListener('pointerup', finalizarTraco);
+        canvas.removeEventListener('pointercancel', finalizarTraco);
+      });
     }
 
     function limparCanvasCorrida(idx) {
@@ -868,6 +888,20 @@ window.Fases[16] = {
 
       let rolandoDado = false;
       let timerAnimDado = null;
+      let timerSegurancaDado = null;
+
+      const limparTimersDado = () => {
+        if (timerAnimDado) {
+          clearInterval(timerAnimDado);
+          timerAnimDado = null;
+        }
+        if (timerSegurancaDado) {
+          clearTimeout(timerSegurancaDado);
+          timerSegurancaDado = null;
+        }
+      };
+
+      registrarLimpeza(limparTimersDado);
 
       const colunas = [
         { sigla: 'Centena (C)', classe: 'col-c' },
@@ -893,6 +927,7 @@ window.Fases[16] = {
         <div class="fase-container f16-wrapper">
           <div class="f16-cartao f16-cartao-corrida">
             ${renderizarTopoInterno()}
+            ${renderizarTituloFase()}
             <div class="f16-enunciado">🎲 Corrida das Casas: Forme o maior número!</div>
 
             <div class="corrida-arena-superior">
@@ -939,10 +974,7 @@ window.Fases[16] = {
       const ordensTexto = ['1º', '2º', '3º'];
 
       const concluirSorteioDado = (idx) => {
-        if (timerAnimDado) {
-          clearInterval(timerAnimDado);
-          timerAnimDado = null;
-        }
+        limparTimersDado();
         rolandoDado = false;
         dadoFace.classList.remove('girando');
 
@@ -961,7 +993,7 @@ window.Fases[16] = {
 
         const containerLousas = area.querySelector('.corrida-lousa-3col');
         if (containerLousas) containerLousas.classList.add('modo-escrita-ampliada');
-        requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+        window.dispatchEvent(new Event('resize'));
 
         const sorteadoEl = document.getElementById(`sorteado-${idx}`);
         if (sorteadoEl) sorteadoEl.textContent = valorSorteado;
@@ -989,7 +1021,7 @@ window.Fases[16] = {
       };
 
       const acionarDado = () => {
-        if (bloqueado || rolandoDado || corrida.aguardandoEscrita || corrida.lancamentoAtual > 2) return;
+        if (bloqueado || !faseEstaAtiva() || rolandoDado || corrida.aguardandoEscrita || corrida.lancamentoAtual > 2) return;
 
         tocarSom('dado');
         const idx = corrida.lancamentoAtual;
@@ -999,12 +1031,11 @@ window.Fases[16] = {
         if (dadoChamada) dadoChamada.textContent = 'Sorteando...';
 
         let giros = 0;
-        if (timerAnimDado) clearInterval(timerAnimDado);
+        limparTimersDado();
 
         timerAnimDado = setInterval(() => {
           if (!faseEstaAtiva()) {
-            clearInterval(timerAnimDado);
-            timerAnimDado = null;
+            limparTimersDado();
             rolandoDado = false;
             return;
           }
@@ -1018,7 +1049,7 @@ window.Fases[16] = {
           }
         }, 70);
 
-        setTimeout(() => {
+        timerSegurancaDado = setTimeout(() => {
           if (rolandoDado && corrida.lancamentoAtual === idx && !corrida.aguardandoEscrita) {
             concluirSorteioDado(idx);
           }
@@ -1045,13 +1076,13 @@ window.Fases[16] = {
       });
 
       const acionarLimparColuna = (idx) => {
-        if (bloqueado) return;
+        if (bloqueado || !faseEstaAtiva()) return;
         if (!corrida.aguardandoEscrita || corrida.lancamentoAtual !== idx) return;
         limparCanvasCorrida(idx);
       };
 
       const acionarConfirmarColuna = (idx) => {
-        if (bloqueado) return;
+        if (bloqueado || !faseEstaAtiva()) return;
         if (!corrida.aguardandoEscrita || corrida.lancamentoAtual !== idx) return;
 
         const esperado = corrida.dadoAtualValor;
@@ -1079,7 +1110,7 @@ window.Fases[16] = {
 
         const containerLousas = area.querySelector('.corrida-lousa-3col');
         if (containerLousas) containerLousas.classList.remove('modo-escrita-ampliada');
-        requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+        window.dispatchEvent(new Event('resize'));
 
         const colEl = document.getElementById(`corrida-col-${idx}`);
         colEl.classList.remove('ativa');
@@ -1112,7 +1143,7 @@ window.Fases[16] = {
           dadoTexto.textContent = `Você: ${numJogador} × Corujinha: ${numMaquina}`;
           if (dadoChamada) dadoChamada.textContent = 'Fim da rodada!';
 
-          if (numJogador >= numMaquina) {
+          if (numJogador > numMaquina) {
             bloquearInteracao();
             statusEl.innerHTML = `🏆 Você formou <strong>${numJogador}</strong> e a Corujinha <strong>${numMaquina}</strong>. <strong>${numJogador} é maior! Você venceu!</strong>`;
 
@@ -1122,8 +1153,18 @@ window.Fases[16] = {
                 etapaAtual++;
                 renderizarEtapa();
               }, 1100);
-            }
-        );
+            });
+          } else if (numJogador === numMaquina) {
+            bloquearInteracao();
+            statusEl.innerHTML = `🤝 Empate! Você e a Corujinha formaram <strong>${numJogador}</strong>. Vamos avançar para a próxima etapa!`;
+
+            falar(`Empate! Vocês dois formaram ${numJogador}. Vamos para a próxima etapa!`, () => {
+              setTimeout(() => {
+                if (!faseEstaAtiva()) return;
+                etapaAtual++;
+                renderizarEtapa();
+              }, 1100);
+            });
           } else {
             statusEl.innerHTML = `A Corujinha formou <strong>${numMaquina}</strong> e você <strong>${numJogador}</strong>. Vamos jogar mais uma rodada!`;
             falar(`Você formou ${numJogador} e a Corujinha formou ${numMaquina}. Vamos tentar mais uma rodada para formar um número maior!`, () => {
@@ -1184,6 +1225,7 @@ window.Fases[16] = {
         <div class="fase-container f16-wrapper">
           <div class="f16-cartao">
             ${renderizarTopoInterno()}
+            ${renderizarTituloFase()}
             <div class="f16-enunciado">
               Decomponha o número <span class="f16-destaque-num">${numeroAlvo}</span> em Centenas, Dezenas e Unidades:
             </div>
@@ -1239,6 +1281,7 @@ window.Fases[16] = {
         <div class="fase-container f16-wrapper">
           <div class="f16-cartao">
             ${renderizarTopoInterno()}
+            ${renderizarTituloFase()}
             <div class="f16-enunciado">Qual número está escrito na placa?</div>
             <div class="f16-placa-extenso">${extenso}</div>
             <div class="f16-opcoes">
@@ -1255,6 +1298,7 @@ window.Fases[16] = {
           if (bloqueado) return;
           if (btn.dataset.val === correta) {
             bloquearInteracao();
+            area.querySelectorAll('.f16-btn-opcao').forEach(b => b.classList.remove('errada'));
             btn.classList.add('correta');
             tocarSom('acerto');
             falar('Perfeito! Quatrocentos e setenta e cinco é o número 475!', () => {
@@ -1282,6 +1326,7 @@ window.Fases[16] = {
         <div class="fase-container f16-wrapper">
           <div class="f16-cartao">
             ${renderizarTopoInterno()}
+            ${renderizarTituloFase()}
             <div class="f16-enunciado">🐊 Segredo dos Sinais de Comparação</div>
             <div class="f16-texto-dica">A boca do jacaré sempre abre para comer o número maior!</div>
 
@@ -1335,6 +1380,7 @@ window.Fases[16] = {
         <div class="fase-container f16-wrapper">
           <div class="f16-cartao">
             ${renderizarTopoInterno()}
+            ${renderizarTituloFase()}
             <div class="f16-enunciado">Compare os dois números e toque no sinal correto:</div>
 
             <div class="f16-duelo">
@@ -1376,6 +1422,7 @@ window.Fases[16] = {
 
           if (sinalEscolhido === desafio.correto) {
             bloquearInteracao();
+            area.querySelectorAll('.f16-btn-sinal').forEach(b => b.classList.remove('errada'));
             btn.classList.add('correta');
             const slot = document.getElementById('slot-sinal');
             slot.textContent = sinalEscolhido;
