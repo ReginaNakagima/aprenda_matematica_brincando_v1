@@ -1,11 +1,12 @@
-/* ===== PLANO DE FUNDO DO 2º ANO (FASES 16 A 30 - IGUAL AO 1º ANO) ===== */
+/* ===== PLANO DE FUNDO DO 2º ANO (FASES 16 A 30) ===== */
 body.fundo-2ano,
 body.fundo-2ano #tela-fase {
   background-color: #7ed957 !important;
-  background-image: url('../img/fundo_2ano.png?v=2') !important;
+  background-image: url('../img/fundo_2ano.png?v=3') !important;
   background-size: 100% 100% !important;
-  background-position: center center !important;
+  background-position: center bottom !important;
   background-repeat: no-repeat !important;
+  min-height: 100vh !important;
 }
 
 @media (orientation: portrait) {
