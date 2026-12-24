@@ -1729,6 +1729,13 @@ window.Fases[18] = {
                   btn.classList.add('correto');
                   bauPalco.classList.add('aberto');
 
+                  // Troca o cadeado atual por diamante imediatamente
+                  const iconesBaus = area.querySelectorAll('.f18-bau-icone');
+                  if (iconesBaus[idxCofre]) {
+                    iconesBaus[idxCofre].classList.add('aberto');
+                    iconesBaus[idxCofre].textContent = '💎';
+                  }
+
                   statusEl.innerHTML = `💎✨ Baú aberto! <strong>${cf.a} - ${cf.b} = ${resultadoCorreto}</strong>!`;
 
                   const falaSucesso =
