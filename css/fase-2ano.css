@@ -8,6 +8,14 @@ body.fundo-2ano #tela-fase {
   background-repeat: no-repeat !important;
 }
 
+@media (orientation: portrait) {
+  body.fundo-2ano,
+  body.fundo-2ano #tela-fase {
+    background-size: cover !important;
+    background-position: center 22% !important;
+  }
+}
+
 /* ==========================================================================
    ESTILO - 2º ANO (FASE 16)
    Sistema de Numeração Decimal até 1.000
