@@ -3612,6 +3612,30 @@ body #mascote-fase.falando {
 }
 
 /* ==========================================================================
+   PLANO DE FUNDO DO 2º ANO (FASES 16 A 30) - AJUSTE RESPONSIVO
+   Imagem de referência: ../img/fundo_2ano.png?v=6
+   ========================================================================== */
+   
+body.fundo-2ano,
+body.f16-fundo-2ano {
+  background-color: #7ed957 !important;
+  background-image: url('../img/fundo_2ano.png?v=6') !important;
+  background-size: 100% 100% !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  min-height: 100dvh;
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  body.fundo-2ano,
+  body.f16-fundo-2ano {
+    background-size: cover !important;
+    background-attachment: scroll !important;
+  }
+}
+
+/* ==========================================================================
    RESPONSIVO REVISADO - 2º ANO (FASE 16: SISTEMA DE NUMERAÇÃO DECIMAL ATÉ 1.000)
    ========================================================================== */
 
