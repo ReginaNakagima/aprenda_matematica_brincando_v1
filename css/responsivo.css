@@ -4155,19 +4155,46 @@ body.f16-fundo-2ano #tela-fase {
     margin: 0 !important;
   }
 
-  /* --- Etapa 2: QVL --- */
+  /* --- Etapa 2: QVL (3 cards à esquerda + botão Confirmar à direita) --- */
+  .f16-cartao:has(.f16-qvl) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 155px !important;
+    grid-template-areas:
+      "topo topo"
+      "enunciado enunciado"
+      "qvl confirmar" !important;
+    gap: 6px 12px !important;
+    align-items: center !important;
+  }
+
+  .f16-cartao:has(.f16-qvl) .f16-topo-interno {
+    grid-area: topo !important;
+  }
+
+  .f16-cartao:has(.f16-qvl) .f16-enunciado {
+    grid-area: enunciado !important;
+    margin: 0 !important;
+  }
+
   .f16-qvl {
+    grid-area: qvl !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     gap: 6px !important;
-    margin: 4px 0 6px;
+    margin: 0 !important;
+    width: 100% !important;
   }
 
   .f16-qvl-col {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
     padding: 4px 6px !important;
   }
 
   .f16-qvl-visor {
     font-size: 1.4rem !important;
-    min-height: 32px !important;
+    min-height: 30px !important;
   }
 
   .f16-btn-ajuste {
@@ -4175,41 +4202,33 @@ body.f16-fundo-2ano #tela-fase {
     height: 28px !important;
   }
 
-  .f16-btn-confirmar {
-    padding: 6px 14px !important;
-    font-size: 0.88rem !important;
-  }
-
-  /* --- Etapa 3: Leitura por extenso --- */
-  .f16-placa-extenso {
-    font-size: 1rem !important;
-    padding: 6px 14px !important;
-    margin: 4px 0 6px;
-  }
-
-  .f16-opcoes {
-    display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 8px !important;
+  .f16-cartao:has(.f16-qvl) .f16-btn-confirmar {
+    grid-area: confirmar !important;
     width: 100% !important;
+    padding: 10px 8px !important;
+    font-size: 0.84rem !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+    align-self: center !important;
+    justify-self: center !important;
   }
 
-  .f16-btn-opcao {
-    padding: 8px !important;
-    font-size: 1.15rem !important;
+  /* --- Etapa 4: Explicação dos sinais (mais compacto verticalmente) --- */
+  .f16-cartao:has(.f16-grade-sinais-dica) .f16-enunciado {
+    margin: 0 0 2px !important;
+    line-height: 1.15 !important;
   }
 
-  /* --- Etapa 4: Explicação dos sinais --- */
   .f16-grade-sinais-dica {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 8px !important;
     width: 100% !important;
-    margin: 4px 0 6px;
+    margin: 2px 0 6px !important;
   }
 
   .f16-card-dica-sinal {
-    padding: 6px 8px !important;
+    padding: 5px 8px !important;
   }
 
   .f16-acoes-explicacao {
@@ -4217,6 +4236,12 @@ body.f16-fundo-2ano #tela-fase {
     flex-direction: row !important;
     justify-content: center !important;
     gap: 10px !important;
+    margin: 0 !important;
+  }
+
+  .f16-acoes-explicacao button {
+    padding: 6px 14px !important;
+    font-size: 0.84rem !important;
   }
 
   /* --- Etapas 5 e 6: Duelo e comparação --- */
