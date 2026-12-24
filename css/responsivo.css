@@ -3612,34 +3612,7 @@ body #mascote-fase.falando {
 }
 
 /* ==========================================================================
-   1. PLANO DE FUNDO DO 2º ANO (FASES 16 A 30)
-   Imagem de referência: ../img/fundo_2ano.png?v=6
-   ========================================================================== */
-body.fundo-2ano,
-body.f16-fundo-2ano,
-body.fundo-2ano #tela-fase,
-body.f16-fundo-2ano #tela-fase {
-  background-color: #7ed957 !important;
-  background-image: url('../img/fundo_2ano.png?v=6') !important;
-  background-size: cover !important;
-  background-position: center top !important;
-  background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
-  min-height: 100dvh;
-}
-
-@media (orientation: portrait) and (max-width: 768px),
-       (orientation: landscape) and (max-height: 540px) {
-  body.fundo-2ano,
-  body.f16-fundo-2ano,
-  body.fundo-2ano #tela-fase,
-  body.f16-fundo-2ano #tela-fase {
-    background-attachment: scroll !important;
-  }
-}
-
-/* ==========================================================================
-   2. FASE 16 — BASE / NOTEBOOK (TODAS AS 6 ETAPAS)
+   1. FASE 16 — BASE / NOTEBOOK (TODAS AS 6 ETAPAS)
    ========================================================================== */
 .f16-cartao {
   width: min(94vw, 840px) !important;
@@ -3699,7 +3672,7 @@ body.f16-fundo-2ano #tela-fase {
 }
 
 /* ==========================================================================
-   3. FASE 16 — CELULAR DE PÉ (PORTRAIT)
+   2. FASE 16 — CELULAR DE PÉ (PORTRAIT)
    ========================================================================== */
 @media (orientation: portrait) and (max-width: 768px) {
   .f16-wrapper {
@@ -3953,7 +3926,7 @@ body.f16-fundo-2ano #tela-fase {
 }
 
 /* ==========================================================================
-   4. FASES 16 E 17 — CELULAR DEITADO (LANDSCAPE)
+   3. FASES 16 E 17 — CELULAR DEITADO (LANDSCAPE)
    Padrão 2º ano: bolinhas | título | Ouvir de novo em 1 linha
    ========================================================================== */
 @media (orientation: landscape) and (max-height: 540px) {
@@ -4369,7 +4342,7 @@ body.f16-fundo-2ano #tela-fase {
 }
 
 /* ==========================================================================
-   5. FASE 17 (PARES E ÍMPARES) — CELULAR DEITADO (LANDSCAPE)
+   4. FASE 17 (PARES E ÍMPARES) — CELULAR DEITADO (LANDSCAPE)
    ========================================================================== */
 @media (orientation: landscape) and (max-height: 680px),
        (orientation: landscape) and (pointer: coarse) {
