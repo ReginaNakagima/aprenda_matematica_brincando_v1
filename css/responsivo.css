@@ -3953,16 +3953,18 @@ body.f16-fundo-2ano #tela-fase {
 }
 
 /* ==========================================================================
-   4. FASE 16 — CELULAR DEITADO (LANDSCAPE)
+   4. FASES 16 E 17 — CELULAR DEITADO (LANDSCAPE)
    Padrão 2º ano: bolinhas | título | Ouvir de novo em 1 linha
    ========================================================================== */
 @media (orientation: landscape) and (max-height: 540px) {
-  .f16-wrapper {
+  .f16-wrapper,
+  .f17-wrapper {
     padding: 2px 10px 4px;
   }
 
-  /* Padrão geral para TODAS as etapas da Fase 16 */
-  .f16-cartao {
+  /* Padrão geral para TODAS as etapas das Fases 16 e 17 */
+  .f16-cartao,
+  .f17-cartao {
     width: min(96vw, 760px) !important;
     max-width: 96vw !important;
     padding: 6px 12px 8px !important;
@@ -3974,7 +3976,8 @@ body.f16-fundo-2ano #tela-fase {
     gap: 4px !important;
   }
 
-  .f16-cartao .f16-topo-interno {
+  .f16-cartao .f16-topo-interno,
+  .f17-cartao .f16-topo-interno {
     display: flex !important;
     flex-direction: row !important;
     align-items: center !important;
@@ -3987,12 +3990,14 @@ body.f16-fundo-2ano #tela-fase {
     border-bottom: 1px dashed #e0e0e0 !important;
   }
 
-  .f16-cartao .f16-bolinhas {
+  .f16-cartao .f16-bolinhas,
+  .f17-cartao .f16-bolinhas {
     order: 1 !important;
     flex-shrink: 0 !important;
   }
 
-  .f16-cartao .f16-btn-repetir {
+  .f16-cartao .f16-btn-repetir,
+  .f17-cartao .f16-btn-repetir {
     order: 3 !important;
     flex-shrink: 0 !important;
     padding: 3px 10px !important;
@@ -4000,7 +4005,8 @@ body.f16-fundo-2ano #tela-fase {
   }
 
   /* Sobe o título para o meio da linha do topo em todas as etapas */
-  .f16-cartao .f16-titulo-fase {
+  .f16-cartao .f16-titulo-fase,
+  .f17-cartao .f17-titulo-fase {
     position: absolute !important;
     top: 7px !important;
     left: 50% !important;
@@ -4015,13 +4021,14 @@ body.f16-fundo-2ano #tela-fase {
     z-index: 2 !important;
   }
 
-  .f16-cartao .f16-enunciado {
+  .f16-cartao .f16-enunciado,
+  .f17-cartao .f16-enunciado {
     font-size: 0.82rem !important;
     line-height: 1.15 !important;
     margin: 0 !important;
   }
 
-  /* --- Etapa 1: 2 Colunas no corpo (Placar em cima do Dado à esq. | 3 Lousas à dir.) --- */
+  /* --- Fase 16 | Etapa 1: 2 Colunas (Placar em cima do Dado à esq. | 3 Lousas à dir.) --- */
   .f16-cartao-corrida {
     display: grid !important;
     grid-template-columns: 205px minmax(0, 1fr) !important;
@@ -4194,7 +4201,7 @@ body.f16-fundo-2ano #tela-fase {
     text-overflow: ellipsis !important;
   }
 
-  /* --- Etapa 2: QVL (3 cards à esquerda + botão Confirmar à direita) --- */
+  /* --- Fase 16 | Etapa 2: QVL (3 cards à esquerda + botão Confirmar à direita) --- */
   .f16-cartao:has(.f16-qvl) {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) 155px !important;
@@ -4273,7 +4280,7 @@ body.f16-fundo-2ano #tela-fase {
     justify-self: center !important;
   }
 
-  /* --- Etapa 3: Leitura por extenso (4 opções em 1 única linha) --- */
+  /* --- Fase 16 | Etapa 3: Leitura por extenso (4 opções em 1 única linha) --- */
   .f16-cartao:has(.f16-placa-extenso) .f16-enunciado {
     margin: 0 0 2px !important;
     font-size: 0.84rem !important;
@@ -4299,7 +4306,7 @@ body.f16-fundo-2ano #tela-fase {
     min-height: 44px !important;
   }
 
-  /* --- Etapa 4: Explicação dos sinais (mais compacto verticalmente) --- */
+  /* --- Fase 16 | Etapa 4: Explicação dos sinais --- */
   .f16-cartao:has(.f16-grade-sinais-dica) .f16-enunciado {
     margin: 0 0 2px !important;
     line-height: 1.15 !important;
@@ -4330,7 +4337,7 @@ body.f16-fundo-2ano #tela-fase {
     font-size: 0.84rem !important;
   }
 
-  /* --- Etapas 5 e 6: Duelo e comparação --- */
+  /* --- Fase 16 | Etapas 5 e 6: Duelo e comparação --- */
   .f16-duelo {
     gap: 12px !important;
     margin: 4px 0 6px;
@@ -4362,7 +4369,9 @@ body.f16-fundo-2ano #tela-fase {
   }
 }
 
-/* Fase 17 (Pares e Ímpares) - Deitado */
+/* ==========================================================================
+   5. FASE 17 (PARES E ÍMPARES) — CELULAR DEITADO (LANDSCAPE)
+   ========================================================================== */
 @media (orientation: landscape) and (max-height: 680px), (orientation: landscape) and (pointer: coarse) {
   .f17-cartao {
     padding: 4px 10px !important;
@@ -4419,6 +4428,7 @@ body.f16-fundo-2ano #tela-fase {
   .f17-bandeira-chegada { font-size: 1.1rem !important; }
   .f17-botoes-robos { gap: 8px !important; margin-bottom: 4px !important; }
   .f17-btn-robo { padding: 7px 8px !important; font-size: 0.92rem !important; border-radius: 12px !important; }
+} 
 
   /* Fase 18 - Deitado */
   #area-jogo:has(.f18-wrapper) {
@@ -4505,11 +4515,9 @@ body.f16-fundo-2ano #tela-fase {
   .f18-botoes-res { gap: 6px !important; margin-top: 2px !important; }
   .f18-btn-opcao { padding: 3px 12px !important; font-size: 0.86rem !important; min-width: 38px !important; }
   .f18-wrapper .corrida-barra-status { padding: 2px 6px !important; font-size: 0.7rem !important; margin-top: 2px !important; }
-}
-
-.f18-wrapper .oculto { display: none !important; }
-.f18-explicacao-coluna-direita { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
-.f18-acoes-explicacao-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .f18-wrapper .oculto { display: none !important; }
+  .f18-explicacao-coluna-direita { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+  .f18-acoes-explicacao-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 
 /* ==========================================================================
    FASE 19 (INTRODUÇÃO À MULTIPLICAÇÃO) - RESPONSIVO MOBILE
