@@ -4463,17 +4463,69 @@ body.f16-fundo-2ano #tela-fase {
     padding-left: 14px !important;
   }
 
-  /* --- Etapas 5 e 6: Corrida dos Robôs --- */
-  .f17-visor-robo-box { padding: 3px 10px !important; margin-bottom: 4px !important; border-radius: 11px !important; }
-  .f17-visor-rotulo { font-size: 0.7rem !important; }
-  .f17-visor-numero { font-size: 1.4rem !important; }
-  .f17-pistas-robos { gap: 4px !important; margin-bottom: 4px !important; }
-  .f17-pista-label { width: 62px !important; font-size: 0.76rem !important; }
-  .f17-trilho { height: 30px !important; position: relative !important; }
-  .f17-robo-corredor { font-size: 1.35rem !important; }
-  .f17-bandeira-chegada { font-size: 1.1rem !important; right: 6px !important; }
-  .f17-botoes-robos { gap: 8px !important; margin-bottom: 3px !important; }
-  .f17-btn-robo { padding: 6px 8px !important; font-size: 0.9rem !important; border-radius: 12px !important; }
+  /* --- Etapas 5 e 6: Corrida dos Robôs (tudo cabe na tela + pista mais curta) --- */
+  .f17-visor-robo-box {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    padding: 3px 12px !important;
+    margin: 0 auto 4px !important;
+    border-radius: 10px !important;
+    width: fit-content !important;
+    max-width: 96% !important;
+  }
+  .f17-visor-rotulo {
+    font-size: 0.72rem !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+  }
+  .f17-visor-numero {
+    font-size: 1.35rem !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+  }
+
+  /* Encurta e centraliza a pista no celular deitado */
+  .f17-pistas-robos {
+    width: min(86%, 540px) !important;
+    margin: 0 auto 4px !important;
+    gap: 4px !important;
+  }
+  .f17-pista-label {
+    width: 60px !important;
+    font-size: 0.74rem !important;
+  }
+  .f17-trilho {
+    height: 26px !important;
+    position: relative !important;
+  }
+  .f17-robo-corredor {
+    font-size: 1.25rem !important;
+  }
+  .f17-bandeira-chegada {
+    font-size: 1.05rem !important;
+    right: 6px !important;
+  }
+
+  /* Botões mais baixos para caber a barra de status */
+  .f17-botoes-robos {
+    width: min(86%, 540px) !important;
+    margin: 0 auto 3px !important;
+    gap: 8px !important;
+  }
+  .f17-btn-robo {
+    padding: 5px 8px !important;
+    font-size: 0.86rem !important;
+    border-radius: 10px !important;
+  }
+  .f17-cartao .corrida-barra-status {
+    font-size: 0.72rem !important;
+    line-height: 1.15 !important;
+    padding: 3px 10px !important;
+    margin: 0 !important;
+  }
 }
 
   /* Fase 18 - Deitado */

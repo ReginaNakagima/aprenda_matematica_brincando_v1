@@ -901,8 +901,8 @@ window.Fases[17] = {
       }
 
       function atualizarPosicaoRobos() {
-        const pctPar = Math.max(4, Math.min(84, 4 + (passosPar / passosParaVencer) * 80));
-        const pctImpar = Math.max(4, Math.min(84, 4 + (passosImpar / passosParaVencer) * 80));
+        const pctPar = Math.max(4, Math.min(92, 4 + (passosPar / passosParaVencer) * 88));
+        const pctImpar = Math.max(4, Math.min(92, 4 + (passosImpar / passosParaVencer) * 88));
 
         corredorParEl.style.left = `${pctPar}%`;
         corredorImparEl.style.left = `${pctImpar}%`;
@@ -932,8 +932,8 @@ window.Fases[17] = {
           }
 
           const { pctPar, pctImpar } = atualizarPosicaoRobos();
-          const venceuPar = pctPar >= 84;
-          const venceuImpar = pctImpar >= 84;
+          const venceuPar = pctPar >= 92;
+          const venceuImpar = pctImpar >= 92;
 
           if (venceuPar || venceuImpar) {
             bloquearInteracao();
