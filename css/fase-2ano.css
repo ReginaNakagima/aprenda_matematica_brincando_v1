@@ -782,13 +782,6 @@ body.fundo-2ano #tela-fase {
    FASE 17: NÚMEROS PARES E ÍMPARES (MONSTRO, CAÇA-PARIDADE E ROBÔS)
    ========================================================================== */
 
-body.f17-fundo-2ano {
-  background-image: url('../img/fundo_2ano.png');
-  background-size: cover;
-  background-position: center top;
-  background-repeat: no-repeat;
-}
-
 .f17-digito-unidade {
   display: inline-block;
   padding: 0 6px;
