@@ -4520,48 +4520,60 @@ body #mascote-fase.falando {
     gap: 10px !important;
   }
 
-  /* Construtores de Números: 2 quadros lado a lado e mais baixos */
+  /* ETAPA 3: Construtores de Números (3 colunas lado a lado) */
   .f18-mesa-construtor {
-    grid-template-columns: 1fr 1fr !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr 1.15fr !important;
+    width: 100% !important;
+    max-width: 100% !important;
     gap: 6px !important;
+    margin: 0 auto 2px auto !important;
+    align-items: stretch !important;
   }
 
   .f18-zona-pecas {
-    padding: 6px 4px !important;
+    padding: 3px 5px !important;
+    min-width: 0 !important;
   }
 
   .f18-zona-titulo {
-    font-size: 0.74rem !important;
-    margin-bottom: 4px !important;
+    font-size: 0.64rem !important;
+    margin-bottom: 2px !important;
   }
 
   .f18-lista-barras-verticais,
   .f18-palco-pilhas-unidades {
-    min-height: 76px !important;
+    min-height: 52px !important;
+    align-items: flex-end !important;
+  }
+
+  .f18-mesa-construtor .f18-opcoes-resultado {
+    grid-column: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 4px 6px !important;
+    margin: 0 !important;
     gap: 4px !important;
+    min-width: 0 !important;
+    text-align: center !important;
   }
 
-  .f18-barra-dez-gomos {
-    width: 12px !important;
+  .f18-mesa-construtor .f18-opcoes-resultado > span {
+    font-size: 0.68rem !important;
+    line-height: 1.12 !important;
   }
 
-  .f18-gomo-barra {
-    height: 7px !important;
+  .f18-mesa-construtor .f18-botoes-res {
+    gap: 5px !important;
+    margin-top: 2px !important;
   }
 
-  .f18-coluna-cubos {
-    min-height: 70px !important;
-    gap: 1px !important;
-    justify-content: flex-end !important;
-  }
-
-  .f18-cubo-empilhado {
-    width: 14px !important;
-    height: 5px !important;
-  }
-
-  .f18-etiqueta-pilha {
-    font-size: 0.65rem !important;
+  .f18-mesa-construtor .f18-btn-opcao {
+    padding: 3px 10px !important;
+    font-size: 0.78rem !important;
+    min-width: 34px !important;
   }
 
   /* Cofre dos Números: conta na esquerda e baú na direita */
@@ -4801,13 +4813,46 @@ body #mascote-fase.falando {
     margin: 0 auto !important;
   }
 
-  /* ETAPA 3: Construtores de Números (quadros mais estreitos e centralizados) */
+  /* ETAPA 3: Construtores de Números (3 colunas lado a lado) */
   .f18-legenda-pecas {
     padding: 2px 6px !important;
-    font-size: 0.66rem !important;
+    font-size: 0.64rem !important;
     margin-bottom: 3px !important;
     gap: 6px !important;
   }
+
+  .f18-mesa-construtor {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr 1.15fr !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 6px !important;
+    margin: 0 auto 2px auto !important;
+    align-items: stretch !important;
+  }
+
+  .f18-zona-pecas {
+    padding: 3px 5px !important;
+    min-width: 0 !important;
+  }
+
+  .f18-zona-titulo {
+    font-size: 0.64rem !important;
+    margin-bottom: 2px !important;
+  }
+
+  .f18-lista-barras-verticais,
+  .f18-palco-pilhas-unidades {
+    min-height: 52px !important;
+    align-items: flex-end !important;
+  }
+
+  .f18-barra-dez-gomos { width: 10px !important; }
+  .f18-gomo-barra { height: 4px !important; }
+  .f18-pilha-dez-btn, .f18-pilha-quatro-box { padding: 2px 4px !important; }
+  .f18-coluna-cubos { min-height: 42px !important; gap: 0.5px !important; justify-content: flex-end !important; }
+  .f18-cubo-empilhado { width: 14px !important; height: 3.5px !important; }
+  .f18-etiqueta-pilha { font-size: 0.62rem !important; margin-top: 1px !important; }
 
   .f18-mesa-construtor .f18-opcoes-resultado {
     grid-column: auto !important;
@@ -4818,18 +4863,25 @@ body #mascote-fase.falando {
     padding: 4px 6px !important;
     margin: 0 !important;
     gap: 4px !important;
+    min-width: 0 !important;
     text-align: center !important;
   }
 
-  .f18-zona-pecas { padding: 3px 6px !important; }
-  .f18-zona-titulo { font-size: 0.7rem !important; margin-bottom: 1px !important; }
-  .f18-lista-barras-verticais, .f18-palco-pilhas-unidades { min-height: 52px !important; align-items: flex-end !important; }
-  .f18-barra-dez-gomos { width: 10px !important; }
-  .f18-gomo-barra { height: 4px !important; }
-  .f18-pilha-dez-btn, .f18-pilha-quatro-box { padding: 2px 4px !important; }
-  .f18-coluna-cubos { min-height: 42px !important; gap: 0.5px !important; justify-content: flex-end !important; }
-  .f18-cubo-empilhado { width: 14px !important; height: 3.5px !important; }
-  .f18-etiqueta-pilha { font-size: 0.62rem !important; margin-top: 1px !important; }
+  .f18-mesa-construtor .f18-opcoes-resultado > span {
+    font-size: 0.68rem !important;
+    line-height: 1.12 !important;
+  }
+
+  .f18-mesa-construtor .f18-botoes-res {
+    gap: 5px !important;
+    margin-top: 2px !important;
+  }
+
+  .f18-mesa-construtor .f18-btn-opcao {
+    padding: 3px 10px !important;
+    font-size: 0.78rem !important;
+    min-width: 34px !important;
+  }
 
   /* ETAPA 5: Detetive */
   .f18-detetive-lupa-box {
