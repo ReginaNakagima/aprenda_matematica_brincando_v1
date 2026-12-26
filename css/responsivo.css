@@ -4809,11 +4809,16 @@ body #mascote-fase.falando {
     gap: 6px !important;
   }
 
-  .f18-mesa-construtor {
-    grid-template-columns: 1fr 1fr !important;
-    max-width: 560px !important;
-    margin: 0 auto 3px auto !important;
-    gap: 8px !important;
+  .f18-mesa-construtor .f18-opcoes-resultado {
+    grid-column: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 4px 6px !important;
+    margin: 0 !important;
+    gap: 4px !important;
+    text-align: center !important;
   }
 
   .f18-zona-pecas { padding: 3px 6px !important; }

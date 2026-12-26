@@ -914,14 +914,14 @@ window.Fases[18] = {
                   </div>
                 </div>
               </div>
-            </div>
 
-            <div class="f18-opcoes-resultado oculto" id="f18-opcoes-construtor">
-              <span>Agora temos <strong>8 barras</strong> e <strong>4 cubinhos</strong>. Quanto é 46 + 38?</span>
-              <div class="f18-botoes-res">
-                <button type="button" class="f18-btn-opcao" data-val="74">74</button>
-                <button type="button" class="f18-btn-opcao" data-val="84">84</button>
-                <button type="button" class="f18-btn-opcao" data-val="814">814</button>
+              <div class="f18-opcoes-resultado oculto" id="f18-opcoes-construtor">
+                <span>Agora temos <strong>8 barras</strong> e <strong>4 cubinhos</strong>. Quanto é 46 + 38?</span>
+                <div class="f18-botoes-res">
+                  <button type="button" class="f18-btn-opcao" data-val="74">74</button>
+                  <button type="button" class="f18-btn-opcao" data-val="84">84</button>
+                  <button type="button" class="f18-btn-opcao" data-val="814">814</button>
+                </div>
               </div>
             </div>
 
