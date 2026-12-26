@@ -4820,84 +4820,99 @@ body #mascote-fase.falando {
     margin: 0 !important;
   }
 
-  /* ETAPA 2: Fábrica de Trocas — tudo visível sem barra de rolagem */
+  /* ETAPA 2: Fábrica de Trocas — esteira e blocos maiores, alavanca menor e sem cobrir o texto */
   .f18-fabrica-layout {
-    grid-template-columns: minmax(0, 1.25fr) 144px !important;
-    gap: 6px !important;
+    grid-template-columns: minmax(0, 1.3fr) 152px !important;
+    gap: 8px !important;
     align-items: center !important;
     justify-content: center !important;
     margin: 0 !important;
   }
 
   .f18-esteira-coluna {
-    padding: 2px 6px !important;
-    gap: 0 !important;
+    padding: 4px 10px !important;
+    gap: 4px !important;
     min-width: 0 !important;
   }
 
   .f18-visor-soma-u {
-    font-size: 0.62rem !important;
+    font-size: 0.7rem !important;
     padding: 0 4px !important;
-    margin: 0 !important;
-    line-height: 1.05 !important;
+    margin: 0 0 4px 0 !important;
+    line-height: 1.1 !important;
   }
 
   .f18-esteira-visual-wrap {
-    padding-top: 4px !important;
+    padding-top: 10px !important;
+    margin-top: 2px !important;
   }
 
   .f18-caixas-na-esteira {
-    height: 9px !important;
+    height: 16px !important;
+    display: flex !important;
+    align-items: center !important;
   }
 
   .f18-caixa-esteira {
-    width: 7px !important;
-    height: 7px !important;
+    width: 11px !important;
+    height: 11px !important;
+  }
+
+  /* Evita que a etiqueta "1 Dezena" cubra o texto "Total: ..." */
+  .f18-bloco-dezena-trocado,
+  .f18-barra-dezena-esteira,
+  .f18-dezena-badge {
+    font-size: 0.68rem !important;
+    padding: 2px 8px !important;
+    line-height: 1.1 !important;
+    transform: translateY(2px) !important;
   }
 
   .f18-svg-esteira {
-    max-width: 165px !important;
+    max-width: 225px !important;
+    width: 100% !important;
   }
 
+  /* Alavanca um pouco menor */
   .f18-btn-alavanca-svg {
-    padding: 2px 6px !important;
+    padding: 2px 8px !important;
     gap: 1px !important;
   }
 
   .f18-svg-alavanca {
-    width: 38px !important;
-    height: 24px !important;
+    width: 32px !important;
+    height: 20px !important;
   }
 
   .f18-alavanca-rotulo {
-    font-size: 0.64rem !important;
+    font-size: 0.62rem !important;
   }
 
   .f18-fabrica-layout .f18-opcoes-resultado {
-    padding: 2px 6px !important;
+    padding: 3px 8px !important;
     margin: 2px 0 0 0 !important;
   }
 
   .f18-fabrica-layout .f18-opcoes-resultado > span {
-    font-size: 0.62rem !important;
-    line-height: 1.05 !important;
+    font-size: 0.66rem !important;
+    line-height: 1.1 !important;
   }
 
   .f18-fabrica-layout .f18-botoes-res {
-    gap: 4px !important;
-    margin-top: 1px !important;
+    gap: 5px !important;
+    margin-top: 2px !important;
   }
 
   .f18-fabrica-layout .f18-btn-opcao {
-    padding: 2px 8px !important;
-    font-size: 0.72rem !important;
-    min-width: 30px !important;
+    padding: 2px 10px !important;
+    font-size: 0.74rem !important;
+    min-width: 32px !important;
   }
 
   .f18-conta-armada-jogo {
-    padding: 2px 8px !important;
-    font-size: 0.92rem !important;
-    min-width: 118px !important;
+    padding: 4px 10px !important;
+    font-size: 1rem !important;
+    min-width: 130px !important;
     box-sizing: border-box !important;
     margin: 0 auto !important;
   }
