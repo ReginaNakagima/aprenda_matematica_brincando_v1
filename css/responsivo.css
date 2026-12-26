@@ -4508,58 +4508,121 @@ body #mascote-fase.falando {
 
   .f16-cartao.f18-cartao {
     width: 96vw !important;
+    box-sizing: border-box !important;
     padding: 8px 10px 12px 10px !important;
     overflow-x: hidden !important;
   }
 
-  /* Empilha tudo em 1 coluna para não cortar a direita */
+  /* Fábrica de Trocas e Detetive: empilha em 1 coluna para não cortar */
   .f18-fabrica-layout,
-  .f18-detetive-lupa-box,
-  .f18-cofre-painel {
+  .f18-detetive-lupa-box {
     grid-template-columns: 1fr !important;
     gap: 10px !important;
   }
 
-  /* Centraliza a conta armada e impede de estourar a largura */
+  /* Construtores de Números: 2 quadros lado a lado e mais baixos */
+  .f18-mesa-construtor {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6px !important;
+  }
+
+  .f18-zona-pecas {
+    padding: 6px 4px !important;
+  }
+
+  .f18-zona-titulo {
+    font-size: 0.74rem !important;
+    margin-bottom: 4px !important;
+  }
+
+  .f18-lista-barras-verticais,
+  .f18-palco-pilhas-unidades {
+    min-height: 76px !important;
+    gap: 4px !important;
+  }
+
+  .f18-barra-dez-gomos {
+    width: 12px !important;
+  }
+
+  .f18-gomo-barra {
+    height: 7px !important;
+  }
+
+  .f18-coluna-cubos {
+    min-height: 70px !important;
+    gap: 1px !important;
+    justify-content: flex-end !important;
+  }
+
+  .f18-cubo-empilhado {
+    width: 14px !important;
+    height: 5px !important;
+  }
+
+  .f18-etiqueta-pilha {
+    font-size: 0.65rem !important;
+  }
+
+  /* Cofre dos Números: conta na esquerda e baú na direita */
+  .f18-cofre-painel {
+    grid-template-columns: auto 1fr !important;
+    gap: 8px !important;
+    align-items: center !important;
+  }
+
+  .f18-conta-armada-jogo.cofre {
+    min-width: 126px !important;
+    padding: 6px 10px !important;
+    font-size: 1.25rem !important;
+    margin: 0 !important;
+  }
+
+  .f18-conta-armada-jogo.cofre.com-centena {
+    min-width: 142px !important;
+  }
+
+  .f18-cofre-lado-bau {
+    width: 100% !important;
+  }
+
+  .f18-svg-bau {
+    width: 100px !important;
+    height: auto !important;
+  }
+
+  .f18-btn-emprestar-cofre {
+    font-size: 0.78rem !important;
+    padding: 7px 8px !important;
+  }
+
+  /* Conta armada das demais etapas no celular em pé */
   .f18-conta-armada-jogo,
   .f18-conta-armada-destaque {
     margin: 0 auto !important;
     min-width: 0 !important;
     width: fit-content !important;
     max-width: 100% !important;
-    font-size: 1.45rem !important;
+    font-size: 1.4rem !important;
     padding: 8px 14px !important;
   }
 
-  /* Construtores de Números: deixa 1 coluna ou bem compacto */
-  .f18-mesa-construtor {
-    grid-template-columns: 1fr !important;
-    gap: 8px !important;
-  }
-
-  .f18-lista-barras-verticais,
-  .f18-palco-pilhas-unidades {
-    min-height: 110px !important;
-    flex-wrap: wrap !important;
-  }
-
-  .f18-detetive-lado-direito,
-  .f18-cofre-lado-bau {
+  .f18-detetive-lado-direito {
     width: 100% !important;
   }
 
   .f18-botoes-res {
     flex-wrap: wrap !important;
-    gap: 8px !important;
+    gap: 6px !important;
   }
 
-  .f18-btn-emprestar-cofre {
-    font-size: 0.9rem !important;
-    padding: 9px 10px !important;
+  .f18-btn-opcao {
+    padding: 6px 14px !important;
+    font-size: 1rem !important;
   }
 
   .f18-wrapper .corrida-barra-status {
-    font-size: 0.82rem !important;
+    font-size: 0.8rem !important;
     line-height: 1.25 !important;
     padding: 6px 8px !important;
   }
@@ -4578,28 +4641,31 @@ body #mascote-fase.falando {
   }
 
   .f16-wrapper.f18-wrapper {
-    padding-top: 2px !important;
-    padding-bottom: 6px !important;
+    width: 100% !important;
+    padding: 2px 6px 6px 6px !important;
+    box-sizing: border-box !important;
     align-items: flex-start !important;
   }
 
+  /* Limita a largura e usa border-box para NUNCA cortar a borda direita */
   .f16-cartao.f18-cartao {
     position: relative !important;
-    width: 96vw !important;
-    max-width: 880px !important;
+    width: 100% !important;
+    max-width: min(94vw, 820px) !important;
+    box-sizing: border-box !important;
+    margin: 0 auto !important;
     max-height: 100% !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
     -webkit-overflow-scrolling: touch !important;
-    padding: 6px 14px 10px 14px !important;
+    padding: 6px 12px 8px 12px !important;
     border-radius: 14px !important;
   }
 
-  /* Evita cortar o botão "Ouvir de novo" na direita */
   .f18-wrapper .f16-topo-interno {
     margin-bottom: 2px !important;
     min-height: 24px !important;
-    padding-right: 2px !important;
+    width: 100% !important;
     box-sizing: border-box !important;
   }
 
@@ -4609,47 +4675,48 @@ body #mascote-fase.falando {
   }
 
   .f18-wrapper .f16-btn-repetir {
-    padding: 2px 10px !important;
-    font-size: 0.7rem !important;
+    padding: 2px 9px !important;
+    font-size: 0.68rem !important;
     white-space: nowrap !important;
     margin-right: 0 !important;
   }
 
-  /* Sobe o título para o meio da linha do topo (entre bolinhas e Ouvir de novo) */
   .f18-cartao .f18-titulo-fase {
     position: absolute !important;
     top: 6px !important;
     left: 50% !important;
     transform: translateX(-50%) !important;
     margin: 0 !important;
-    font-size: 0.65rem !important;
+    font-size: 0.64rem !important;
     padding: 2px 8px !important;
     white-space: nowrap !important;
-    max-width: 48% !important;
+    max-width: 46% !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
     z-index: 2 !important;
   }
 
   .f18-wrapper .f16-enunciado {
-    font-size: 0.84rem !important;
+    font-size: 0.82rem !important;
     margin-bottom: 3px !important;
     line-height: 1.1 !important;
   }
 
+  /* ETAPAS 1 e 4: Vai Um e Pedir Emprestado (conta maior + botões menores à direita) */
   .f18-palco-conta-unica {
     display: grid !important;
-    grid-template-columns: auto 1fr !important;
+    grid-template-columns: auto minmax(0, 1fr) !important;
     align-items: center !important;
     gap: 10px !important;
     margin-bottom: 0 !important;
   }
 
   .f18-conta-armada-destaque {
-    padding: 4px 12px !important;
-    font-size: 1.1rem !important;
-    min-width: 138px !important;
+    padding: 6px 16px !important;
+    font-size: 1.3rem !important;
+    min-width: 162px !important;
     margin: 0 !important;
+    box-sizing: border-box !important;
   }
 
   .f18-explicacao-coluna-direita {
@@ -4658,12 +4725,14 @@ body #mascote-fase.falando {
     align-items: center !important;
     justify-content: center !important;
     gap: 5px !important;
+    min-width: 0 !important;
   }
 
   .f18-legenda-conta-unica {
     width: 100% !important;
+    box-sizing: border-box !important;
     padding: 4px 8px !important;
-    font-size: 0.8rem !important;
+    font-size: 0.78rem !important;
     margin: 0 !important;
   }
 
@@ -4671,46 +4740,74 @@ body #mascote-fase.falando {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
     width: 100% !important;
+    max-width: 390px !important;
     gap: 5px !important;
     margin: 0 !important;
   }
 
   .f18-acoes-explicacao-grid .f18-btn-animar-demo {
     grid-column: 1 / -1 !important;
-    padding: 4px 10px !important;
-    font-size: 0.78rem !important;
+    padding: 4px 8px !important;
+    font-size: 0.72rem !important;
     margin: 0 !important;
   }
 
   .f18-acoes-explicacao-grid .f16-btn-duvida,
   .f18-acoes-explicacao-grid .f16-btn-entendi {
-    padding: 5px 8px !important;
-    font-size: 0.78rem !important;
+    padding: 4px 6px !important;
+    font-size: 0.72rem !important;
     margin: 0 !important;
   }
 
+  /* ETAPA 2: Fábrica de Trocas (esteira mais estreita + conta puxada para a esquerda) */
   .f18-fabrica-layout {
-    grid-template-columns: 1.4fr 0.8fr !important;
-    gap: 6px !important;
+    grid-template-columns: minmax(0, 1.15fr) 155px !important;
+    gap: 8px !important;
     align-items: center !important;
+    justify-content: center !important;
     margin-bottom: 2px !important;
   }
 
-  .f18-esteira-coluna { padding: 3px 6px !important; gap: 2px !important; }
-  .f18-visor-soma-u { font-size: 0.74rem !important; padding: 1px 6px !important; }
+  .f18-esteira-coluna {
+    padding: 3px 6px !important;
+    gap: 2px !important;
+    min-width: 0 !important;
+  }
+
+  .f18-visor-soma-u { font-size: 0.72rem !important; padding: 1px 4px !important; }
   .f18-esteira-visual-wrap { padding-top: 13px !important; }
   .f18-caixas-na-esteira { height: 13px !important; }
-  .f18-caixa-esteira { width: 11px !important; height: 11px !important; }
-  .f18-svg-esteira { max-width: 220px !important; }
+  .f18-caixa-esteira { width: 10px !important; height: 10px !important; }
+  .f18-svg-esteira { max-width: 195px !important; }
   .f18-btn-alavanca-svg { padding: 2px 6px !important; }
-  .f18-svg-alavanca { width: 40px !important; height: 24px !important; }
-  .f18-alavanca-rotulo { font-size: 0.68rem !important; }
-  .f18-conta-armada-jogo { padding: 3px 8px !important; font-size: 1rem !important; min-width: 118px !important; }
+  .f18-svg-alavanca { width: 38px !important; height: 24px !important; }
+  .f18-alavanca-rotulo { font-size: 0.66rem !important; }
 
-  .f18-legenda-pecas { padding: 2px 6px !important; font-size: 0.68rem !important; margin-bottom: 3px !important; gap: 6px !important; }
-  .f18-mesa-construtor { grid-template-columns: 1fr 1fr !important; gap: 6px !important; margin-bottom: 3px !important; }
+  .f18-conta-armada-jogo {
+    padding: 4px 10px !important;
+    font-size: 1.05rem !important;
+    min-width: 130px !important;
+    box-sizing: border-box !important;
+    margin: 0 auto !important;
+  }
+
+  /* ETAPA 3: Construtores de Números (quadros mais estreitos e centralizados) */
+  .f18-legenda-pecas {
+    padding: 2px 6px !important;
+    font-size: 0.66rem !important;
+    margin-bottom: 3px !important;
+    gap: 6px !important;
+  }
+
+  .f18-mesa-construtor {
+    grid-template-columns: 1fr 1fr !important;
+    max-width: 560px !important;
+    margin: 0 auto 3px auto !important;
+    gap: 8px !important;
+  }
+
   .f18-zona-pecas { padding: 3px 6px !important; }
-  .f18-zona-titulo { font-size: 0.72rem !important; margin-bottom: 1px !important; }
+  .f18-zona-titulo { font-size: 0.7rem !important; margin-bottom: 1px !important; }
   .f18-lista-barras-verticais, .f18-palco-pilhas-unidades { min-height: 52px !important; align-items: flex-end !important; }
   .f18-barra-dez-gomos { width: 10px !important; }
   .f18-gomo-barra { height: 4px !important; }
@@ -4719,27 +4816,60 @@ body #mascote-fase.falando {
   .f18-cubo-empilhado { width: 14px !important; height: 3.5px !important; }
   .f18-etiqueta-pilha { font-size: 0.62rem !important; margin-top: 1px !important; }
 
-  .f18-detetive-lupa-box { display: grid !important; grid-template-columns: auto 1fr !important; align-items: center !important; gap: 8px !important; padding: 3px 8px !important; margin-bottom: 2px !important; }
-  .f18-detetive-lado-direito { display: flex !important; flex-direction: column !important; gap: 3px !important; }
-  .f18-detetive-dica-u { padding: 2px 8px !important; font-size: 0.74rem !important; margin: 0 !important; }
-  .f18-detetive-pergunta { font-size: 0.76rem !important; margin-bottom: 2px !important; }
-  .f18-detetive-botoes { gap: 6px !important; }
-  .f18-btn-det { padding: 4px 12px !important; font-size: 0.8rem !important; }
+  /* ETAPA 5: Detetive */
+  .f18-detetive-lupa-box {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 4px 8px !important;
+    margin-bottom: 2px !important;
+  }
 
-  .f18-cofre-painel { grid-template-columns: auto 1fr !important; gap: 6px !important; padding: 3px 6px !important; margin-bottom: 2px !important; }
-  .f18-baus-progresso { margin-bottom: 1px !important; font-size: 0.88rem !important; }
-  .f18-svg-bau { width: 48px !important; height: 40px !important; }
-  .f18-senha-titulo { font-size: 0.75rem !important; margin-bottom: 2px !important; }
-  .f18-btn-emprestar-cofre { padding: 4px 8px !important; font-size: 0.75rem !important; }
+  .f18-detetive-lado-direito { display: flex !important; flex-direction: column !important; gap: 3px !important; }
+  .f18-detetive-dica-u { padding: 2px 8px !important; font-size: 0.72rem !important; margin: 0 !important; }
+  .f18-detetive-pergunta { font-size: 0.74rem !important; margin-bottom: 2px !important; }
+  .f18-detetive-botoes { gap: 6px !important; }
+  .f18-btn-det { padding: 4px 10px !important; font-size: 0.76rem !important; }
+
+  /* ETAPA 6: Cofre dos Números (conta maior, baú maior, botão menor) */
+  .f18-cofre-painel {
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    gap: 10px !important;
+    padding: 3px 6px !important;
+    margin-bottom: 2px !important;
+  }
+
+  .f18-conta-armada-jogo.cofre {
+    min-width: 158px !important;
+    padding: 6px 14px !important;
+    font-size: 1.25rem !important;
+  }
+
+  .f18-conta-armada-jogo.cofre.com-centena {
+    min-width: 180px !important;
+  }
+
+  .f18-baus-progresso { margin-bottom: 1px !important; font-size: 0.9rem !important; }
+  .f18-svg-bau { width: 82px !important; height: 68px !important; }
+  .f18-senha-titulo { font-size: 0.74rem !important; margin-bottom: 2px !important; }
+
+  .f18-btn-emprestar-cofre {
+    width: auto !important;
+    min-width: 190px !important;
+    max-width: 280px !important;
+    padding: 5px 12px !important;
+    font-size: 0.72rem !important;
+  }
 
   .f18-opcoes-resultado, .f18-cofre-passo-box { padding: 2px 8px !important; margin: 1px 0 !important; }
-  .f18-opcoes-resultado > span { font-size: 0.74rem !important; line-height: 1.08 !important; }
+  .f18-opcoes-resultado > span { font-size: 0.72rem !important; line-height: 1.08 !important; }
   .f18-botoes-res { gap: 6px !important; margin-top: 2px !important; }
-  .f18-btn-opcao { padding: 3px 12px !important; font-size: 0.86rem !important; min-width: 38px !important; }
+  .f18-btn-opcao { padding: 3px 12px !important; font-size: 0.84rem !important; min-width: 38px !important; }
 
   .f18-wrapper .corrida-barra-status {
-    padding: 3px 6px !important;
-    font-size: 0.68rem !important;
+    padding: 2px 6px !important;
+    font-size: 0.66rem !important;
     line-height: 1.15 !important;
     margin-top: 2px !important;
   }
