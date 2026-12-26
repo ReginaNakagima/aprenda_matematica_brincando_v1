@@ -1296,6 +1296,12 @@ window.Fases[18] = {
 
       let idxCaso = 0;
 
+      function cancelarFalaAtual() {
+        if (window.speechSynthesis) {
+          window.speechSynthesis.cancel();
+        }
+      }
+
       function mostrarCaso() {
         if (!faseEstaAtiva()) return;
         const c = casos[idxCaso];
@@ -1410,7 +1416,7 @@ window.Fases[18] = {
         );
 
         function responderDetetive(escolhaSim) {
-          if (bloqueado) return;
+          cancelarFalaAtual();
 
           if (escolhaSim !== c.precisa) {
             tocarSom('erro');
@@ -1422,7 +1428,6 @@ window.Fases[18] = {
             return;
           }
 
-          bloquearInteracao();
           tocarSom('acerto');
 
           if (c.precisa) {
@@ -1433,17 +1438,12 @@ window.Fases[18] = {
 
           boxPergunta.classList.add('oculto');
           boxUnidade.classList.remove('oculto');
+          desbloquearInteracao();
 
           const falaPerguntaUnidade = `${c.explicacao} Agora, quanto é ${unidadeEfetivaTop} menos ${uBot} na unidade?`;
           status.textContent = `1º) Quanto é ${unidadeEfetivaTop} - ${uBot} na Unidade?`;
 
-          falar(
-            falaPerguntaUnidade,
-            () => {
-              desbloquearInteracao();
-            },
-            falaPerguntaUnidade
-          );
+          falar(falaPerguntaUnidade, null, falaPerguntaUnidade);
         }
 
         document.getElementById('f18-det-sim').onclick = () => responderDetetive(true);
@@ -1451,7 +1451,7 @@ window.Fases[18] = {
 
         botoesUnidade.querySelectorAll('.f18-btn-opcao').forEach((btn) => {
           btn.onclick = () => {
-            if (bloqueado) return;
+            cancelarFalaAtual();
             const valU = Number(btn.dataset.u);
 
             if (valU !== resUCorreto) {
@@ -1463,31 +1463,26 @@ window.Fases[18] = {
               return;
             }
 
-            bloquearInteracao();
             tocarSom('acerto');
             btn.classList.add('correta');
             document.getElementById('f18-det-res-u').textContent = resUCorreto;
 
             boxUnidade.classList.add('oculto');
             boxResultado.classList.remove('oculto');
+            desbloquearInteracao();
 
             const dRestante = c.precisa ? dTop - 1 : dTop;
             const falaFinal = `Isso! ${unidadeEfetivaTop} menos ${uBot} dá ${resUCorreto}. E nas dezenas, ${dRestante} menos ${dBot} dá ${dRestante - dBot}. Qual é o resultado final de ${c.a} menos ${c.b}?`;
             status.textContent = `2º) Qual é o resultado final de ${c.a} - ${c.b}?`;
 
-            falar(
-              falaFinal,
-              () => {
-                desbloquearInteracao();
-              },
-              falaFinal
-            );
+            falar(falaFinal, null, falaFinal);
           };
         });
 
         document.querySelectorAll('#f18-det-botoes-final .f18-btn-opcao').forEach((btn) => {
           btn.onclick = () => {
             if (bloqueado) return;
+            cancelarFalaAtual();
             const val = Number(btn.dataset.val);
 
             if (val !== resultadoCorreto) {
