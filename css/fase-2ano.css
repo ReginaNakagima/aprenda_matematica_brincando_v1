@@ -1841,19 +1841,45 @@ body.f19-fundo-2ano {
   pointer-events: auto !important;
 }
 
-.f19-cartao button { pointer-events: auto !important; }
+.f19-cartao button {
+  pointer-events: auto !important;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
 
+/* ==========================================================================
+   TOPO E TÍTULO "INTRODUÇÃO À MULTIPLICAÇÃO"
+   ========================================================================== */
 .f19-topo {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   border-bottom: 2px dashed #cbd5e1;
   padding-bottom: 4px;
+  position: relative;
 }
 
-.f19-progresso-wrap { display: flex; align-items: center; gap: 8px; }
+.f19-progresso-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.f19-titulo-fase {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 2px solid #93c5fd;
+  border-radius: 999px;
+  padding: 2px 14px;
+  font-size: 0.86rem;
+  font-weight: 900;
+  white-space: nowrap;
+  text-align: center;
+  line-height: 1.2;
+}
 
 .f19-badge-parte {
   background: #eff6ff;
@@ -1865,7 +1891,10 @@ body.f19-fundo-2ano {
   font-weight: 800;
 }
 
-.f19-bolinhas { display: flex; gap: 5px; }
+.f19-bolinhas {
+  display: flex;
+  gap: 5px;
+}
 
 .f19-bolinha {
   width: 10px;
@@ -1875,9 +1904,23 @@ body.f19-fundo-2ano {
   border: 1.5px solid #94a3b8;
 }
 
-.f19-bolinha.concluida { background: #22c55e; border-color: #15803d; }
-.f19-bolinha.ativa { background: #f97316; border-color: #c2410c; transform: scale(1.2); }
-.f19-topo-acoes { display: flex; align-items: center; gap: 8px; }
+.f19-bolinha.concluida {
+  background: #22c55e;
+  border-color: #15803d;
+}
+
+.f19-bolinha.ativa {
+  background: #f97316;
+  border-color: #c2410c;
+  transform: scale(1.2);
+}
+
+.f19-topo-acoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
 
 .f19-btn-ouvir {
   background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
@@ -1933,6 +1976,9 @@ body.f19-fundo-2ano {
   gap: 7px;
 }
 
+/* ==========================================================================
+   CARTAZ INTRODUTÓRIO E TABUADAS
+   ========================================================================== */
 .f19-cartaz-intro { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 5px; }
 .f19-cartaz-header { width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; }
 .f19-coruja-svg { width: 44px; height: 46px; display: block; flex-shrink: 0; }
@@ -2176,6 +2222,9 @@ body.f19-fundo-2ano {
 .f19-rev-card strong { color: #1e3a8a; font-size: 0.94rem; }
 .f19-rev-card span { font-size: 0.82rem; color: #334155; line-height: 1.28; }
 
+/* ==========================================================================
+   LAYOUTS DOS JOGOS (COELHOS, TEATRO, MÁQUINA, QUIZ)
+   ========================================================================== */
 .f19-coelhos-layout,
 .f19-teatro-layout,
 .f19-maq-layout,
@@ -2217,6 +2266,7 @@ body.f19-fundo-2ano {
 
 .f19-aguardando-box small { color: #475569; font-size: 0.74rem; }
 
+/* COELHOS */
 .f19-coelhos-grid { width: 100%; display: flex; justify-content: center; gap: 8px; flex-wrap: nowrap; }
 
 .f19-coelho-box {
@@ -2281,6 +2331,7 @@ body.f19-fundo-2ano {
 
 .f19-item-cenoura.usada { opacity: 0.25; cursor: default; }
 
+/* TEATRO */
 .f19-teatro-novo-layout { width: 100%; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 14px; }
 .f19-teatro-novo-esquerda { flex: 1.25; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
 .f19-palco-novo-box { width: 100%; display: flex; justify-content: center; align-items: center; }
@@ -2342,6 +2393,8 @@ body.f19-fundo-2ano {
 }
 
 .f19-bloco-btn.usado { opacity: 0.25; cursor: default; }
+
+/* MÁQUINA */
 .f19-maquina-esteira { width: 100%; display: flex; align-items: stretch; justify-content: center; gap: 8px; }
 
 .f19-visor-maq {
@@ -2435,10 +2488,8 @@ body.f19-fundo-2ano {
 .f19-caixa-coletora.ativa { border-color: #15803d; background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%); }
 .f19-caixa-interior { min-height: 28px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 3px; }
 .f19-interrogacao-maq { font-size: 1.25rem; font-weight: 900; color: #7e22ce; }
-.f19-conclusao-etapa-box { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px; text-align: center; }
-.f19-acoes-duplas { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-.f19-btn-secundario { background: #f1f5f9; color: #1e293b; border: 2.5px solid #64748b; border-radius: 12px; padding: 7px 14px; font-size: 0.9rem; font-weight: 800; cursor: pointer; }
 
+/* PULOS E GRUPOS */
 .f19-cenario-pulos { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 
 .f19-gramado-pulos {
@@ -2537,6 +2588,23 @@ body.f19-fundo-2ano {
 .f19-pulo-item.anterior-destaque { background: #dbeafe; border-color: #2563eb; }
 .f19-pulo-item.alvo { background: #fef08a; border-color: #eab308; color: #854d0e; transform: scale(1.05); }
 
+/* ==========================================================================
+   EQUAÇÕES, BOTÕES, CONCLUSÃO E STATUS
+   ========================================================================== */
+.f19-conclusao-etapa-box { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px; text-align: center; }
+.f19-acoes-duplas { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+.f19-btn-secundario {
+  background: #f1f5f9;
+  color: #1e293b;
+  border: 2.5px solid #64748b;
+  border-radius: 12px;
+  padding: 7px 14px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
 .f19-equacao-box {
   display: flex;
   align-items: center;
@@ -2587,6 +2655,7 @@ body.f19-fundo-2ano {
 }
 
 .f19-btn-acao-primaria:disabled { opacity: 0.5; cursor: default; }
+
 .f19-chefe-box { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .f19-chefe-avatar { font-size: 2rem; }
 .f19-chefe-vida { background: #fee2e2; border: 2px solid #f87171; border-radius: 999px; padding: 2px 12px; font-size: 0.82rem; font-weight: 800; color: #991b1b; }
@@ -2608,6 +2677,7 @@ body.f19-fundo-2ano {
 .f19-status.sucesso { background: #dcfce7; border-color: #4ade80; color: #166534; }
 .f19-status.erro { background: #fee2e2; border-color: #f87171; color: #991b1b; }
 
+/* REVISÃO E BOTÕES DE INTRODUÇÃO */
 .f19-rev-grupos-coelhos {
   display: flex;
   flex-direction: row;

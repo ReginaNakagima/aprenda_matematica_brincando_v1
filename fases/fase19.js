@@ -260,6 +260,7 @@ window.Fases[19] = (function () {
               <span class="f19-badge-parte">${ehParte2 ? '🏅 Parte 2/2' : '🏙️ Parte 1/2'}</span>
               <div class="f19-bolinhas">${bolinhasHTML}</div>
             </div>
+            <div class="f19-titulo-fase">Introdução à Multiplicação</div>
             <div class="f19-topo-acoes">
               ${botaoReiniciarHTML}
               <button type="button" class="f19-btn-ouvir" data-f19-acao="ouvir" title="Ouvir instrução novamente">
