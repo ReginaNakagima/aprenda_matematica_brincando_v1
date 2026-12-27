@@ -378,6 +378,12 @@ window.Fases[20] = (function () {
     };
   }
 
+  function atualizarStatus(elStatus, texto, tipo = '') {
+    if (!elStatus) return;
+    elStatus.textContent = texto;
+    elStatus.className = 'f20-status' + (tipo ? ` ${tipo}` : '');
+  }
+
   /* ========================================================================
      ETAPA 0: ABERTURA — A GRANDE FESTA DA FLORESTA
      ======================================================================== */
