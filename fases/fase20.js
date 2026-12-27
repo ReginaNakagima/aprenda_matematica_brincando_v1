@@ -4094,6 +4094,50 @@ window.Fases[20] = (function () {
         line-height: 1.15;
       }
 
+      /* ===== CENTRALIZAÇÃO DOS JOGOS DE FRAÇÕES (METADE / TERÇA / QUARTA PARTE) ===== */
+      body.f20-fundo-2ano .f20-palco {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+      }
+
+      body.f20-fundo-2ano .f20-frac-pergunta {
+        width: 100%;
+        text-align: center;
+      }
+
+      body.f20-fundo-2ano .f20-frac-cestos {
+        display: flex !important;
+        flex-wrap: wrap;
+        justify-content: center !important;
+        align-items: stretch;
+        gap: 14px;
+        width: 100%;
+        margin: 8px auto;
+      }
+
+      body.f20-fundo-2ano .f20-frac-cesto {
+        text-align: center;
+        align-items: center;
+      }
+
+      body.f20-fundo-2ano .f20-frac-monte-box {
+        width: 100%;
+        text-align: center;
+        margin: 8px auto 0;
+      }
+
+      body.f20-fundo-2ano .f20-frac-monte-itens {
+        display: flex !important;
+        flex-wrap: wrap;
+        justify-content: center !important;
+        align-items: center;
+        gap: 6px;
+        margin-top: 6px;
+      }
+
       /* ========== NOTEBOOK / DESKTOP (ENCOSTANDO NO PÉ DA CORUJA) ========== */
       @media screen and (min-width: 1025px) {
         body.f20-fundo-2ano #area-jogo,
