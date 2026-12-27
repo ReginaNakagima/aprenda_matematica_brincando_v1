@@ -1041,11 +1041,8 @@ window.Fases[19] = (function () {
                   ? `
                   <div class="f19-aguardando-box">
                     <span>🪑 Cadeiras colocadas: <strong>${preenchidas} / ${total}</strong></span>
-                    <small>Toque nos espaços vazios ou use o botão abaixo:</small>
+                    <small>Toque nos espaços vazios para colocar cada cadeira!</small>
                   </div>
-                  <button type="button" class="f19-btn-acao-primaria" id="f19-completar-teatro">
-                    🪑 Completar cadeiras
-                  </button>
                 `
                   : `
                   <div class="f19-equacao-box">
@@ -1082,19 +1079,6 @@ window.Fases[19] = (function () {
               }
             });
           });
-
-          const btnCompletar = palco.querySelector('#f19-completar-teatro');
-          if (btnCompletar) {
-            btnCompletar.addEventListener('click', () => {
-              for (let r = 0; r < d.linhas; r++) {
-                for (let c = 0; c < d.colunas; c++) {
-                  grade[r][c] = true;
-                }
-              }
-              renderizarGrade();
-              falar(`Muito bem! Agora temos ${d.linhas} filas com ${textoCadeiras}. Quanto é ${d.linhas} vezes ${d.colunas}?`);
-            });
-          }
         } else {
           atualizarStatus(status, 'Toque no total de cadeiras!');
           let travado = false;
