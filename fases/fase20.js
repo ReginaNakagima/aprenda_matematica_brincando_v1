@@ -16,11 +16,12 @@ window.Fases[20] = (function () {
   let textoFalaAtual = '';
   let ultimaFala = '';
   let demoEmAndamento = false;
+  let repetirFalaOriginal = null;
 
   const revisadasParte1 = new Set();
   const revisadasParte2 = new Set();
 
-/* ========================================================================
+  /* ========================================================================
      UTILITÁRIOS DE ÁUDIO, FALA, CHECKPOINT E TIMERS
      ======================================================================== */
   function limparTimers() {
@@ -33,6 +34,15 @@ window.Fases[20] = (function () {
       timerDemoAtual = null;
     }
     demoEmAndamento = false;
+  }
+
+  function setCorujaFalando(ativa) {
+    const ligado = Boolean(ativa);
+    document.body.classList.toggle('f20-coruja-falando', ligado);
+    const mascoteFase = document.getElementById('mascote-fase');
+    if (mascoteFase) {
+      mascoteFase.classList.toggle('falando', ligado);
+    }
   }
 
   function prepararTextoFala(texto) {
@@ -49,21 +59,110 @@ window.Fases[20] = (function () {
   function pararFala() {
     falaIdAtual++;
     limparTimers();
+    setCorujaFalando(false);
+    try {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    } catch (e) {}
     if (typeof Jogo !== 'undefined' && typeof Jogo.pararFala === 'function') {
       Jogo.pararFala();
     }
   }
 
   function falar(texto, aoTerminar = null) {
-    if (!texto) return;
+    pararFala();
+    const idEstaFala = falaIdAtual;
+
+    if (!texto) {
+      if (typeof aoTerminar === 'function') aoTerminar();
+      return;
+    }
 
     const textoFalado = prepararTextoFala(texto);
     textoFalaAtual = textoFalado;
     ultimaFala = textoFalado;
 
-    if (typeof Jogo !== 'undefined' && typeof Jogo.falar === 'function') {
-      Jogo.falar(textoFalado, aoTerminar);
-    }
+    const inicioChamada = Date.now();
+    // Garante tempo mínimo proporcional ao texto para o Android não cortar a fala no final
+    const duracaoMinimaMs = Math.min(14000, Math.max(1600, textoFalado.length * 68));
+    const tempoSeguranca = Math.min(28000, Math.max(5000, textoFalado.length * 145));
+    let finalizado = false;
+    let iniciouFala = false;
+
+    const concluir = (ignorarTempoMinimo = false) => {
+      if (finalizado || idEstaFala !== falaIdAtual) return;
+      finalizado = true;
+      setCorujaFalando(false);
+      limparTimers();
+
+      if (typeof aoTerminar === 'function') {
+        const decorrido = Date.now() - inicioChamada;
+        const atraso = ignorarTempoMinimo
+          ? 450
+          : Math.max(450, duracaoMinimaMs - decorrido + 450);
+
+        timerAvancoAtual = setTimeout(() => {
+          if (idEstaFala === falaIdAtual) {
+            aoTerminar();
+          }
+        }, atraso);
+      }
+    };
+
+    setCorujaFalando(true);
+
+    try {
+      if ('speechSynthesis' in window) {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+
+        timerAvancoAtual = setTimeout(() => concluir(true), tempoSeguranca);
+
+        setTimeout(() => {
+          if (idEstaFala !== falaIdAtual || finalizado) return;
+          try {
+            const utter = new SpeechSynthesisUtterance(textoFalado);
+            utter.lang = 'pt-BR';
+            utter.rate = 0.96;
+            utter.pitch = 1.06;
+            window._utteranceAtiva = utter;
+
+            utter.onstart = () => {
+              iniciouFala = true;
+              if (idEstaFala === falaIdAtual && !finalizado) {
+                setCorujaFalando(true);
+              }
+            };
+
+            utter.onend = () => {
+              concluir(false);
+            };
+
+            utter.onerror = (ev) => {
+              if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
+              concluir(!iniciouFala);
+            };
+
+            window.speechSynthesis.speak(utter);
+          } catch (err) {
+            concluir(false);
+          }
+        }, 80);
+        return;
+      }
+
+      if (typeof Jogo !== 'undefined' && typeof Jogo.falar === 'function') {
+        Jogo.falar(textoFalado, aoTerminar);
+        return;
+      }
+    } catch (e) {}
+
+    timerAvancoAtual = setTimeout(() => concluir(false), duracaoMinimaMs);
   }
 
   function tocarSomAcerto() {
@@ -242,24 +341,20 @@ window.Fases[20] = (function () {
     containerRaiz.innerHTML = `
       <div class="f20-wrapper ${classeExtra}">
         <div class="f20-cartao">
-          ${
-            mostrarTopo
-              ? `
-            <div class="f20-topo">
+          <div class="f20-topo">
+            ${
+              mostrarTopo
+                ? `
               <div class="f20-progresso-grupo">
                 <span class="f20-badge-parte">${parteTexto}</span>
                 <div class="f20-pontos">${bolinhasHTML}</div>
               </div>
-              <span class="f20-titulo-fase">Introdução à Divisão</span>
-              <button type="button" class="f20-btn-topo" id="f20-btn-ouvir">🔊 Ouvir de novo</button>
-            </div>
-          `
-              : `
-            <div class="f20-topo">
-              <span class="f20-titulo-fase">Introdução à Divisão</span>
-            </div>
-          `
-          }
+            `
+                : `<div class="f20-progresso-grupo" aria-hidden="true"></div>`
+            }
+            <span class="f20-titulo-fase">Introdução à Divisão</span>
+            <button type="button" class="f20-btn-topo" id="f20-btn-ouvir">🔊 Ouvir de novo</button>
+          </div>
           ${titulo ? `<h2 class="f20-titulo-etapa">${titulo}</h2>` : ''}
           ${dicaCoruja ? `<div class="f20-dica-coruja">${dicaCoruja}</div>` : ''}
           <div class="f20-palco" id="f20-palco"></div>
@@ -270,7 +365,9 @@ window.Fases[20] = (function () {
 
     const btnOuvir = containerRaiz.querySelector('#f20-btn-ouvir');
     if (btnOuvir) {
-      btnOuvir.addEventListener('click', () => {
+      btnOuvir.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
         if (textoFalaAtual) falar(textoFalaAtual);
       });
     }
