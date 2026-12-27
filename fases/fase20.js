@@ -4438,6 +4438,13 @@ window.Fases[20] = (function () {
 
   function encerrarTudoAoSair() {
     pararFala();
+
+    // Restaura a função global de repetir fala ao voltar para o mapa
+    if (repetirFalaOriginal) {
+      window.repetirFala = repetirFalaOriginal;
+      repetirFalaOriginal = null;
+    }
+
     document.body.classList.remove('f20-fundo-2ano');
     const styleEl = document.getElementById('f20-mobile-fix');
     if (styleEl) styleEl.remove();
@@ -4457,6 +4464,16 @@ window.Fases[20] = (function () {
           document.body;
 
     if (!containerRaiz) return;
+
+    // Faz o alto-falante global (#btn-ouvir) e a corujinha (#mascote-fase) repetirem a fala da Fase 20
+    if (typeof window.repetirFala === 'function' && !repetirFalaOriginal) {
+      repetirFalaOriginal = window.repetirFala;
+    }
+    window.repetirFala = () => {
+      if (textoFalaAtual) {
+        falar(textoFalaAtual);
+      }
+    };
 
     document.body.classList.add('f20-fundo-2ano');
     injetarEstilosResponsivosF20();
