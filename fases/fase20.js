@@ -261,31 +261,61 @@ window.Fases[20] = (function () {
     `;
   }
 
-  function renderizarCoelhoSVG(cor = '#F8FAFC') {
+  const PALETAS_COELHO_F20 = [
+    { pelo: '#FFFFFF', borda: '#94A3B8', orelha: '#FBCFE8', bochecha: '#FDA4AF', mancha: false }, // Branco
+    { pelo: '#FEF3C7', borda: '#D97706', orelha: '#FDE68A', bochecha: '#FCA5A5', mancha: false }, // Creme
+    { pelo: '#F1F5F9', borda: '#64748B', orelha: '#E2E8F0', bochecha: '#FDA4AF', mancha: false }, // Cinza
+    { pelo: '#FFEDD5', borda: '#C2410C', orelha: '#FED7AA', bochecha: '#FCA5A5', mancha: false }, // Caramelo
+    { pelo: '#FFFFFF', borda: '#475569', orelha: '#FBCFE8', bochecha: '#FDA4AF', mancha: true }   // Branco com manchinha
+  ];
+
+  function renderizarCoelhoSVG(corOuIndice = '#FFFFFF') {
+    let p;
+    if (typeof corOuIndice === 'number') {
+      p = PALETAS_COELHO_F20[corOuIndice % PALETAS_COELHO_F20.length];
+    } else if (corOuIndice && typeof corOuIndice === 'object') {
+      p = corOuIndice;
+    } else {
+      const c = String(corOuIndice).toLowerCase();
+      if (c.includes('fef') || c.includes('fde') || c.includes('ffed')) {
+        p = PALETAS_COELHO_F20[1];
+      } else if (c.includes('e2e') || c.includes('cbd') || c.includes('94a')) {
+        p = PALETAS_COELHO_F20[2];
+      } else if (c.includes('fed') || c.includes('fdba') || c.includes('f97')) {
+        p = PALETAS_COELHO_F20[3];
+      } else {
+        p = { ...PALETAS_COELHO_F20[0], pelo: corOuIndice };
+      }
+    }
+
+    const mancha = p.mancha
+      ? `<ellipse cx="43" cy="43" rx="6.8" ry="5.5" fill="#92400e" opacity="0.72"/>`
+      : '';
+
     return `
-      <svg class="f20-coelho-svg" viewBox="0 0 64 64" aria-hidden="true">
-        <ellipse cx="23" cy="16" rx="5.5" ry="14" fill="${cor}" stroke="#94A3B8" stroke-width="2"/>
-        <ellipse cx="41" cy="16" rx="5.5" ry="14" fill="${cor}" stroke="#94A3B8" stroke-width="2"/>
-        <ellipse cx="23" cy="16" rx="2.5" ry="10" fill="#FBCFE8"/>
-        <ellipse cx="41" cy="16" rx="2.5" ry="10" fill="#FBCFE8"/>
-        <circle cx="32" cy="40" r="18" fill="${cor}" stroke="#94A3B8" stroke-width="2"/>
-        <circle cx="26" cy="37" r="2.5" fill="#1E293B"/>
-        <circle cx="38" cy="37" r="2.5" fill="#1E293B"/>
-        <polygon points="29,43 35,43 32,46.5" fill="#F472B6"/>
-        <path d="M28,48 Q32,52 36,48" stroke="#64748B" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <svg class="f20-coelho-svg" viewBox="0 0 72 68" aria-hidden="true">
+        <ellipse cx="26" cy="18" rx="6.5" ry="16" fill="${p.pelo}" stroke="${p.borda}" stroke-width="2.5"/>
+        <ellipse cx="26" cy="18" rx="3.2" ry="11" fill="${p.orelha}"/>
+        <ellipse cx="46" cy="18" rx="6.5" ry="16" fill="${p.pelo}" stroke="${p.borda}" stroke-width="2.5"/>
+        <ellipse cx="46" cy="18" rx="3.2" ry="11" fill="${p.orelha}"/>
+        <ellipse cx="36" cy="44" rx="20" ry="17" fill="${p.pelo}" stroke="${p.borda}" stroke-width="2.5"/>
+        ${mancha}
+        <circle cx="29" cy="42" r="2.6" fill="#1e293b"/>
+        <circle cx="43" cy="42" r="2.6" fill="#1e293b"/>
+        <circle cx="29.8" cy="41.2" r="0.9" fill="#ffffff"/>
+        <circle cx="43.8" cy="41.2" r="0.9" fill="#ffffff"/>
+        <ellipse cx="23" cy="47" rx="3.5" ry="2.2" fill="${p.bochecha}" opacity="0.8"/>
+        <ellipse cx="49" cy="47" rx="3.5" ry="2.2" fill="${p.bochecha}" opacity="0.8"/>
+        <polygon points="36,46 33,49 39,49" fill="#fb7185"/>
+        <path d="M32 51 Q36 55 40 51" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="25" cy="60" rx="6" ry="3.8" fill="${p.pelo}" stroke="${p.borda}" stroke-width="2"/>
+        <ellipse cx="47" cy="60" rx="6" ry="3.8" fill="${p.pelo}" stroke="${p.borda}" stroke-width="2"/>
       </svg>
     `;
   }
 
   function renderizarCenouraSVG() {
-    return `
-      <svg class="f20-cenoura-svg" viewBox="0 0 36 36" aria-hidden="true">
-        <path d="M18,10 C15,4 11,5 13,10 C17,6 19,6 23,10 C25,5 21,4 18,10 Z" fill="#16A34A"/>
-        <path d="M12,11 L24,11 L18,32 Z" fill="#F97316" stroke="#C2410C" stroke-width="1.5" stroke-linejoin="round"/>
-        <line x1="15" y1="16" x2="20" y2="16" stroke="#FED7AA" stroke-width="1.5" stroke-linecap="round"/>
-        <line x1="16" y1="22" x2="19" y2="22" stroke="#FED7AA" stroke-width="1.5" stroke-linecap="round"/>
-      </svg>
-    `;
+    return `<span class="f20-cenoura-emoji" aria-hidden="true">🥕</span>`;
   }
 
   function renderizarPizzaSVG(fatias) {
