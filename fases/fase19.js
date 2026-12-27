@@ -601,7 +601,6 @@ window.Fases[19] = (function () {
 
             <div class="f19-coruja-balao-wrap">
               <div class="f19-balao-coruja">${info.dicaCoruja}</div>
-              ${renderizarCorujaSVG(true)}
             </div>
           </div>
 
@@ -725,7 +724,6 @@ window.Fases[19] = (function () {
     palco.innerHTML = `
       <div class="f19-cartaz-intro">
         <div class="f19-cartaz-header">
-          <div class="f19-cartaz-coruja-esq">${renderizarCorujaSVG(false)}</div>
           <div class="f19-cartaz-titulos">
             <div class="f19-cartaz-titulo-pill">O que é multiplicar?</div>
             <div class="f19-cartaz-sub-pill">Multiplicar é somar grupos iguais.</div>
@@ -776,7 +774,6 @@ window.Fases[19] = (function () {
 
               <div class="f19-coruja-balao-wrap">
                 <div class="f19-balao-coruja">Multiplicar por 1 não muda o número!</div>
-                ${renderizarCorujaSVG(true)}
               </div>
             </div>
 
