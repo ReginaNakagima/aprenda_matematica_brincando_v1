@@ -5171,10 +5171,58 @@ body #mascote-fase.falando {
     gap: 6px !important;
   }
 
+  /* Tabuada do 1 no celular em pé: cesta + "1 grupo de 4" + "1x4=4" na horizontal, balão embaixo */
+  .f19-tab1-top-visual {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 4px !important;
+  }
+
+  .f19-morango-info {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
+  }
+
+  .f19-cesta-morango-svg {
+    width: 46px !important;
+    height: 28px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .f19-grupo4-pill,
+  .f19-eq1x4-pill {
+    font-size: 0.68rem !important;
+    padding: 2px 8px !important;
+    white-space: nowrap !important;
+  }
+
+  .f19-coruja-balao-wrap {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .f19-balao-coruja {
+    width: 100% !important;
+    max-width: none !important;
+    text-align: center !important;
+    font-size: 0.72rem !important;
+    padding: 3px 8px !important;
+    box-sizing: border-box !important;
+  }
+
   .f19-intro-acoes-bar {
     flex-wrap: wrap !important;
     justify-content: center !important;
     gap: 6px !important;
+  }
+
+  .f19-btn-iniciar-cartaz {
+    padding: 4px 14px !important;
+    font-size: 0.8rem !important;
   }
 
   /* Coelhos */
@@ -5285,6 +5333,16 @@ body #mascote-fase.falando {
   .f19-palco { padding: 4px 8px !important; gap: 4px !important; }
 
   /* INTRODUÇÃO (ETAPA 0): 3 colunas no celular deitado (sem barra de rolagem) */
+  #area-jogo:has(.f19-tela-intro-subida) {
+    overflow: hidden !important;
+    padding-top: 0 !important;
+    margin-top: -10px !important;
+  }
+
+  .f19-tela-intro-subida {
+    padding: 0 6px 2px 6px !important;
+  }
+
   .f19-cartaz-coruja-esq,
   .f19-coruja-balao-wrap .f19-coruja-svg,
   .f19-btn-ouvir-intro {
@@ -5292,7 +5350,8 @@ body #mascote-fase.falando {
   }
 
   .f19-tela-intro-subida .f19-cartao {
-    padding: 3px 8px 4px 8px !important;
+    overflow: visible !important;
+    padding: 2px 8px 3px 8px !important;
     gap: 2px !important;
   }
 
@@ -5470,15 +5529,18 @@ body #mascote-fase.falando {
     border-width: 1.5px !important;
   }
 
-  /* Barra inferior: somente o botão verde */
+  /* Barra inferior: somente o botão verde mais baixo */
   .f19-intro-acoes-bar {
     justify-content: center !important;
     margin-top: 1px !important;
   }
 
   .f19-btn-iniciar-cartaz {
-    padding: 2px 14px !important;
-    font-size: 0.68rem !important;
+    padding: 1px 14px !important;
+    font-size: 0.64rem !important;
+    line-height: 1.2 !important;
+    min-height: 22px !important;
+    box-shadow: 0 2px 0 #15803d !important;
   }
 
   /* Layouts lado a lado no celular deitado */
