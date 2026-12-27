@@ -250,10 +250,15 @@ window.Fases[20] = (function () {
                 <span class="f20-badge-parte">${parteTexto}</span>
                 <div class="f20-pontos">${bolinhasHTML}</div>
               </div>
+              <span class="f20-titulo-fase">Introdução à Divisão</span>
               <button type="button" class="f20-btn-topo" id="f20-btn-ouvir">🔊 Ouvir de novo</button>
             </div>
           `
-              : ''
+              : `
+            <div class="f20-topo">
+              <span class="f20-titulo-fase">Introdução à Divisão</span>
+            </div>
+          `
           }
           ${titulo ? `<h2 class="f20-titulo-etapa">${titulo}</h2>` : ''}
           ${dicaCoruja ? `<div class="f20-dica-coruja">${dicaCoruja}</div>` : ''}
@@ -274,12 +279,6 @@ window.Fases[20] = (function () {
       palco: containerRaiz.querySelector('#f20-palco'),
       status: containerRaiz.querySelector('#f20-status')
     };
-  }
-
-  function atualizarStatus(elStatus, texto, tipo = '') {
-    if (!elStatus) return;
-    elStatus.textContent = texto;
-    elStatus.className = 'f20-status' + (tipo ? ` ${tipo}` : '');
   }
 
   /* ========================================================================
