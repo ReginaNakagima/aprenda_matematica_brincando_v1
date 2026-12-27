@@ -5282,6 +5282,12 @@ body #mascote-fase.falando {
     pointer-events: none !important;
   }
 
+  /* Mantém a coruja visível na frente, sem cortar o card */
+  body.f19-fundo-2ano #mascote-fase {
+    z-index: 25 !important;
+    transform: translateY(-10px) scale(0.85) !important;
+  }
+
   #area-jogo:has(.f19-wrapper) {
     max-height: 100% !important;
     overflow-y: auto !important;
@@ -5334,13 +5340,16 @@ body #mascote-fase.falando {
 
   /* INTRODUÇÃO (ETAPA 0): 3 colunas no celular deitado (sem barra de rolagem) */
   #area-jogo:has(.f19-tela-intro-subida) {
-    overflow: hidden !important;
+    overflow: visible !important;
     padding-top: 0 !important;
-    margin-top: -10px !important;
+    margin-top: 0 !important;
   }
 
   .f19-tela-intro-subida {
     padding: 0 6px 2px 6px !important;
+    margin-top: -22px !important; /* puxa o card para cima sem ser cortado pelo topo */
+    position: relative !important;
+    z-index: 20 !important;
   }
 
   .f19-cartaz-coruja-esq,
