@@ -785,9 +785,6 @@ window.Fases[19] = (function () {
         </div>
 
         <div class="f19-intro-acoes-bar">
-          <button type="button" class="f19-btn-ouvir f19-btn-ouvir-intro" data-f19-acao="ouvir">
-            🔊 Ouvir de novo
-          </button>
           <button type="button" class="f19-btn-acao-primaria f19-btn-iniciar-cartaz" data-f19-acao="comecar-fase">
             👍 Entendi! Começar os Desafios
           </button>
