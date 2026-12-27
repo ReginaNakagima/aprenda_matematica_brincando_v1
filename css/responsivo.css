@@ -5623,12 +5623,47 @@ body #mascote-fase.falando {
   .f19-bloco-esteira { width: 11px !important; height: 11px !important; }
   .f19-engrenagem-maq { padding: 4px 7px !important; font-size: 0.72rem !important; }
 
-  /* Pulos e grupos */
-  .f19-gramado-pulos { padding: 5px 8px 4px 6px !important; }
-  .f19-coelho-corredor .f19-coelho-svg { width: 32px !important; height: 30px !important; }
-  .f19-par-pulo { min-width: 36px !important; padding-bottom: 9px !important; }
-  .f19-arco-pulo { height: 16px !important; border-top-width: 2.5px !important; }
-  .f19-marco-cor { min-width: 20px !important; height: 20px !important; font-size: 0.72rem !important; border-width: 2px !important; }
+  /* Pulos e grupos (com quebra de linha para não sair do card) */
+  .f19-gramado-pulos {
+    padding: 5px 8px 4px 6px !important;
+  }
+
+  .f19-coelho-corredor .f19-coelho-svg {
+    width: 30px !important;
+    height: 28px !important;
+  }
+
+  .f19-par-pulo {
+    min-width: 36px !important;
+    padding-bottom: 9px !important;
+  }
+
+  .f19-pares-container.com-volta {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    row-gap: 8px !important;
+    column-gap: 2px !important;
+    align-items: flex-end !important;
+  }
+
+  .f19-pares-container.com-volta .f19-par-pulo {
+    flex: 0 0 calc(20% - 2px) !important; /* 5 pulos por linha (ex.: 2 a 10 na 1ª, 12 a ? na 2ª) */
+    min-width: 0 !important;
+    padding-bottom: 6px !important;
+  }
+
+  .f19-arco-pulo {
+    height: 16px !important;
+    border-top-width: 2.5px !important;
+  }
+
+  .f19-marco-cor {
+    min-width: 20px !important;
+    height: 20px !important;
+    font-size: 0.7rem !important;
+    border-width: 2px !important;
+    right: -2px !important;
+  }
 
   .f19-grupos-grid { gap: 4px !important; }
   .f19-grupo-card { padding: 2px 5px !important; border-radius: 8px !important; }
