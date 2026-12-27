@@ -4094,15 +4094,7 @@ window.Fases[20] = (function () {
         line-height: 1.15;
       }
 
-      /* ===== CENTRALIZAÇÃO DOS JOGOS DE FRAÇÕES (METADE / TERÇA / QUARTA PARTE) ===== */
-      body.f20-fundo-2ano .f20-palco {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        width: 100%;
-      }
-
+      /* ===== CENTRALIZAÇÃO APENAS DOS JOGOS DE FRAÇÕES (METADE / TERÇA / QUARTA PARTE) ===== */
       body.f20-fundo-2ano .f20-frac-pergunta {
         width: 100%;
         text-align: center;
