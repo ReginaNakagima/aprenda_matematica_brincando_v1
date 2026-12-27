@@ -5726,15 +5726,6 @@ body #mascote-fase.falando {
 }
 
 /* ==========================================================================
-   ANIMAÇÃO DA CORUJA DA FASE 20 (COMPATÍVEL COM .falando)
-   ========================================================================== */
-.f20-coruja-svg.falando,
-body.f20-coruja-falando .f20-coruja-svg {
-  animation: corujaFalando 0.45s ease-in-out infinite !important;
-  transform-origin: center bottom;
-}
-
-/* ==========================================================================
    FASE 20 (INTRODUÇÃO À DIVISÃO) - RESPONSIVO MOBILE
    ========================================================================== */
 body.f20-fundo-2ano .f20-wrapper,
@@ -5758,7 +5749,22 @@ body.f20-fundo-2ano .f20-cartao button {
   body.f20-fundo-2ano .f20-wrapper { padding-top: 2px !important; padding-bottom: 6px !important; align-items: flex-start !important; box-sizing: border-box !important; }
   body.f20-fundo-2ano .f20-cartao { width: 96vw !important; max-height: 100% !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch !important; padding: 5px 8px 8px 8px !important; border-radius: 14px !important; box-sizing: border-box !important; }
 
-  body.f20-fundo-2ano .f20-topo { margin-bottom: 2px !important; }
+  body.f20-fundo-2ano .f20-topo {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 4px !important;
+    margin-bottom: 4px !important;
+  }
+  body.f20-fundo-2ano .f20-titulo-fase {
+    order: 10 !important;
+    width: 100% !important;
+    font-size: 0.85rem !important;
+    white-space: normal !important;
+    text-align: center !important;
+    margin: 2px 0 0 0 !important;
+  }
   body.f20-fundo-2ano .f20-badge-parte, body.f20-fundo-2ano .f20-btn-topo { font-size: 0.7rem !important; padding: 2px 7px !important; }
   body.f20-fundo-2ano .f20-titulo-etapa { font-size: 0.85rem !important; line-height: 1.12 !important; margin: 2px 0 !important; }
   body.f20-fundo-2ano .f20-dica-coruja { font-size: 0.72rem !important; line-height: 1.15 !important; padding: 3px 7px !important; margin-bottom: 4px !important; }
