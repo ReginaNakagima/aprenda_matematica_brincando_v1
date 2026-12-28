@@ -4327,17 +4327,61 @@ window.Fases[20] = (function () {
         body.f20-fundo-2ano .f20-titulo-etapa { font-size: 0.96rem !important; line-height: 1.15 !important; margin: 3px 0 4px 0 !important; }
         body.f20-fundo-2ano .f20-dica-coruja { font-size: 0.82rem !important; line-height: 1.18 !important; padding: 5px 8px !important; margin-bottom: 6px !important; }
 
-        /* Revisão Parte 1 no celular em pé: cartazes UM ABAIXO DO OUTRO */
+        /* Revisão Parte 1 no celular em pé: cartazes UM ABAIXO DO OUTRO (.f20-revisao-cards-grid) */
         body.f20-fundo-2ano .f20-abertura-conceitos,
-        body.f20-fundo-2ano .f20-revisao-grid {
+        body.f20-fundo-2ano .f20-revisao-grid,
+        body.f20-fundo-2ano .f20-revisao-cards-grid {
           display: grid !important;
           grid-template-columns: 1fr !important;
           gap: 8px !important;
+          width: 100% !important;
         }
         body.f20-fundo-2ano .f20-revisao-card {
           width: 100% !important;
+          min-width: 0 !important;
           box-sizing: border-box !important;
           padding: 8px 10px !important;
+        }
+
+        /* Pizzaria da Raposa (2, 3 e 4 de 4) no celular em pé: raposas 100% dentro do card */
+        body.f20-fundo-2ano .f20-pizzaria-palco-duplo {
+          display: flex !important;
+          flex-direction: row !important;
+          align-items: center !important;
+          justify-content: space-between !important;
+          gap: 6px !important;
+          width: 100% !important;
+          box-sizing: border-box !important;
+        }
+        body.f20-fundo-2ano .f20-pizzaria-coluna-esq {
+          flex: 1 1 46% !important;
+          min-width: 0 !important;
+          gap: 6px !important;
+        }
+        body.f20-fundo-2ano .f20-pizza-card-lateral {
+          width: 100% !important;
+          min-width: 0 !important;
+          padding: 6px !important;
+          box-sizing: border-box !important;
+        }
+        body.f20-fundo-2ano .f20-pizza-card-lateral svg {
+          width: 54px !important;
+          height: 54px !important;
+        }
+        body.f20-fundo-2ano .f20-pizzaria-coluna-dir {
+          flex: 1 1 54% !important;
+          min-width: 0 !important;
+          display: grid !important;
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          justify-items: center !important;
+          align-items: center !important;
+          gap: 4px !important;
+          margin-left: -4px !important;
+        }
+        body.f20-fundo-2ano .f20-raposa-boneco {
+          width: 100% !important;
+          max-width: 72px !important;
+          height: auto !important;
         }
 
         body.f20-fundo-2ano .f20-coelhos-fila { display: flex !important; flex-wrap: nowrap !important; gap: 6px !important; }
@@ -4383,11 +4427,11 @@ window.Fases[20] = (function () {
           pointer-events: none !important;
         }
 
-        /* Sobe o card até os pés do mascote */
+        /* Sem margin-top negativo para NÃO cortar o topo do card */
         body.f20-fundo-2ano .f20-wrapper {
-          padding-top: 2px !important;
-          padding-bottom: 2px !important;
-          margin-top: -10px !important;
+          padding-top: 8px !important;
+          padding-bottom: 4px !important;
+          margin-top: 0 !important;
           align-items: flex-start !important;
           height: 100dvh !important;
           min-height: 100dvh !important;
@@ -4397,10 +4441,10 @@ window.Fases[20] = (function () {
         body.f20-fundo-2ano .f20-cartao {
           width: 94vw !important;
           max-width: 900px !important;
-          max-height: calc(100dvh - 8px) !important;
+          max-height: calc(100dvh - 14px) !important;
           overflow-y: auto !important;
           -webkit-overflow-scrolling: touch !important;
-          padding: 3px 8px 4px 8px !important;
+          padding: 4px 10px 5px 10px !important;
           border-radius: 12px !important;
           border-width: 2px !important;
           margin-top: 0 !important;
@@ -4489,25 +4533,34 @@ window.Fases[20] = (function () {
         body.f20-fundo-2ano .f20-pizza-card { padding: 3px 6px !important; min-width: 80px !important; gap: 2px !important; }
         body.f20-fundo-2ano .f20-pizza-legenda { font-size: 0.66rem !important; }
 
-        /* Jogo 3 (Trenzinho) e Jogo 4 (Fábrica de Brinquedos) no celular deitado */
-        body.f20-fundo-2ano .f20-estacao-box,
-        body.f20-fundo-2ano .f20-esteira-box { padding: 1px 6px !important; margin-bottom: 1px !important; }
-        body.f20-fundo-2ano .f20-estacao-topo,
-        body.f20-fundo-2ano .f20-esteira-topo { font-size: 0.66rem !important; }
-        body.f20-fundo-2ano .f20-estacao-fila,
-        body.f20-fundo-2ano .f20-esteira-fila { min-height: 14px !important; font-size: 0.78rem !important; margin-top: 0 !important; }
-        body.f20-fundo-2ano .f20-trilho-trem { margin-top: 2px !important; margin-bottom: 2px !important; gap: 3px !important; }
-        body.f20-fundo-2ano .f20-caixas-grid { margin-top: 2px !important; margin-bottom: 2px !important; gap: 4px !important; }
-        body.f20-fundo-2ano .f20-locomotiva { font-size: 1.15rem !important; }
-        body.f20-fundo-2ano .f20-vagao { padding: 2px 5px !important; min-width: 54px !important; }
-        body.f20-fundo-2ano .f20-caixa-emb {
-          padding: 2px 6px !important;
-          min-width: 56px !important;
-          min-height: 36px !important;
-          height: auto !important;
+        /* Jogo 3 (Trenzinho) — aproxima o trem dos bichinhos e reduz a altura */
+        body.f20-fundo-2ano .f20-estacao-box { padding: 1px 6px !important; margin-bottom: 0 !important; }
+        body.f20-fundo-2ano .f20-estacao-topo { font-size: 0.64rem !important; }
+        body.f20-fundo-2ano .f20-estacao-fila { min-height: 14px !important; font-size: 0.74rem !important; margin: 0 !important; padding: 0 !important; }
+        body.f20-fundo-2ano .f20-trilho-trem {
+          margin-top: -4px !important;
+          margin-bottom: 2px !important;
+          gap: 3px !important;
+          transform: scale(0.84) !important;
+          transform-origin: center top !important;
         }
-        body.f20-fundo-2ano .f20-vagao-assentos,
-        body.f20-fundo-2ano .f20-caixa-conteudo { font-size: 0.68rem !important; line-height: 1.05 !important; }
+        body.f20-fundo-2ano .f20-locomotiva { font-size: 1.05rem !important; }
+        body.f20-fundo-2ano .f20-vagao { padding: 1px 5px !important; min-width: 52px !important; }
+        body.f20-fundo-2ano .f20-vagao-assentos { font-size: 0.66rem !important; line-height: 1.05 !important; }
+
+        /* Jogo 4 (Fábrica de Brinquedos) — caixas mais baixinhas para caber tudo */
+        body.f20-fundo-2ano .f20-esteira-box { padding: 1px 6px !important; margin-bottom: 0 !important; }
+        body.f20-fundo-2ano .f20-esteira-topo { font-size: 0.64rem !important; }
+        body.f20-fundo-2ano .f20-esteira-fila { min-height: 14px !important; font-size: 0.74rem !important; margin: 0 !important; }
+        body.f20-fundo-2ano .f20-caixas-grid { margin-top: 0 !important; margin-bottom: 2px !important; gap: 4px !important; }
+        body.f20-fundo-2ano .f20-caixa-emb {
+          padding: 2px 5px !important;
+          min-width: 54px !important;
+          min-height: 26px !important;
+          height: 28px !important;
+          box-sizing: border-box !important;
+        }
+        body.f20-fundo-2ano .f20-caixa-conteudo { font-size: 0.64rem !important; line-height: 1 !important; }
 
         /* Jogo 5 (Descobrindo a Metade) no celular deitado */
         body.f20-fundo-2ano .f20-frac-pergunta { font-size: 0.72rem !important; margin-bottom: 2px !important; }
@@ -4520,7 +4573,8 @@ window.Fases[20] = (function () {
         body.f20-fundo-2ano .f20-dica-extra-box { padding: 1px 6px !important; margin-top: 2px !important; font-size: 0.66rem !important; }
 
         /* Revisão da Parte 1 no celular deitado — mais compacto */
-        body.f20-fundo-2ano .f20-revisao-grid {
+        body.f20-fundo-2ano .f20-revisao-grid,
+        body.f20-fundo-2ano .f20-revisao-cards-grid {
           gap: 4px !important;
           margin-top: 2px !important;
         }
