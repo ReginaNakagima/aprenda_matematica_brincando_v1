@@ -4326,6 +4326,26 @@ window.Fases[20] = (function () {
         body.f20-fundo-2ano .f20-titulo-etapa { font-size: 0.96rem !important; line-height: 1.15 !important; margin: 3px 0 4px 0 !important; }
         body.f20-fundo-2ano .f20-dica-coruja { font-size: 0.82rem !important; line-height: 1.18 !important; padding: 5px 8px !important; margin-bottom: 6px !important; }
 
+        /* Fábrica de Brinquedos (2/3 e 3/3): mantém carrinhos e bolas dentro da esteira */
+        body.f20-fundo-2ano .f20-esteira-fila {
+          display: flex !important;
+          flex-wrap: wrap !important;
+          justify-content: center !important;
+          align-items: center !important;
+          gap: 2px !important;
+          max-width: 100% !important;
+          box-sizing: border-box !important;
+          padding: 0 4px !important;
+          font-size: 1.05rem !important;
+        }
+        body.f20-fundo-2ano .f20-esteira-fila svg,
+        body.f20-fundo-2ano .f20-esteira-fila img {
+          max-width: 24px !important;
+          max-height: 24px !important;
+          width: 24px !important;
+          height: auto !important;
+        }
+
         /* Revisão Parte 1 no celular em pé: cartazes UM ABAIXO DO OUTRO (.f20-revisao-cards-grid) */
         body.f20-fundo-2ano .f20-abertura-conceitos,
         body.f20-fundo-2ano .f20-revisao-grid,
@@ -4459,11 +4479,11 @@ window.Fases[20] = (function () {
           pointer-events: none !important;
         }
 
-        /* Sem margin-top negativo para NÃO cortar o topo do card */
+        /* Sobe o card até os pés da coruja */
         body.f20-fundo-2ano .f20-wrapper {
-          padding-top: 8px !important;
-          padding-bottom: 4px !important;
-          margin-top: 0 !important;
+          padding-top: 2px !important;
+          padding-bottom: 2px !important;
+          margin-top: -6px !important;
           align-items: flex-start !important;
           height: 100dvh !important;
           min-height: 100dvh !important;
@@ -4565,7 +4585,7 @@ window.Fases[20] = (function () {
         body.f20-fundo-2ano .f20-pizza-card { padding: 3px 6px !important; min-width: 80px !important; gap: 2px !important; }
         body.f20-fundo-2ano .f20-pizza-legenda { font-size: 0.66rem !important; }
 
-        /* Jogo 3 (Trenzinho) — aproxima o trem dos bichinhos e reduz a altura */
+        /* Jogo 3 (Trenzinho) — mantém as rodas encostadas no trilho */
         body.f20-fundo-2ano .f20-estacao-box {
           padding: 0 6px !important;
           margin-bottom: 0 !important;
@@ -4578,16 +4598,16 @@ window.Fases[20] = (function () {
           margin: 0 !important;
         }
         body.f20-fundo-2ano .f20-trilho-trem {
-          margin-top: -10px !important;
-          margin-bottom: -14px !important;
-          transform: scale(0.72) !important;
-          transform-origin: center top !important;
+          margin-top: -4px !important;
+          margin-bottom: 2px !important;
+          transform: scale(0.76) !important;
+          transform-origin: center bottom !important;
         }
         body.f20-fundo-2ano .f20-locomotiva { font-size: 1rem !important; }
         body.f20-fundo-2ano .f20-vagao { padding: 1px 4px !important; }
         body.f20-fundo-2ano .f20-vagao-assentos { font-size: 0.66rem !important; line-height: 1.05 !important; }
 
-        /* Jogo 4 (Fábrica de Brinquedos) — caixas mais baixinhas para caber tudo */
+        /* Jogo 4 (Fábrica de Brinquedos) — caixas mais baixinhas para mostrar tudo na tela */
         body.f20-fundo-2ano .f20-esteira-box {
           padding: 0 6px !important;
           margin-bottom: 0 !important;
@@ -4595,31 +4615,31 @@ window.Fases[20] = (function () {
         body.f20-fundo-2ano .f20-esteira-topo { font-size: 0.64rem !important; }
         body.f20-fundo-2ano .f20-esteira-fila {
           min-height: 12px !important;
-          font-size: 0.72rem !important;
+          font-size: 0.7rem !important;
           line-height: 1 !important;
-          margin-bottom: -4px !important;
+          margin-bottom: -2px !important;
         }
         body.f20-fundo-2ano .f20-caixas-grid {
-          margin-top: -6px !important;
+          margin-top: -4px !important;
           margin-bottom: 2px !important;
           gap: 4px !important;
         }
         body.f20-fundo-2ano .f20-caixa-emb {
-          height: 22px !important;
-          min-height: 22px !important;
+          height: 20px !important;
+          min-height: 20px !important;
           padding: 1px 4px !important;
         }
         body.f20-fundo-2ano .f20-caixa-conteudo {
-          font-size: 0.62rem !important;
+          font-size: 0.6rem !important;
           line-height: 1 !important;
         }
         body.f20-fundo-2ano .f20-pergunta-texto {
-          font-size: 0.68rem !important;
-          margin: 2px 0 !important;
+          font-size: 0.66rem !important;
+          margin: 1px 0 !important;
         }
         body.f20-fundo-2ano .f20-btn-opcao {
           padding: 2px 8px !important;
-          font-size: 0.7rem !important;
+          font-size: 0.68rem !important;
         }
 
         /* Jogo 5 (Descobrindo a Metade) no celular deitado */
