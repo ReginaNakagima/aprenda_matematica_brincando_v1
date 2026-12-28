@@ -4347,6 +4347,57 @@ window.Fases[20] = (function () {
           flex: 0 0 auto !important;
         }
 
+        /* Ateliê de Pintura (Jogos 6 e 7): todos os blocos (inclusive 16) e legenda cabem na tela */
+        body.f20-fundo-2ano .f20-atelie-palco {
+          gap: 8px !important;
+          margin: 4px 0 !important;
+        }
+        body.f20-fundo-2ano .f20-atelie-ferramentas {
+          padding: 6px 8px !important;
+          gap: 8px !important;
+          width: 100% !important;
+          justify-content: center !important;
+          box-sizing: border-box !important;
+        }
+        body.f20-fundo-2ano .f20-barra-canvas-wrap {
+          width: 100% !important;
+          max-width: 100% !important;
+          box-sizing: border-box !important;
+        }
+        body.f20-fundo-2ano .f20-barra-blocos-container {
+          display: flex !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          box-sizing: border-box !important;
+        }
+        body.f20-fundo-2ano .f20-barra-bloco {
+          flex: 1 1 0 !important;
+          width: auto !important;
+          min-width: 0 !important;
+          height: 58px !important;
+        }
+        body.f20-fundo-2ano .f20-barra-bloco.compacto-16 .f20-barra-bloco-num {
+          font-size: 0.52rem !important;
+        }
+        body.f20-fundo-2ano .f20-barra-bloco-num {
+          font-size: 0.62rem !important;
+        }
+        body.f20-fundo-2ano .f20-barra-pontilhado {
+          width: 8px !important;
+          margin: 0 -4px !important;
+          flex: 0 0 8px !important;
+        }
+        body.f20-fundo-2ano .f20-barra-legenda {
+          width: 100% !important;
+          max-width: 100% !important;
+          white-space: normal !important;
+          word-break: break-word !important;
+          font-size: 0.72rem !important;
+          line-height: 1.25 !important;
+          padding: 0 4px !important;
+          box-sizing: border-box !important;
+        }
+
         /* Revisão Parte 1 no celular em pé: cartazes UM ABAIXO DO OUTRO (.f20-revisao-cards-grid) */
         body.f20-fundo-2ano .f20-abertura-conceitos,
         body.f20-fundo-2ano .f20-revisao-grid,
@@ -4682,6 +4733,84 @@ window.Fases[20] = (function () {
         body.f20-fundo-2ano .f20-frac-monte-box { padding: 2px 6px !important; margin-top: 2px !important; font-size: 0.66rem !important; }
         body.f20-fundo-2ano .f20-frac-monte-itens { min-height: 14px !important; font-size: 0.8rem !important; margin-top: 2px !important; }
         body.f20-fundo-2ano .f20-dica-extra-box { padding: 1px 6px !important; margin-top: 2px !important; font-size: 0.66rem !important; }
+
+        /* Ateliê de Pintura (Jogos 6 e 7): paleta e barra lado a lado, compactas */
+        body.f20-fundo-2ano .f20-atelie-palco {
+          flex-wrap: nowrap !important;
+          gap: 10px !important;
+          margin: 2px 0 !important;
+          align-items: center !important;
+          justify-content: center !important;
+        }
+        body.f20-fundo-2ano .f20-atelie-ferramentas {
+          flex: 0 0 auto !important;
+          padding: 4px 8px !important;
+          gap: 8px !important;
+          border-radius: 12px !important;
+        }
+        body.f20-fundo-2ano .f20-gatinho-pintor-box {
+          padding: 2px 6px 4px !important;
+          border-radius: 10px !important;
+        }
+        body.f20-fundo-2ano .f20-gatinho-svg {
+          width: 34px !important;
+          height: 34px !important;
+        }
+        body.f20-fundo-2ano .f20-paleta-tintas-row {
+          gap: 4px !important;
+          margin-bottom: 0 !important;
+        }
+        body.f20-fundo-2ano .f20-tinta-gota {
+          width: 18px !important;
+          height: 18px !important;
+          border-width: 2px !important;
+        }
+        body.f20-fundo-2ano .f20-pinceis-coluna {
+          gap: 4px !important;
+        }
+        body.f20-fundo-2ano .f20-btn-pincel {
+          padding: 3px 7px !important;
+          font-size: 0.66rem !important;
+          border-radius: 8px !important;
+          gap: 4px !important;
+        }
+        body.f20-fundo-2ano .f20-barra-canvas-wrap {
+          flex: 1 1 auto !important;
+          min-width: 0 !important;
+          gap: 3px !important;
+        }
+        body.f20-fundo-2ano .f20-barra-blocos-container {
+          display: flex !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          box-sizing: border-box !important;
+        }
+        body.f20-fundo-2ano .f20-barra-bloco {
+          flex: 1 1 0 !important;
+          width: auto !important;
+          min-width: 0 !important;
+          height: 46px !important;
+        }
+        body.f20-fundo-2ano .f20-barra-bloco.compacto-16 .f20-barra-bloco-num {
+          font-size: 0.5rem !important;
+        }
+        body.f20-fundo-2ano .f20-barra-bloco-num {
+          font-size: 0.58rem !important;
+        }
+        body.f20-fundo-2ano .f20-barra-pontilhado {
+          width: 8px !important;
+          margin: 0 -4px !important;
+          flex: 0 0 8px !important;
+        }
+        body.f20-fundo-2ano .f20-barra-legenda {
+          font-size: 0.66rem !important;
+          line-height: 1.15 !important;
+          white-space: normal !important;
+        }
+        body.f20-fundo-2ano .f20-dica-passo1 {
+          font-size: 0.68rem !important;
+          padding: 2px 10px !important;
+        }
 
         /* Revisão da Parte 1 no celular deitado — mais compacto */
         body.f20-fundo-2ano .f20-revisao-grid,
