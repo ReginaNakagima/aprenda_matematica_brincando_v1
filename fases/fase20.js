@@ -4586,7 +4586,7 @@ window.Fases[20] = (function () {
         body.f20-fundo-2ano .f20-pizza-card { padding: 3px 6px !important; min-width: 80px !important; gap: 2px !important; }
         body.f20-fundo-2ano .f20-pizza-legenda { font-size: 0.66rem !important; }
 
-        /* Jogo 3 (Trenzinho): diminui o espaçamento entre os bichinhos e o trem */
+        /* Jogo 3 (Trenzinho): pequeno ajuste para aparecerem os botões inteiros */
         body.f20-fundo-2ano .f20-estacao-fila {
           min-height: 0 !important;
           gap: 4px !important;
@@ -4597,17 +4597,17 @@ window.Fases[20] = (function () {
           padding: 0 6px 2px 6px !important;
         }
         body.f20-fundo-2ano .f20-trilho-trem {
-          min-height: 58px !important;
-          margin-top: -12px !important;
+          min-height: 48px !important;
+          margin-top: -20px !important;
           margin-bottom: 0 !important;
-          transform: scale(0.76) !important;
+          transform: scale(0.72) !important;
           transform-origin: center bottom !important;
         }
         body.f20-fundo-2ano .f20-trilho-linha {
           margin-top: -2px !important;
         }
 
-        /* Jogo 4 (Fábrica de Brinquedos) — classes reais do fase-2ano.css */
+        /* Jogo 4 (Fábrica de Brinquedos): brinquedos em 1 fila dentro da caixa */
         body.f20-fundo-2ano .f20-fabrica-palco {
           margin: 0 0 2px 0 !important;
         }
@@ -4627,24 +4627,39 @@ window.Fases[20] = (function () {
         }
         body.f20-fundo-2ano .f20-esteira-perna {
           top: 14px !important;
-          height: 22px !important;
+          height: 20px !important;
         }
         body.f20-fundo-2ano .f20-caixas-esteira-fila {
-          gap: 5px !important;
+          gap: 6px !important;
           margin-top: 2px !important;
+          flex-wrap: nowrap !important;
         }
         body.f20-fundo-2ano .f20-caixa-plastica {
           min-width: 68px !important;
-          max-width: 110px !important;
+          max-width: none !important;
         }
         body.f20-fundo-2ano .f20-caixa-plastica-borda {
           min-height: 8px !important;
           font-size: 0.62rem !important;
-          padding: 0 3px !important;
+          padding: 0 4px !important;
         }
         body.f20-fundo-2ano .f20-caixa-plastica-corpo {
-          min-height: 22px !important;
-          padding: 2px 5px !important;
+          min-height: 24px !important;
+          padding: 2px 6px !important;
+        }
+        body.f20-fundo-2ano .f20-caixa-itens-dentro {
+          display: flex !important;
+          flex-wrap: nowrap !important;
+          align-items: center !important;
+          justify-content: center !important;
+          gap: 3px !important;
+        }
+        body.f20-fundo-2ano .f20-caixa-itens-dentro svg,
+        body.f20-fundo-2ano .f20-caixa-itens-dentro img {
+          width: 22px !important;
+          height: auto !important;
+          max-height: 22px !important;
+          flex: 0 0 auto !important;
         }
         body.f20-fundo-2ano .f20-caixa-interrogacao {
           font-size: 0.72rem !important;
