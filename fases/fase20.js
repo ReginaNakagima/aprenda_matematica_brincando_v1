@@ -4347,57 +4347,6 @@ window.Fases[20] = (function () {
           flex: 0 0 auto !important;
         }
 
-        /* Ateliê de Pintura (Jogos 6 e 7): todos os blocos (inclusive 16) e legenda cabem na tela */
-        body.f20-fundo-2ano .f20-atelie-palco {
-          gap: 8px !important;
-          margin: 4px 0 !important;
-        }
-        body.f20-fundo-2ano .f20-atelie-ferramentas {
-          padding: 6px 8px !important;
-          gap: 8px !important;
-          width: 100% !important;
-          justify-content: center !important;
-          box-sizing: border-box !important;
-        }
-        body.f20-fundo-2ano .f20-barra-canvas-wrap {
-          width: 100% !important;
-          max-width: 100% !important;
-          box-sizing: border-box !important;
-        }
-        body.f20-fundo-2ano .f20-barra-blocos-container {
-          display: flex !important;
-          width: 100% !important;
-          max-width: 100% !important;
-          box-sizing: border-box !important;
-        }
-        body.f20-fundo-2ano .f20-barra-bloco {
-          flex: 1 1 0 !important;
-          width: auto !important;
-          min-width: 0 !important;
-          height: 58px !important;
-        }
-        body.f20-fundo-2ano .f20-barra-bloco.compacto-16 .f20-barra-bloco-num {
-          font-size: 0.52rem !important;
-        }
-        body.f20-fundo-2ano .f20-barra-bloco-num {
-          font-size: 0.62rem !important;
-        }
-        body.f20-fundo-2ano .f20-barra-pontilhado {
-          width: 8px !important;
-          margin: 0 -4px !important;
-          flex: 0 0 8px !important;
-        }
-        body.f20-fundo-2ano .f20-barra-legenda {
-          width: 100% !important;
-          max-width: 100% !important;
-          white-space: normal !important;
-          word-break: break-word !important;
-          font-size: 0.72rem !important;
-          line-height: 1.25 !important;
-          padding: 0 4px !important;
-          box-sizing: border-box !important;
-        }
-
         /* Revisão Parte 1 no celular em pé: cartazes UM ABAIXO DO OUTRO (.f20-revisao-cards-grid) */
         body.f20-fundo-2ano .f20-abertura-conceitos,
         body.f20-fundo-2ano .f20-revisao-grid,
@@ -4486,6 +4435,117 @@ window.Fases[20] = (function () {
           width: 100% !important;
           max-width: 72px !important;
           height: auto !important;
+        }
+
+        /* Ateliê de Pintura (Jogos 6 e 7): todos os blocos (inclusive 16) e legenda cabem na tela */
+        body.f20-fundo-2ano .f20-atelie-palco {
+          gap: 8px !important;
+          margin: 4px 0 !important;
+        }
+        body.f20-fundo-2ano .f20-atelie-ferramentas {
+          padding: 6px 8px !important;
+          gap: 8px !important;
+          width: 100% !important;
+          justify-content: center !important;
+          box-sizing: border-box !important;
+        }
+        body.f20-fundo-2ano .f20-barra-canvas-wrap {
+          width: 100% !important;
+          max-width: 100% !important;
+          box-sizing: border-box !important;
+        }
+        body.f20-fundo-2ano .f20-barra-blocos-container {
+          display: flex !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          box-sizing: border-box !important;
+        }
+        body.f20-fundo-2ano .f20-barra-bloco {
+          flex: 1 1 0 !important;
+          width: auto !important;
+          min-width: 0 !important;
+          height: 58px !important;
+        }
+        body.f20-fundo-2ano .f20-barra-bloco.compacto-16 .f20-barra-bloco-num {
+          font-size: 0.52rem !important;
+        }
+        body.f20-fundo-2ano .f20-barra-bloco-num {
+          font-size: 0.62rem !important;
+        }
+        body.f20-fundo-2ano .f20-barra-pontilhado {
+          width: 8px !important;
+          margin: 0 -4px !important;
+          flex: 0 0 8px !important;
+        }
+        body.f20-fundo-2ano .f20-barra-legenda {
+          width: 100% !important;
+          max-width: 100% !important;
+          white-space: normal !important;
+          word-break: break-word !important;
+          font-size: 0.72rem !important;
+          line-height: 1.25 !important;
+          padding: 0 4px !important;
+          box-sizing: border-box !important;
+        }
+        
+        /* Sapinho Saltador (celular em pé): pedras e botões 100% dentro do card */
+        body.f20-fundo-2ano .f20-rio-palco {
+          margin: 4px 0 4px !important;
+          padding: 18px 2px 4px !important;
+        }
+        body.f20-fundo-2ano .f20-trilha-reta {
+          gap: 3px !important;
+          padding: 2px 0 !important;
+          width: 100% !important;
+          justify-content: center !important;
+          box-sizing: border-box !important;
+        }
+        body.f20-fundo-2ano .f20-trilha-serpentina {
+          padding: 2px 0 !important;
+        }
+        body.f20-fundo-2ano .f20-serpentina-topo,
+        body.f20-fundo-2ano .f20-serpentina-base {
+          width: 96% !important;
+          gap: 2px !important;
+          padding-right: 0 !important;
+          justify-content: space-between !important;
+        }
+        body.f20-fundo-2ano .f20-serpentina-curva-dir {
+          margin-top: -4px !important;
+          margin-bottom: -4px !important;
+          padding-right: 0 !important;
+        }
+        body.f20-fundo-2ano .f20-rio-pedra {
+          width: 38px !important;
+          height: 30px !important;
+        }
+        body.f20-fundo-2ano .f20-rio-pedra.na-curva {
+          width: 34px !important;
+          height: 26px !important;
+        }
+        body.f20-fundo-2ano .f20-pedra-numero {
+          font-size: 0.72rem !important;
+          bottom: 1px !important;
+        }
+        body.f20-fundo-2ano .f20-rio-pedra.na-curva .f20-pedra-numero {
+          font-size: 0.68rem !important;
+        }
+        body.f20-fundo-2ano .f20-pedra-bandeira {
+          top: -20px !important;
+          transform: translateX(-35%) scale(0.75) !important;
+        }
+        body.f20-fundo-2ano .f20-sapo-personagem svg {
+          width: 36px !important;
+          height: 36px !important;
+        }
+        body.f20-fundo-2ano .f20-sapo-opcoes-wrap {
+          gap: 6px !important;
+          margin-top: 6px !important;
+        }
+        body.f20-fundo-2ano .f20-btn-pulo-opcao {
+          padding: 7px 14px !important;
+          font-size: 0.88rem !important;
+          border-radius: 12px !important;
         }
 
         body.f20-fundo-2ano .f20-coelhos-fila { display: flex !important; flex-wrap: nowrap !important; gap: 6px !important; }
@@ -4829,15 +4889,128 @@ window.Fases[20] = (function () {
           margin: 1px 0 !important;
         }
 
-        body.f20-fundo-2ano .f20-casinhas-arena { gap: 4px !important; }
-        body.f20-fundo-2ano .f20-casinha-card { padding: 3px 8px !important; }
-        body.f20-fundo-2ano .f20-casinha-conta { font-size: 0.96rem !important; margin: 1px 0 !important; }
+        /* Casinhas Amigas (celular deitado): duas casinhas lado a lado */
+        body.f20-fundo-2ano .f20-casinhas-pilha {
+          flex-direction: row !important;
+          max-width: 100% !important;
+          gap: 6px !important;
+          align-items: stretch !important;
+          justify-content: center !important;
+        }
+        body.f20-fundo-2ano .f20-casinha-ilustrada {
+          flex: 1 1 0 !important;
+          min-width: 0 !important;
+        }
+        body.f20-fundo-2ano .f20-casinha-bichinho {
+          width: 28px !important;
+          height: 24px !important;
+          top: -10px !important;
+          right: 12px !important;
+        }
+        body.f20-fundo-2ano .f20-casinha-telhado {
+          min-height: 24px !important;
+          padding: 2px 12px !important;
+          border-radius: 12px 12px 6px 6px !important;
+          border-width: 2px !important;
+        }
+        body.f20-fundo-2ano .f20-casinha-chamine {
+          top: -7px !important;
+          left: 16px !important;
+          width: 12px !important;
+          height: 7px !important;
+        }
+        body.f20-fundo-2ano .f20-casinha-header-linha {
+          font-size: 0.72rem !important;
+          gap: 4px !important;
+        }
+        body.f20-fundo-2ano .f20-casinha-corpo {
+          padding: 4px 8px 4px !important;
+          border-width: 2px !important;
+          border-radius: 0 0 12px 12px !important;
+        }
+        body.f20-fundo-2ano .f20-casinha-rosto {
+          display: none !important;
+        }
+        body.f20-fundo-2ano .f20-casinha-conta-valor {
+          font-size: 1.05rem !important;
+          margin: 0 !important;
+        }
+        body.f20-fundo-2ano .f20-casinha-subtitulo {
+          font-size: 0.62rem !important;
+        }
+        body.f20-fundo-2ano .f20-casinhas-setas-meio {
+          flex: 0 0 auto !important;
+          align-self: center !important;
+        }
+        body.f20-fundo-2ano .f20-casinhas-setas-meio svg {
+          width: 22px !important;
+          height: 18px !important;
+        }
+        body.f20-fundo-2ano .f20-casinhas-pergunta {
+          margin-top: 2px !important;
+          margin-bottom: 2px !important;
+          font-size: 0.72rem !important;
+        }
+        body.f20-fundo-2ano .f20-casinhas-opcoes .f20-btn-opcao {
+          padding: 3px 14px !important;
+          font-size: 0.85rem !important;
+        }
 
-        body.f20-fundo-2ano .f20-sapo-painel { padding: 2px 8px !important; font-size: 0.68rem !important; margin-bottom: 2px !important; }
-        body.f20-fundo-2ano .f20-trilha-sapo { margin-bottom: 2px !important; gap: 3px !important; }
-        body.f20-fundo-2ano .f20-trilha-casa { width: 34px !important; height: 34px !important; }
-        body.f20-fundo-2ano .f20-sapo-controles { margin-bottom: 2px !important; }
-        body.f20-fundo-2ano .f20-btn-pular { padding: 3px 12px !important; font-size: 0.72rem !important; }
+        /* Sapinho Saltador (celular deitado): pedras e botões cabem inteiros */
+        body.f20-fundo-2ano .f20-rio-palco {
+          margin: 2px 0 2px !important;
+          padding: 14px 4px 2px !important;
+        }
+        body.f20-fundo-2ano .f20-trilha-reta {
+          gap: 6px !important;
+          padding: 2px 4px !important;
+        }
+        body.f20-fundo-2ano .f20-trilha-serpentina {
+          padding: 2px 6px !important;
+        }
+        body.f20-fundo-2ano .f20-serpentina-topo,
+        body.f20-fundo-2ano .f20-serpentina-base {
+          width: 94% !important;
+          gap: 3px !important;
+          padding-right: 4px !important;
+        }
+        body.f20-fundo-2ano .f20-serpentina-curva-dir {
+          margin-top: -6px !important;
+          margin-bottom: -4px !important;
+        }
+        body.f20-fundo-2ano .f20-rio-pedra {
+          width: 44px !important;
+          height: 32px !important;
+        }
+        body.f20-fundo-2ano .f20-rio-pedra.na-curva {
+          width: 40px !important;
+          height: 28px !important;
+        }
+        body.f20-fundo-2ano .f20-pedra-numero {
+          font-size: 0.78rem !important;
+          bottom: 1px !important;
+        }
+        body.f20-fundo-2ano .f20-rio-pedra.na-curva .f20-pedra-numero {
+          font-size: 0.72rem !important;
+        }
+        body.f20-fundo-2ano .f20-pedra-bandeira {
+          top: -20px !important;
+          transform: translateX(-35%) scale(0.72) !important;
+        }
+        body.f20-fundo-2ano .f20-sapo-personagem svg {
+          width: 34px !important;
+          height: 34px !important;
+        }
+        body.f20-fundo-2ano .f20-sapo-opcoes-wrap {
+          gap: 8px !important;
+          margin-top: 2px !important;
+        }
+        body.f20-fundo-2ano .f20-btn-pulo-opcao {
+          padding: 4px 14px !important;
+          font-size: 0.78rem !important;
+          border-radius: 10px !important;
+          box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2) !important;
+        }
 
         body.f20-fundo-2ano .f20-festa-decoracoes { margin-bottom: 2px !important; gap: 3px !important; }
         body.f20-fundo-2ano .f20-festa-deco { font-size: 0.64rem !important; padding: 1px 5px !important; }
