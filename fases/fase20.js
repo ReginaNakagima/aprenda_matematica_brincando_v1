@@ -4333,17 +4333,19 @@ window.Fases[20] = (function () {
           justify-content: center !important;
           align-items: center !important;
           gap: 2px !important;
+          width: 100% !important;
           max-width: 100% !important;
-          box-sizing: border-box !important;
           padding: 0 4px !important;
-          font-size: 1.05rem !important;
+          box-sizing: border-box !important;
+          overflow: hidden !important;
         }
         body.f20-fundo-2ano .f20-esteira-fila svg,
         body.f20-fundo-2ano .f20-esteira-fila img {
-          max-width: 24px !important;
-          max-height: 24px !important;
           width: 24px !important;
           height: auto !important;
+          max-width: 24px !important;
+          max-height: 24px !important;
+          flex: 0 0 auto !important;
         }
 
         /* Revisão Parte 1 no celular em pé: cartazes UM ABAIXO DO OUTRO (.f20-revisao-cards-grid) */
@@ -4481,13 +4483,9 @@ window.Fases[20] = (function () {
 
         /* Sobe o card até os pés da coruja */
         body.f20-fundo-2ano .f20-wrapper {
-          padding-top: 2px !important;
+          padding-top: 0 !important;
           padding-bottom: 2px !important;
-          margin-top: -6px !important;
-          align-items: flex-start !important;
-          height: 100dvh !important;
-          min-height: 100dvh !important;
-          box-sizing: border-box !important;
+          margin-top: -10px !important;
         }
 
         body.f20-fundo-2ano .f20-cartao {
@@ -4585,21 +4583,22 @@ window.Fases[20] = (function () {
         body.f20-fundo-2ano .f20-pizza-card { padding: 3px 6px !important; min-width: 80px !important; gap: 2px !important; }
         body.f20-fundo-2ano .f20-pizza-legenda { font-size: 0.66rem !important; }
 
-        /* Jogo 3 (Trenzinho) — mantém as rodas encostadas no trilho */
+        /* Jogo 3 (Trenzinho): diminui o espaçamento entre os bichinhos e o trem */
         body.f20-fundo-2ano .f20-estacao-box {
           padding: 0 6px !important;
           margin-bottom: 0 !important;
         }
         body.f20-fundo-2ano .f20-estacao-topo { font-size: 0.64rem !important; }
         body.f20-fundo-2ano .f20-estacao-fila {
-          min-height: 12px !important;
-          font-size: 0.72rem !important;
-          line-height: 1 !important;
+          min-height: 0 !important;
           margin: 0 !important;
+          padding: 0 !important;
+          line-height: 1 !important;
         }
         body.f20-fundo-2ano .f20-trilho-trem {
-          margin-top: -4px !important;
+          margin-top: -24px !important;
           margin-bottom: 2px !important;
+          padding-top: 0 !important;
           transform: scale(0.76) !important;
           transform-origin: center bottom !important;
         }
@@ -4614,10 +4613,10 @@ window.Fases[20] = (function () {
         }
         body.f20-fundo-2ano .f20-esteira-topo { font-size: 0.64rem !important; }
         body.f20-fundo-2ano .f20-esteira-fila {
-          min-height: 12px !important;
+          min-height: 0 !important;
           font-size: 0.7rem !important;
           line-height: 1 !important;
-          margin-bottom: -2px !important;
+          margin-bottom: -4px !important;
         }
         body.f20-fundo-2ano .f20-caixas-grid {
           margin-top: -4px !important;
@@ -4625,9 +4624,12 @@ window.Fases[20] = (function () {
           gap: 4px !important;
         }
         body.f20-fundo-2ano .f20-caixa-emb {
-          height: 20px !important;
-          min-height: 20px !important;
+          height: 18px !important;
+          min-height: 18px !important;
           padding: 1px 4px !important;
+          display: flex !important;
+          align-items: center !important;
+          justify-content: center !important;
         }
         body.f20-fundo-2ano .f20-caixa-conteudo {
           font-size: 0.6rem !important;
