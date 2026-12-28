@@ -4481,11 +4481,15 @@ window.Fases[20] = (function () {
           pointer-events: none !important;
         }
 
-        /* Sobe o card até os pés da coruja */
+        /* Volta o topo do card para NÃO cortar em nenhum jogo no celular deitado */
         body.f20-fundo-2ano .f20-wrapper {
-          padding-top: 0 !important;
-          padding-bottom: 2px !important;
-          margin-top: -10px !important;
+          padding-top: 8px !important;
+          padding-bottom: 4px !important;
+          margin-top: 0 !important;
+          align-items: flex-start !important;
+          height: 100dvh !important;
+          min-height: 100dvh !important;
+          box-sizing: border-box !important;
         }
 
         body.f20-fundo-2ano .f20-cartao {
