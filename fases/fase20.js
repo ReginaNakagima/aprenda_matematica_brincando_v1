@@ -4327,20 +4327,19 @@ window.Fases[20] = (function () {
         body.f20-fundo-2ano .f20-dica-coruja { font-size: 0.82rem !important; line-height: 1.18 !important; padding: 5px 8px !important; margin-bottom: 6px !important; }
 
         /* Fábrica de Brinquedos (2/3 e 3/3): mantém carrinhos e bolas dentro da esteira */
-        body.f20-fundo-2ano .f20-esteira-fila {
+        body.f20-fundo-2ano .f20-esteira-brinquedos-fila {
           display: flex !important;
           flex-wrap: wrap !important;
           justify-content: center !important;
-          align-items: center !important;
+          align-items: flex-end !important;
           gap: 2px !important;
           width: 100% !important;
           max-width: 100% !important;
           padding: 0 4px !important;
           box-sizing: border-box !important;
-          overflow: hidden !important;
         }
-        body.f20-fundo-2ano .f20-esteira-fila svg,
-        body.f20-fundo-2ano .f20-esteira-fila img {
+        body.f20-fundo-2ano .f20-esteira-brinquedos-fila svg,
+        body.f20-fundo-2ano .f20-esteira-brinquedos-fila img {
           width: 24px !important;
           height: auto !important;
           max-width: 24px !important;
@@ -4588,64 +4587,75 @@ window.Fases[20] = (function () {
         body.f20-fundo-2ano .f20-pizza-legenda { font-size: 0.66rem !important; }
 
         /* Jogo 3 (Trenzinho): diminui o espaçamento entre os bichinhos e o trem */
-        body.f20-fundo-2ano .f20-estacao-box {
-          padding: 0 6px !important;
-          margin-bottom: 0 !important;
-        }
-        body.f20-fundo-2ano .f20-estacao-topo { font-size: 0.64rem !important; }
         body.f20-fundo-2ano .f20-estacao-fila {
           min-height: 0 !important;
+          gap: 4px !important;
           margin: 0 !important;
           padding: 0 !important;
-          line-height: 1 !important;
+        }
+        body.f20-fundo-2ano .f20-trilho-trem-wrap {
+          padding: 0 6px 2px 6px !important;
         }
         body.f20-fundo-2ano .f20-trilho-trem {
-          margin-top: -24px !important;
-          margin-bottom: 2px !important;
-          padding-top: 0 !important;
+          min-height: 58px !important;
+          margin-top: -12px !important;
+          margin-bottom: 0 !important;
           transform: scale(0.76) !important;
           transform-origin: center bottom !important;
         }
-        body.f20-fundo-2ano .f20-locomotiva { font-size: 1rem !important; }
-        body.f20-fundo-2ano .f20-vagao { padding: 1px 4px !important; }
-        body.f20-fundo-2ano .f20-vagao-assentos { font-size: 0.66rem !important; line-height: 1.05 !important; }
+        body.f20-fundo-2ano .f20-trilho-linha {
+          margin-top: -2px !important;
+        }
 
-        /* Jogo 4 (Fábrica de Brinquedos) — caixas mais baixinhas para mostrar tudo na tela */
-        body.f20-fundo-2ano .f20-esteira-box {
-          padding: 0 6px !important;
-          margin-bottom: 0 !important;
+        /* Jogo 4 (Fábrica de Brinquedos) — classes reais do fase-2ano.css */
+        body.f20-fundo-2ano .f20-fabrica-palco {
+          margin: 0 0 2px 0 !important;
         }
-        body.f20-fundo-2ano .f20-esteira-topo { font-size: 0.64rem !important; }
-        body.f20-fundo-2ano .f20-esteira-fila {
-          min-height: 0 !important;
-          font-size: 0.7rem !important;
-          line-height: 1 !important;
+        body.f20-fundo-2ano .f20-esteira-brinquedos-fila {
+          min-height: 22px !important;
           margin-bottom: -4px !important;
+          gap: 3px !important;
         }
-        body.f20-fundo-2ano .f20-caixas-grid {
-          margin-top: -4px !important;
-          margin-bottom: 2px !important;
-          gap: 4px !important;
+        body.f20-fundo-2ano .f20-esteira-brinquedos-fila svg,
+        body.f20-fundo-2ano .f20-esteira-brinquedos-fila img {
+          width: 24px !important;
+          height: auto !important;
+          max-height: 24px !important;
         }
-        body.f20-fundo-2ano .f20-caixa-emb {
-          height: 18px !important;
-          min-height: 18px !important;
-          padding: 1px 4px !important;
-          display: flex !important;
-          align-items: center !important;
-          justify-content: center !important;
+        body.f20-fundo-2ano .f20-esteira-corpo {
+          height: 16px !important;
         }
-        body.f20-fundo-2ano .f20-caixa-conteudo {
-          font-size: 0.6rem !important;
-          line-height: 1 !important;
+        body.f20-fundo-2ano .f20-esteira-perna {
+          top: 14px !important;
+          height: 22px !important;
+        }
+        body.f20-fundo-2ano .f20-caixas-esteira-fila {
+          gap: 5px !important;
+          margin-top: 2px !important;
+        }
+        body.f20-fundo-2ano .f20-caixa-plastica {
+          min-width: 68px !important;
+          max-width: 110px !important;
+        }
+        body.f20-fundo-2ano .f20-caixa-plastica-borda {
+          min-height: 8px !important;
+          font-size: 0.62rem !important;
+          padding: 0 3px !important;
+        }
+        body.f20-fundo-2ano .f20-caixa-plastica-corpo {
+          min-height: 22px !important;
+          padding: 2px 5px !important;
+        }
+        body.f20-fundo-2ano .f20-caixa-interrogacao {
+          font-size: 0.72rem !important;
         }
         body.f20-fundo-2ano .f20-pergunta-texto {
-          font-size: 0.66rem !important;
-          margin: 1px 0 !important;
+          font-size: 0.68rem !important;
+          margin: 2px 0 !important;
         }
         body.f20-fundo-2ano .f20-btn-opcao {
           padding: 2px 8px !important;
-          font-size: 0.68rem !important;
+          font-size: 0.7rem !important;
         }
 
         /* Jogo 5 (Descobrindo a Metade) no celular deitado */
