@@ -4269,13 +4269,6 @@ window.Fases[20] = (function () {
           pointer-events: none !important;
         }
 
-        body.f20-fundo-2ano #mascote-fase {
-          transform: scale(0.6) !important;
-          transform-origin: top center !important;
-          margin-top: -32px !important;
-          pointer-events: none !important;
-        }
-
         body.f20-fundo-2ano .f20-wrapper {
           padding-top: 76px !important;
           padding-bottom: 6px !important;
@@ -4353,8 +4346,7 @@ window.Fases[20] = (function () {
       @media screen and (orientation: landscape) and (max-width: 1024px) {
         body.f20-fundo-2ano #cabecalho-jogo,
         body.f20-fundo-2ano .placa-ano,
-        body.f20-fundo-2ano .titulo-ano,
-        body.f20-fundo-2ano #mascote-fase {
+        body.f20-fundo-2ano .titulo-ano {
           transform: scale(0.52) !important;
           transform-origin: top center !important;
           margin-top: -19px !important;
