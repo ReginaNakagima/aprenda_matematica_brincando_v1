@@ -1581,7 +1581,6 @@ window.Fases[20] = (function () {
             <div class="f20-revisao-card-titulo">${c.numero} ${c.titulo}</div>
             <div class="f20-revisao-card-pill">${c.conta}</div>
             <div class="f20-revisao-card-desc">${c.descricao}</div>
-            <div class="f20-revisao-card-acao">▶ Ver demonstração</div>
           </button>
         `
           )
@@ -4333,14 +4332,47 @@ window.Fases[20] = (function () {
         body.f20-fundo-2ano .f20-revisao-cards-grid {
           display: grid !important;
           grid-template-columns: 1fr !important;
-          gap: 8px !important;
+          gap: 6px !important;
           width: 100% !important;
         }
         body.f20-fundo-2ano .f20-revisao-card {
           width: 100% !important;
           min-width: 0 !important;
           box-sizing: border-box !important;
-          padding: 8px 10px !important;
+          padding: 6px 10px !important;
+        }
+        body.f20-fundo-2ano .f20-revisao-card-acao {
+          display: none !important;
+        }
+
+        /* Modal "Repartir Igualmente": 4 cestas em grade 2x2 para não vazar */
+        body.f20-fundo-2ano .f20-demo-cestas-grid {
+          display: grid !important;
+          grid-template-columns: repeat(2, 1fr) !important;
+          gap: 6px !important;
+        }
+        body.f20-fundo-2ano .f20-demo-cesta {
+          width: 100% !important;
+          min-width: 0 !important;
+          padding: 5px 6px !important;
+          box-sizing: border-box !important;
+        }
+
+        /* Modal "Formar Grupos Iguais": todos os títulos iguais sem quebrar linha */
+        body.f20-fundo-2ano .f20-demo-grupos-grid {
+          display: flex !important;
+          flex-wrap: wrap !important;
+          justify-content: center !important;
+          gap: 6px !important;
+        }
+        body.f20-fundo-2ano .f20-demo-grupo-pill {
+          min-width: 78px !important;
+          padding: 5px 6px !important;
+          box-sizing: border-box !important;
+        }
+        body.f20-fundo-2ano .f20-demo-grupo-num {
+          white-space: nowrap !important;
+          font-size: 0.78rem !important;
         }
 
         /* Pizzaria da Raposa (2, 3 e 4 de 4) no celular em pé: raposas 100% dentro do card */
@@ -4534,14 +4566,20 @@ window.Fases[20] = (function () {
         body.f20-fundo-2ano .f20-pizza-legenda { font-size: 0.66rem !important; }
 
         /* Jogo 3 (Trenzinho) — aproxima o trem dos bichinhos e reduz a altura */
-        body.f20-fundo-2ano .f20-estacao-box { padding: 1px 6px !important; margin-bottom: 0 !important; }
+        body.f20-fundo-2ano .f20-estacao-box {
+          padding: 1px 6px !important;
+          margin-bottom: 0 !important;
+        }
         body.f20-fundo-2ano .f20-estacao-topo { font-size: 0.64rem !important; }
-        body.f20-fundo-2ano .f20-estacao-fila { min-height: 14px !important; font-size: 0.74rem !important; margin: 0 !important; padding: 0 !important; }
+        body.f20-fundo-2ano .f20-estacao-fila {
+          min-height: 12px !important;
+          font-size: 0.68rem !important;
+          line-height: 1 !important;
+        }
         body.f20-fundo-2ano .f20-trilho-trem {
-          margin-top: -4px !important;
-          margin-bottom: 2px !important;
-          gap: 3px !important;
-          transform: scale(0.84) !important;
+          margin-top: -8px !important;
+          margin-bottom: 0 !important;
+          transform: scale(0.76) !important;
           transform-origin: center top !important;
         }
         body.f20-fundo-2ano .f20-locomotiva { font-size: 1.05rem !important; }
@@ -4549,16 +4587,26 @@ window.Fases[20] = (function () {
         body.f20-fundo-2ano .f20-vagao-assentos { font-size: 0.66rem !important; line-height: 1.05 !important; }
 
         /* Jogo 4 (Fábrica de Brinquedos) — caixas mais baixinhas para caber tudo */
-        body.f20-fundo-2ano .f20-esteira-box { padding: 1px 6px !important; margin-bottom: 0 !important; }
+        body.f20-fundo-2ano .f20-esteira-box {
+          padding: 0 6px !important;
+          margin-bottom: 0 !important;
+        }
         body.f20-fundo-2ano .f20-esteira-topo { font-size: 0.64rem !important; }
-        body.f20-fundo-2ano .f20-esteira-fila { min-height: 14px !important; font-size: 0.74rem !important; margin: 0 !important; }
-        body.f20-fundo-2ano .f20-caixas-grid { margin-top: 0 !important; margin-bottom: 2px !important; gap: 4px !important; }
+        body.f20-fundo-2ano .f20-esteira-fila {
+          min-height: 12px !important;
+          font-size: 0.68rem !important;
+          line-height: 1 !important;
+          margin-bottom: -2px !important;
+        }
+        body.f20-fundo-2ano .f20-caixas-grid {
+          margin-top: -2px !important;
+          margin-bottom: 2px !important;
+          gap: 4px !important;
+        }
         body.f20-fundo-2ano .f20-caixa-emb {
-          padding: 2px 5px !important;
-          min-width: 54px !important;
-          min-height: 26px !important;
-          height: 28px !important;
-          box-sizing: border-box !important;
+          height: 24px !important;
+          min-height: 24px !important;
+          padding: 1px 4px !important;
         }
         body.f20-fundo-2ano .f20-caixa-conteudo { font-size: 0.64rem !important; line-height: 1 !important; }
 
