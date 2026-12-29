@@ -4431,21 +4431,84 @@ window.Fases[20] = (function () {
         }
 
         /* Jogo 9: Sapinho Saltador */
-        body.f20-fundo-2ano .f20-rio-palco { margin: 4px 0 4px !important; padding: 18px 2px 4px !important; }
-        body.f20-fundo-2ano .f20-trilha-reta { gap: 3px !important; padding: 2px 0 !important; width: 100% !important; justify-content: center !important; box-sizing: border-box !important; }
-        body.f20-fundo-2ano .f20-trilha-serpentina { padding: 2px 0 !important; }
-        body.f20-fundo-2ano .f20-serpentina-topo,
-        body.f20-fundo-2ano .f20-serpentina-base { width: 96% !important; gap: 2px !important; padding-right: 0 !important; justify-content: space-between !important; }
-        body.f20-fundo-2ano .f20-serpentina-curva-dir { margin-top: -4px !important; margin-bottom: -4px !important; padding-right: 0 !important; }
-        body.f20-fundo-2ano .f20-rio-pedra { width: 38px !important; height: 30px !important; }
-        body.f20-fundo-2ano .f20-rio-pedra.na-curva { width: 34px !important; height: 26px !important; }
-        body.f20-fundo-2ano .f20-pedra-numero { font-size: 0.72rem !important; bottom: 1px !important; }
-        body.f20-fundo-2ano .f20-rio-pedra.na-curva .f20-pedra-numero { font-size: 0.68rem !important; }
-        body.f20-fundo-2ano .f20-pedra-bandeira { top: -20px !important; transform: translateX(-35%) scale(0.75) !important; }
-        body.f20-fundo-2ano .f20-sapo-personagem svg { width: 36px !important; height: 36px !important; }
-        body.f20-fundo-2ano .f20-sapo-opcoes-wrap { gap: 6px !important; margin-top: 6px !important; }
-        body.f20-fundo-2ano .f20-btn-pulo-opcao { padding: 7px 14px !important; font-size: 0.88rem !important; border-radius: 12px !important; }
-        body.f20-fundo-2ano .f20-trilha-casa { width: 40px !important; height: 42px !important; }
+        /* Jogo 9: Sapinho Saltador (pedras unidas e todas visíveis em 2/3 e 3/3) */
+        body.f20-fundo-2ano .f20-rio-palco {
+          margin: 4px 0 4px !important;
+          padding: 18px 2px 4px !important;
+          overflow: visible !important;
+        }
+        body.f20-fundo-2ano .f20-trilha-reta {
+          gap: 3px !important;
+          padding: 2px 0 !important;
+          width: 100% !important;
+          justify-content: center !important;
+          box-sizing: border-box !important;
+        }
+        body.f20-fundo-2ano .f20-trilha-serpentina {
+          padding: 2px 2px !important;
+          width: 100% !important;
+          box-sizing: border-box !important;
+        }
+        body.f20-fundo-2ano .f20-serpentina-topo {
+          width: 100% !important;
+          gap: 2px !important;
+          justify-content: center !important;
+          padding-right: 0 !important;
+          box-sizing: border-box !important;
+        }
+        body.f20-fundo-2ano .f20-serpentina-curva-dir {
+          width: 100% !important;
+          margin-top: -2px !important;
+          margin-bottom: -2px !important;
+          padding-right: 2px !important;
+          justify-content: flex-end !important;
+          box-sizing: border-box !important;
+        }
+        body.f20-fundo-2ano .f20-serpentina-base {
+          width: 100% !important;
+          gap: 4px !important;
+          justify-content: flex-end !important;
+          padding-right: 2px !important;
+          box-sizing: border-box !important;
+        }
+        body.f20-fundo-2ano .f20-rio-pedra {
+          width: 30px !important;
+          height: 24px !important;
+          flex: 0 0 auto !important;
+        }
+        body.f20-fundo-2ano .f20-rio-pedra.na-curva {
+          width: 28px !important;
+          height: 22px !important;
+          flex: 0 0 auto !important;
+        }
+        body.f20-fundo-2ano .f20-pedra-numero {
+          font-size: 0.64rem !important;
+          bottom: 1px !important;
+        }
+        body.f20-fundo-2ano .f20-rio-pedra.na-curva .f20-pedra-numero {
+          font-size: 0.6rem !important;
+        }
+        body.f20-fundo-2ano .f20-pedra-bandeira {
+          top: -18px !important;
+          transform: translateX(-35%) scale(0.68) !important;
+        }
+        body.f20-fundo-2ano .f20-sapo-personagem svg {
+          width: 32px !important;
+          height: 32px !important;
+        }
+        body.f20-fundo-2ano .f20-sapo-opcoes-wrap {
+          gap: 6px !important;
+          margin-top: 6px !important;
+        }
+        body.f20-fundo-2ano .f20-btn-pulo-opcao {
+          padding: 7px 14px !important;
+          font-size: 0.88rem !important;
+          border-radius: 12px !important;
+        }
+        body.f20-fundo-2ano .f20-trilha-casa {
+          width: 32px !important;
+          height: 34px !important;
+        }
 
         /* Jogo 10: Grande Festa Final & Preparativos */
         body.f20-fundo-2ano .f20-festa-layout-split {
@@ -4671,11 +4734,44 @@ window.Fases[20] = (function () {
         body.f20-fundo-2ano .f20-festa-missao-titulo { font-size: 0.72rem !important; }
         body.f20-fundo-2ano .f20-festa-missao-texto { font-size: 0.7rem !important; line-height: 1.15 !important; margin: 2px 0 !important; }
         body.f20-fundo-2ano .f20-festa-operacao { font-size: 0.84rem !important; padding: 1px 8px !important; margin-bottom: 3px !important; }
-        body.f20-fundo-2ano .f20-prep-card { gap: 3px !important; margin: 0 auto !important; }
-        body.f20-fundo-2ano .f20-prep-img-wrap { border-width: 2px !important; border-radius: 12px !important; }
-        body.f20-fundo-2ano .f20-prep-img { max-height: 42dvh !important; }
-        body.f20-fundo-2ano .f20-prep-texto { font-size: 0.7rem !important; line-height: 1.15 !important; }
-        body.f20-fundo-2ano .f20-btn-continuar-prep { padding: 3px 14px !important; font-size: 0.72rem !important; border-radius: 10px !important; }
+        body.f20-fundo-2ano .f20-prep-card {
+          display: grid !important;
+          grid-template-columns: auto 1fr !important;
+          grid-template-rows: auto auto !important;
+          align-items: center !important;
+          column-gap: 14px !important;
+          row-gap: 8px !important;
+          margin: 2px auto 0 !important;
+          padding: 0 8px !important;
+        }
+        body.f20-fundo-2ano .f20-prep-img-wrap {
+          grid-column: 1 !important;
+          grid-row: 1 / span 2 !important;
+          border-width: 2px !important;
+          border-radius: 12px !important;
+        }
+        body.f20-fundo-2ano .f20-prep-img {
+          max-height: 44dvh !important;
+          width: auto !important;
+        }
+        body.f20-fundo-2ano .f20-prep-texto {
+          grid-column: 2 !important;
+          grid-row: 1 !important;
+          align-self: end !important;
+          text-align: center !important;
+          font-size: 0.78rem !important;
+          line-height: 1.25 !important;
+          margin: 0 !important;
+        }
+        body.f20-fundo-2ano .f20-btn-continuar-prep {
+          grid-column: 2 !important;
+          grid-row: 2 !important;
+          align-self: start !important;
+          justify-self: center !important;
+          padding: 6px 18px !important;
+          font-size: 0.78rem !important;
+          border-radius: 12px !important;
+        }
 
         /* Revisões (Partes 1 e 2) */
         body.f20-fundo-2ano .f20-revisao-grid,
