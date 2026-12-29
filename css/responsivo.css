@@ -5962,4 +5962,72 @@ body.fundo-2ano .f21-wrapper {
   body.fundo-2ano .f21-tecla { width: 34px !important; height: 28px !important; font-size: 0.82rem !important; }
   body.fundo-2ano .f21-lab-controles { grid-template-columns: repeat(3, 1fr) !important; gap: 6px !important; }
   body.fundo-2ano .f21-status { font-size: 0.72rem !important; min-height: 16px !important; }
+
+  /* ===== 1. Sequências Numéricas: Descobrindo o Segredo! (regras à esquerda, sequência à direita) ===== */
+  body.fundo-2ano .f21-palco:has(.f21-intro-botoes) {
+    display: grid !important;
+    grid-template-columns: auto 1fr !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+  body.fundo-2ano .f21-palco:has(.f21-intro-botoes) .f21-intro-botoes {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    gap: 4px !important;
+  }
+  body.fundo-2ano .f21-palco:has(.f21-intro-botoes) .f21-chip-btn {
+    padding: 3px 10px !important;
+    font-size: 0.7rem !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+  }
+  body.fundo-2ano .f21-palco:has(.f21-intro-botoes) .f21-intro-quadro {
+    min-height: 100% !important;
+    padding: 8px 10px !important;
+    font-size: 0.85rem !important;
+    text-align: center !important;
+  }
+
+  /* ===== 2. O Detetive dos Números (duas colunas lado a lado) ===== */
+  body.fundo-2ano .f21-palco:has(.f21-lupa-palco) {
+    display: grid !important;
+    grid-template-columns: 1.15fr 0.85fr !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  body.fundo-2ano .f21-palco:has(.f21-lupa-palco) .f21-lupa-palco {
+    padding: 16px 4px 6px 4px !important;
+  }
+  body.fundo-2ano .f21-palco:has(.f21-lupa-palco) .f21-seq-num {
+    padding: 3px 6px !important;
+    font-size: 0.82rem !important;
+    border-radius: 8px !important;
+  }
+  body.fundo-2ano .f21-palco:has(.f21-lupa-palco) .f21-seq-input {
+    width: 50px !important;
+    font-size: 0.82rem !important;
+    padding: 3px !important;
+  }
+  body.fundo-2ano .f21-palco:has(.f21-lupa-palco) .f21-lupa-btn {
+    width: 40px !important;
+    height: 40px !important;
+    font-size: 2.1rem !important;
+    right: 2px !important;
+    bottom: -4px !important;
+  }
+  body.fundo-2ano .f21-palco:has(.f21-lupa-palco) .f21-lupa-dica {
+    font-size: 0.68rem !important;
+    margin-top: 4px !important;
+    text-align: center !important;
+  }
+  body.fundo-2ano .f21-palco:has(.f21-lupa-palco) .f21-opcoes-grid {
+    grid-template-columns: 1fr !important;
+    gap: 4px !important;
+  }
+  body.fundo-2ano .f21-palco:has(.f21-lupa-palco) .f21-opcao-btn {
+    padding: 4px 8px !important;
+    font-size: 0.72rem !important;
+  }
 }
