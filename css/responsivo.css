@@ -6016,75 +6016,82 @@ body.fundo-2ano .f21-palco:has(.f21-intro-botoes) .f21-btn-secundario {
   margin-top: 1px !important;
 }
 
-/* ===== 2. O Detetive dos Números (esquerda = Caso + Lupa, direita = Pergunta + Opções) ===== */
-body.fundo-2ano .f21-palco:has(.f21-lupa-palco) {
+/* ===== 2. O Detetive dos Números (todas as etapas: esquerda = Caso + Lupa, direita = Pergunta + Opções) ===== */
+body.fundo-2ano .f21-detetive-quadro {
   display: grid !important;
   grid-template-columns: 1.08fr 0.92fr !important;
-  grid-template-rows: auto 1fr !important;
+  grid-template-rows: auto auto auto !important;
   align-items: center !important;
   column-gap: 12px !important;
   row-gap: 4px !important;
   width: 100% !important;
 }
 
-/* Coluna ESQUERDA: título do Caso (linha 1) + Lupa/Sequência (linha 2) */
-body.fundo-2ano .f21-palco:has(.f21-lupa-palco) > :first-child {
+/* Coluna ESQUERDA: Caso (linha 1) + Lupa/Sequência (linhas 2 e 3) */
+body.fundo-2ano .f21-detetive-quadro .f21-caso-badge {
   grid-column: 1 !important;
   grid-row: 1 !important;
   margin: 0 !important;
-  font-size: 0.8rem !important;
+  font-size: 0.78rem !important;
   text-align: center !important;
 }
-body.fundo-2ano .f21-palco:has(.f21-lupa-palco) .f21-lupa-palco {
+body.fundo-2ano .f21-detetive-quadro .f21-lupa-palco {
   grid-column: 1 !important;
-  grid-row: 2 !important;
-  padding: 18px 4px 4px 4px !important;
+  grid-row: 2 / span 2 !important;
+  padding: 18px 4px 6px 4px !important;
+  align-self: center !important;
 }
-body.fundo-2ano .f21-palco:has(.f21-lupa-palco) .f21-seq-num {
+body.fundo-2ano .f21-detetive-quadro .f21-seq-num {
   padding: 3px 6px !important;
-  font-size: 0.82rem !important;
+  font-size: 0.8rem !important;
   border-radius: 8px !important;
 }
-body.fundo-2ano .f21-palco:has(.f21-lupa-palco) .f21-seq-input {
-  width: 50px !important;
-  font-size: 0.82rem !important;
+body.fundo-2ano .f21-detetive-quadro .f21-seq-input {
+  width: 48px !important;
+  font-size: 0.8rem !important;
   padding: 3px !important;
 }
-body.fundo-2ano .f21-palco:has(.f21-lupa-palco) .f21-lupa-btn {
-  width: 38px !important;
-  height: 38px !important;
-  font-size: 2rem !important;
+body.fundo-2ano .f21-detetive-quadro .f21-lupa-btn {
+  width: 36px !important;
+  height: 36px !important;
+  font-size: 1.9rem !important;
   right: 2px !important;
   bottom: -4px !important;
 }
-body.fundo-2ano .f21-palco:has(.f21-lupa-palco) .f21-lupa-dica {
-  font-size: 0.66rem !important;
-  margin-top: 3px !important;
+body.fundo-2ano .f21-detetive-quadro .f21-lupa-dica {
+  font-size: 0.65rem !important;
+  margin-top: 4px !important;
   text-align: center !important;
 }
 
-/* Coluna DIREITA: Pergunta (linha 1) + Opções/Inputs (linha 2) */
-body.fundo-2ano .f21-palco:has(.f21-lupa-palco) .f21-lupa-palco + * {
+/* Coluna DIREITA: Pergunta (linha 1) + Opções (linha 2) + Botão Conferir no Caso 5 (linha 3) */
+body.fundo-2ano .f21-detetive-quadro .f21-pergunta {
   grid-column: 2 !important;
   grid-row: 1 !important;
   margin: 0 !important;
-  font-size: 0.8rem !important;
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
   text-align: center !important;
-  align-self: end !important;
+  line-height: 1.15 !important;
 }
-body.fundo-2ano .f21-palco:has(.f21-lupa-palco) .f21-lupa-palco + * ~ * {
+body.fundo-2ano .f21-detetive-quadro .f21-opcoes-grid {
   grid-column: 2 !important;
-  margin: 0 !important;
-  justify-self: stretch !important;
-}
-body.fundo-2ano .f21-palco:has(.f21-lupa-palco) .f21-opcoes-grid {
+  grid-row: 2 !important;
   grid-template-columns: 1fr !important;
   gap: 4px !important;
-  align-self: start !important;
+  margin: 0 !important;
 }
-body.fundo-2ano .f21-palco:has(.f21-lupa-palco) .f21-opcao-btn {
+body.fundo-2ano .f21-detetive-quadro .f21-opcao-btn {
   padding: 4px 8px !important;
   font-size: 0.72rem !important;
+}
+body.fundo-2ano .f21-detetive-quadro #f21-det-conferir {
+  grid-column: 2 !important;
+  grid-row: 3 !important;
+  justify-self: center !important;
+  margin-top: 2px !important;
+  padding: 4px 14px !important;
+  font-size: 0.74rem !important;
 }
 
 }
