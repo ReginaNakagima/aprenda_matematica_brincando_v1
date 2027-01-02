@@ -6093,5 +6093,51 @@ body.fundo-2ano .f21-detetive-quadro #f21-det-conferir {
   padding: 4px 14px !important;
   font-size: 0.74rem !important;
 }
+/* ===== Ajuste fino exclusivo para a etapa 5 de 5 (Desafio Especial) ===== */
+body.fundo-2ano .f21-detetive-quadro:has(#f21-det-conferir) {
+  grid-template-columns: 1.22fr 0.78fr !important;
+  column-gap: 8px !important;
+  row-gap: 2px !important;
+}
+body.fundo-2ano .f21-detetive-quadro:has(#f21-det-conferir) .f21-lupa-palco {
+  padding: 14px 2px 2px 2px !important;
+}
+body.fundo-2ano .f21-detetive-quadro:has(#f21-det-conferir) .f21-seq-linha {
+  flex-wrap: nowrap !important;
+  gap: 2px !important;
+}
+body.fundo-2ano .f21-detetive-quadro:has(#f21-det-conferir) .f21-seq-num {
+  padding: 2px 5px !important;
+  font-size: 0.72rem !important;
+  border-width: 2px !important;
+}
+body.fundo-2ano .f21-detetive-quadro:has(#f21-det-conferir) .f21-seq-seta-wrap {
+  min-width: 14px !important;
+}
+body.fundo-2ano .f21-detetive-quadro:has(#f21-det-conferir) .f21-seq-seta {
+  font-size: 0.75rem !important;
+}
+body.fundo-2ano .f21-detetive-quadro:has(#f21-det-conferir) .f21-seq-input {
+  width: 38px !important;
+  font-size: 0.72rem !important;
+  padding: 2px !important;
+  border-width: 2px !important;
+}
+body.fundo-2ano .f21-detetive-quadro:has(#f21-det-conferir) .f21-pergunta {
+  font-size: 0.7rem !important;
+  line-height: 1.1 !important;
+}
+body.fundo-2ano .f21-detetive-quadro:has(#f21-det-conferir) .f21-opcoes-grid {
+  gap: 3px !important;
+}
+body.fundo-2ano .f21-detetive-quadro:has(#f21-det-conferir) .f21-opcao-btn {
+  padding: 3px 6px !important;
+  font-size: 0.68rem !important;
+}
+body.fundo-2ano .f21-detetive-quadro:has(#f21-det-conferir) #f21-det-conferir {
+  padding: 3px 12px !important;
+  font-size: 0.7rem !important;
+  margin-top: 2px !important;
+}
 
 }
